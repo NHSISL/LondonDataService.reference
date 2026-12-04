@@ -222,10 +222,12 @@ def build_snapshot(config: Config, reader: Reader) -> dict:
 
 def write_snapshot(path: Path, snapshot: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n")
+    path.write_text(
+        json.dumps(snapshot, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def read_snapshot(path: Path) -> dict:
     if not path.exists():
         return {"tables": {}, "renames": []}
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))

@@ -224,7 +224,7 @@ def render_model_yml(config: Config, plan: TablePlan, history: bool) -> str:
         {
             "name": c.output,
             "description": _description(config, c, plan),
-            "meta": {"source_column": c.source},
+            "config": {"meta": {"source_column": c.source}},
         }
         for c in plan.columns
     ]
@@ -257,7 +257,7 @@ def render_model_yml(config: Config, plan: TablePlan, history: bool) -> str:
             {
                 "name": name,
                 "description": "\n\n".join(parts) + "\n",
-                "meta": model_meta,
+                "config": {"meta": model_meta},
                 "data_tests": tests,
                 "columns": columns,
             }
@@ -339,8 +339,12 @@ def existing_generated(project_dir: Path) -> set[Path]:
     return {
         path
         for path in root.rglob("*")
-        if path.is_file() and GENERATED_MARK in path.read_text().split("\n", 1)[0]
+        if path.is_file() and GENERATED_MARK in path.read_text(encoding="utf-8").split("\n", 1)[0]
     }
+
+
+def _shown(path: Path, project_dir: Path) -> str:
+    return path.relative_to(project_dir).as_posix()
 
 
 def differences(result: Result, project_dir: Path) -> list[str]:
@@ -348,11 +352,11 @@ def differences(result: Result, project_dir: Path) -> list[str]:
     changes = []
     for path, content in sorted(result.files.items()):
         if not path.exists():
-            changes.append(f"new: {path.relative_to(project_dir)}")
-        elif path.read_text() != content:
-            changes.append(f"changed: {path.relative_to(project_dir)}")
+            changes.append(f"new: {_shown(path, project_dir)}")
+        elif path.read_text(encoding="utf-8") != content:
+            changes.append(f"changed: {_shown(path, project_dir)}")
     for path in sorted(existing_generated(project_dir) - set(result.files)):
-        changes.append(f"removed: {path.relative_to(project_dir)}")
+        changes.append(f"removed: {_shown(path, project_dir)}")
     return changes
 
 
@@ -361,8 +365,9 @@ def write(result: Result, project_dir: Path) -> None:
         path.unlink()
     for path, content in result.files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        if not path.exists() or path.read_text() != content:
-            path.write_text(content)
+        # UTF-8 with \n line endings on every platform, so files are the same everywhere.
+        if not path.exists() or path.read_text(encoding="utf-8") != content:
+            path.write_text(content, encoding="utf-8", newline="\n")
     root = project_dir / MODELS_PATH
     if root.exists():
         for folder in sorted(root.rglob("*"), reverse=True):

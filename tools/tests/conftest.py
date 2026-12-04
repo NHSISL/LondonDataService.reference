@@ -16,6 +16,6 @@ def project(tmp_path: Path) -> Path:
 
 
 def edit_csv(path: Path, old: str, new: str) -> None:
-    text = path.read_text()
+    text = path.read_text(encoding="utf-8")
     assert old in text, f"{old!r} not in {path}"
-    path.write_text(text.replace(old, new))
+    path.write_text(text.replace(old, new), encoding="utf-8", newline="")

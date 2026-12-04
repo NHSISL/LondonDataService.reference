@@ -22,7 +22,7 @@ This project replaces the "Dictionary" service that ran on SQL Server (ETL01)
 
 > **Not affiliated with Facts and Dimensions Ltd.** UKHD, UK Health Facts and the UKHFD share are
 > theirs. This repository holds only code and metadata, never their data. Each table has its own
-> licence (recorded in each model's `meta.licence`): check it before you use or share the outputs.
+> licence (recorded in each model's `config.meta.licence`): check it before you use or share the outputs.
 
 ## How it works
 

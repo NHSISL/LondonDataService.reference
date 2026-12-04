@@ -81,7 +81,7 @@ false` and their last values, so that older activity data can still be decoded. 
 
 - is marked discontinued in `All_Available_Tables`, unless its entry has `is_kept_on_discontinue:
   true`. A kept table's description starts with UKHFD's discontinued date and note (from
-  `Release_Details.Discontinued_Tables`), and its `meta` has `is_discontinued` and `discontinued_on`;
+  `Release_Details.Discontinued_Tables`), and its `config.meta` has `is_discontinued` and `discontinued_on`;
 - appears as an `Original_Table_Name` in `Data_Dictionary_Table_Name_Changes` (it has been renamed:
   configure the new table);
 - lacks UKHD's SCD columns, a business key, or has a key column it can't find.
