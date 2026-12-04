@@ -70,6 +70,10 @@ false` and their last values, so that older activity data can still be decoded. 
 - Model: `<schema>__<table>` in snake_case, `_SCD` dropped (`config/ukhd.yml` `schema_aliases` can
   replace the schema part). Columns: snake_case of the source name (`personFamilyName` ->
   `person_family_name`), unless `column_renames` says otherwise.
+- Source: `ukhd__<physical schema>` in snake_case, one per UKHFD schema the share objects are in.
+  That is the table's `Underlying_Table_Schema`, which can differ from the schema it is configured
+  under: most `ODS` tables are in `ODS_Replica`, two in `ODS`. Its sources file sits beside the
+  models that read it, or in `models/ukhd/_sources/` when models in several folders do.
 - The generator refuses a column whose name would be a reserved word, two columns with the same
   name, or a column named like one the models add, rather than guessing (tests in
   `tools/tests/test_generate.py`).
@@ -77,7 +81,8 @@ false` and their last values, so that older activity data can still be decoded. 
 
 ## What the generator refuses
 
-`lds-reference generate` stops, listing every problem, when a configured table:
+`lds-reference generate` stops, listing every problem, when two physical schemas would make one
+source name (through `schema_aliases`), or when a configured table:
 
 - is marked discontinued in `All_Available_Tables`, unless its entry has `is_kept_on_discontinue:
   true`. A kept table's description starts with UKHFD's discontinued date and note (from

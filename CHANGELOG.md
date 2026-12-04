@@ -3,6 +3,10 @@
 ## 0.1.0 (unreleased)
 
 ### Fixed
+- Models read each table from the schema UKHFD keeps it in (`Underlying_Table_Schema`), not the
+  schema it is configured under. Most `ODS` tables are in `ODS_Replica`, so 31 `ods__` models
+  read objects that don't exist in `ODS`. Sources are now declared once per physical schema
+  (`ukhd__ods_replica`, `ukhd__ods`).
 - The integration tests built the project's own generated models (over the real share) as well
   as the synthetic ones, and failed once there were any. They now switch the package's models and
   sources off.

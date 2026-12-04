@@ -10,7 +10,7 @@
 | `scd_columns.dropped` | Other UKHD bookkeeping columns, not presented |
 | `drop_column_prefixes` | Source columns starting with these (any case) are not presented |
 | `column_renames` | Source column name (any case) to output name, where snake_case would be a reserved word or unclear |
-| `schema_aliases` | UKHFD schema to the folder and model-name prefix, where snake_case of the schema isn't wanted |
+| `schema_aliases` | UKHFD schema to the folder and model-name prefix (and, for a physical schema, the source name), where snake_case of the schema isn't wanted |
 | `tables[].schema`, `.table` | The table as UKHFD's `Release_Details` views name it (no `dim_` prefix) |
 | `tables[].source_db` | `Source_DB` in `All_Available_Tables`; default `UKHD` |
 | `tables[].history` | Also make a `__history` model; default false |
