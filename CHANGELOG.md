@@ -6,7 +6,7 @@
 - On Windows, generated files and `metadata/ukhd.json` were written in the system encoding
   (cp1252), so dbt failed to read a description with a curly apostrophe. Every file is now read
   and written as UTF-8 with `\n` line endings. **Run `lds-reference refresh` again** to rewrite a
-  snapshot made before this fix. Changes are listed with `/` on every platform.
+  snapshot made before this fix; `generate` rewrites model files written in the old encoding. Changes are listed with `/` on every platform.
 - Generated YAML puts `meta` under `config`, as dbt 1.10 and later expect (no
   `PropertyMovedToConfigDeprecation` warnings).
 
