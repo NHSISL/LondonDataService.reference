@@ -464,3 +464,17 @@ def test_changes_are_listed_with_forward_slashes(project, capsys):
     out = capsys.readouterr().out
     assert "new: models/ukhd/example_lookups/example_lookups__lookup_shade.sql" in out
     assert "\\" not in out
+
+
+def test_files_written_in_another_encoding_are_rewritten(project, capsys):
+    """Files an older version wrote in cp1252 (Windows) are changed, not a crash."""
+    refresh(project)
+    generate(project)
+    yml = project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml"
+    yml.write_bytes(yml.read_text(encoding="utf-8").encode("cp1252"))
+    assert generate(project, "--check") == 1
+    assert "changed: models/ukhd/example_lookups/example_lookups__lookup_shade.yml" in (
+        capsys.readouterr().out
+    )
+    assert generate(project) == 0
+    assert "UKHD’s descriptions" in yml.read_bytes().decode("utf-8")

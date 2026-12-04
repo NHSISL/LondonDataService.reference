@@ -339,8 +339,16 @@ def existing_generated(project_dir: Path) -> set[Path]:
     return {
         path
         for path in root.rglob("*")
-        if path.is_file() and GENERATED_MARK in path.read_text(encoding="utf-8").split("\n", 1)[0]
+        if path.is_file() and GENERATED_MARK.encode() in path.read_bytes().split(b"\n", 1)[0]
     }
+
+
+def _current(path: Path) -> str | None:
+    """A file's text, or None if it isn't UTF-8 (such as one an older version wrote in cp1252)."""
+    try:
+        return path.read_text(encoding="utf-8")
+    except UnicodeDecodeError:
+        return None
 
 
 def _shown(path: Path, project_dir: Path) -> str:
@@ -353,7 +361,7 @@ def differences(result: Result, project_dir: Path) -> list[str]:
     for path, content in sorted(result.files.items()):
         if not path.exists():
             changes.append(f"new: {_shown(path, project_dir)}")
-        elif path.read_text(encoding="utf-8") != content:
+        elif _current(path) != content:
             changes.append(f"changed: {_shown(path, project_dir)}")
     for path in sorted(existing_generated(project_dir) - set(result.files)):
         changes.append(f"removed: {_shown(path, project_dir)}")
@@ -366,7 +374,7 @@ def write(result: Result, project_dir: Path) -> None:
     for path, content in result.files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         # UTF-8 with \n line endings on every platform, so files are the same everywhere.
-        if not path.exists() or path.read_text(encoding="utf-8") != content:
+        if not path.exists() or _current(path) != content:
             path.write_text(content, encoding="utf-8", newline="\n")
     root = project_dir / MODELS_PATH
     if root.exists():
