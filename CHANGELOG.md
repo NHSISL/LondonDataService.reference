@@ -3,6 +3,9 @@
 ## 0.1.0 (unreleased)
 
 ### Fixed
+- On Windows, the first line of every generated file named `config\ukhd.yml` with a backslash,
+  so files generated there differed from CI's and `generate --check` failed. It now uses `/`
+  everywhere; run `lds-reference generate` again to rewrite them.
 - On Windows, generated files and `metadata/ukhd.json` were written in the system encoding
   (cp1252), so dbt failed to read a description with a curly apostrophe. Every file is now read
   and written as UTF-8 with `\n` line endings. **Run `lds-reference refresh` again** to rewrite a

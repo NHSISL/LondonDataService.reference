@@ -11,7 +11,6 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q4 | How to present the 31 UKHD tables without SCD columns (pass-through with snake_case names?), including geometry columns | Not presented ([migration.md](migration.md)) |
 | Q5 | How to present the 8 `ODS_API` objects | Not presented; to be hand-written models |
 | Q6 | Licence: AGPL-3.0 for now. Decide before accepting outside contributions (relicensing later needs every contributor's consent, or a CLA) | AGPL-3.0 |
-| Q7 | Can UKHFD's metadata be published here: table and column names, table descriptions and licence text (in `metadata/ukhd.json` and the model YAML)? Check with Facts and Dimensions Ltd | Published |
 | Q8 | Tables with `Licence_Even_More_Care_Reqd`: refuse them unless a setting confirms the licence was reviewed? | Presented, with `config.meta.is_licence_even_more_care_required` |
 | Q9 | Run CI on dbt v2 (the Apache-2.0 build of the Fusion engine) as well as dbt Core 1.x? | dbt Core 1.12 only |
 | Q10 | Warn in CI when `Release_Details.Column_Changes` shows a change to a column we present | Not built |
@@ -32,5 +31,6 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Every model has its own YAML documenting its columns, including how effective and validity periods differ. |
 | `ODS_API` objects need a custom approach beside the generator. |
 | A table UKHFD discontinues is refused unless its entry sets `is_kept_on_discontinue: true`, a deliberate per-table choice. |
+| Q7: publishing UKHFD's list of tables and columns here (in `metadata/ukhd.json` and the generated models) is non-sensitive (owner). |
 | UKHFD names are mixed case (quoted), and share objects carry a `dim_` prefix. |
 | No UKHD business key has more than two columns. |

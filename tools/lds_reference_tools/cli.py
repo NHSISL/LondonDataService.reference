@@ -41,7 +41,7 @@ def _refresh(args) -> int:
     finally:
         reader.close()
     write_snapshot(args.project_dir / METADATA_PATH, snapshot)
-    print(f"wrote {METADATA_PATH}: {len(snapshot['tables'])} table(s)")
+    print(f"wrote {METADATA_PATH.as_posix()}: {len(snapshot['tables'])} table(s)")
     return 0
 
 
@@ -73,7 +73,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--project-dir", type=Path, default=Path("."))
     commands = parser.add_subparsers(dest="command", required=True)
 
-    refresh = commands.add_parser("refresh", help=f"rewrite {METADATA_PATH} from the share")
+    refresh = commands.add_parser(
+        "refresh", help=f"rewrite {METADATA_PATH.as_posix()} from the share"
+    )
     refresh.add_argument("--database", default="UKHFD", help="the share's database")
     refresh.add_argument(
         "--from-csv", type=Path, help="read CSV exports of the views from this folder instead"
