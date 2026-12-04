@@ -33,3 +33,11 @@ models:
   lds_reference_integration_tests:
     ukhd:
       +materialized: table
+  # The package under test (../) brings its own generated models over the real share. They
+  # can't build here: these tests build the models generated from the synthetic tables instead.
+  lds_reference:
+    +enabled: false
+
+sources:
+  lds_reference:
+    +enabled: false
