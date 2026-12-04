@@ -1,0 +1,33 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+### Fixed
+- On Windows, generated files and `metadata/ukhd.json` were written in the system encoding
+  (cp1252), so dbt failed to read a description with a curly apostrophe. Every file is now read
+  and written as UTF-8 with `\n` line endings. **Run `lds-reference refresh` again** to rewrite a
+  snapshot made before this fix; `generate` rewrites model files written in the old encoding. Changes are listed with `/` on every platform.
+- Generated YAML puts `meta` under `config`, as dbt 1.10 and later expect (no
+  `PropertyMovedToConfigDeprecation` warnings).
+
+### Added
+- `lds-reference refresh` reports each step as it goes (signing in, each view read, with row
+  counts and timings), instead of appearing to hang.
+- `is_kept_on_discontinue` table setting: keeps presenting a table UKHFD has discontinued, with
+  UKHFD's date and note in its description. `refresh` reads `Release_Details.Discontinued_Tables`.
+  The 11 discontinued tables ETL01 reads are commented out of `config/ukhd.yml` until decided.
+- `lds-reference refresh` closes its Snowflake connection, and always logs out (silencing the
+  connector's warning about `enable_server_session_keep_alive_auto_detection`).
+- `.env.example` and "Connecting to Snowflake" steps in `docs/configuration.md`.
+- Project scaffold: dbt project `lds_reference`, Snowflake profile read from environment
+  variables, documentation (`docs/`), CI.
+- `lds-reference refresh`: reads UKHFD's `Release_Details` views and `INFORMATION_SCHEMA.COLUMNS`
+  (or CSV exports of them) into `metadata/ukhd.json` for the configured tables.
+- `lds-reference generate`: writes, for each table in `config/ukhd.yml`, a current-version model
+  and, when asked, a `__history` model, each with its own YAML documenting every column and its
+  tests. Refuses discontinued or renamed tables and unusable column names.
+- Macros `ukhd_current` and `ukhd_history`; open period ends filled with `1900-01-01` and
+  `9999-12-31` (dbt variables); tests `unique_key`, `one_latest_per_key`, `contiguous_periods`.
+- `config/ukhd.yml` lists the 104 SCD tables the ETL01 Dictionary service reads (metadata not yet
+  refreshed, so no models yet).
+- Integration tests on DuckDB with synthetic UKHFD tables and expected results.

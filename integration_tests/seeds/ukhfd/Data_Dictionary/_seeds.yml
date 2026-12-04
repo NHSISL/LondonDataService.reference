@@ -1,0 +1,19 @@
+# Column types, so empty or numeric-looking columns load as the share holds them.
+version: 2
+seeds:
+  - name: dim_Example_Ward_Type_SCD
+    config:
+      column_types:
+        Valid_From: timestamp
+        Valid_To: timestamp
+        Main_Code_Text: varchar
+        Sub_Code1_Text: varchar
+        Sub_Code2_Text: varchar
+        Sub_Code3_Text: varchar
+        Main_Description: varchar
+        Notes: varchar
+        Unique_Column: varchar
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Effective_From: timestamp
+        Effective_To: timestamp

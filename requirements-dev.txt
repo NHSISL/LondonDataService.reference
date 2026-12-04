@@ -1,0 +1,10 @@
+# Pinned tools for development and CI. Update deliberately, in their own change.
+dbt-core==1.12.8
+dbt-duckdb==1.11.1
+dbt-snowflake==1.12.6
+duckdb==2.0.1
+pytest==9.2.0
+pytest-cov==7.1.0
+PyYAML==6.0.4
+ruff==0.17.6
+snowflake-connector-python==5.2.0

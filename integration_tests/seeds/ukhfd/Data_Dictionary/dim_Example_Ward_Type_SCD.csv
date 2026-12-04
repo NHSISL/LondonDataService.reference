@@ -1,0 +1,7 @@
+Attr_Name,Valid_From,Valid_To,Main_Code_Text,Sub_Code1_Text,Sub_Code2_Text,Sub_Code3_Text,Main_Description,Notes,In_Source_Table,Unique_Column,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+Example_Ward_Type,,,1,,,,Cardiac unit,,1,Example_Ward_Type_1___,2026-06-16 11:48:12,2005-08-08 00:00:00,0,,2012-08-29 23:59:59.997
+Example_Ward_Type,,,1,,,,Cardiac care unit,,1,Example_Ward_Type_1___,2026-06-16 11:48:12,2012-08-30 00:00:00,1,2012-08-30 00:00:00,
+Example_Ward_Type,,2012-07-19 23:59:59.997,2,,,,Acute admissions unit,Retired,0,Example_Ward_Type_2___,2026-06-16 11:48:12,2005-08-08 00:00:00,1,,
+Example_Ward_Type,,,3,,,,Died in a&e,,1,Example_Ward_Type_3___,2026-06-16 11:48:12,2005-08-08 00:00:00,0,,2016-08-05 23:59:59.997
+Example_Ward_Type,,,3,,,,Died in A&E,,1,Example_Ward_Type_3___,2026-06-16 11:48:12,2016-08-06 00:00:00,0,2016-08-06 00:00:00,2019-01-31 23:59:59.997
+Example_Ward_Type,2019-02-01 00:00:00,,3,,,,Died in the department,,1,Example_Ward_Type_3___,2026-06-16 11:48:12,2019-02-01 00:00:00,1,2019-02-01 00:00:00,

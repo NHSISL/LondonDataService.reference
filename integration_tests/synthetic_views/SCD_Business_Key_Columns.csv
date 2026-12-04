@@ -1,0 +1,4 @@
+TABLE_SCHEMA,TABLE_NAME,Business_Key_Column_1,Business_Key_Column_2
+Data_Dictionary,Example_Ward_Type_SCD,[Unique_Column],
+Example_Lookups,Lookup_Shade_SCD,[Unique_Column],
+Example_Lookups,Service_Pair_SCD,[Department_Code],[Service_Code]

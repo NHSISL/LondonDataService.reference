@@ -1,0 +1,4 @@
+Discontinued_Date,Notes,Table_Name,Table_Schema
+2026-02-17,"Synthetic note.
+ Use Example_Lookups.Lookup_Shade_SCD.",Retired_Thing_SCD,Example_Lookups
+2026-03-31,Synthetic attribute replaced.,Example_Old_Ward_Type,Data_Dictionary

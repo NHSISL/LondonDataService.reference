@@ -1,0 +1,497 @@
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+import yaml
+from conftest import INTEGRATION, REPO, edit_csv
+from lds_reference_tools.cli import main
+
+
+def refresh(project: Path) -> int:
+    return main(["--project-dir", str(project), "refresh", "--from-csv", str(project / "views")])
+
+
+def generate(project: Path, *extra: str) -> int:
+    return main(["--project-dir", str(project), "generate", *extra])
+
+
+def snapshot(project: Path) -> dict:
+    return json.loads((project / "metadata" / "ukhd.json").read_text(encoding="utf-8"))
+
+
+def set_config(project: Path, change) -> None:
+    path = project / "config" / "ukhd.yml"
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    change(data)
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+
+
+# --- the committed projects -----------------------------------------------------------------
+
+
+@pytest.mark.parametrize("project_dir", [REPO, INTEGRATION], ids=["root", "integration_tests"])
+def test_committed_generated_files_are_current(project_dir, capsys):
+    assert generate(project_dir, "--check") == 0, capsys.readouterr().out
+
+
+def test_integration_config_matches_root_config_apart_from_tables():
+    def settings(path: Path) -> dict:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        data.pop("tables")
+        return data
+
+    assert settings(INTEGRATION / "config" / "ukhd.yml") == settings(REPO / "config" / "ukhd.yml")
+    assert (INTEGRATION / "config" / "column_descriptions.yml").read_text(encoding="utf-8") == (
+        REPO / "config" / "column_descriptions.yml"
+    ).read_text(encoding="utf-8")
+
+
+def test_committed_snapshot_of_integration_tests_matches_its_views(tmp_path):
+    for folder in ("config", "synthetic_views"):
+        shutil.copytree(INTEGRATION / folder, tmp_path / folder)
+    main(
+        ["--project-dir", str(tmp_path), "refresh", "--from-csv", str(tmp_path / "synthetic_views")]
+    )
+    fresh, committed = (
+        snapshot(tmp_path),
+        json.loads((INTEGRATION / "metadata" / "ukhd.json").read_text(encoding="utf-8")),
+    )
+    fresh.pop("refreshed_on"), committed.pop("refreshed_on")
+    assert fresh == committed
+
+
+# --- refresh --------------------------------------------------------------------------------
+
+
+def test_refresh_resolves_object_columns_key_and_licence(project):
+    assert refresh(project) == 0
+    shade = snapshot(project)["tables"]["Example_Lookups.Lookup_Shade_SCD"]
+    assert shade["object"] == "dim_Lookup_Shade_SCD"
+    assert shade["business_key"] == ["Unique_Column"]
+    assert shade["computed_columns"] == {"Unique_Column": ["CD"]}
+    assert [c["name"] for c in shade["columns"]][:3] == ["CD", "DESC", "Unique_Column"]
+    pair = snapshot(project)["tables"]["Example_Lookups.Service_Pair_SCD"]
+    assert pair["business_key"] == ["Department_Code", "Service_Code"]
+    assert pair["is_licence_even_more_care_required"] is True
+
+
+def test_refresh_matches_names_in_any_case(project):
+    set_config(project, lambda d: d["tables"][1].update(table="LOOKUP_shade_scd"))
+    assert refresh(project) == 0
+    assert snapshot(project)["tables"]["Example_Lookups.LOOKUP_shade_scd"]["object"] == (
+        "dim_Lookup_Shade_SCD"
+    )
+
+
+def test_refresh_reports_every_problem_and_writes_nothing(project, capsys):
+    set_config(
+        project,
+        lambda d: d["tables"].extend(
+            [
+                {"schema": "Example_Lookups", "table": "Missing_SCD"},
+                {"schema": "Example_Lookups", "table": "Retired_Thing_SCD"},
+            ]
+        ),
+    )
+    edit_csv(project / "views" / "SCD_Business_Key_Columns.csv", "Lookup_Shade_SCD", "Other_SCD")
+    assert refresh(project) == 1
+    err = capsys.readouterr().err
+    assert "Example_Lookups.Missing_SCD: not in All_Available_Tables for UKHD" in err
+    assert "Example_Lookups.Retired_Thing_SCD: no columns found" in err
+    assert "Example_Lookups.Lookup_Shade_SCD: no row in SCD_Business_Key_Columns" in err
+    assert not (project / "metadata").exists()
+
+
+def test_refresh_needs_every_export(project, capsys):
+    (project / "views" / "COLUMNS.csv").unlink()
+    assert refresh(project) == 1
+    assert "COLUMNS.csv not found" in capsys.readouterr().err
+
+
+def test_refresh_follows_the_underlying_table(project):
+    edit_csv(
+        project / "views" / "All_Available_Tables.csv",
+        "INFORMATION_SCHEMA_UKHD,Example_Lookups,Lookup_Shade_SCD,",
+        "INFORMATION_SCHEMA_UKHD,Example_Lookups,Shade_Lookup_SCD,",
+    )
+    edit_csv(project / "views" / "COLUMNS.csv", "dim_Lookup_Shade_SCD", "dim_Shade_Lookup_SCD")
+    assert refresh(project) == 0
+    assert snapshot(project)["tables"][SHADE]["object"] == "dim_Shade_Lookup_SCD"
+
+
+def test_refresh_uses_the_table_itself_without_an_underlying_table(project):
+    edit_csv(
+        project / "views" / "All_Available_Tables.csv",
+        "INFORMATION_SCHEMA_UKHD,Example_Lookups,Lookup_Shade_SCD,",
+        ",,,",
+    )
+    assert refresh(project) == 0
+    assert snapshot(project)["tables"][SHADE]["object"] == "dim_Lookup_Shade_SCD"
+
+
+# --- generate -------------------------------------------------------------------------------
+
+
+def test_generate_writes_models_and_check_then_passes(project, capsys):
+    refresh(project)
+    assert generate(project, "--check") == 1
+    assert "new: models/ukhd/example_lookups/example_lookups__lookup_shade.sql" in (
+        capsys.readouterr().out
+    )
+    assert generate(project) == 0
+    assert generate(project, "--check") == 0
+    assert generate(project) == 0
+    assert "no changes" in capsys.readouterr().out
+
+
+def test_generate_removes_models_no_longer_configured(project, capsys):
+    refresh(project)
+    generate(project)
+    history = project / "models/ukhd/example_lookups/example_lookups__service_pair__history.sql"
+    assert history.exists()
+    set_config(project, lambda d: d["tables"][2].pop("history"))
+    assert generate(project, "--check") == 1
+    assert "removed: models/ukhd/example_lookups/example_lookups__service_pair__history.sql" in (
+        capsys.readouterr().out
+    )
+    generate(project)
+    assert not history.exists()
+    set_config(project, lambda d: d.update(tables=[]))
+    generate(project)
+    assert not (project / "models" / "ukhd" / "example_lookups").exists()
+
+
+def test_generate_keeps_files_it_did_not_write(project):
+    refresh(project)
+    generate(project)
+    own = project / "models/ukhd/example_lookups/custom.sql"
+    own.write_text("select 1\n", encoding="utf-8")
+    set_config(project, lambda d: d.update(tables=[]))
+    generate(project)
+    assert own.exists()
+
+
+def test_model_yml_documents_columns_tests_and_licence(project):
+    refresh(project)
+    generate(project)
+    folder = project / "models/ukhd/data_dictionary"
+    current = yaml.safe_load(
+        (folder / "data_dictionary__example_ward_type.yml").read_text(encoding="utf-8")
+    )
+    model = current["models"][0]
+    columns = {c["name"]: c for c in model["columns"]}
+    assert list(columns)[-2:] == ["is_in_source", "effective_from"]
+    assert columns["valid_from"]["description"] == '{{ doc("valid_from") }}'
+    assert "Not yet described" in columns["sub_code1_text"]["description"]
+    assert columns["sub_code1_text"]["config"] == {"meta": {"source_column": "Sub_Code1_Text"}}
+    assert model["config"]["meta"]["business_key_built_from"] == {
+        "unique_column": [
+            "attr_name",
+            "Main_Code_Text",
+            "Sub_Code1_Text",
+            "Sub_Code2_Text",
+            "Sub_Code3_Text",
+        ]
+    }
+    assert model["data_tests"] == [
+        {"lds_reference.unique_key": {"arguments": {"columns": ["unique_column"]}}}
+    ]
+    history = yaml.safe_load(
+        (folder / "data_dictionary__example_ward_type__history.yml").read_text(encoding="utf-8")
+    )
+    names = [c["name"] for c in history["models"][0]["columns"]]
+    assert names[-4:] == ["is_in_source", "effective_from", "effective_to", "is_latest"]
+
+
+def test_sql_passes_source_names_and_drops_scd_and_fivetran_columns(project):
+    refresh(project)
+    generate(project)
+    sql = (project / "models/ukhd/example_lookups/example_lookups__lookup_shade.sql").read_text(
+        encoding="utf-8"
+    )
+    assert "source('ukhd__example_lookups', 'dim_Lookup_Shade_SCD')" in sql
+    assert "['DESC', 'description']" in sql
+    assert "in_source='In_Source_Data'" in sql
+    for dropped in ("_FIVETRAN_SYNCED", "Import_Date", "Created_Date", "'Effective_To'"):
+        assert dropped not in sql
+    pair = (project / "models/ukhd/example_lookups/example_lookups__service_pair.sql").read_text(
+        encoding="utf-8"
+    )
+    assert "in_source=none" in pair
+
+
+def test_tables_not_yet_refreshed_are_a_warning(project, capsys):
+    refresh(project)
+    set_config(project, lambda d: d["tables"].append({"schema": "Other", "table": "New_SCD"}))
+    assert generate(project) == 0
+    assert "Other.New_SCD: not in metadata/ukhd.json yet" in capsys.readouterr().err
+
+
+def _break(project: Path, ref: str, change) -> None:
+    path = project / "metadata" / "ukhd.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    change(data["tables"][ref], data)
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+SHADE = "Example_Lookups.Lookup_Shade_SCD"
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda t, d: t.update(is_discontinued=True), "marks this table discontinued"),
+        (
+            lambda t, d: d["renames"].append(
+                {
+                    "schema": "Example_Lookups",
+                    "original": "Lookup_Shade",
+                    "new": "Shade_Lookup",
+                    "change_request": "CR9",
+                    "effective_from": "2026-01-01",
+                }
+            ),
+            "renamed to Shade_Lookup (CR9, effective 2026-01-01)",
+        ),
+        (
+            lambda t, d: t["columns"].append({"name": "Order", "type": "TEXT"}),
+            "would be named `order`, a reserved word",
+        ),
+        (
+            lambda t, d: t["columns"].append({"name": "cd", "type": "TEXT"}),
+            "columns `CD` and `cd` are both named `cd`",
+        ),
+        (
+            lambda t, d: t["columns"].append({"name": "Is_Latest_", "type": "TEXT"}),
+            "clashes with the added `is_latest`",
+        ),
+        (
+            lambda t, d: t.update(business_key=["Missing"]),
+            "business key column `Missing` is not among its columns",
+        ),
+        (lambda t, d: t.update(business_key=[]), "has no business key"),
+        (
+            lambda t, d: t.update(columns=[c for c in t["columns"] if c["name"] != "Is_Latest"]),
+            "has no `Is_Latest` column",
+        ),
+    ],
+)
+def test_generate_refuses_what_it_cannot_present(project, capsys, change, message):
+    refresh(project)
+    _break(project, SHADE, change)
+    assert generate(project) == 1
+    assert message in capsys.readouterr().err
+    assert not (project / "models").exists()
+
+
+def test_two_tables_making_one_model_is_an_error(project, capsys):
+    refresh(project)
+    set_config(project, lambda d: d.update(schema_aliases={"Data_Dictionary": "example_lookups"}))
+    set_config(
+        project,
+        lambda d: d["tables"].append({"schema": "Data_Dictionary", "table": "Lookup_Shade_SCD"}),
+    )
+    _break(
+        project,
+        SHADE,
+        lambda t, d: d["tables"].update({"Data_Dictionary.Lookup_Shade_SCD": dict(t)}),
+    )
+    assert generate(project) == 1
+    assert "both make model example_lookups__lookup_shade" in capsys.readouterr().err
+
+
+def test_check_reports_a_changed_file(project, capsys):
+    refresh(project)
+    generate(project)
+    sql = project / "models/ukhd/example_lookups/example_lookups__lookup_shade.sql"
+    sql.write_text(sql.read_text(encoding="utf-8") + "-- edited\n", encoding="utf-8")
+    assert generate(project, "--check") == 1
+    assert "changed: models/ukhd/example_lookups/example_lookups__lookup_shade.sql" in (
+        capsys.readouterr().out
+    )
+
+
+def test_generate_without_a_snapshot_warns_for_every_table(project, capsys):
+    assert generate(project) == 0
+    assert capsys.readouterr().err.count("not in metadata/ukhd.json yet") == 3
+
+
+# --- config ---------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda d: d.pop("scd_columns"), "`scd_columns` is required"),
+        (lambda d: d["scd_columns"].pop("is_latest"), "`is_latest` is required"),
+        (lambda d: d["tables"].append({"schema": "X"}), "`table` is required"),
+        (
+            lambda d: d["tables"].append({"schema": "X", "table": "Y", "histroy": True}),
+            "unknown setting(s) ['histroy']",
+        ),
+        (lambda d: d["tables"].append(dict(d["tables"][0])), "is listed twice"),
+    ],
+)
+def test_config_errors(project, capsys, change, message):
+    set_config(project, change)
+    assert generate(project) == 1
+    assert message in capsys.readouterr().err
+
+
+def test_missing_config(tmp_path, capsys):
+    assert generate(tmp_path) == 1
+    assert "ukhd.yml not found" in capsys.readouterr().err
+
+
+# --- discontinued tables --------------------------------------------------------------------
+
+
+def _discontinue_shade(project: Path, name: str = "Lookup_Shade") -> None:
+    edit_csv(
+        project / "views" / "All_Available_Tables.csv",
+        "curly quotes.,https://example.org/shade,Example Public Licence,Synthetic,FALSE",
+        "curly quotes.,https://example.org/shade,Example Public Licence,Synthetic,TRUE",
+    )
+    with (project / "views" / "Discontinued_Tables.csv").open(
+        "a", encoding="utf-8", newline=""
+    ) as f:
+        f.write(
+            '2026-02-17 00:00:00.000,"No longer supplied.\r\n Use another.",'
+            f"{name},Example_Lookups\n"
+        )
+
+
+@pytest.mark.parametrize("name", ["Lookup_Shade", "Lookup_Shade_SCD"])
+def test_refresh_records_when_and_why_a_table_was_discontinued(project, name):
+    _discontinue_shade(project, name)
+    assert refresh(project) == 0
+    shade = snapshot(project)["tables"][SHADE]
+    assert shade["is_discontinued"] is True
+    assert shade["discontinued_on"] == "2026-02-17"
+    assert shade["discontinued_notes"] == "No longer supplied. Use another."
+    ward = snapshot(project)["tables"]["Data_Dictionary.Example_Ward_Type_SCD"]
+    assert (ward["discontinued_on"], ward["discontinued_notes"]) == ("", "")
+
+
+def test_a_discontinued_table_is_refused_with_why(project, capsys):
+    _discontinue_shade(project)
+    refresh(project)
+    assert generate(project) == 1
+    assert (
+        "Example_Lookups.Lookup_Shade_SCD: UKHFD marks this table discontinued on 2026-02-17 "
+        "(No longer supplied. Use another.); remove it from the config, or set "
+        "`is_kept_on_discontinue: true`"
+    ) in capsys.readouterr().err
+
+
+def test_a_discontinued_table_is_kept_when_asked_and_says_so(project):
+    _discontinue_shade(project)
+    refresh(project)
+    set_config(project, lambda d: d["tables"][1].update(is_kept_on_discontinue=True))
+    assert generate(project) == 0
+    yml = project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml"
+    model = yaml.safe_load(yml.read_text(encoding="utf-8"))["models"][0]
+    assert (
+        "**Discontinued by UKHFD on 2026-02-17 (No longer supplied. Use another.).**"
+        in (model["description"])
+    )
+    assert model["config"]["meta"]["is_discontinued"] is True
+    assert model["config"]["meta"]["discontinued_on"] == "2026-02-17"
+
+
+def test_keeping_a_table_that_is_not_discontinued_is_a_warning(project, capsys):
+    refresh(project)
+    set_config(project, lambda d: d["tables"][1].update(is_kept_on_discontinue=True))
+    assert generate(project) == 0
+    assert "`is_kept_on_discontinue` is set but UKHFD doesn't mark it discontinued" in (
+        capsys.readouterr().err
+    )
+    model = yaml.safe_load(
+        (project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml").read_text(
+            encoding="utf-8"
+        )
+    )["models"][0]
+    assert "is_discontinued" not in model["config"]["meta"]
+
+
+# --- portability ----------------------------------------------------------------------------
+
+
+def test_files_are_read_and_written_as_utf8_whatever_the_platform(project):
+    """On Windows the default encoding is cp1252: every file access must name UTF-8.
+
+    Runs the CLI with Python's default-encoding warning turned into an error, so a missing
+    `encoding=` fails here on any platform. The synthetic description has a curly apostrophe.
+    """
+    import subprocess
+    import sys
+
+    def run(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [
+                sys.executable,
+                "-X",
+                "warn_default_encoding",
+                "-W",
+                "error::EncodingWarning",
+                "-m",
+                "lds_reference_tools.cli",
+                "--project-dir",
+                str(project),
+                *args,
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+
+    for args in (
+        ("refresh", "--from-csv", str(project / "views")),
+        ("generate",),
+        ("generate", "--check"),
+    ):
+        result = run(*args)
+        assert result.returncode == 0, result.stderr
+    yml = project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml"
+    assert "UKHD’s descriptions" in yml.read_bytes().decode("utf-8")
+    assert b"\r\n" not in yml.read_bytes()
+
+
+def test_changes_are_listed_with_forward_slashes(project, capsys):
+    refresh(project)
+    generate(project, "--check")
+    out = capsys.readouterr().out
+    assert "new: models/ukhd/example_lookups/example_lookups__lookup_shade.sql" in out
+    assert "\\" not in out
+
+
+def test_files_written_in_another_encoding_are_rewritten(project, capsys):
+    """Files an older version wrote in cp1252 (Windows) are changed, not a crash."""
+    refresh(project)
+    generate(project)
+    yml = project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml"
+    yml.write_bytes(yml.read_text(encoding="utf-8").encode("cp1252"))
+    assert generate(project, "--check") == 1
+    assert "changed: models/ukhd/example_lookups/example_lookups__lookup_shade.yml" in (
+        capsys.readouterr().out
+    )
+    assert generate(project) == 0
+    assert "UKHD’s descriptions" in yml.read_bytes().decode("utf-8")
+
+
+def test_refresh_reports_each_step_as_it_goes(project, capsys):
+    assert refresh(project) == 0
+    err = capsys.readouterr().err.splitlines()
+    for view in (
+        "All_Available_Tables",
+        "SCD_Business_Key_Columns",
+        "ComputedColumnDefinitions",
+        "Data_Dictionary_Table_Name_Changes",
+        "Discontinued_Tables",
+    ):
+        assert f"reading Release_Details.{view} ..." in err
+        assert any(line.startswith(f"reading Release_Details.{view}: done (") for line in err)
+    assert "reading INFORMATION_SCHEMA.COLUMNS for 2 schema(s): done (" in "\n".join(err)
+    assert "reading Release_Details.All_Available_Tables: done (4 rows, " in "\n".join(err)
+    assert "checking 3 configured table(s)" in err

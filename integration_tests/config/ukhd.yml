@@ -1,0 +1,36 @@
+# Integration tests: synthetic tables (synthetic_views/, seeds/ukhfd/). Mirrors
+# ../config/ukhd.yml apart from the tables.
+# Which UKHFD tables lds.reference presents, and how. Only tables listed here get models.
+# To add one: add an entry, run `lds-reference refresh`, then `lds-reference generate`
+# (docs/adding-a-table.md). Settings: docs/configuration.md.
+
+# Share objects are named `dim_<Table_Name>` (facts `fact_...`).
+table_prefix: dim_
+
+# UKHD's standard SCD columns. They are not copied as they are: the models derive
+# is_in_source, effective_from, effective_to and is_latest from them (docs/design.md).
+scd_columns:
+  is_latest: Is_Latest
+  effective_from: Effective_From
+  effective_to: Effective_To
+  in_source: [In_Source_Table, In_Source_Data]  # whichever the table has
+  dropped: [Import_Date, Created_Date]
+
+# Source columns starting with these are never presented.
+drop_column_prefixes: [_FIVETRAN_]
+
+# Output names for source columns whose snake_case name would be a reserved word or unclear.
+# Keys are source column names (any case).
+column_renames:
+  desc: description
+
+# Folder and model-name prefix for a schema, where snake_case of its name isn't wanted.
+schema_aliases: {}
+
+# One entry per table: schema and table as UKHFD's Release_Details views name them (without
+# the `dim_` prefix). `history: true` also makes a `__history` model with every version.
+# (unused): the SCD tables the ETL01 Dictionary service reads (docs/migration.md).
+tables:
+  - { schema: Data_Dictionary, table: Example_Ward_Type_SCD, history: true }
+  - { schema: Example_Lookups, table: Lookup_Shade_SCD }
+  - { schema: Example_Lookups, table: Service_Pair_SCD, history: true }

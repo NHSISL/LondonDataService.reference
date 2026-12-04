@@ -1,0 +1,220 @@
+{
+  "refreshed_on": "2026-12-04",
+  "tables": {
+    "Data_Dictionary.Example_Ward_Type_SCD": {
+      "source_db": "UKHD",
+      "schema": "Data_Dictionary",
+      "object": "dim_Example_Ward_Type_SCD",
+      "description": "Synthetic code list shaped like a Data Dictionary table.",
+      "source_notes": "https://example.org/ward-type",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Unique_Column"
+      ],
+      "computed_columns": {
+        "Unique_Column": [
+          "attr_name",
+          "Main_Code_Text",
+          "Sub_Code1_Text",
+          "Sub_Code2_Text",
+          "Sub_Code3_Text"
+        ]
+      },
+      "columns": [
+        {
+          "name": "Attr_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Valid_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Valid_To",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Main_Code_Text",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sub_Code1_Text",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sub_Code2_Text",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sub_Code3_Text",
+          "type": "TEXT"
+        },
+        {
+          "name": "Main_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Notes",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Table",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Example_Lookups.Lookup_Shade_SCD": {
+      "source_db": "UKHD",
+      "schema": "Example_Lookups",
+      "object": "dim_Lookup_Shade_SCD",
+      "description": "Synthetic lookup shaped like a DM+D lookup; UKHD’s descriptions use curly quotes.",
+      "source_notes": "https://example.org/shade",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Unique_Column"
+      ],
+      "computed_columns": {
+        "Unique_Column": [
+          "CD"
+        ]
+      },
+      "columns": [
+        {
+          "name": "CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "_FIVETRAN_SYNCED",
+          "type": "TIMESTAMP_TZ"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Example_Lookups.Service_Pair_SCD": {
+      "source_db": "UKHD",
+      "schema": "Example_Lookups",
+      "object": "dim_Service_Pair_SCD",
+      "description": "Synthetic table with a two-column key.",
+      "source_notes": "https://example.org/service",
+      "licence": "Example Restricted Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Department_Code",
+        "Service_Code"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Department_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Service_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Service_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    }
+  },
+  "renames": [
+    {
+      "schema": "Data_Dictionary",
+      "original": "Example_Old_Ward_Type",
+      "new": "Example_Ward_Type",
+      "change_request": "CR0001",
+      "effective_from": "2020-03-30"
+    }
+  ]
+}

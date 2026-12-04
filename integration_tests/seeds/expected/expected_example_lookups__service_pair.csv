@@ -1,0 +1,4 @@
+department_code,service_code,service_name,effective_from
+A,1,Outpatient clinic,2024-01-01 00:00:00
+A,2,Ward,1900-01-01 00:00:00
+B,1,Clinic,1900-01-01 00:00:00
