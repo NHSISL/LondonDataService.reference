@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `EBSX.dim_EBSX04_Organisations_SCD`: one row per business key.
 
       UKHFD's description: Source: https://digital.nhs.uk/services/e-referral-service/reports-and-statistics/ebsx-reports#download-ebsx04-reports. Notes: EBSX04 organisational extract - extract of all active organisations within a reporting period
-    meta:
-      source_table: EBSX.dim_EBSX04_Organisations_SCD
-      business_key:
-        - org_id
-      licence: See Licence_Notes column
-      is_licence_even_more_care_required: false
+    config:
+      meta:
+        source_table: EBSX.dim_EBSX04_Organisations_SCD
+        business_key:
+          - org_id
+        licence: See Licence_Notes column
+        is_licence_even_more_care_required: false
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,28 +21,34 @@ models:
     columns:
       - name: org_id
         description: '`Org_ID` from UKHFD `EBSX.dim_EBSX04_Organisations_SCD`. Not yet described.'
-        meta:
-          source_column: Org_ID
+        config:
+          meta:
+            source_column: Org_ID
       - name: org_name
         description: '`Org_Name` from UKHFD `EBSX.dim_EBSX04_Organisations_SCD`. Not yet described.'
-        meta:
-          source_column: Org_Name
+        config:
+          meta:
+            source_column: Org_Name
       - name: org_code
         description: '`Org_Code` from UKHFD `EBSX.dim_EBSX04_Organisations_SCD`. Not yet described.'
-        meta:
-          source_column: Org_Code
+        config:
+          meta:
+            source_column: Org_Code
       - name: parent_org_id
         description: '`Parent_Org_ID` from UKHFD `EBSX.dim_EBSX04_Organisations_SCD`. Not yet described.'
-        meta:
-          source_column: Parent_Org_ID
+        config:
+          meta:
+            source_column: Parent_Org_ID
       - name: org_role_cd
         description: '`Org_Role_Cd` from UKHFD `EBSX.dim_EBSX04_Organisations_SCD`. Not yet described.'
-        meta:
-          source_column: Org_Role_Cd
+        config:
+          meta:
+            source_column: Org_Role_Cd
       - name: post_code
         description: '`Post_code` from UKHFD `EBSX.dim_EBSX04_Organisations_SCD`. Not yet described.'
-        meta:
-          source_column: Post_code
+        config:
+          meta:
+            source_column: Post_code
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

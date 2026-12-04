@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `SNOMED.dim_Relationships_SCD`: one row per business key.
 
       UKHFD's description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26
-    meta:
-      source_table: SNOMED.dim_Relationships_SCD
-      business_key:
-        - id
-      licence: See TRUD website and Licence_Notes column
-      is_licence_even_more_care_required: true
+    config:
+      meta:
+        source_table: SNOMED.dim_Relationships_SCD
+        business_key:
+          - id
+        licence: See TRUD website and Licence_Notes column
+        is_licence_even_more_care_required: true
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,44 +21,54 @@ models:
     columns:
       - name: id
         description: '`ID` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: ID
+        config:
+          meta:
+            source_column: ID
       - name: active
         description: '`Active` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: Active
+        config:
+          meta:
+            source_column: Active
       - name: module_id
         description: '`Module_ID` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: Module_ID
+        config:
+          meta:
+            source_column: Module_ID
       - name: source_id
         description: '`Source_ID` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: Source_ID
+        config:
+          meta:
+            source_column: Source_ID
       - name: destination_id
         description: '`Destination_ID` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: Destination_ID
+        config:
+          meta:
+            source_column: Destination_ID
       - name: relationship_group
         description: '`Relationship_Group` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: Relationship_Group
+        config:
+          meta:
+            source_column: Relationship_Group
       - name: type_id
         description: '`Type_ID` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: Type_ID
+        config:
+          meta:
+            source_column: Type_ID
       - name: characteristic_type_id
         description: '`Characteristic_Type_ID` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: Characteristic_Type_ID
+        config:
+          meta:
+            source_column: Characteristic_Type_ID
       - name: modifier_id
         description: '`Modifier_ID` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: Modifier_ID
+        config:
+          meta:
+            source_column: Modifier_ID
       - name: source_file
         description: '`Source_File` from UKHFD `SNOMED.dim_Relationships_SCD`. Not yet described.'
-        meta:
-          source_column: Source_File
+        config:
+          meta:
+            source_column: Source_File
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `PbR.dim_All_HRGs_SCD`: one row per business key.
 
       UKHFD's description: Derived from the other PbR Tables
-    meta:
-      source_table: PbR.dim_All_HRGs_SCD
-      business_key:
-        - hrg_code
-      licence: See Licence_Notes column
-      is_licence_even_more_care_required: false
+    config:
+      meta:
+        source_table: PbR.dim_All_HRGs_SCD
+        business_key:
+          - hrg_code
+        licence: See Licence_Notes column
+        is_licence_even_more_care_required: false
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,16 +21,19 @@ models:
     columns:
       - name: hrg_code
         description: '`HRG_Code` from UKHFD `PbR.dim_All_HRGs_SCD`. Not yet described.'
-        meta:
-          source_column: HRG_Code
+        config:
+          meta:
+            source_column: HRG_Code
       - name: hrg_name
         description: '`HRG_Name` from UKHFD `PbR.dim_All_HRGs_SCD`. Not yet described.'
-        meta:
-          source_column: HRG_Name
+        config:
+          meta:
+            source_column: HRG_Name
       - name: source_table
         description: '`Source_Table` from UKHFD `PbR.dim_All_HRGs_SCD`. Not yet described.'
-        meta:
-          source_column: Source_Table
+        config:
+          meta:
+            source_column: Source_Table
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

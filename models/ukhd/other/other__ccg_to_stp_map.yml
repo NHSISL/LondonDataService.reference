@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `Other.dim_CCG_To_STP_Map_SCD`: one row per business key.
 
       UKHFD's description: http://geoportal.statistics.gov.uk/datasets?q=STP&sort_by=relevance
-    meta:
-      source_table: Other.dim_CCG_To_STP_Map_SCD
-      business_key:
-        - ccg_ons_code
-      licence: See Licence_Notes column
-      is_licence_even_more_care_required: false
+    config:
+      meta:
+        source_table: Other.dim_CCG_To_STP_Map_SCD
+        business_key:
+          - ccg_ons_code
+        licence: See Licence_Notes column
+        is_licence_even_more_care_required: false
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,28 +21,34 @@ models:
     columns:
       - name: ccg_ons_code
         description: '`CCG_ONS_Code` from UKHFD `Other.dim_CCG_To_STP_Map_SCD`. Not yet described.'
-        meta:
-          source_column: CCG_ONS_Code
+        config:
+          meta:
+            source_column: CCG_ONS_Code
       - name: ccg_ods_code
         description: '`CCG_ODS_Code` from UKHFD `Other.dim_CCG_To_STP_Map_SCD`. Not yet described.'
-        meta:
-          source_column: CCG_ODS_Code
+        config:
+          meta:
+            source_column: CCG_ODS_Code
       - name: stp_code
         description: '`STP_Code` from UKHFD `Other.dim_CCG_To_STP_Map_SCD`. Not yet described.'
-        meta:
-          source_column: STP_Code
+        config:
+          meta:
+            source_column: STP_Code
       - name: object_id
         description: '`Object_ID` from UKHFD `Other.dim_CCG_To_STP_Map_SCD`. Not yet described.'
-        meta:
-          source_column: Object_ID
+        config:
+          meta:
+            source_column: Object_ID
       - name: fid
         description: '`FID` from UKHFD `Other.dim_CCG_To_STP_Map_SCD`. Not yet described.'
-        meta:
-          source_column: FID
+        config:
+          meta:
+            source_column: FID
       - name: stp_ods_code
         description: '`STP_ODS_Code` from UKHFD `Other.dim_CCG_To_STP_Map_SCD`. Not yet described.'
-        meta:
-          source_column: STP_ODS_Code
+        config:
+          meta:
+            source_column: STP_ODS_Code
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

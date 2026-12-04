@@ -13,5 +13,5 @@ sources:
       - name: dim_Ref_Set_SCD
         description: "Source: https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/quality-and-outcome-framework-qof-business-rules/primary-care-domain-reference-set-portal.\
           \ Notes: Primary Care Domain Reference Set Portal\r\nPrimary Care Domain reference sets (refsets)\
-          \ are clusters of codes used within the business rules authored and maintained by NHS Digital’s\
+          \ are clusters of codes used within the business rules authored and maintained by NHS Digitalâ€™s\
           \ primary care domain."

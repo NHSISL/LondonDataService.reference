@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`: one row per business key.
 
       UKHFD's description: Fed by ODS_DSE.[ebranchs_SCD] since 9th Feb 2026 and legacy table, ODS.[Branch_Surgeries_SCD] for before then. See Data_Source column. If all you want is the code, name and address, then best table is always: ODS.All_Codes. Note: This is description of underlying table. See Underlying_Table cols for more info.
-    meta:
-      source_table: ODS_Replica.dim_Branch_Surgeries_SCD
-      business_key:
-        - organisation_code
-      licence: See TRUD website and Licence_Notes column
-      is_licence_even_more_care_required: false
+    config:
+      meta:
+        source_table: ODS_Replica.dim_Branch_Surgeries_SCD
+        business_key:
+          - organisation_code
+        licence: See TRUD website and Licence_Notes column
+        is_licence_even_more_care_required: false
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,136 +21,167 @@ models:
     columns:
       - name: register_id
         description: '`Register_ID` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Register_ID
+        config:
+          meta:
+            source_column: Register_ID
       - name: data_source
         description: '`Data_Source` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Data_Source
+        config:
+          meta:
+            source_column: Data_Source
       - name: organisation_code
         description: '`Organisation_Code` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Organisation_Code
+        config:
+          meta:
+            source_column: Organisation_Code
       - name: organisation_name
         description: '`Organisation_Name` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Organisation_Name
+        config:
+          meta:
+            source_column: Organisation_Name
       - name: national_grouping_code
         description: '`National_Grouping_Code` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not
           yet described.'
-        meta:
-          source_column: National_Grouping_Code
+        config:
+          meta:
+            source_column: National_Grouping_Code
       - name: high_level_health_authority_code
         description: '`High_Level_Health_Authority_Code` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`.
           Not yet described.'
-        meta:
-          source_column: High_Level_Health_Authority_Code
+        config:
+          meta:
+            source_column: High_Level_Health_Authority_Code
       - name: address_line_1
         description: '`Address_Line_1` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Address_Line_1
+        config:
+          meta:
+            source_column: Address_Line_1
       - name: address_line_2
         description: '`Address_Line_2` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Address_Line_2
+        config:
+          meta:
+            source_column: Address_Line_2
       - name: address_line_3
         description: '`Address_Line_3` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Address_Line_3
+        config:
+          meta:
+            source_column: Address_Line_3
       - name: address_line_4
         description: '`Address_Line_4` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Address_Line_4
+        config:
+          meta:
+            source_column: Address_Line_4
       - name: address_line_5
         description: '`Address_Line_5` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Address_Line_5
+        config:
+          meta:
+            source_column: Address_Line_5
       - name: postcode
         description: '`Postcode` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Postcode
+        config:
+          meta:
+            source_column: Postcode
       - name: open_date
         description: '`Open_Date` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Open_Date
+        config:
+          meta:
+            source_column: Open_Date
       - name: close_date
         description: '`Close_Date` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Close_Date
+        config:
+          meta:
+            source_column: Close_Date
       - name: unused_field_13
         description: '`Unused_Field_13` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Unused_Field_13
+        config:
+          meta:
+            source_column: Unused_Field_13
       - name: organisation_sub_type_code
         description: '`Organisation_Sub_Type_code` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`.
           Not yet described.'
-        meta:
-          source_column: Organisation_Sub_Type_code
+        config:
+          meta:
+            source_column: Organisation_Sub_Type_code
       - name: parent_organisation_code
         description: '`Parent_Organisation_Code` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not
           yet described.'
-        meta:
-          source_column: Parent_Organisation_Code
+        config:
+          meta:
+            source_column: Parent_Organisation_Code
       - name: join_parent_date
         description: '`Join_Parent_Date` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Join_Parent_Date
+        config:
+          meta:
+            source_column: Join_Parent_Date
       - name: left_parent_date
         description: '`Left_Parent_Date` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Left_Parent_Date
+        config:
+          meta:
+            source_column: Left_Parent_Date
       - name: contact_telephone_number
         description: '`Contact_Telephone_Number` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not
           yet described.'
-        meta:
-          source_column: Contact_Telephone_Number
+        config:
+          meta:
+            source_column: Contact_Telephone_Number
       - name: unused_field_19
         description: '`Unused_Field_19` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Unused_Field_19
+        config:
+          meta:
+            source_column: Unused_Field_19
       - name: unused_field_20
         description: '`Unused_Field_20` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Unused_Field_20
+        config:
+          meta:
+            source_column: Unused_Field_20
       - name: unused_field_21
         description: '`Unused_Field_21` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Unused_Field_21
+        config:
+          meta:
+            source_column: Unused_Field_21
       - name: amended_record_indicator
         description: '`Amended_record_indicator` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not
           yet described.'
-        meta:
-          source_column: Amended_record_indicator
+        config:
+          meta:
+            source_column: Amended_record_indicator
       - name: unused_field_23
         description: '`Unused_Field_23` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Unused_Field_23
+        config:
+          meta:
+            source_column: Unused_Field_23
       - name: government_office_region_code
         description: '`Government_Office_Region_Code` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`.
           Not yet described.'
-        meta:
-          source_column: Government_Office_Region_Code
+        config:
+          meta:
+            source_column: Government_Office_Region_Code
       - name: unused_field_25
         description: '`Unused_Field_25` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Unused_Field_25
+        config:
+          meta:
+            source_column: Unused_Field_25
       - name: unused_field_26
         description: '`Unused_Field_26` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Unused_Field_26
+        config:
+          meta:
+            source_column: Unused_Field_26
       - name: unused_field_27
         description: '`Unused_Field_27` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: Unused_Field_27
+        config:
+          meta:
+            source_column: Unused_Field_27
       - name: char_8_ascii_index
         description: '`Char_8_ASCII_Index` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet
           described.'
-        meta:
-          source_column: Char_8_ASCII_Index
+        config:
+          meta:
+            source_column: Char_8_ASCII_Index
       - name: pk_non_static_id
         description: '`PK_NonStaticID` from UKHFD `ODS_Replica.dim_Branch_Surgeries_SCD`. Not yet described.'
-        meta:
-          source_column: PK_NonStaticID
+        config:
+          meta:
+            source_column: PK_NonStaticID
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

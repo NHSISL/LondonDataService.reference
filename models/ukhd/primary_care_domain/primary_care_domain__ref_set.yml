@@ -5,14 +5,15 @@ models:
     description: "The current version of each record of UKHFD `Primary_Care_Domain.dim_Ref_Set_SCD`: one\
       \ row per business key.\n\nUKHFD's description: Source: https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/quality-and-outcome-framework-qof-business-rules/primary-care-domain-reference-set-portal.\
       \ Notes: Primary Care Domain Reference Set Portal\r\nPrimary Care Domain reference sets (refsets)\
-      \ are clusters of codes used within the business rules authored and maintained by NHS Digital’s\
+      \ are clusters of codes used within the business rules authored and maintained by NHS Digitalâ€™s\
       \ primary care domain.\n"
-    meta:
-      source_table: Primary_Care_Domain.dim_Ref_Set_SCD
-      business_key:
-        - unique_column
-      licence: See Licence_Notes column
-      is_licence_even_more_care_required: false
+    config:
+      meta:
+        source_table: Primary_Care_Domain.dim_Ref_Set_SCD
+        business_key:
+          - unique_column
+        licence: See Licence_Notes column
+        is_licence_even_more_care_required: false
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -21,35 +22,42 @@ models:
     columns:
       - name: cluster_id
         description: '`Cluster_ID` from UKHFD `Primary_Care_Domain.dim_Ref_Set_SCD`. Not yet described.'
-        meta:
-          source_column: Cluster_ID
+        config:
+          meta:
+            source_column: Cluster_ID
       - name: cluster_description
         description: '`Cluster_Description` from UKHFD `Primary_Care_Domain.dim_Ref_Set_SCD`. Not yet
           described.'
-        meta:
-          source_column: Cluster_Description
+        config:
+          meta:
+            source_column: Cluster_Description
       - name: snomed_code
         description: '`SNOMED_Code` from UKHFD `Primary_Care_Domain.dim_Ref_Set_SCD`. Not yet described.'
-        meta:
-          source_column: SNOMED_Code
+        config:
+          meta:
+            source_column: SNOMED_Code
       - name: snomed_code_description
         description: '`SNOMED_Code_Description` from UKHFD `Primary_Care_Domain.dim_Ref_Set_SCD`. Not
           yet described.'
-        meta:
-          source_column: SNOMED_Code_Description
+        config:
+          meta:
+            source_column: SNOMED_Code_Description
       - name: pcd_refset_id
         description: '`PCD_Refset_ID` from UKHFD `Primary_Care_Domain.dim_Ref_Set_SCD`. Not yet described.'
-        meta:
-          source_column: PCD_Refset_ID
+        config:
+          meta:
+            source_column: PCD_Refset_ID
       - name: service_and_ruleset
         description: '`Service_And_Ruleset` from UKHFD `Primary_Care_Domain.dim_Ref_Set_SCD`. Not yet
           described.'
-        meta:
-          source_column: Service_And_Ruleset
+        config:
+          meta:
+            source_column: Service_And_Ruleset
       - name: unique_column
         description: '{{ doc("unique_column") }}'
-        meta:
-          source_column: Unique_Column
+        config:
+          meta:
+            source_column: Unique_Column
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

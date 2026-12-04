@@ -11,6 +11,8 @@
       "licence_notes": "https://www.nhsbsa.nhs.uk/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "BNF_Presentation_Code",
         "BNF_Version"
@@ -113,6 +115,8 @@
       "licence_notes": "http://www.cqc.org.uk/about-us/transparency/using-cqc-data",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -226,6 +230,8 @@
       "licence_notes": "http://www.cqc.org.uk/about-us/transparency/using-cqc-data",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "locationId"
       ],
@@ -455,6 +461,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -548,6 +556,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -601,6 +611,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -722,6 +734,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -775,6 +789,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -844,6 +860,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -897,6 +915,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -950,6 +970,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1003,6 +1025,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1056,6 +1080,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1109,6 +1135,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1170,6 +1198,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1223,6 +1253,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1284,6 +1316,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1349,6 +1383,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1410,6 +1446,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1463,6 +1501,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1516,6 +1556,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1581,6 +1623,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1662,6 +1706,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1723,6 +1769,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1776,6 +1824,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1829,6 +1879,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -1882,6 +1934,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -2027,6 +2081,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -2096,6 +2152,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -2209,6 +2267,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -2322,6 +2382,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -2435,6 +2497,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -2548,6 +2612,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -2661,6 +2727,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -2774,6 +2842,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -2887,6 +2957,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -3000,6 +3072,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -3113,6 +3187,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -3226,6 +3302,8 @@
       "licence_notes": "https://www.datadictionary.nhs.uk/notices/terms_and_conditions.html",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -3339,6 +3417,8 @@
       "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Code"
       ],
@@ -3396,6 +3476,8 @@
       "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Org_ID"
       ],
@@ -3461,6 +3543,8 @@
       "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Service_Id"
       ],
@@ -3776,87 +3860,6 @@
         }
       ]
     },
-    "ODS.All_Consultants_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_All_Consultants_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Was fed from TRUD CSV files. This table, to enable having one row per consultant, was made by picking the 1st location attached to each consultant. We recommend using ODS_Replica.All_Consultants_With_Each_Location_And_Specialty_SCD and deriving name for chosen location.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "Practitioner_Code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "GMC_GDC",
-          "type": "TEXT"
-        },
-        {
-          "name": "Practitioner_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Surname",
-          "type": "TEXT"
-        },
-        {
-          "name": "Initials",
-          "type": "TEXT"
-        },
-        {
-          "name": "Sex",
-          "type": "TEXT"
-        },
-        {
-          "name": "Specialty_Function_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Practitioner_Type",
-          "type": "TEXT"
-        },
-        {
-          "name": "Location_Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Date_Of_Census",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Source_Table",
-          "type": "TEXT"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        }
-      ]
-    },
     "ODS.All_GP_and_GDP_Practices_SCD": {
       "source_db": "UKHD",
       "schema": "ODS_Replica",
@@ -3867,6 +3870,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -4036,6 +4041,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name (coming in Mar 2026)",
       "business_key": [
         "GP_GDP_Code"
       ],
@@ -4201,6 +4208,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -4374,6 +4383,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -4547,6 +4558,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -4712,6 +4725,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -4877,6 +4892,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -5042,6 +5059,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -5197,159 +5216,6 @@
         }
       ]
     },
-    "ODS.Care_Trusts_And_Sites_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_Care_Trusts_And_Sites_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Used to be in old NHS TRUD packs. This particular data is in Care_Trusts_SCD and Care_Trust_Sites_SCD.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "Organisation_Code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_1",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_2",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_3",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_4",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_5",
-          "type": "TEXT"
-        },
-        {
-          "name": "Postcode",
-          "type": "TEXT"
-        },
-        {
-          "name": "Open_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Close_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Unused_Field_13",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Organisation_Sub_Type_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Parent_Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Join_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Left_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Contact_Telephone_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Contact_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_20",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_21",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Amended_Record_Indicator",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_23",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "GOR_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_25",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_26",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_27",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Char_8_ASCII_Index",
-          "type": "NUMBER"
-        }
-      ]
-    },
     "ODS.Clinical_Commissioning_Group_Sites_SCD": {
       "source_db": "UKHD",
       "schema": "ODS_Replica",
@@ -5360,6 +5226,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -5521,6 +5389,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -5682,6 +5552,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -5837,160 +5709,6 @@
         }
       ]
     },
-    "ODS.Default_Codes_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_Default_Codes_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Used to be in the ODS TRUD packs, which have now been discontinued.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "Organisation_Code",
-        "Organisation_Name"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_1",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_2",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_3",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_4",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_5",
-          "type": "TEXT"
-        },
-        {
-          "name": "Postcode",
-          "type": "TEXT"
-        },
-        {
-          "name": "Open_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Close_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Status_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Sub_Type_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Parent_Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Join_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Left_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Contact_Telephone_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Contact_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_20",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_21",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Amended_Record_Indicator",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_23",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_24",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_25",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_26",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_27",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Char_8_ASCII_Index",
-          "type": "NUMBER"
-        }
-      ]
-    },
     "ODS.Dispensaries_SCD": {
       "source_db": "UKHD",
       "schema": "ODS_Replica",
@@ -6001,6 +5719,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -6166,6 +5886,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -6321,159 +6043,6 @@
         }
       ]
     },
-    "ODS.General_Dental_Practices_Closed_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_General_Dental_Practices_Closed_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Used to be in the ODS TRUD packs, which have now been discontinued. History is in ODS_Replica.General_Dental_Practices_SCD anyway.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "Organisation_Code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_1",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_2",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_3",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_4",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_5",
-          "type": "TEXT"
-        },
-        {
-          "name": "Postcode",
-          "type": "TEXT"
-        },
-        {
-          "name": "Open_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Close_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Status_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Sub_Type_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Parent_Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Join_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Left_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Contact_Telephone_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Contact_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_20",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_21",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Amended_Record_Indicator",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_23",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_24",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "GDC_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_26",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_27",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Char_8_ASCII_Index",
-          "type": "NUMBER"
-        }
-      ]
-    },
     "ODS.Hospices_SCD": {
       "source_db": "UKHD",
       "schema": "ODS_Replica",
@@ -6484,6 +6053,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -6649,6 +6220,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -6814,6 +6387,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -6979,6 +6554,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -7134,159 +6711,6 @@
         }
       ]
     },
-    "ODS.Local_Authorities_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_Local_Authorities_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Used to be in ODS TRUD pack. Use the ODS_API schema.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "Organisation_Code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_1",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_2",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_3",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_4",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_5",
-          "type": "TEXT"
-        },
-        {
-          "name": "Postcode",
-          "type": "TEXT"
-        },
-        {
-          "name": "Open_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Close_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Status_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Sub_Type_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_15",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Join_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Left_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Contact_Telephone_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Contact_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Type",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_21",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Amended_Record_Indicator",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_23",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "GOR_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_25",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_26",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_27",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Char_8_ASCII_Index",
-          "type": "NUMBER"
-        }
-      ]
-    },
     "ODS.Local_Authority_Sites_In_England_And_Wales_SCD": {
       "source_db": "UKHD",
       "schema": "ODS_Replica",
@@ -7297,6 +6721,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -7452,159 +6878,6 @@
         }
       ]
     },
-    "ODS.Local_Authority_Sites_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_Local_Authority_Sites_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Used to be in ODS TRUD pack. Use the ODS_API schema.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "Organisation_Code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_1",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_2",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_3",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_4",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_5",
-          "type": "TEXT"
-        },
-        {
-          "name": "Postcode",
-          "type": "TEXT"
-        },
-        {
-          "name": "Open_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Close_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Unused_Filed_13",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Filed_14",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Parent_Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Join_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Left_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Unused_Field_18",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_19",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_20",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_21",
-          "type": "TEXT"
-        },
-        {
-          "name": "Amended_Record_Indicator",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_23",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "GOR_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_25",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_26",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_27",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Char_8_ASCII_Index",
-          "type": "NUMBER"
-        }
-      ]
-    },
     "ODS.NHS_Support_Agencies_SCD": {
       "source_db": "UKHD",
       "schema": "ODS_Replica",
@@ -7615,6 +6888,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -7780,6 +7055,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -7945,6 +7222,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -8110,6 +7389,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -8275,6 +7556,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -8440,6 +7723,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -8595,160 +7880,6 @@
         }
       ]
     },
-    "ODS.Orgs_Closed_Since_1991_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_Orgs_Closed_Since_1991_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Used to be in the ODS TRUD packs, which have now been discontinued.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "Organisation_Code",
-        "Organisation_Sub_Type_Code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_1",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_2",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_3",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_4",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_5",
-          "type": "TEXT"
-        },
-        {
-          "name": "Postcode",
-          "type": "TEXT"
-        },
-        {
-          "name": "Open_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Close_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Unused_Field_13",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Organisation_Sub_Type_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Parent_Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Join_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Left_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Contact_Telephone_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_19",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_20",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_21",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Amended_Record_Indicator",
-          "type": "TEXT"
-        },
-        {
-          "name": "Wave_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_24",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_25",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_26",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_27",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Char_8_ASCII_Index",
-          "type": "NUMBER"
-        }
-      ]
-    },
     "ODS.Other_National_Orgs_SCD": {
       "source_db": "UKHD",
       "schema": "ODS_Replica",
@@ -8759,6 +7890,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -8924,6 +8057,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -9089,6 +8224,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -9254,6 +8391,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Char_8_ASCII_Index",
         "Postcode_8_chars"
@@ -9514,312 +8653,6 @@
         }
       ]
     },
-    "ODS.Primary_Care_Trust_Sites_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_Primary_Care_Trust_Sites_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Used to be in ODS TRUD pack. Use the ODS_API schema.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "Organisation_Code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_1",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_2",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_3",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_4",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_5",
-          "type": "TEXT"
-        },
-        {
-          "name": "Postcode",
-          "type": "TEXT"
-        },
-        {
-          "name": "Open_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Close_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Unused_Field_13",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Organisation_Sub_Type_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Parent_Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Join_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Left_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Contact_Telephone_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Contact_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_20",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_21",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Amended_Record_Indicator",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_23",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "GOR_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_25",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_26",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_27",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Char_8_ASCII_Index",
-          "type": "NUMBER"
-        }
-      ]
-    },
-    "ODS.Prisons_Eng_And_Wal_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_Prisons_Eng_And_Wal_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Used to be in the ODS TRUD packs, which have now been discontinued.\r\n See ODS_APi schema.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "Organisation_Code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_1",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_2",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_3",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_4",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_5",
-          "type": "TEXT"
-        },
-        {
-          "name": "Postcode",
-          "type": "TEXT"
-        },
-        {
-          "name": "Open_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Close_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Unused_Field_13",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Organisation_Sub_Type_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Parent_Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Join_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Left_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Contact_Telephone_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Contact_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_20",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_21",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Amended_Record_Indicator",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_23",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_24",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_25",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_26",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Unused_Field_27",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Char_8_ASCII_Index",
-          "type": "NUMBER"
-        }
-      ]
-    },
     "ODS.SHAs_ITClusters_GORs_SCD": {
       "source_db": "UKHD",
       "schema": "ODS_Replica",
@@ -9830,6 +8663,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -9995,6 +8830,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "School_Code"
       ],
@@ -10160,6 +8997,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -10315,87 +9154,6 @@
         }
       ]
     },
-    "ODS.Ward_Health_Matrix_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS",
-      "object": "dim_Ward_Health_Matrix_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5\nTABLE DISCONTINUED NOTES: Used to be in ODS TRUD pack. As far as we can tell, it won't appear again. See ONS_Codes schema.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": true,
-      "business_key": [
-        "ONS_Ward_code_9_char_code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Health_Board_Local_Health_Board_Strategic_Authority_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Local_Health_Board_code_for_Wales_9_char_code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Local_Health_Board_name_for_Wales",
-          "type": "TEXT"
-        },
-        {
-          "name": "ONS_LA_UA_code_old_style_code",
-          "type": "TEXT"
-        },
-        {
-          "name": "ONS_LA_UA_code_9_char_code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Ward_name",
-          "type": "TEXT"
-        },
-        {
-          "name": "ONS_Ward_code_old_style_code",
-          "type": "TEXT"
-        },
-        {
-          "name": "ONS_Ward_code_9_char_code",
-          "type": "TEXT"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        }
-      ]
-    },
     "ODS.Welsh_LHBs_And_Sites_SCD": {
       "source_db": "UKHD",
       "schema": "ODS",
@@ -10406,6 +9164,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Organisation_Code"
       ],
@@ -10559,6 +9319,8 @@
       "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "2025-10-01",
+      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
       "business_key": [
         "Organisation_Code"
       ],
@@ -10724,6 +9486,8 @@
       "licence_notes": "See source of data for each table, for link to licence info",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "CCG_ONS_Code"
       ],
@@ -10789,6 +9553,8 @@
       "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "HRG_Code"
       ],
@@ -10836,12 +9602,14 @@
       "source_db": "UKHD",
       "schema": "Primary_Care_Domain",
       "object": "dim_Ref_Set_SCD",
-      "description": "Source: https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/quality-and-outcome-framework-qof-business-rules/primary-care-domain-reference-set-portal. Notes: Primary Care Domain Reference Set Portal\r\nPrimary Care Domain reference sets (refsets) are clusters of codes used within the business rules authored and maintained by NHS Digital’s primary care domain.",
-      "source_notes": "https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/quality-and-outcome-framework-qof-business-rules/primary-care-domain-reference-set-portal. Notes: Primary Care Domain Reference Set Portal\r\nPrimary Care Domain reference sets (refsets) are clusters of codes used within the business rules authored and maintained by NHS Digital’s primary care domain. Also see Table_Description",
+      "description": "Source: https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/quality-and-outcome-framework-qof-business-rules/primary-care-domain-reference-set-portal. Notes: Primary Care Domain Reference Set Portal\r\nPrimary Care Domain reference sets (refsets) are clusters of codes used within the business rules authored and maintained by NHS Digitalâ€™s primary care domain.",
+      "source_notes": "https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-collections/quality-and-outcomes-framework-qof/quality-and-outcome-framework-qof-business-rules/primary-care-domain-reference-set-portal. Notes: Primary Care Domain Reference Set Portal\r\nPrimary Care Domain reference sets (refsets) are clusters of codes used within the business rules authored and maintained by NHS Digitalâ€™s primary care domain. Also see Table_Description",
       "licence": "See Licence_Notes column",
       "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -10911,6 +9679,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Read_Code"
       ],
@@ -10960,6 +9730,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Read_Code"
       ],
@@ -11057,6 +9829,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Read_Code",
         "Term_ID"
@@ -11111,6 +9885,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Parent_Read_Code",
         "Read_Code"
@@ -11165,6 +9941,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Term_ID"
       ],
@@ -11226,6 +10004,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/101/licences. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/105/licences",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "ID"
       ],
@@ -11287,6 +10067,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/101/licences. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/105/licences",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "ID"
       ],
@@ -11354,99 +10136,6 @@
         }
       ]
     },
-    "SNOMED.Ref_Set_Complex_Map_SCD": {
-      "source_db": "UKHD",
-      "schema": "SNOMED",
-      "object": "dim_Ref_Set_Complex_Map_SCD",
-      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26\nTABLE DISCONTINUED NOTES: Initial list of discontinued tables, entered here in Aug 2023",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/101/licences. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/105/licences",
-      "is_licence_even_more_care_required": true,
-      "is_discontinued": true,
-      "business_key": [
-        "ID"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "ID",
-          "type": "TEXT"
-        },
-        {
-          "name": "Active",
-          "type": "BOOLEAN"
-        },
-        {
-          "name": "Module_ID",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Ref_Set_ID",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Referenced_Component_ID",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Map_Group",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Map_Priority",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Map_Rule",
-          "type": "TEXT"
-        },
-        {
-          "name": "Map_Advice",
-          "type": "TEXT"
-        },
-        {
-          "name": "Map_Target",
-          "type": "TEXT"
-        },
-        {
-          "name": "Correlation_ID",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Map_Block",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Source_File",
-          "type": "TEXT"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        }
-      ]
-    },
     "SNOMED.Ref_Set_Language_SCD": {
       "source_db": "UKHD",
       "schema": "SNOMED",
@@ -11457,6 +10146,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/101/licences. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/105/licences",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "ID"
       ],
@@ -11526,6 +10217,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/101/licences. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/105/licences",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "ID"
       ],
@@ -11591,6 +10284,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/101/licences. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/105/licences",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "ID"
       ],
@@ -11672,6 +10367,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/101/licences. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/105/licences",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "ID"
       ],
@@ -11753,6 +10450,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/101/licences. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/105/licences",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "ID"
       ],
@@ -11830,6 +10529,8 @@
       "licence_notes": "https://www.gov.uk/help/terms-conditions - Detailed Notes: Visit URL for T&Cs\r\nhttps://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Namespace_ID"
       ],
@@ -11887,6 +10588,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud/users/guest/filters/0/home - Detailed Notes: Visit URL for T&Cs. These data specifically require that the end user visit the TRUD website and subscribe to the source data, accepting their terms.",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "New_Concept_ID",
         "Old_Concept_ID"
@@ -11985,6 +10688,8 @@
       "licence_notes": "https://isd.digital.nhs.uk/trud/users/guest/filters/0/home - Detailed Notes: Visit URL for T&Cs. These data specifically require that the end user visit the TRUD website and subscribe to the source data, accepting their terms.",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Sub_Type_ID",
         "Super_Type_ID"

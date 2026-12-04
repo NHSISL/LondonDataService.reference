@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `DMPlusD.dim_AMPP_Combination_Pack_Content_SCD`: one row per business key.
 
       UKHFD's description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6
-    meta:
-      source_table: DMPlusD.dim_AMPP_Combination_Pack_Content_SCD
-      business_key:
-        - unique_column
-      licence: See TRUD website and Licence_Notes column
-      is_licence_even_more_care_required: true
+    config:
+      meta:
+        source_table: DMPlusD.dim_AMPP_Combination_Pack_Content_SCD
+        business_key:
+          - unique_column
+        licence: See TRUD website and Licence_Notes column
+        is_licence_even_more_care_required: true
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -21,17 +22,20 @@ models:
       - name: prntappid
         description: '`PRNTAPPID` from UKHFD `DMPlusD.dim_AMPP_Combination_Pack_Content_SCD`. Not yet
           described.'
-        meta:
-          source_column: PRNTAPPID
+        config:
+          meta:
+            source_column: PRNTAPPID
       - name: chldappid
         description: '`CHLDAPPID` from UKHFD `DMPlusD.dim_AMPP_Combination_Pack_Content_SCD`. Not yet
           described.'
-        meta:
-          source_column: CHLDAPPID
+        config:
+          meta:
+            source_column: CHLDAPPID
       - name: unique_column
         description: '{{ doc("unique_column") }}'
-        meta:
-          source_column: Unique_Column
+        config:
+          meta:
+            source_column: Unique_Column
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

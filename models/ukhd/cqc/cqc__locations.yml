@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `CQC.dim_Locations_SCD`: one row per business key.
 
       UKHFD's description: API: http://www.cqc.org.uk/content/how-get-and-re-use-cqc-information-and-data#api. See UKHD User manual for how to link these CQC.Location... Tables.
-    meta:
-      source_table: CQC.dim_Locations_SCD
-      business_key:
-        - location_id
-      licence: See Licence_Notes column
-      is_licence_even_more_care_required: false
+    config:
+      meta:
+        source_table: CQC.dim_Locations_SCD
+        business_key:
+          - location_id
+        licence: See Licence_Notes column
+        is_licence_even_more_care_required: false
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,192 +21,239 @@ models:
     columns:
       - name: location_id
         description: '`locationId` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: locationId
+        config:
+          meta:
+            source_column: locationId
       - name: provider_id
         description: '`providerId` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: providerId
+        config:
+          meta:
+            source_column: providerId
       - name: organisation_type
         description: '`organisationType` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: organisationType
+        config:
+          meta:
+            source_column: organisationType
       - name: type
         description: '`type` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: type
+        config:
+          meta:
+            source_column: type
       - name: name
         description: '`name` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: name
+        config:
+          meta:
+            source_column: name
       - name: also_known_as
         description: '`alsoKnownAs` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: alsoKnownAs
+        config:
+          meta:
+            source_column: alsoKnownAs
       - name: registration_status
         description: '`registrationStatus` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: registrationStatus
+        config:
+          meta:
+            source_column: registrationStatus
       - name: registration_date
         description: '`registrationDate` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: registrationDate
+        config:
+          meta:
+            source_column: registrationDate
       - name: deregistration_date
         description: '`deregistrationDate` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: deregistrationDate
+        config:
+          meta:
+            source_column: deregistrationDate
       - name: registered_manager_absent_date
         description: '`registeredManagerAbsentDate` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: registeredManagerAbsentDate
+        config:
+          meta:
+            source_column: registeredManagerAbsentDate
       - name: number_of_beds
         description: '`numberOfBeds` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: numberOfBeds
+        config:
+          meta:
+            source_column: numberOfBeds
       - name: website
         description: '`website` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: website
+        config:
+          meta:
+            source_column: website
       - name: postal_address_line1
         description: '`postalAddressLine1` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: postalAddressLine1
+        config:
+          meta:
+            source_column: postalAddressLine1
       - name: postal_address_line2
         description: '`postalAddressLine2` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: postalAddressLine2
+        config:
+          meta:
+            source_column: postalAddressLine2
       - name: postal_address_town_city
         description: '`postalAddressTownCity` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: postalAddressTownCity
+        config:
+          meta:
+            source_column: postalAddressTownCity
       - name: postal_address_county
         description: '`postalAddressCounty` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: postalAddressCounty
+        config:
+          meta:
+            source_column: postalAddressCounty
       - name: region
         description: '`region` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: region
+        config:
+          meta:
+            source_column: region
       - name: postal_code
         description: '`postalCode` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: postalCode
+        config:
+          meta:
+            source_column: postalCode
       - name: main_phone_number
         description: '`mainPhoneNumber` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: mainPhoneNumber
+        config:
+          meta:
+            source_column: mainPhoneNumber
       - name: constituency
         description: '`constituency` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: constituency
+        config:
+          meta:
+            source_column: constituency
       - name: local_authority
         description: '`localAuthority` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: localAuthority
+        config:
+          meta:
+            source_column: localAuthority
       - name: publication_date
         description: '`publicationDate` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: publicationDate
+        config:
+          meta:
+            source_column: publicationDate
       - name: report_date
         description: '`reportDate` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: reportDate
+        config:
+          meta:
+            source_column: reportDate
       - name: overall_rating
         description: '`overallRating` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: overallRating
+        config:
+          meta:
+            source_column: overallRating
       - name: overall_report_date
         description: '`overallReportDate` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: overallReportDate
+        config:
+          meta:
+            source_column: overallReportDate
       - name: overall_report_link_id
         description: '`overallReportLinkId` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: overallReportLinkId
+        config:
+          meta:
+            source_column: overallReportLinkId
       - name: last_inspection
         description: '`lastInspection` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: lastInspection
+        config:
+          meta:
+            source_column: lastInspection
       - name: brand_id
         description: '`brandId` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: brandId
+        config:
+          meta:
+            source_column: brandId
       - name: brand_name
         description: '`brandName` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: brandName
+        config:
+          meta:
+            source_column: brandName
       - name: onspd_ccg_code
         description: '`onspdCcgCode` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: onspdCcgCode
+        config:
+          meta:
+            source_column: onspdCcgCode
       - name: onspd_ccg_name
         description: '`onspdCcgName` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: onspdCcgName
+        config:
+          meta:
+            source_column: onspdCcgName
       - name: ods_code
         description: '`odsCode` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: odsCode
+        config:
+          meta:
+            source_column: odsCode
       - name: uprn
         description: '`uprn` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: uprn
+        config:
+          meta:
+            source_column: uprn
       - name: ods_ccg_code
         description: '`odsCcgCode` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: odsCcgCode
+        config:
+          meta:
+            source_column: odsCcgCode
       - name: ods_ccg_name
         description: '`odsCcgName` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: odsCcgName
+        config:
+          meta:
+            source_column: odsCcgName
       - name: onspd_latitude
         description: '`onspdLatitude` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: onspdLatitude
+        config:
+          meta:
+            source_column: onspdLatitude
       - name: onspd_longitude
         description: '`onspdLongitude` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: onspdLongitude
+        config:
+          meta:
+            source_column: onspdLongitude
       - name: inspection_directorate
         description: '`inspectionDirectorate` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: inspectionDirectorate
+        config:
+          meta:
+            source_column: inspectionDirectorate
       - name: care_home
         description: '`careHome` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: careHome
+        config:
+          meta:
+            source_column: careHome
       - name: json_hash
         description: '`JSON_Hash` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: JSON_Hash
+        config:
+          meta:
+            source_column: JSON_Hash
       - name: json_plain_text
         description: '`JSON_Plain_Text` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: JSON_Plain_Text
+        config:
+          meta:
+            source_column: JSON_Plain_Text
       - name: api_call_date
         description: '`API_Call_Date` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: API_Call_Date
+        config:
+          meta:
+            source_column: API_Call_Date
       - name: url
         description: '`URL` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: URL
+        config:
+          meta:
+            source_column: URL
       - name: onspd_icb_code
         description: '`onspdIcbCode` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: onspdIcbCode
+        config:
+          meta:
+            source_column: onspdIcbCode
       - name: onspd_icb_name
         description: '`onspdIcbName` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: onspdIcbName
+        config:
+          meta:
+            source_column: onspdIcbName
       - name: dormancy
         description: '`dormancy` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: dormancy
+        config:
+          meta:
+            source_column: dormancy
       - name: char_8_ascii_index
         description: '`Char_8_ASCII_Index` from UKHFD `CQC.dim_Locations_SCD`. Not yet described.'
-        meta:
-          source_column: Char_8_ASCII_Index
+        config:
+          meta:
+            source_column: Char_8_ASCII_Index
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

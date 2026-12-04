@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `Read_Codes.dim_CV2_SCD`: one row per business key.
 
       UKHFD's description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
-    meta:
-      source_table: Read_Codes.dim_CV2_SCD
-      business_key:
-        - read_code
-      licence: See TRUD website and Licence_Notes column
-      is_licence_even_more_care_required: true
+    config:
+      meta:
+        source_table: Read_Codes.dim_CV2_SCD
+        business_key:
+          - read_code
+        licence: See TRUD website and Licence_Notes column
+        is_licence_even_more_care_required: true
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,60 +21,74 @@ models:
     columns:
       - name: read_code
         description: '`Read_Code` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: Read_Code
+        config:
+          meta:
+            source_column: Read_Code
       - name: pref_term_30
         description: '`Pref_Term_30` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: Pref_Term_30
+        config:
+          meta:
+            source_column: Pref_Term_30
       - name: pref_term_60
         description: '`Pref_Term_60` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: Pref_Term_60
+        config:
+          meta:
+            source_column: Pref_Term_60
       - name: pref_term_198
         description: '`Pref_Term_198` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: Pref_Term_198
+        config:
+          meta:
+            source_column: Pref_Term_198
       - name: icd9_code
         description: '`ICD9_Code` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: ICD9_Code
+        config:
+          meta:
+            source_column: ICD9_Code
       - name: icd9_code_def
         description: '`ICD9_Code_Def` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: ICD9_Code_Def
+        config:
+          meta:
+            source_column: ICD9_Code_Def
       - name: icd9_cm_code
         description: '`ICD9_CM_Code` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: ICD9_CM_Code
+        config:
+          meta:
+            source_column: ICD9_CM_Code
       - name: icd9_cm_code_def
         description: '`ICD9_CM_Code_Def` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: ICD9_CM_Code_Def
+        config:
+          meta:
+            source_column: ICD9_CM_Code_Def
       - name: opcs_4_2_code
         description: '`OPCS_4_2_Code` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: OPCS_4_2_Code
+        config:
+          meta:
+            source_column: OPCS_4_2_Code
       - name: opcs_4_2_code_def
         description: '`OPCS_4_2_Code_Def` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: OPCS_4_2_Code_Def
+        config:
+          meta:
+            source_column: OPCS_4_2_Code_Def
       - name: specialty_flag
         description: '`Specialty_Flag` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: Specialty_Flag
+        config:
+          meta:
+            source_column: Specialty_Flag
       - name: status_flag
         description: '`Status_Flag` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: Status_Flag
+        config:
+          meta:
+            source_column: Status_Flag
       - name: language_code
         description: '`Language_Code` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: Language_Code
+        config:
+          meta:
+            source_column: Language_Code
       - name: source_file_name
         description: '`Source_File_Name` from UKHFD `Read_Codes.dim_CV2_SCD`. Not yet described.'
-        meta:
-          source_column: Source_File_Name
+        config:
+          meta:
+            source_column: Source_File_Name
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

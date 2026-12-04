@@ -6,13 +6,14 @@ models:
       The current version of each record of UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`: one row per business key.
 
       UKHFD's description: https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/8/subpack/276/releases
-    meta:
-      source_table: SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD
-      business_key:
-        - new_concept_id
-        - old_concept_id
-      licence: See TRUD website and Licence_Notes column
-      is_licence_even_more_care_required: true
+    config:
+      meta:
+        source_table: SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD
+        business_key:
+          - new_concept_id
+          - old_concept_id
+        licence: See TRUD website and Licence_Notes column
+        is_licence_even_more_care_required: true
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -23,73 +24,87 @@ models:
       - name: old_concept_id
         description: '`Old_Concept_ID` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: Old_Concept_ID
+        config:
+          meta:
+            source_column: Old_Concept_ID
       - name: old_concept_status
         description: '`Old_Concept_Status` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: Old_Concept_Status
+        config:
+          meta:
+            source_column: Old_Concept_Status
       - name: new_concept_id
         description: '`New_Concept_ID` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: New_Concept_ID
+        config:
+          meta:
+            source_column: New_Concept_ID
       - name: new_concept_status
         description: '`New_Concept_Status` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: New_Concept_Status
+        config:
+          meta:
+            source_column: New_Concept_Status
       - name: path
         description: '`Path` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: Path
+        config:
+          meta:
+            source_column: Path
       - name: is_ambiguous
         description: '`Is_Ambiguous` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: Is_Ambiguous
+        config:
+          meta:
+            source_column: Is_Ambiguous
       - name: iterations
         description: '`Iterations` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: Iterations
+        config:
+          meta:
+            source_column: Iterations
       - name: old_concept_fully_specified_name
         description: '`Old_Concept_Fully_Specified_Name` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: Old_Concept_Fully_Specified_Name
+        config:
+          meta:
+            source_column: Old_Concept_Fully_Specified_Name
       - name: old_concept_fully_specified_name_tag_count
         description: '`Old_Concept_Fully_Specified_Name_Tag_Count` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: Old_Concept_Fully_Specified_Name_Tag_Count
+        config:
+          meta:
+            source_column: Old_Concept_Fully_Specified_Name_Tag_Count
       - name: new_concept_fully_specified_name
         description: '`New_Concept_Fully_Specified_Name` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: New_Concept_Fully_Specified_Name
+        config:
+          meta:
+            source_column: New_Concept_Fully_Specified_Name
       - name: new_concept_fully_specified_name_status
         description: '`New_Concept_Fully_Specified_Name_Status` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: New_Concept_Fully_Specified_Name_Status
+        config:
+          meta:
+            source_column: New_Concept_Fully_Specified_Name_Status
       - name: tlh_identical_flag
         description: '`TLH_Identical_Flag` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: TLH_Identical_Flag
+        config:
+          meta:
+            source_column: TLH_Identical_Flag
       - name: fully_specified_name_tagless_identical_flag
         description: '`Fully_Specified_Name_Tagless_Identical_Flag` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: Fully_Specified_Name_Tagless_Identical_Flag
+        config:
+          meta:
+            source_column: Fully_Specified_Name_Tagless_Identical_Flag
       - name: fully_specified_name_tag_identical_flag
         description: '`Fully_Specified_Name_Tag_Identical_Flag` from UKHFD `SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD`.
           Not yet described.'
-        meta:
-          source_column: Fully_Specified_Name_Tag_Identical_Flag
+        config:
+          meta:
+            source_column: Fully_Specified_Name_Tag_Identical_Flag
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

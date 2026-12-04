@@ -6,13 +6,14 @@ models:
       The current version of each record of UKHFD `SNOMED_History_Aid.dim_Query_Table_Core_UK_SCD`: one row per business key.
 
       UKHFD's description: https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/8/subpack/276/releases
-    meta:
-      source_table: SNOMED_History_Aid.dim_Query_Table_Core_UK_SCD
-      business_key:
-        - sub_type_id
-        - super_type_id
-      licence: See TRUD website and Licence_Notes column
-      is_licence_even_more_care_required: true
+    config:
+      meta:
+        source_table: SNOMED_History_Aid.dim_Query_Table_Core_UK_SCD
+        business_key:
+          - sub_type_id
+          - super_type_id
+        licence: See TRUD website and Licence_Notes column
+        is_licence_even_more_care_required: true
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -23,18 +24,21 @@ models:
       - name: super_type_id
         description: '`Super_Type_ID` from UKHFD `SNOMED_History_Aid.dim_Query_Table_Core_UK_SCD`. Not
           yet described.'
-        meta:
-          source_column: Super_Type_ID
+        config:
+          meta:
+            source_column: Super_Type_ID
       - name: sub_type_id
         description: '`Sub_Type_ID` from UKHFD `SNOMED_History_Aid.dim_Query_Table_Core_UK_SCD`. Not yet
           described.'
-        meta:
-          source_column: Sub_Type_ID
+        config:
+          meta:
+            source_column: Sub_Type_ID
       - name: provenance
         description: '`Provenance` from UKHFD `SNOMED_History_Aid.dim_Query_Table_Core_UK_SCD`. Not yet
           described.'
-        meta:
-          source_column: Provenance
+        config:
+          meta:
+            source_column: Provenance
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

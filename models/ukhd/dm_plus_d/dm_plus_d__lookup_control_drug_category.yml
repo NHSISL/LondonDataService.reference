@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `DMPlusD.dim_Lookup_Control_Drug_Category_SCD`: one row per business key.
 
       UKHFD's description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6
-    meta:
-      source_table: DMPlusD.dim_Lookup_Control_Drug_Category_SCD
-      business_key:
-        - unique_column
-      licence: See TRUD website and Licence_Notes column
-      is_licence_even_more_care_required: true
+    config:
+      meta:
+        source_table: DMPlusD.dim_Lookup_Control_Drug_Category_SCD
+        business_key:
+          - unique_column
+        licence: See TRUD website and Licence_Notes column
+        is_licence_even_more_care_required: true
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,16 +21,19 @@ models:
     columns:
       - name: cd
         description: '`CD` from UKHFD `DMPlusD.dim_Lookup_Control_Drug_Category_SCD`. Not yet described.'
-        meta:
-          source_column: CD
+        config:
+          meta:
+            source_column: CD
       - name: description
         description: '`DESC` from UKHFD `DMPlusD.dim_Lookup_Control_Drug_Category_SCD`. Not yet described.'
-        meta:
-          source_column: DESC
+        config:
+          meta:
+            source_column: DESC
       - name: unique_column
         description: '{{ doc("unique_column") }}'
-        meta:
-          source_column: Unique_Column
+        config:
+          meta:
+            source_column: Unique_Column
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

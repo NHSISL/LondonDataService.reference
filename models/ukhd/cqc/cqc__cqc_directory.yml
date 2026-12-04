@@ -6,12 +6,13 @@ models:
       The current version of each record of UKHFD `CQC.dim_CQC_Directory_SCD`: one row per business key.
 
       UKHFD's description: https://docs.google.com/folderview?id=0B1jvn_rdpdEzMUtiNVoyeW9rb2M
-    meta:
-      source_table: CQC.dim_CQC_Directory_SCD
-      business_key:
-        - unique_column
-      licence: See Licence_Notes column
-      is_licence_even_more_care_required: false
+    config:
+      meta:
+        source_table: CQC.dim_CQC_Directory_SCD
+        business_key:
+          - unique_column
+        licence: See Licence_Notes column
+        is_licence_even_more_care_required: false
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,77 +21,95 @@ models:
     columns:
       - name: name
         description: '`Name` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Name
+        config:
+          meta:
+            source_column: Name
       - name: also_known_as
         description: '`Also_known_as` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Also_known_as
+        config:
+          meta:
+            source_column: Also_known_as
       - name: address
         description: '`Address` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Address
+        config:
+          meta:
+            source_column: Address
       - name: postcode
         description: '`Postcode` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Postcode
+        config:
+          meta:
+            source_column: Postcode
       - name: postcode_fixed
         description: '`Postcode_Fixed` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Postcode_Fixed
+        config:
+          meta:
+            source_column: Postcode_Fixed
       - name: phone_number
         description: '`Phone_number` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Phone_number
+        config:
+          meta:
+            source_column: Phone_number
       - name: service_website
         description: '`Service_website` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Service_website
+        config:
+          meta:
+            source_column: Service_website
       - name: service_types
         description: '`Service_types` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Service_types
+        config:
+          meta:
+            source_column: Service_types
       - name: specialisms_services
         description: '`Specialisms_services` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Specialisms_services
+        config:
+          meta:
+            source_column: Specialisms_services
       - name: provider_name
         description: '`Provider_name` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Provider_name
+        config:
+          meta:
+            source_column: Provider_name
       - name: local_authority
         description: '`Local_Authority` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Local_Authority
+        config:
+          meta:
+            source_column: Local_Authority
       - name: region
         description: '`Region` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Region
+        config:
+          meta:
+            source_column: Region
       - name: location_url
         description: '`Location_URL` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Location_URL
+        config:
+          meta:
+            source_column: Location_URL
       - name: cqc_location
         description: '`CQC_Location` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: CQC_Location
+        config:
+          meta:
+            source_column: CQC_Location
       - name: cqc_provider_id
         description: '`CQC_Provider_ID` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: CQC_Provider_ID
+        config:
+          meta:
+            source_column: CQC_Provider_ID
       - name: source_data_duplicate_uniquifier
         description: '`Source_Data_Duplicate_Uniquifier` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet
           described.'
-        meta:
-          source_column: Source_Data_Duplicate_Uniquifier
+        config:
+          meta:
+            source_column: Source_Data_Duplicate_Uniquifier
       - name: unique_column
         description: '{{ doc("unique_column") }}'
-        meta:
-          source_column: Unique_Column
+        config:
+          meta:
+            source_column: Unique_Column
       - name: char_8_ascii_index
         description: '`Char_8_ASCII_Index` from UKHFD `CQC.dim_CQC_Directory_SCD`. Not yet described.'
-        meta:
-          source_column: Char_8_ASCII_Index
+        config:
+          meta:
+            source_column: Char_8_ASCII_Index
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

@@ -6,19 +6,20 @@ models:
       The current version of each record of UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`: one row per business key.
 
       UKHFD's description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements are all in this one table.
-    meta:
-      source_table: Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD
-      business_key:
-        - unique_column
-      licence: See Licence_Notes column
-      is_licence_even_more_care_required: false
-      business_key_built_from:
-        unique_column:
-          - attr_name
-          - Main_Code_Text
-          - Sub_Code1_Text
-          - Sub_Code2_Text
-          - Sub_Code3_Text
+    config:
+      meta:
+        source_table: Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD
+        business_key:
+          - unique_column
+        licence: See Licence_Notes column
+        is_licence_even_more_care_required: false
+        business_key_built_from:
+          unique_column:
+            - attr_name
+            - Main_Code_Text
+            - Sub_Code1_Text
+            - Sub_Code2_Text
+            - Sub_Code3_Text
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -28,77 +29,93 @@ models:
       - name: attr_name
         description: The NHS Data Dictionary attribute (code list) the row belongs to; the same in every
           row of a table.
-        meta:
-          source_column: Attr_Name
+        config:
+          meta:
+            source_column: Attr_Name
       - name: valid_from
         description: '{{ doc("valid_from") }}'
-        meta:
-          source_column: Valid_From
+        config:
+          meta:
+            source_column: Valid_From
       - name: valid_to
         description: '{{ doc("valid_to") }}'
-        meta:
-          source_column: Valid_To
+        config:
+          meta:
+            source_column: Valid_To
       - name: main_code_text
         description: The code, as the NHS Data Dictionary gives it.
-        meta:
-          source_column: Main_Code_Text
+        config:
+          meta:
+            source_column: Main_Code_Text
       - name: sub_code1_text
         description: '`Sub_Code1_Text` from UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`.
           Not yet described.'
-        meta:
-          source_column: Sub_Code1_Text
+        config:
+          meta:
+            source_column: Sub_Code1_Text
       - name: sub_code2_text
         description: '`Sub_Code2_Text` from UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`.
           Not yet described.'
-        meta:
-          source_column: Sub_Code2_Text
+        config:
+          meta:
+            source_column: Sub_Code2_Text
       - name: sub_code3_text
         description: '`Sub_Code3_Text` from UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`.
           Not yet described.'
-        meta:
-          source_column: Sub_Code3_Text
+        config:
+          meta:
+            source_column: Sub_Code3_Text
       - name: major_category
         description: '`Major_Category` from UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`.
           Not yet described.'
-        meta:
-          source_column: Major_Category
+        config:
+          meta:
+            source_column: Major_Category
       - name: category
         description: '`Category` from UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`.
           Not yet described.'
-        meta:
-          source_column: Category
+        config:
+          meta:
+            source_column: Category
       - name: main_description
         description: The code's description, as the NHS Data Dictionary gives it.
-        meta:
-          source_column: Main_Description
+        config:
+          meta:
+            source_column: Main_Description
       - name: main_description_60_chars
         description: The code's description, cut to at most 60 characters.
-        meta:
-          source_column: Main_Description_60_Chars
+        config:
+          meta:
+            source_column: Main_Description_60_Chars
       - name: sub1_description
         description: '`Sub1_Description` from UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`.
           Not yet described.'
-        meta:
-          source_column: Sub1_Description
+        config:
+          meta:
+            source_column: Sub1_Description
       - name: sub2_description
         description: '`Sub2_Description` from UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`.
           Not yet described.'
-        meta:
-          source_column: Sub2_Description
+        config:
+          meta:
+            source_column: Sub2_Description
       - name: sub3_description
         description: '`Sub3_Description` from UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`.
           Not yet described.'
-        meta:
-          source_column: Sub3_Description
+        config:
+          meta:
+            source_column: Sub3_Description
       - name: notes
         description: '`Notes` from UKHFD `Data_Dictionary.dim_Source_Of_Referral_For_A_And_E_SCD`. Not
           yet described.'
-        meta:
-          source_column: Notes
+        config:
+          meta:
+            source_column: Notes
       - name: unique_column
         description: '{{ doc("unique_column") }}'
-        meta:
-          source_column: Unique_Column
+        config:
+          meta:
+            source_column: Unique_Column
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from
