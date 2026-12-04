@@ -68,7 +68,7 @@ def load_config(project_dir: Path) -> Config:
     path = project_dir / CONFIG_PATH
     if not path.exists():
         raise ConfigError(f"{path} not found")
-    raw = yaml.safe_load(path.read_text()) or {}
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     where = str(CONFIG_PATH)
 
     scd_raw = _require(raw, "scd_columns", where)
@@ -103,7 +103,7 @@ def load_config(project_dir: Path) -> Config:
     descriptions_path = project_dir / DESCRIPTIONS_PATH
     descriptions = {}
     if descriptions_path.exists():
-        loaded = yaml.safe_load(descriptions_path.read_text()) or {}
+        loaded = yaml.safe_load(descriptions_path.read_text(encoding="utf-8")) or {}
         descriptions = {str(k).lower(): str(v).strip() for k, v in loaded.items()}
 
     return Config(

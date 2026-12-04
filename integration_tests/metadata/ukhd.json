@@ -96,7 +96,7 @@
       "source_db": "UKHD",
       "schema": "Example_Lookups",
       "object": "dim_Lookup_Shade_SCD",
-      "description": "Synthetic lookup shaped like a DM+D lookup.",
+      "description": "Synthetic lookup shaped like a DM+D lookup; UKHD’s descriptions use curly quotes.",
       "source_notes": "https://example.org/shade",
       "licence": "Example Public Licence",
       "licence_notes": "Synthetic",

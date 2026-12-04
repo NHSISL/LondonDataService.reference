@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -16,14 +17,14 @@ def generate(project: Path, *extra: str) -> int:
 
 
 def snapshot(project: Path) -> dict:
-    return json.loads((project / "metadata" / "ukhd.json").read_text())
+    return json.loads((project / "metadata" / "ukhd.json").read_text(encoding="utf-8"))
 
 
 def set_config(project: Path, change) -> None:
     path = project / "config" / "ukhd.yml"
-    data = yaml.safe_load(path.read_text())
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
     change(data)
-    path.write_text(yaml.safe_dump(data, sort_keys=False))
+    path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
 
 
 # --- the committed projects -----------------------------------------------------------------
@@ -36,25 +37,25 @@ def test_committed_generated_files_are_current(project_dir, capsys):
 
 def test_integration_config_matches_root_config_apart_from_tables():
     def settings(path: Path) -> dict:
-        data = yaml.safe_load(path.read_text())
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
         data.pop("tables")
         return data
 
     assert settings(INTEGRATION / "config" / "ukhd.yml") == settings(REPO / "config" / "ukhd.yml")
-    assert (INTEGRATION / "config" / "column_descriptions.yml").read_text() == (
+    assert (INTEGRATION / "config" / "column_descriptions.yml").read_text(encoding="utf-8") == (
         REPO / "config" / "column_descriptions.yml"
-    ).read_text()
+    ).read_text(encoding="utf-8")
 
 
 def test_committed_snapshot_of_integration_tests_matches_its_views(tmp_path):
     for folder in ("config", "synthetic_views"):
-        (tmp_path / folder).symlink_to(INTEGRATION / folder)
+        shutil.copytree(INTEGRATION / folder, tmp_path / folder)
     main(
         ["--project-dir", str(tmp_path), "refresh", "--from-csv", str(tmp_path / "synthetic_views")]
     )
     fresh, committed = (
         snapshot(tmp_path),
-        json.loads((INTEGRATION / "metadata" / "ukhd.json").read_text()),
+        json.loads((INTEGRATION / "metadata" / "ukhd.json").read_text(encoding="utf-8")),
     )
     fresh.pop("refreshed_on"), committed.pop("refreshed_on")
     assert fresh == committed
@@ -165,7 +166,7 @@ def test_generate_keeps_files_it_did_not_write(project):
     refresh(project)
     generate(project)
     own = project / "models/ukhd/example_lookups/custom.sql"
-    own.write_text("select 1\n")
+    own.write_text("select 1\n", encoding="utf-8")
     set_config(project, lambda d: d.update(tables=[]))
     generate(project)
     assert own.exists()
@@ -175,14 +176,16 @@ def test_model_yml_documents_columns_tests_and_licence(project):
     refresh(project)
     generate(project)
     folder = project / "models/ukhd/data_dictionary"
-    current = yaml.safe_load((folder / "data_dictionary__example_ward_type.yml").read_text())
+    current = yaml.safe_load(
+        (folder / "data_dictionary__example_ward_type.yml").read_text(encoding="utf-8")
+    )
     model = current["models"][0]
     columns = {c["name"]: c for c in model["columns"]}
     assert list(columns)[-2:] == ["is_in_source", "effective_from"]
     assert columns["valid_from"]["description"] == '{{ doc("valid_from") }}'
     assert "Not yet described" in columns["sub_code1_text"]["description"]
-    assert columns["sub_code1_text"]["meta"] == {"source_column": "Sub_Code1_Text"}
-    assert model["meta"]["business_key_built_from"] == {
+    assert columns["sub_code1_text"]["config"] == {"meta": {"source_column": "Sub_Code1_Text"}}
+    assert model["config"]["meta"]["business_key_built_from"] == {
         "unique_column": [
             "attr_name",
             "Main_Code_Text",
@@ -195,7 +198,7 @@ def test_model_yml_documents_columns_tests_and_licence(project):
         {"lds_reference.unique_key": {"arguments": {"columns": ["unique_column"]}}}
     ]
     history = yaml.safe_load(
-        (folder / "data_dictionary__example_ward_type__history.yml").read_text()
+        (folder / "data_dictionary__example_ward_type__history.yml").read_text(encoding="utf-8")
     )
     names = [c["name"] for c in history["models"][0]["columns"]]
     assert names[-4:] == ["is_in_source", "effective_from", "effective_to", "is_latest"]
@@ -204,13 +207,17 @@ def test_model_yml_documents_columns_tests_and_licence(project):
 def test_sql_passes_source_names_and_drops_scd_and_fivetran_columns(project):
     refresh(project)
     generate(project)
-    sql = (project / "models/ukhd/example_lookups/example_lookups__lookup_shade.sql").read_text()
+    sql = (project / "models/ukhd/example_lookups/example_lookups__lookup_shade.sql").read_text(
+        encoding="utf-8"
+    )
     assert "source('ukhd__example_lookups', 'dim_Lookup_Shade_SCD')" in sql
     assert "['DESC', 'description']" in sql
     assert "in_source='In_Source_Data'" in sql
     for dropped in ("_FIVETRAN_SYNCED", "Import_Date", "Created_Date", "'Effective_To'"):
         assert dropped not in sql
-    pair = (project / "models/ukhd/example_lookups/example_lookups__service_pair.sql").read_text()
+    pair = (project / "models/ukhd/example_lookups/example_lookups__service_pair.sql").read_text(
+        encoding="utf-8"
+    )
     assert "in_source=none" in pair
 
 
@@ -223,9 +230,9 @@ def test_tables_not_yet_refreshed_are_a_warning(project, capsys):
 
 def _break(project: Path, ref: str, change) -> None:
     path = project / "metadata" / "ukhd.json"
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     change(data["tables"][ref], data)
-    path.write_text(json.dumps(data))
+    path.write_text(json.dumps(data), encoding="utf-8")
 
 
 SHADE = "Example_Lookups.Lookup_Shade_SCD"
@@ -298,7 +305,7 @@ def test_check_reports_a_changed_file(project, capsys):
     refresh(project)
     generate(project)
     sql = project / "models/ukhd/example_lookups/example_lookups__lookup_shade.sql"
-    sql.write_text(sql.read_text() + "-- edited\n")
+    sql.write_text(sql.read_text(encoding="utf-8") + "-- edited\n", encoding="utf-8")
     assert generate(project, "--check") == 1
     assert "changed: models/ukhd/example_lookups/example_lookups__lookup_shade.sql" in (
         capsys.readouterr().out
@@ -343,10 +350,12 @@ def test_missing_config(tmp_path, capsys):
 def _discontinue_shade(project: Path, name: str = "Lookup_Shade") -> None:
     edit_csv(
         project / "views" / "All_Available_Tables.csv",
-        "DM+D lookup.,https://example.org/shade,Example Public Licence,Synthetic,FALSE",
-        "DM+D lookup.,https://example.org/shade,Example Public Licence,Synthetic,TRUE",
+        "curly quotes.,https://example.org/shade,Example Public Licence,Synthetic,FALSE",
+        "curly quotes.,https://example.org/shade,Example Public Licence,Synthetic,TRUE",
     )
-    with (project / "views" / "Discontinued_Tables.csv").open("a") as f:
+    with (project / "views" / "Discontinued_Tables.csv").open(
+        "a", encoding="utf-8", newline=""
+    ) as f:
         f.write(
             '2026-02-17 00:00:00.000,"No longer supplied.\r\n Use another.",'
             f"{name},Example_Lookups\n"
@@ -382,13 +391,13 @@ def test_a_discontinued_table_is_kept_when_asked_and_says_so(project):
     set_config(project, lambda d: d["tables"][1].update(is_kept_on_discontinue=True))
     assert generate(project) == 0
     yml = project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml"
-    model = yaml.safe_load(yml.read_text())["models"][0]
+    model = yaml.safe_load(yml.read_text(encoding="utf-8"))["models"][0]
     assert (
         "**Discontinued by UKHFD on 2026-02-17 (No longer supplied. Use another.).**"
         in (model["description"])
     )
-    assert model["meta"]["is_discontinued"] is True
-    assert model["meta"]["discontinued_on"] == "2026-02-17"
+    assert model["config"]["meta"]["is_discontinued"] is True
+    assert model["config"]["meta"]["discontinued_on"] == "2026-02-17"
 
 
 def test_keeping_a_table_that_is_not_discontinued_is_a_warning(project, capsys):
@@ -399,6 +408,59 @@ def test_keeping_a_table_that_is_not_discontinued_is_a_warning(project, capsys):
         capsys.readouterr().err
     )
     model = yaml.safe_load(
-        (project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml").read_text()
+        (project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml").read_text(
+            encoding="utf-8"
+        )
     )["models"][0]
-    assert "is_discontinued" not in model["meta"]
+    assert "is_discontinued" not in model["config"]["meta"]
+
+
+# --- portability ----------------------------------------------------------------------------
+
+
+def test_files_are_read_and_written_as_utf8_whatever_the_platform(project):
+    """On Windows the default encoding is cp1252: every file access must name UTF-8.
+
+    Runs the CLI with Python's default-encoding warning turned into an error, so a missing
+    `encoding=` fails here on any platform. The synthetic description has a curly apostrophe.
+    """
+    import subprocess
+    import sys
+
+    def run(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run(
+            [
+                sys.executable,
+                "-X",
+                "warn_default_encoding",
+                "-W",
+                "error::EncodingWarning",
+                "-m",
+                "lds_reference_tools.cli",
+                "--project-dir",
+                str(project),
+                *args,
+            ],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+
+    for args in (
+        ("refresh", "--from-csv", str(project / "views")),
+        ("generate",),
+        ("generate", "--check"),
+    ):
+        result = run(*args)
+        assert result.returncode == 0, result.stderr
+    yml = project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml"
+    assert "UKHD’s descriptions" in yml.read_bytes().decode("utf-8")
+    assert b"\r\n" not in yml.read_bytes()
+
+
+def test_changes_are_listed_with_forward_slashes(project, capsys):
+    refresh(project)
+    generate(project, "--check")
+    out = capsys.readouterr().out
+    assert "new: models/ukhd/example_lookups/example_lookups__lookup_shade.sql" in out
+    assert "\\" not in out

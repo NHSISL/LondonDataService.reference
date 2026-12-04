@@ -5,14 +5,14 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 
 | ID | Question | Current behaviour |
 |---|---|---|
-| Q1 | Should models keep `unique_column` (UKHD's built key), or only the columns it is built from? | Kept, and tested unique; `meta.business_key_built_from` lists its parts |
+| Q1 | Should models keep `unique_column` (UKHD's built key), or only the columns it is built from? | Kept, and tested unique; `config.meta.business_key_built_from` lists its parts |
 | Q2 | Materialisation in each environment: tables, views or secure views (for consumers in other accounts)? | Tables |
 | Q3 | Output database and schema names per environment (was the `Dictionary` database on ETL01) | Database from `LDS_REFERENCE_DATABASE`; schema `<target schema>_ukhd` (dbt default) |
 | Q4 | How to present the 31 UKHD tables without SCD columns (pass-through with snake_case names?), including geometry columns | Not presented ([migration.md](migration.md)) |
 | Q5 | How to present the 8 `ODS_API` objects | Not presented; to be hand-written models |
 | Q6 | Licence: AGPL-3.0 for now. Decide before accepting outside contributions (relicensing later needs every contributor's consent, or a CLA) | AGPL-3.0 |
 | Q7 | Can UKHFD's metadata be published here: table and column names, table descriptions and licence text (in `metadata/ukhd.json` and the model YAML)? Check with Facts and Dimensions Ltd | Published |
-| Q8 | Tables with `Licence_Even_More_Care_Reqd`: refuse them unless a setting confirms the licence was reviewed? | Presented, with `meta.is_licence_even_more_care_required` |
+| Q8 | Tables with `Licence_Even_More_Care_Reqd`: refuse them unless a setting confirms the licence was reviewed? | Presented, with `config.meta.is_licence_even_more_care_required` |
 | Q9 | Run CI on dbt v2 (the Apache-2.0 build of the Fusion engine) as well as dbt Core 1.x? | dbt Core 1.12 only |
 | Q10 | Warn in CI when `Release_Details.Column_Changes` shows a change to a column we present | Not built |
 | Q11 | Where and how the models run on a schedule (Snowflake task, CI job with a service user, orchestrator) | Not decided |

@@ -43,5 +43,5 @@ is the code's own validity, and differs from `effective_to` (when UKHD's copy ch
 {% docs unique_column %}
 UKHD's business key for the table, built by UKHD from other columns: for Data Dictionary tables,
 `Attr_Name`, `Main_Code_Text` and the three sub-codes joined with `_` (the model's YAML lists the
-columns under `meta.business_key_built_from`).
+columns under `config.meta.business_key_built_from`).
 {% enddocs %}
