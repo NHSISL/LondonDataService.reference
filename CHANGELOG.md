@@ -3,6 +3,9 @@
 ## 0.1.0 (unreleased)
 
 ### Fixed
+- On Windows, the first line of every generated file named `config\ukhd.yml` with a backslash,
+  so files generated there differed from CI's and `generate --check` failed. It now uses `/`
+  everywhere; run `lds-reference generate` again to rewrite them.
 - On Windows, generated files and `metadata/ukhd.json` were written in the system encoding
   (cp1252), so dbt failed to read a description with a curly apostrophe. Every file is now read
   and written as UTF-8 with `\n` line endings. **Run `lds-reference refresh` again** to rewrite a
@@ -11,6 +14,8 @@
   `PropertyMovedToConfigDeprecation` warnings).
 
 ### Added
+- `lds-reference refresh` reports each step as it goes (signing in, each view read, with row
+  counts and timings), instead of appearing to hang.
 - `is_kept_on_discontinue` table setting: keeps presenting a table UKHFD has discontinued, with
   UKHFD's date and note in its description. `refresh` reads `Release_Details.Discontinued_Tables`.
   The 11 discontinued tables ETL01 reads are commented out of `config/ukhd.yml` until decided.
