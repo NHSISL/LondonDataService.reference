@@ -10,5 +10,6 @@ logs/
 *.duckdb
 *.duckdb.wal
 .user.yml
+.env
 # Exports of UKHFD views used with `lds-reference refresh --from-csv`: licensed, keep local.
 exports/

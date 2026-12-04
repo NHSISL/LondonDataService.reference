@@ -49,7 +49,8 @@ pytest                                    # generator tests, and generated files
 (cd integration_tests && dbt deps && dbt seed --profiles-dir . && dbt build --profiles-dir .)
 ```
 
-With access to the share (settings in [docs/configuration.md](docs/configuration.md)):
+With access to the share (copy `.env.example` to `.env` and load it first: see
+[Connecting to Snowflake](docs/configuration.md#connecting-to-snowflake)):
 
 ```bash
 lds-reference refresh      # reads Release_Details; rewrites metadata/ukhd.json

@@ -3,6 +3,7 @@
 ## 0.1.0 (unreleased)
 
 ### Added
+- `.env.example` and "Connecting to Snowflake" steps in `docs/configuration.md`.
 - Project scaffold: dbt project `lds_reference`, Snowflake profile read from environment
   variables, documentation (`docs/`), CI.
 - `lds-reference refresh`: reads UKHFD's `Release_Details` views and `INFORMATION_SCHEMA.COLUMNS`

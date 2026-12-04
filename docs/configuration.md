@@ -32,6 +32,23 @@ may use doc blocks from `models/docs/`.
 Models under `models/ukhd/` are tables in schema `ukhd` (dbt's default naming: `<target schema>_ukhd`);
 see open questions Q2 and Q3.
 
+## Connecting to Snowflake
+
+You don't edit `profiles/profiles.yml`: it, and `lds-reference refresh`, take every
+account-specific value from environment variables (listed below).
+
+1. Copy `.env.example` to `.env` (ignored by git) and fill it in.
+2. Load it into your shell, in each new terminal:
+   - bash or zsh: `set -a; . ./.env; set +a`
+   - PowerShell: `Get-Content .env | Where-Object { $_ -match '^[A-Z_]+=' } | ForEach-Object { $n, $v = $_ -split '=', 2; Set-Item "env:$n" $v }`
+3. Check dbt can connect: `dbt debug` (with `DBT_PROFILES_DIR=profiles` set by `.env`; otherwise
+   add `--profiles-dir profiles`).
+4. Read the metadata: `lds-reference refresh`. With `SNOWFLAKE_AUTHENTICATOR=externalbrowser` a
+   browser window opens to sign in, once for `refresh` and once per dbt command.
+
+If you keep your own `~/.dbt/profiles.yml`, you can copy the `lds_reference` profile into it
+instead of using `profiles/`.
+
 ## Environment variables
 
 Nothing account-specific is committed. The dbt profile (`profiles/profiles.yml`) and
