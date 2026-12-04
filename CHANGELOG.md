@@ -3,6 +3,9 @@
 ## 0.1.0 (unreleased)
 
 ### Added
+- `is_kept_on_discontinue` table setting: keeps presenting a table UKHFD has discontinued, with
+  UKHFD's date and note in its description. `refresh` reads `Release_Details.Discontinued_Tables`.
+  The 11 discontinued tables ETL01 reads are commented out of `config/ukhd.yml` until decided.
 - `lds-reference refresh` closes its Snowflake connection, and always logs out (silencing the
   connector's warning about `enable_server_session_keep_alive_auto_detection`).
 - `.env.example` and "Connecting to Snowflake" steps in `docs/configuration.md`.

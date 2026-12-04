@@ -12,7 +12,8 @@ share it is `<Schema>`, and the table is `dim_<Table>`.
 
 | Group | Count | Handled by | Status |
 |---|---|---|---|
-| UKHD `_SCD` tables | 104 | The generator: listed in `config/ukhd.yml` | Configured; metadata not yet refreshed |
+| UKHD `_SCD` tables, current | 93 | The generator: listed in `config/ukhd.yml` | Configured and refreshed |
+| UKHD `_SCD` tables UKHFD marks discontinued | 11 | Commented out in `config/ukhd.yml` | Q14 |
 | UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | Pass-through models (to build) | Q4 |
 | `ODS_API` | 8 | Hand-written models outside the generator | Q5 |
 
@@ -29,10 +30,29 @@ OAs, and the 2001, 2011 and 2021 OA boundaries).
 The `ODS_API` objects: `Concept_SCD`, `Organisation_Date`, `Organisation_SCD`, `Rel`, `Rel_Date`,
 `Role`, `Role_Date`, `Succ`.
 
+## Discontinued tables ETL01 reads
+
+UKHFD no longer updates these (from `Release_Details.Discontinued_Tables`). Each is commented out
+in `config/ukhd.yml`; to keep one, restore its entry with `is_kept_on_discontinue: true`.
+
+| Table | Discontinued | UKHFD's note |
+|---|---|---|
+| `ODS.All_Consultants_SCD` | 2025-10-01 | Use `ODS_Replica.All_Consultants_With_Each_Location_And_Specialty_SCD` and derive the name for a chosen location |
+| `ODS.Care_Trusts_And_Sites_SCD` | 2026-03-09 | The data is in `Care_Trusts_SCD` and `Care_Trust_Sites_SCD` |
+| `ODS.Default_Codes_SCD` | 2026-02-17 | ODS TRUD packs discontinued |
+| `ODS.General_Dental_Practices_Closed_SCD` | 2026-02-17 | ODS TRUD packs discontinued; history is in `ODS_Replica.General_Dental_Practices_SCD` |
+| `ODS.Local_Authorities_SCD` | 2015-03-13 | Use the `ODS_API` schema |
+| `ODS.Local_Authority_Sites_SCD` | 2015-03-13 | Use the `ODS_API` schema |
+| `ODS.Orgs_Closed_Since_1991_SCD` | 2026-02-17 | ODS TRUD packs discontinued |
+| `ODS.Primary_Care_Trust_Sites_SCD` | 2015-03-13 | Use the `ODS_API` schema |
+| `ODS.Prisons_Eng_And_Wal_SCD` | 2026-02-17 | ODS TRUD packs discontinued; see the `ODS_API` schema |
+| `ODS.Ward_Health_Matrix_SCD` | 2017-08-27 | Not expected again; see the `ONS_Codes` schema |
+| `SNOMED.Ref_Set_Complex_Map_SCD` | 2017-10-01 | (none) |
+
 ## Still to do
 
-- Refresh the metadata for the 104 configured tables and generate their models
-  (`docs/adding-a-table.md`, steps 3 to 7).
+- Generate and build the models for the 93 current tables (`docs/adding-a-table.md`, steps 4 to 7).
+- Decide, for each discontinued table, whether to keep it, replace it, or drop it (Q14).
 - Map each ETL01 output table to its new model, so consumers can move (Q13).
 - Rebuild ETL01's cleaning, union and fan-out steps as models on top of the generated ones, starting
   with the organisation tree the engine needs.

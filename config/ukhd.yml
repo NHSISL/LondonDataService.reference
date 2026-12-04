@@ -28,6 +28,9 @@ schema_aliases: {}
 # One entry per table: schema and table as UKHFD's Release_Details views name them (without
 # the `dim_` prefix). `history: true` also makes a `__history` model with every version.
 # Starting list: the SCD tables the ETL01 Dictionary service reads (docs/migration.md).
+# A table UKHFD marks discontinued is refused unless its entry has `is_kept_on_discontinue: true`
+# (it is then presented, frozen, with a note in its description). The 11 discontinued tables ETL01
+# reads are commented out below until each is decided (docs/open-questions.md Q14).
 tables:
   - { schema: BNF, table: BNF_Code_Information_SCD }
   - { schema: CQC, table: CQC_Directory_SCD }
@@ -71,7 +74,7 @@ tables:
   - { schema: EBSX, table: EBSX03_Codified_Fields_SCD }
   - { schema: EBSX, table: EBSX04_Organisations_SCD }
   - { schema: EBSX, table: EBSX05_Services_SCD }
-  - { schema: ODS, table: All_Consultants_SCD }
+  # - { schema: ODS, table: All_Consultants_SCD }  # discontinued 2025-10-01; UKHFD suggests ODS_Replica.All_Consultants_With_Each_Location_And_Specialty_SCD
   - { schema: ODS, table: All_GP_and_GDP_Practices_SCD }
   - { schema: ODS, table: All_GPs_and_GDPs_SCD }
   - { schema: ODS, table: All_Providers_SCD }
@@ -80,38 +83,38 @@ tables:
   - { schema: ODS, table: Care_Home_HQs_SCD }
   - { schema: ODS, table: Care_Home_Sites_SCD }
   - { schema: ODS, table: Care_Trust_Sites_SCD }
-  - { schema: ODS, table: Care_Trusts_And_Sites_SCD }
+  # - { schema: ODS, table: Care_Trusts_And_Sites_SCD }  # discontinued 2026-03-09; UKHFD: see Care_Trusts_SCD and Care_Trust_Sites_SCD
   - { schema: ODS, table: Clinical_Commissioning_Group_Sites_SCD }
   - { schema: ODS, table: Commissioning_Support_Unit_Sites_SCD }
   - { schema: ODS, table: Commissioning_Support_Units_SCD }
-  - { schema: ODS, table: Default_Codes_SCD }
+  # - { schema: ODS, table: Default_Codes_SCD }  # discontinued 2026-02-17; ODS TRUD packs discontinued
   - { schema: ODS, table: Dispensaries_SCD }
   - { schema: ODS, table: Education_Establishments_SCD }
-  - { schema: ODS, table: General_Dental_Practices_Closed_SCD }
+  # - { schema: ODS, table: General_Dental_Practices_Closed_SCD }  # discontinued 2026-02-17; UKHFD: history is in ODS_Replica.General_Dental_Practices_SCD
   - { schema: ODS, table: Hospices_SCD }
   - { schema: ODS, table: Ind_Healthcare_Provider_Sites_SCD }
   - { schema: ODS, table: Justice_Organisations_in_England_and_Wales_SCD }
   - { schema: ODS, table: Local_Authorities_In_England_And_Wales_SCD }
-  - { schema: ODS, table: Local_Authorities_SCD }
+  # - { schema: ODS, table: Local_Authorities_SCD }  # discontinued 2015-03-13; UKHFD: use the ODS_API schema
   - { schema: ODS, table: Local_Authority_Sites_In_England_And_Wales_SCD }
-  - { schema: ODS, table: Local_Authority_Sites_SCD }
+  # - { schema: ODS, table: Local_Authority_Sites_SCD }  # discontinued 2015-03-13; UKHFD: use the ODS_API schema
   - { schema: ODS, table: NHS_Support_Agencies_SCD }
   - { schema: ODS, table: NHS_Trust_Sites_Assets_And_Units_SCD }
   - { schema: ODS, table: NHS_Trusts_And_Trust_Sites_SCD }
   - { schema: ODS, table: NonNHS_Organisations_SCD }
   - { schema: ODS, table: Optical_HQs_SCD }
   - { schema: ODS, table: Optical_Sites_SCD }
-  - { schema: ODS, table: Orgs_Closed_Since_1991_SCD }
+  # - { schema: ODS, table: Orgs_Closed_Since_1991_SCD }  # discontinued 2026-02-17; ODS TRUD packs discontinued
   - { schema: ODS, table: Other_National_Orgs_SCD }
   - { schema: ODS, table: Pathology_Labs_SCD }
   - { schema: ODS, table: Pharmacy_HQs_SCD }
   - { schema: ODS, table: Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD }
-  - { schema: ODS, table: Primary_Care_Trust_Sites_SCD }
-  - { schema: ODS, table: Prisons_Eng_And_Wal_SCD }
+  # - { schema: ODS, table: Primary_Care_Trust_Sites_SCD }  # discontinued 2015-03-13; UKHFD: use the ODS_API schema
+  # - { schema: ODS, table: Prisons_Eng_And_Wal_SCD }  # discontinued 2026-02-17; UKHFD: see the ODS_API schema
   - { schema: ODS, table: Schools_In_England_SCD }
   - { schema: ODS, table: SHAs_ITClusters_GORs_SCD }
   - { schema: ODS, table: Special_HAs_SCD }
-  - { schema: ODS, table: Ward_Health_Matrix_SCD }
+  # - { schema: ODS, table: Ward_Health_Matrix_SCD }  # discontinued 2017-08-27; UKHFD: see the ONS_Codes schema
   - { schema: ODS, table: Welsh_LHBs_And_Sites_SCD }
   - { schema: ODS, table: Welsh_LHBs_Sites_SCD }
   - { schema: Other, table: CCG_To_STP_Map_SCD }
@@ -124,7 +127,7 @@ tables:
   - { schema: Read_Codes, table: CV3_Terms_SCD }
   - { schema: SNOMED, table: Concepts_SCD }
   - { schema: SNOMED, table: Descriptions_SCD }
-  - { schema: SNOMED, table: Ref_Set_Complex_Map_SCD }
+  # - { schema: SNOMED, table: Ref_Set_Complex_Map_SCD }  # discontinued 2017-10-01
   - { schema: SNOMED, table: Ref_Set_Language_SCD }
   - { schema: SNOMED, table: Ref_Set_Simple_SCD }
   - { schema: SNOMED, table: Relationships_SCD }

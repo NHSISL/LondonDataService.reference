@@ -11,6 +11,8 @@
       "licence_notes": "Synthetic",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -100,6 +102,8 @@
       "licence_notes": "Synthetic",
       "is_licence_even_more_care_required": false,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Unique_Column"
       ],
@@ -161,6 +165,8 @@
       "licence_notes": "Synthetic",
       "is_licence_even_more_care_required": true,
       "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
       "business_key": [
         "Department_Code",
         "Service_Code"

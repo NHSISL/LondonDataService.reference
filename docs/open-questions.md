@@ -18,6 +18,7 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q11 | Where and how the models run on a schedule (Snowflake task, CI job with a service user, orchestrator) | Not decided |
 | Q12 | Should `DMPlusD` (snake_case `dm_plus_d`) and other schemas get `schema_aliases`? | snake_case of the schema |
 | Q13 | Map each ETL01 Dictionary output table to its new model, for consumers moving over | Not done |
+| Q14 | For each of the 11 discontinued tables ETL01 reads ([migration.md](migration.md)): keep it frozen (`is_kept_on_discontinue: true`), move consumers to UKHFD's suggested replacement, or drop it? | Commented out of `config/ukhd.yml`, so not presented |
 
 ## Resolved
 
@@ -30,5 +31,6 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Open period ends are filled with fixed dates by default (configurable, or null) so temporal joins are simple. |
 | Every model has its own YAML documenting its columns, including how effective and validity periods differ. |
 | `ODS_API` objects need a custom approach beside the generator. |
+| A table UKHFD discontinues is refused unless its entry sets `is_kept_on_discontinue: true`, a deliberate per-table choice. |
 | UKHFD names are mixed case (quoted), and share objects carry a `dim_` prefix. |
 | No UKHD business key has more than two columns. |

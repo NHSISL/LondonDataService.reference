@@ -61,11 +61,23 @@ def _renamed(snapshot: dict, table: TableConfig) -> dict | None:
     return None
 
 
+def _discontinued_detail(meta: dict) -> str:
+    detail = ""
+    if meta.get("discontinued_on"):
+        detail += f" on {meta['discontinued_on']}"
+    if meta.get("discontinued_notes"):
+        detail += f" ({meta['discontinued_notes']})"
+    return detail
+
+
 def plan_table(config: Config, table: TableConfig, meta: dict, snapshot: dict, errors: list):
     where = table.ref
     problems: list[str] = []
-    if meta.get("is_discontinued"):
-        problems.append(f"{where}: UKHFD marks this table discontinued; remove it from the config")
+    if meta.get("is_discontinued") and not table.is_kept_on_discontinue:
+        problems.append(
+            f"{where}: UKHFD marks this table discontinued{_discontinued_detail(meta)}; remove it "
+            f"from the config, or set `is_kept_on_discontinue: true` to keep presenting it"
+        )
     rename = _renamed(snapshot, table)
     if rename:
         problems.append(
@@ -201,6 +213,11 @@ def render_model_yml(config: Config, plan: TablePlan, history: bool) -> str:
         tests = [{"lds_reference.unique_key": {"arguments": {"columns": key}}}]
 
     parts = [summary]
+    if meta.get("is_discontinued"):
+        parts.append(
+            f"**Discontinued by UKHFD{_discontinued_detail(meta)}.** UKHFD no longer updates "
+            "this table; it is kept because `is_kept_on_discontinue` is set in config/ukhd.yml."
+        )
     if meta.get("description"):
         parts.append(f"UKHFD's description: {meta['description']}")
     columns = [
@@ -224,6 +241,10 @@ def render_model_yml(config: Config, plan: TablePlan, history: bool) -> str:
         "licence": meta.get("licence", ""),
         "is_licence_even_more_care_required": meta.get("is_licence_even_more_care_required", False),
     }
+    if meta.get("is_discontinued"):
+        model_meta["is_discontinued"] = True
+        if meta.get("discontinued_on"):
+            model_meta["discontinued_on"] = meta["discontinued_on"]
     natural = meta.get("computed_columns", {})
     for column in plan.key:
         if column.source in natural:
@@ -275,6 +296,11 @@ def generate(config: Config, snapshot: dict, project_dir: Path) -> Result:
         if meta is None:
             result.warnings.append(f"{table.ref}: not in {METADATA_PATH} yet (run refresh)")
             continue
+        if table.is_kept_on_discontinue and not meta.get("is_discontinued"):
+            result.warnings.append(
+                f"{table.ref}: `is_kept_on_discontinue` is set but UKHFD doesn't mark it "
+                "discontinued; the setting can go"
+            )
         plan = plan_table(config, table, meta, snapshot, result.errors)
         if plan:
             plans.append(plan)

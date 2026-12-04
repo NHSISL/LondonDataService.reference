@@ -335,3 +335,70 @@ def test_config_errors(project, capsys, change, message):
 def test_missing_config(tmp_path, capsys):
     assert generate(tmp_path) == 1
     assert "ukhd.yml not found" in capsys.readouterr().err
+
+
+# --- discontinued tables --------------------------------------------------------------------
+
+
+def _discontinue_shade(project: Path, name: str = "Lookup_Shade") -> None:
+    edit_csv(
+        project / "views" / "All_Available_Tables.csv",
+        "DM+D lookup.,https://example.org/shade,Example Public Licence,Synthetic,FALSE",
+        "DM+D lookup.,https://example.org/shade,Example Public Licence,Synthetic,TRUE",
+    )
+    with (project / "views" / "Discontinued_Tables.csv").open("a") as f:
+        f.write(
+            '2026-02-17 00:00:00.000,"No longer supplied.\r\n Use another.",'
+            f"{name},Example_Lookups\n"
+        )
+
+
+@pytest.mark.parametrize("name", ["Lookup_Shade", "Lookup_Shade_SCD"])
+def test_refresh_records_when_and_why_a_table_was_discontinued(project, name):
+    _discontinue_shade(project, name)
+    assert refresh(project) == 0
+    shade = snapshot(project)["tables"][SHADE]
+    assert shade["is_discontinued"] is True
+    assert shade["discontinued_on"] == "2026-02-17"
+    assert shade["discontinued_notes"] == "No longer supplied. Use another."
+    ward = snapshot(project)["tables"]["Data_Dictionary.Example_Ward_Type_SCD"]
+    assert (ward["discontinued_on"], ward["discontinued_notes"]) == ("", "")
+
+
+def test_a_discontinued_table_is_refused_with_why(project, capsys):
+    _discontinue_shade(project)
+    refresh(project)
+    assert generate(project) == 1
+    assert (
+        "Example_Lookups.Lookup_Shade_SCD: UKHFD marks this table discontinued on 2026-02-17 "
+        "(No longer supplied. Use another.); remove it from the config, or set "
+        "`is_kept_on_discontinue: true`"
+    ) in capsys.readouterr().err
+
+
+def test_a_discontinued_table_is_kept_when_asked_and_says_so(project):
+    _discontinue_shade(project)
+    refresh(project)
+    set_config(project, lambda d: d["tables"][1].update(is_kept_on_discontinue=True))
+    assert generate(project) == 0
+    yml = project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml"
+    model = yaml.safe_load(yml.read_text())["models"][0]
+    assert (
+        "**Discontinued by UKHFD on 2026-02-17 (No longer supplied. Use another.).**"
+        in (model["description"])
+    )
+    assert model["meta"]["is_discontinued"] is True
+    assert model["meta"]["discontinued_on"] == "2026-02-17"
+
+
+def test_keeping_a_table_that_is_not_discontinued_is_a_warning(project, capsys):
+    refresh(project)
+    set_config(project, lambda d: d["tables"][1].update(is_kept_on_discontinue=True))
+    assert generate(project) == 0
+    assert "`is_kept_on_discontinue` is set but UKHFD doesn't mark it discontinued" in (
+        capsys.readouterr().err
+    )
+    model = yaml.safe_load(
+        (project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml").read_text()
+    )["models"][0]
+    assert "is_discontinued" not in model["meta"]

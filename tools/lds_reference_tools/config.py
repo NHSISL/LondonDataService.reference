@@ -23,6 +23,7 @@ class TableConfig:
     table: str
     source_db: str = "UKHD"
     history: bool = False
+    is_kept_on_discontinue: bool = False
 
     @property
     def ref(self) -> str:
@@ -83,7 +84,7 @@ def load_config(project_dir: Path) -> Config:
     seen: set[tuple[str, str]] = set()
     for i, entry in enumerate(raw.get("tables") or []):
         at = f"{where} tables[{i}]"
-        unknown = set(entry) - {"schema", "table", "source_db", "history"}
+        unknown = set(entry) - {"schema", "table", "source_db", "history", "is_kept_on_discontinue"}
         if unknown:
             raise ConfigError(f"{at}: unknown setting(s) {sorted(unknown)}")
         table = TableConfig(
@@ -91,6 +92,7 @@ def load_config(project_dir: Path) -> Config:
             table=_require(entry, "table", at),
             source_db=entry.get("source_db", "UKHD"),
             history=bool(entry.get("history", False)),
+            is_kept_on_discontinue=bool(entry.get("is_kept_on_discontinue", False)),
         )
         if table.lookup_key in seen:
             raise ConfigError(f"{at}: {table.ref} is listed twice")

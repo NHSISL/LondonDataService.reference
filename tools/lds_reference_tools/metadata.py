@@ -24,6 +24,7 @@ RELEASE_DETAILS_VIEWS = (
     "SCD_Business_Key_Columns",
     "ComputedColumnDefinitions",
     "Data_Dictionary_Table_Name_Changes",
+    "Discontinued_Tables",
 )
 COLUMNS_VIEW = "COLUMNS"  # INFORMATION_SCHEMA.COLUMNS
 
@@ -127,6 +128,11 @@ def build_snapshot(config: Config, reader: Reader) -> dict:
     keys = _index(reader.read("SCD_Business_Key_Columns"), "TABLE_SCHEMA", "TABLE_NAME")
     computed = _index(reader.read("ComputedColumnDefinitions"), "Schema_Name", "Table_Name")
     renames = reader.read("Data_Dictionary_Table_Name_Changes")
+    # Discontinued_Tables names some tables with their `_SCD` suffix and some without.
+    discontinued = {
+        (_get(r, "Table_Schema").lower(), _get(r, "Table_Name").lower().removesuffix("_scd")): r
+        for r in reader.read("Discontinued_Tables")
+    }
 
     problems: list[str] = []
     resolved: dict[str, tuple[TableConfig, dict]] = {}
@@ -169,6 +175,8 @@ def build_snapshot(config: Config, reader: Reader) -> dict:
         for computed_row in computed.get(table.lookup_key, []):
             used = [c for c in _get(computed_row, "All_Columns_Used").split("|") if c]
             key_parts[_get(computed_row, "Column_Name")] = used
+        schema_key, table_key = table.lookup_key
+        stopped = discontinued.get((schema_key, table_key.removesuffix("_scd")), {})
         tables[ref] = {
             "source_db": table.source_db,
             "schema": _get(found[0], "TABLE_SCHEMA"),
@@ -181,6 +189,8 @@ def build_snapshot(config: Config, reader: Reader) -> dict:
                 _get(row, "Licence_Even_More_Care_Reqd")
             ),
             "is_discontinued": _is_true(_get(row, "Discontinued")),
+            "discontinued_on": _get(stopped, "Discontinued_Date")[:10],
+            "discontinued_notes": " ".join(_get(stopped, "Notes").split()),
             "business_key": key,
             "computed_columns": key_parts,
             "columns": [
