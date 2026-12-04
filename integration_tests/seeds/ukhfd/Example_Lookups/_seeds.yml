@@ -1,0 +1,21 @@
+# Column types, so empty or numeric-looking columns load as the share holds them.
+version: 2
+seeds:
+  - name: dim_Lookup_Shade_SCD
+    config:
+      column_types:
+        CD: varchar
+        Unique_Column: varchar
+        _FIVETRAN_SYNCED: timestamp
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Service_Pair_SCD
+    config:
+      column_types:
+        Service_Code: varchar
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Effective_From: timestamp
+        Effective_To: timestamp

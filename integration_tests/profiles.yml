@@ -1,0 +1,7 @@
+lds_reference_integration_tests:
+  target: ci
+  outputs:
+    ci:
+      type: duckdb
+      path: integration.duckdb
+      threads: 4

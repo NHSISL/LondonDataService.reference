@@ -1,0 +1,7 @@
+attr_name,valid_from,valid_to,main_code_text,sub_code1_text,sub_code2_text,sub_code3_text,main_description,notes,unique_column,is_in_source,effective_from,effective_to,is_latest
+Example_Ward_Type,,,1,,,,Cardiac unit,,Example_Ward_Type_1___,true,1900-01-01 00:00:00,2012-08-30 00:00:00,false
+Example_Ward_Type,,,1,,,,Cardiac care unit,,Example_Ward_Type_1___,true,2012-08-30 00:00:00,9999-12-31 00:00:00,true
+Example_Ward_Type,,2012-07-19 23:59:59.997,2,,,,Acute admissions unit,Retired,Example_Ward_Type_2___,false,1900-01-01 00:00:00,9999-12-31 00:00:00,true
+Example_Ward_Type,,,3,,,,Died in a&e,,Example_Ward_Type_3___,true,1900-01-01 00:00:00,2016-08-06 00:00:00,false
+Example_Ward_Type,,,3,,,,Died in A&E,,Example_Ward_Type_3___,true,2016-08-06 00:00:00,2019-02-01 00:00:00,false
+Example_Ward_Type,2019-02-01 00:00:00,,3,,,,Died in the department,,Example_Ward_Type_3___,true,2019-02-01 00:00:00,9999-12-31 00:00:00,true

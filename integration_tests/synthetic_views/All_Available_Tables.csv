@@ -1,0 +1,5 @@
+Source_DB,Table_Schema,Table_Name,Table_Description,Source_Notes,Licence,Licence_Notes,Discontinued,Fact_Or_Dimension,Licence_Even_More_Care_Reqd,Underlying_Information_Schema_Name,Underlying_Table_Schema,Underlying_Table_Name,Notes_On_Using_Alt_Underlying_Table
+UKHD,Data_Dictionary,Example_Ward_Type_SCD,Synthetic code list shaped like a Data Dictionary table.,https://example.org/ward-type,Example Public Licence,Synthetic,FALSE,Dimension,FALSE,INFORMATION_SCHEMA_UKHD,Data_Dictionary,Example_Ward_Type_SCD,
+UKHD,Example_Lookups,Lookup_Shade_SCD,Synthetic lookup shaped like a DM+D lookup.,https://example.org/shade,Example Public Licence,Synthetic,FALSE,Dimension,FALSE,INFORMATION_SCHEMA_UKHD,Example_Lookups,Lookup_Shade_SCD,
+UKHD,Example_Lookups,Service_Pair_SCD,Synthetic table with a two-column key.,https://example.org/service,Example Restricted Licence,Synthetic,FALSE,Dimension,TRUE,INFORMATION_SCHEMA_UKHD,Example_Lookups,Service_Pair_SCD,
+UKHD,Example_Lookups,Retired_Thing_SCD,Synthetic discontinued table.,,Example Public Licence,Synthetic,TRUE,Dimension,FALSE,INFORMATION_SCHEMA_UKHD,Example_Lookups,Retired_Thing_SCD,

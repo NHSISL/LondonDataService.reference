@@ -1,0 +1,48 @@
+# Column types, so empty or numeric-looking columns load as the share holds them.
+version: 2
+seeds:
+  - name: expected_data_dictionary__example_ward_type
+    config:
+      column_types:
+        valid_from: timestamp
+        valid_to: timestamp
+        main_code_text: varchar
+        sub_code1_text: varchar
+        sub_code2_text: varchar
+        sub_code3_text: varchar
+        main_description: varchar
+        notes: varchar
+        unique_column: varchar
+        effective_from: timestamp
+  - name: expected_data_dictionary__example_ward_type__history
+    config:
+      column_types:
+        valid_from: timestamp
+        valid_to: timestamp
+        main_code_text: varchar
+        sub_code1_text: varchar
+        sub_code2_text: varchar
+        sub_code3_text: varchar
+        main_description: varchar
+        notes: varchar
+        unique_column: varchar
+        effective_from: timestamp
+        effective_to: timestamp
+  - name: expected_example_lookups__lookup_shade
+    config:
+      column_types:
+        cd: varchar
+        description: varchar
+        unique_column: varchar
+        effective_from: timestamp
+  - name: expected_example_lookups__service_pair
+    config:
+      column_types:
+        service_code: varchar
+        effective_from: timestamp
+  - name: expected_example_lookups__service_pair__history
+    config:
+      column_types:
+        service_code: varchar
+        effective_from: timestamp
+        effective_to: timestamp

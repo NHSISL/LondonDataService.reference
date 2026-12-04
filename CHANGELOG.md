@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.1.0 (unreleased)
+
+### Added
+- Project scaffold: dbt project `lds_reference`, Snowflake profile read from environment
+  variables, documentation (`docs/`), CI.
+- `lds-reference refresh`: reads UKHFD's `Release_Details` views and `INFORMATION_SCHEMA.COLUMNS`
+  (or CSV exports of them) into `metadata/ukhd.json` for the configured tables.
+- `lds-reference generate`: writes, for each table in `config/ukhd.yml`, a current-version model
+  and, when asked, a `__history` model, each with its own YAML documenting every column and its
+  tests. Refuses discontinued or renamed tables and unusable column names.
+- Macros `ukhd_current` and `ukhd_history`; open period ends filled with `1900-01-01` and
+  `9999-12-31` (dbt variables); tests `unique_key`, `one_latest_per_key`, `contiguous_periods`.
+- `config/ukhd.yml` lists the 104 SCD tables the ETL01 Dictionary service reads (metadata not yet
+  refreshed, so no models yet).
+- Integration tests on DuckDB with synthetic UKHFD tables and expected results.

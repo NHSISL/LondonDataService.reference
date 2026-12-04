@@ -1,0 +1,15 @@
+# dbt profile for lds.reference. Use with `--profiles-dir profiles` or DBT_PROFILES_DIR.
+# Every account-specific value comes from the environment: never commit them.
+lds_reference:
+  target: "{{ env_var('LDS_REFERENCE_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      authenticator: "{{ env_var('SNOWFLAKE_AUTHENTICATOR', 'externalbrowser') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      database: "{{ env_var('LDS_REFERENCE_DATABASE') }}"
+      schema: "{{ env_var('LDS_REFERENCE_SCHEMA', 'dbt_' ~ env_var('SNOWFLAKE_USER', 'dev') | lower) }}"
+      threads: 8

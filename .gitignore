@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.egg-info/
+.coverage
+.pytest_cache/
+.ruff_cache/
+target/
+dbt_packages/
+logs/
+*.duckdb
+*.duckdb.wal
+.user.yml
+# Exports of UKHFD views used with `lds-reference refresh --from-csv`: licensed, keep local.
+exports/

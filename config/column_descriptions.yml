@@ -1,0 +1,11 @@
+# Descriptions of source columns that recur across UKHFD tables, keyed by source column name
+# (any case) or output name. The generator puts them in each model's YAML; a column with no
+# entry is marked "Not yet described". A value may use a doc block: '{{ doc("name") }}'
+# (models/docs/). Describe only what is known: a guess is worse than "Not yet described".
+valid_from: '{{ doc("valid_from") }}'
+valid_to: '{{ doc("valid_to") }}'
+unique_column: '{{ doc("unique_column") }}'
+attr_name: The NHS Data Dictionary attribute (code list) the row belongs to; the same in every row of a table.
+main_code_text: The code, as the NHS Data Dictionary gives it.
+main_description: The code's description, as the NHS Data Dictionary gives it.
+main_description_60_chars: The code's description, cut to at most 60 characters.

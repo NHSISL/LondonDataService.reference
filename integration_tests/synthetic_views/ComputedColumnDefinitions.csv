@@ -1,0 +1,3 @@
+Schema_Name,Table_Name,Column_Name,Definition,Column_Used_01,Column_Used_02,Column_Used_03,Column_Used_04,Column_Used_05,Column_Used_06,Column_Used_07,Column_Used_08,Column_Used_09,Column_Used_10,All_Columns_Used
+Data_Dictionary,Example_Ward_Type_SCD,Unique_Column,"(((((((([attr_name]+'_')+[Main_Code_Text])+'_')+isnull([Sub_Code1_Text],''))+'_')+isnull([Sub_Code2_Text],''))+'_')+isnull([Sub_Code3_Text],''))",attr_name,Main_Code_Text,Sub_Code1_Text,Sub_Code2_Text,Sub_Code3_Text,,,,,,attr_name|Main_Code_Text|Sub_Code1_Text|Sub_Code2_Text|Sub_Code3_Text|||||
+Example_Lookups,Lookup_Shade_SCD,Unique_Column,"(CONVERT([varchar](50),[CD],(0)))",CD,,,,,,,,,,CD|||||||||

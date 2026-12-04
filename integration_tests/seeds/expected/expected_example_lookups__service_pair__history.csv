@@ -1,0 +1,5 @@
+department_code,service_code,service_name,effective_from,effective_to,is_latest
+A,1,Clinic,1900-01-01 00:00:00,2024-01-01 00:00:00,false
+A,1,Outpatient clinic,2024-01-01 00:00:00,9999-12-31 00:00:00,true
+A,2,Ward,1900-01-01 00:00:00,9999-12-31 00:00:00,true
+B,1,Clinic,1900-01-01 00:00:00,9999-12-31 00:00:00,true

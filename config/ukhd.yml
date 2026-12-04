@@ -1,0 +1,135 @@
+# Which UKHFD tables lds.reference presents, and how. Only tables listed here get models.
+# To add one: add an entry, run `lds-reference refresh`, then `lds-reference generate`
+# (docs/adding-a-table.md). Settings: docs/configuration.md.
+
+# Share objects are named `dim_<Table_Name>` (facts `fact_...`).
+table_prefix: dim_
+
+# UKHD's standard SCD columns. They are not copied as they are: the models derive
+# is_in_source, effective_from, effective_to and is_latest from them (docs/design.md).
+scd_columns:
+  is_latest: Is_Latest
+  effective_from: Effective_From
+  effective_to: Effective_To
+  in_source: [In_Source_Table, In_Source_Data]  # whichever the table has
+  dropped: [Import_Date, Created_Date]
+
+# Source columns starting with these are never presented.
+drop_column_prefixes: [_FIVETRAN_]
+
+# Output names for source columns whose snake_case name would be a reserved word or unclear.
+# Keys are source column names (any case).
+column_renames:
+  desc: description
+
+# Folder and model-name prefix for a schema, where snake_case of its name isn't wanted.
+schema_aliases: {}
+
+# One entry per table: schema and table as UKHFD's Release_Details views name them (without
+# the `dim_` prefix). `history: true` also makes a `__history` model with every version.
+# Starting list: the SCD tables the ETL01 Dictionary service reads (docs/migration.md).
+tables:
+  - { schema: BNF, table: BNF_Code_Information_SCD }
+  - { schema: CQC, table: CQC_Directory_SCD }
+  - { schema: CQC, table: Locations_SCD }
+  - { schema: Data_Dictionary, table: Accident_And_Emergency_Department_Type_SCD }
+  - { schema: Data_Dictionary, table: Activity_Location_Type_Code_SCD }
+  - { schema: Data_Dictionary, table: Intended_Management_SCD }
+  - { schema: Data_Dictionary, table: Main_Specialty_Code_SCD }
+  - { schema: Data_Dictionary, table: Mental_Health_Act_Legal_Status_Classification_Code_SCD }
+  - { schema: Data_Dictionary, table: Referral_To_Treatment_Period_Status_SCD }
+  - { schema: Data_Dictionary, table: Service_Type_Requested_SCD }
+  - { schema: Data_Dictionary, table: Source_Of_Referral_For_A_And_E_SCD }
+  - { schema: Data_Dictionary, table: Source_Of_Referral_For_Out_Patients_SCD }
+  - { schema: Data_Dictionary, table: Treatment_Function_Code_SCD }
+  - { schema: Data_Dictionary, table: Urgent_And_Emergency_Care_Activity_Type_SCD }
+  - { schema: DMPlusD, table: AMP_Actual_Medicinal_Products_SCD }
+  - { schema: DMPlusD, table: AMPP_Actual_Medicine_Product_Packs_SCD }
+  - { schema: DMPlusD, table: AMPP_Combination_Pack_Content_SCD }
+  - { schema: DMPlusD, table: BNF_Actual_Medicine_Products_to_BNF_Map_SCD }
+  - { schema: DMPlusD, table: BNF_Virtual_Medicinal_Products_to_BNF_and_ATC_Map_SCD }
+  - { schema: DMPlusD, table: Lookup_Availability_Restriction_SCD }
+  - { schema: DMPlusD, table: Lookup_Control_Drug_Category_SCD }
+  - { schema: DMPlusD, table: Lookup_Date_Payment_Category_SCD }
+  - { schema: DMPlusD, table: Lookup_Dose_Form_Indicator_SCD }
+  - { schema: DMPlusD, table: Lookup_Flavour_SCD }
+  - { schema: DMPlusD, table: Lookup_Form_SCD }
+  - { schema: DMPlusD, table: Lookup_Ontology_Form_Route_SCD }
+  - { schema: DMPlusD, table: Lookup_Route_SCD }
+  - { schema: DMPlusD, table: Lookup_Supplier_SCD }
+  - { schema: DMPlusD, table: Lookup_Supplier_Unit_Of_Measure_SCD }
+  - { schema: DMPlusD, table: Lookup_Virtual_Product_Prescribing_Status_SCD }
+  - { schema: DMPlusD, table: VMP_Control_Drug_Info_SCD }
+  - { schema: DMPlusD, table: VMP_Drug_Form_SCD }
+  - { schema: DMPlusD, table: VMP_Drug_Route_SCD }
+  - { schema: DMPlusD, table: VMP_Ontology_Drug_Form_SCD }
+  - { schema: DMPlusD, table: VMP_Virtual_Medicinal_Products_SCD }
+  - { schema: DMPlusD, table: VMPP_Combination_Pack_Content_SCD }
+  - { schema: DMPlusD, table: VMPP_Drug_Tariff_Info_SCD }
+  - { schema: DMPlusD, table: VMPP_Virtual_Medicine_Product_Packs_SCD }
+  - { schema: DMPlusD, table: VTM_Virtual_Therapeutic_Moiety_SCD }
+  - { schema: EBSX, table: EBSX03_Codified_Fields_SCD }
+  - { schema: EBSX, table: EBSX04_Organisations_SCD }
+  - { schema: EBSX, table: EBSX05_Services_SCD }
+  - { schema: ODS, table: All_Consultants_SCD }
+  - { schema: ODS, table: All_GP_and_GDP_Practices_SCD }
+  - { schema: ODS, table: All_GPs_and_GDPs_SCD }
+  - { schema: ODS, table: All_Providers_SCD }
+  - { schema: ODS, table: All_Purchasers_SCD }
+  - { schema: ODS, table: Branch_Surgeries_SCD }
+  - { schema: ODS, table: Care_Home_HQs_SCD }
+  - { schema: ODS, table: Care_Home_Sites_SCD }
+  - { schema: ODS, table: Care_Trust_Sites_SCD }
+  - { schema: ODS, table: Care_Trusts_And_Sites_SCD }
+  - { schema: ODS, table: Clinical_Commissioning_Group_Sites_SCD }
+  - { schema: ODS, table: Commissioning_Support_Unit_Sites_SCD }
+  - { schema: ODS, table: Commissioning_Support_Units_SCD }
+  - { schema: ODS, table: Default_Codes_SCD }
+  - { schema: ODS, table: Dispensaries_SCD }
+  - { schema: ODS, table: Education_Establishments_SCD }
+  - { schema: ODS, table: General_Dental_Practices_Closed_SCD }
+  - { schema: ODS, table: Hospices_SCD }
+  - { schema: ODS, table: Ind_Healthcare_Provider_Sites_SCD }
+  - { schema: ODS, table: Justice_Organisations_in_England_and_Wales_SCD }
+  - { schema: ODS, table: Local_Authorities_In_England_And_Wales_SCD }
+  - { schema: ODS, table: Local_Authorities_SCD }
+  - { schema: ODS, table: Local_Authority_Sites_In_England_And_Wales_SCD }
+  - { schema: ODS, table: Local_Authority_Sites_SCD }
+  - { schema: ODS, table: NHS_Support_Agencies_SCD }
+  - { schema: ODS, table: NHS_Trust_Sites_Assets_And_Units_SCD }
+  - { schema: ODS, table: NHS_Trusts_And_Trust_Sites_SCD }
+  - { schema: ODS, table: NonNHS_Organisations_SCD }
+  - { schema: ODS, table: Optical_HQs_SCD }
+  - { schema: ODS, table: Optical_Sites_SCD }
+  - { schema: ODS, table: Orgs_Closed_Since_1991_SCD }
+  - { schema: ODS, table: Other_National_Orgs_SCD }
+  - { schema: ODS, table: Pathology_Labs_SCD }
+  - { schema: ODS, table: Pharmacy_HQs_SCD }
+  - { schema: ODS, table: Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD }
+  - { schema: ODS, table: Primary_Care_Trust_Sites_SCD }
+  - { schema: ODS, table: Prisons_Eng_And_Wal_SCD }
+  - { schema: ODS, table: Schools_In_England_SCD }
+  - { schema: ODS, table: SHAs_ITClusters_GORs_SCD }
+  - { schema: ODS, table: Special_HAs_SCD }
+  - { schema: ODS, table: Ward_Health_Matrix_SCD }
+  - { schema: ODS, table: Welsh_LHBs_And_Sites_SCD }
+  - { schema: ODS, table: Welsh_LHBs_Sites_SCD }
+  - { schema: Other, table: CCG_To_STP_Map_SCD }
+  - { schema: PbR, table: All_HRGs_SCD }
+  - { schema: Primary_Care_Domain, table: Ref_Set_SCD }
+  - { schema: Read_Codes, table: CV2_BNF_Map_SCD }
+  - { schema: Read_Codes, table: CV2_SCD }
+  - { schema: Read_Codes, table: CV3_Description_SCD }
+  - { schema: Read_Codes, table: CV3_Hierarchy_SCD }
+  - { schema: Read_Codes, table: CV3_Terms_SCD }
+  - { schema: SNOMED, table: Concepts_SCD }
+  - { schema: SNOMED, table: Descriptions_SCD }
+  - { schema: SNOMED, table: Ref_Set_Complex_Map_SCD }
+  - { schema: SNOMED, table: Ref_Set_Language_SCD }
+  - { schema: SNOMED, table: Ref_Set_Simple_SCD }
+  - { schema: SNOMED, table: Relationships_SCD }
+  - { schema: SNOMED, table: Stated_Relationship_SCD }
+  - { schema: SNOMED, table: Text_Definition_SCD }
+  - { schema: SNOMED_Extra, table: Intl_Namespace_Id_List_SCD }
+  - { schema: SNOMED_History_Aid, table: History_Substitution_Table_Concepts_SCD }
+  - { schema: SNOMED_History_Aid, table: Query_Table_Core_UK_SCD }

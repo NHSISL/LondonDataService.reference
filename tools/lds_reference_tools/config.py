@@ -1,0 +1,115 @@
+"""Reading `config/ukhd.yml`: which UKHFD tables to present, and how."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+CONFIG_PATH = Path("config") / "ukhd.yml"
+DESCRIPTIONS_PATH = Path("config") / "column_descriptions.yml"
+METADATA_PATH = Path("metadata") / "ukhd.json"
+MODELS_PATH = Path("models") / "ukhd"
+
+
+class ConfigError(Exception):
+    """The configuration can't be used; the message says what to change."""
+
+
+@dataclass(frozen=True)
+class TableConfig:
+    schema: str
+    table: str
+    source_db: str = "UKHD"
+    history: bool = False
+
+    @property
+    def ref(self) -> str:
+        return f"{self.schema}.{self.table}"
+
+    @property
+    def lookup_key(self) -> tuple[str, str]:
+        return (self.schema.lower(), self.table.lower())
+
+
+@dataclass(frozen=True)
+class ScdColumns:
+    is_latest: str
+    effective_from: str
+    effective_to: str
+    in_source: tuple[str, ...]
+    dropped: tuple[str, ...]
+
+    def all(self) -> set[str]:
+        names = {self.is_latest, self.effective_from, self.effective_to, *self.in_source}
+        return {n.lower() for n in names | set(self.dropped)}
+
+
+@dataclass(frozen=True)
+class Config:
+    table_prefix: str
+    scd: ScdColumns
+    drop_column_prefixes: tuple[str, ...]
+    column_renames: dict[str, str]
+    schema_aliases: dict[str, str]
+    tables: tuple[TableConfig, ...]
+    descriptions: dict[str, str] = field(default_factory=dict)
+
+
+def _require(mapping: dict, key: str, where: str):
+    if key not in mapping:
+        raise ConfigError(f"{where}: `{key}` is required")
+    return mapping[key]
+
+
+def load_config(project_dir: Path) -> Config:
+    path = project_dir / CONFIG_PATH
+    if not path.exists():
+        raise ConfigError(f"{path} not found")
+    raw = yaml.safe_load(path.read_text()) or {}
+    where = str(CONFIG_PATH)
+
+    scd_raw = _require(raw, "scd_columns", where)
+    scd = ScdColumns(
+        is_latest=_require(scd_raw, "is_latest", f"{where} scd_columns"),
+        effective_from=_require(scd_raw, "effective_from", f"{where} scd_columns"),
+        effective_to=_require(scd_raw, "effective_to", f"{where} scd_columns"),
+        in_source=tuple(scd_raw.get("in_source") or ()),
+        dropped=tuple(scd_raw.get("dropped") or ()),
+    )
+
+    tables = []
+    seen: set[tuple[str, str]] = set()
+    for i, entry in enumerate(raw.get("tables") or []):
+        at = f"{where} tables[{i}]"
+        unknown = set(entry) - {"schema", "table", "source_db", "history"}
+        if unknown:
+            raise ConfigError(f"{at}: unknown setting(s) {sorted(unknown)}")
+        table = TableConfig(
+            schema=_require(entry, "schema", at),
+            table=_require(entry, "table", at),
+            source_db=entry.get("source_db", "UKHD"),
+            history=bool(entry.get("history", False)),
+        )
+        if table.lookup_key in seen:
+            raise ConfigError(f"{at}: {table.ref} is listed twice")
+        seen.add(table.lookup_key)
+        tables.append(table)
+
+    renames = {str(k).lower(): str(v) for k, v in (raw.get("column_renames") or {}).items()}
+    descriptions_path = project_dir / DESCRIPTIONS_PATH
+    descriptions = {}
+    if descriptions_path.exists():
+        loaded = yaml.safe_load(descriptions_path.read_text()) or {}
+        descriptions = {str(k).lower(): str(v).strip() for k, v in loaded.items()}
+
+    return Config(
+        table_prefix=raw.get("table_prefix", ""),
+        scd=scd,
+        drop_column_prefixes=tuple(p.lower() for p in raw.get("drop_column_prefixes") or ()),
+        column_renames=renames,
+        schema_aliases={str(k): str(v) for k, v in (raw.get("schema_aliases") or {}).items()},
+        tables=tuple(tables),
+        descriptions=descriptions,
+    )

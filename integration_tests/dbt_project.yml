@@ -1,0 +1,35 @@
+# Integration tests for lds.reference: builds the generated models over synthetic UKHFD tables
+# on DuckDB and compares them with expected results. Run from this folder:
+#   lds-reference --project-dir . refresh --from-csv synthetic_views
+#   lds-reference --project-dir . generate
+#   dbt deps && dbt build --profiles-dir .
+name: lds_reference_integration_tests
+version: "0.1.0"
+config-version: 2
+profile: lds_reference_integration_tests
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  ukhfd_database: integration  # the DuckDB file's catalogue
+  lds_reference_open_start: "1900-01-01"
+  lds_reference_open_end: "9999-12-31"
+
+seeds:
+  lds_reference_integration_tests:
+    ukhfd:
+      # Synthetic stand-ins for the share: each folder is a UKHFD schema, named exactly.
+      +quote_columns: true
+      Data_Dictionary:
+        +schema: Data_Dictionary
+      Example_Lookups:
+        +schema: Example_Lookups
+
+models:
+  lds_reference_integration_tests:
+    ukhd:
+      +materialized: table
