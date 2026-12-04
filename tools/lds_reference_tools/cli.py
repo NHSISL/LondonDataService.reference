@@ -22,7 +22,10 @@ def _refresh(args) -> int:
     config = load_config(args.project_dir)
     # Reading from Snowflake needs an account, so tests use CSV exports.
     reader = CsvReader(args.from_csv) if args.from_csv else SnowflakeReader(args.database)
-    snapshot = build_snapshot(config, reader)
+    try:
+        snapshot = build_snapshot(config, reader)
+    finally:
+        reader.close()
     write_snapshot(args.project_dir / METADATA_PATH, snapshot)
     print(f"wrote {METADATA_PATH}: {len(snapshot['tables'])} table(s)")
     return 0

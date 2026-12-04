@@ -3,6 +3,8 @@
 ## 0.1.0 (unreleased)
 
 ### Added
+- `lds-reference refresh` closes its Snowflake connection, and always logs out (silencing the
+  connector's warning about `enable_server_session_keep_alive_auto_detection`).
 - `.env.example` and "Connecting to Snowflake" steps in `docs/configuration.md`.
 - Project scaffold: dbt project `lds_reference`, Snowflake profile read from environment
   variables, documentation (`docs/`), CI.

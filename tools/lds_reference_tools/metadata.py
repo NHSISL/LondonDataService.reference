@@ -35,12 +35,17 @@ class MetadataError(Exception):
 class Reader(Protocol):
     def read(self, view: str, schemas: Iterable[str] = ()) -> list[dict]: ...
 
+    def close(self) -> None: ...
+
 
 class CsvReader:
     """Reads exports of the views: `<dir>/<view>.csv`, with the views' own column names."""
 
     def __init__(self, directory: Path):
         self.directory = directory
+
+    def close(self) -> None:
+        pass
 
     def read(self, view: str, schemas: Iterable[str] = ()) -> list[dict]:
         path = self.directory / f"{view}.csv"
@@ -62,12 +67,20 @@ class SnowflakeReader:  # pragma: no cover - needs a Snowflake account
             "role": os.environ.get("SNOWFLAKE_ROLE"),
             "warehouse": os.environ.get("SNOWFLAKE_WAREHOUSE"),
             "authenticator": os.environ.get("SNOWFLAKE_AUTHENTICATOR", "externalbrowser"),
+            # Refresh runs only queries that finish before it disconnects, so always log out
+            # (the connector warns when this isn't set).
+            "enable_server_session_keep_alive_auto_detection": False,
         }
         if os.environ.get("SNOWFLAKE_PRIVATE_KEY_PATH"):
             params["private_key_file"] = os.environ["SNOWFLAKE_PRIVATE_KEY_PATH"]
             params.pop("authenticator")
         self.database = database
-        self.connection = snowflake.connector.connect(**{k: v for k, v in params.items() if v})
+        self.connection = snowflake.connector.connect(
+            **{k: v for k, v in params.items() if v is not None and v != ""}
+        )
+
+    def close(self) -> None:
+        self.connection.close()
 
     def read(self, view: str, schemas: Iterable[str] = ()) -> list[dict]:
         from snowflake.connector import DictCursor
