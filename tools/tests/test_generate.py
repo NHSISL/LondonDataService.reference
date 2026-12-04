@@ -478,3 +478,20 @@ def test_files_written_in_another_encoding_are_rewritten(project, capsys):
     )
     assert generate(project) == 0
     assert "UKHD’s descriptions" in yml.read_bytes().decode("utf-8")
+
+
+def test_refresh_reports_each_step_as_it_goes(project, capsys):
+    assert refresh(project) == 0
+    err = capsys.readouterr().err.splitlines()
+    for view in (
+        "All_Available_Tables",
+        "SCD_Business_Key_Columns",
+        "ComputedColumnDefinitions",
+        "Data_Dictionary_Table_Name_Changes",
+        "Discontinued_Tables",
+    ):
+        assert f"reading Release_Details.{view} ..." in err
+        assert any(line.startswith(f"reading Release_Details.{view}: done (") for line in err)
+    assert "reading INFORMATION_SCHEMA.COLUMNS for 2 schema(s): done (" in "\n".join(err)
+    assert "reading Release_Details.All_Available_Tables: done (4 rows, " in "\n".join(err)
+    assert "checking 3 configured table(s)" in err

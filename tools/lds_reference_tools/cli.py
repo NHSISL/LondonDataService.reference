@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -14,16 +15,29 @@ from .metadata import (
     SnowflakeReader,
     build_snapshot,
     read_snapshot,
+    timed,
     write_snapshot,
 )
+
+
+def _progress(message: str) -> None:
+    print(message, file=sys.stderr, flush=True)
+
+
+def _connect(database: str):  # pragma: no cover - needs a Snowflake account
+    user = os.environ.get("SNOWFLAKE_USER", "?")
+    label = f"connecting to Snowflake as {user}"
+    if os.environ.get("SNOWFLAKE_AUTHENTICATOR", "externalbrowser") == "externalbrowser":
+        label += " (sign in in the browser window that opens)"
+    return timed(_progress, label, lambda: SnowflakeReader(database))
 
 
 def _refresh(args) -> int:
     config = load_config(args.project_dir)
     # Reading from Snowflake needs an account, so tests use CSV exports.
-    reader = CsvReader(args.from_csv) if args.from_csv else SnowflakeReader(args.database)
+    reader = CsvReader(args.from_csv) if args.from_csv else _connect(args.database)
     try:
-        snapshot = build_snapshot(config, reader)
+        snapshot = build_snapshot(config, reader, _progress)
     finally:
         reader.close()
     write_snapshot(args.project_dir / METADATA_PATH, snapshot)

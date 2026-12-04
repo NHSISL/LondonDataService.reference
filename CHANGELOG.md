@@ -11,6 +11,8 @@
   `PropertyMovedToConfigDeprecation` warnings).
 
 ### Added
+- `lds-reference refresh` reports each step as it goes (signing in, each view read, with row
+  counts and timings), instead of appearing to hang.
 - `is_kept_on_discontinue` table setting: keeps presenting a table UKHFD has discontinued, with
   UKHFD's date and note in its description. `refresh` reads `Release_Details.Discontinued_Tables`.
   The 11 discontinued tables ETL01 reads are commented out of `config/ukhd.yml` until decided.

@@ -12,7 +12,8 @@ import csv
 import datetime as dt
 import json
 import os
-from collections.abc import Iterable
+import time
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Protocol
 
@@ -123,15 +124,44 @@ def _index(rows: list[dict], schema_col: str, table_col: str) -> dict[tuple[str,
     return index
 
 
-def build_snapshot(config: Config, reader: Reader) -> dict:
-    available = _index(reader.read("All_Available_Tables"), "Table_Schema", "Table_Name")
-    keys = _index(reader.read("SCD_Business_Key_Columns"), "TABLE_SCHEMA", "TABLE_NAME")
-    computed = _index(reader.read("ComputedColumnDefinitions"), "Schema_Name", "Table_Name")
-    renames = reader.read("Data_Dictionary_Table_Name_Changes")
+Progress = Callable[[str], None]
+
+
+def _silent(message: str) -> None:
+    pass
+
+
+def timed(progress: Progress, label: str, action: Callable):
+    """Run `action`, reporting `label` before it starts and how long it took after."""
+    progress(f"{label} ...")
+    started = time.monotonic()
+    result = action()
+    count = f"{len(result):,} rows, " if isinstance(result, list) else ""
+    progress(f"{label}: done ({count}{time.monotonic() - started:.1f}s)")
+    return result
+
+
+def _read(reader: Reader, progress: Progress, view: str, schemas: Iterable[str] = ()) -> list:
+    label = (
+        f"reading INFORMATION_SCHEMA.COLUMNS for {len(set(schemas))} schema(s)"
+        if view == COLUMNS_VIEW
+        else f"reading Release_Details.{view}"
+    )
+    return timed(progress, label, lambda: reader.read(view, schemas))
+
+
+def build_snapshot(config: Config, reader: Reader, progress: Progress = _silent) -> dict:
+    def read(view: str) -> list[dict]:
+        return _read(reader, progress, view)
+
+    available = _index(read("All_Available_Tables"), "Table_Schema", "Table_Name")
+    keys = _index(read("SCD_Business_Key_Columns"), "TABLE_SCHEMA", "TABLE_NAME")
+    computed = _index(read("ComputedColumnDefinitions"), "Schema_Name", "Table_Name")
+    renames = read("Data_Dictionary_Table_Name_Changes")
     # Discontinued_Tables names some tables with their `_SCD` suffix and some without.
     discontinued = {
         (_get(r, "Table_Schema").lower(), _get(r, "Table_Name").lower().removesuffix("_scd")): r
-        for r in reader.read("Discontinued_Tables")
+        for r in read("Discontinued_Tables")
     }
 
     problems: list[str] = []
@@ -150,7 +180,8 @@ def build_snapshot(config: Config, reader: Reader) -> dict:
     schemas = {
         _get(row, "Underlying_Table_Schema") or table.schema for table, row in resolved.values()
     }
-    columns = _index(reader.read(COLUMNS_VIEW, schemas), "TABLE_SCHEMA", "TABLE_NAME")
+    columns = _index(_read(reader, progress, COLUMNS_VIEW, schemas), "TABLE_SCHEMA", "TABLE_NAME")
+    progress(f"checking {len(config.tables)} configured table(s)")
 
     tables: dict[str, dict] = {}
     for ref, (table, row) in resolved.items():
