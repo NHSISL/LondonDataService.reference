@@ -630,3 +630,41 @@ def test_history_needs_a_model(project, capsys):
     set_config(project, lambda d: d["tables"][-1].update(history=True))
     assert generate(project) == 1
     assert "`history: true` needs a model" in capsys.readouterr().err
+
+
+# --- business_key in config -------------------------------------------------------------------
+
+
+def _drop_shade_key(project: Path) -> None:
+    edit_csv(
+        project / "views" / "SCD_Business_Key_Columns.csv",
+        "Example_Lookups,Lookup_Shade_SCD,[Unique_Column],\n",
+        "",
+    )
+
+
+def test_a_table_without_a_key_row_says_how_to_configure_one(project, capsys):
+    _drop_shade_key(project)
+    assert refresh(project) == 1
+    assert "no row in SCD_Business_Key_Columns; set `business_key`" in capsys.readouterr().err
+
+
+def test_business_key_in_config_stands_in_for_a_missing_key_row(project):
+    _drop_shade_key(project)
+    set_config(project, lambda d: d["tables"][1].update(business_key=["CD"]))
+    assert refresh(project) == 0
+    assert snapshot(project)["tables"]["Example_Lookups.Lookup_Shade_SCD"]["business_key"] == ["CD"]
+    assert generate(project) == 0
+
+
+def test_business_key_in_config_differing_from_ukhfd_is_an_error(project, capsys):
+    set_config(project, lambda d: d["tables"][1].update(business_key=["CD"]))
+    assert refresh(project) == 1
+    assert "UKHFD's key is ['Unique_Column']" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("key", [[], "CD", ["A", "B", "C"]])
+def test_business_key_must_be_a_list_of_one_or_two_columns(project, capsys, key):
+    set_config(project, lambda d: d["tables"][1].update(business_key=key))
+    assert generate(project) == 1
+    assert "`business_key` must list one or two columns" in capsys.readouterr().err

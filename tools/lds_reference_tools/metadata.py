@@ -192,16 +192,28 @@ def build_snapshot(config: Config, reader: Reader, progress: Progress = _silent)
         if not found:
             problems.append(f"{ref}: no columns found for {schema}.{object_name}")
             continue
-        # A source-only table (`model: false`) needs no key: most ODS_API objects aren't SCD.
         key_rows = keys.get(table.lookup_key, [])
-        if not key_rows and table.model:
-            problems.append(f"{ref}: no row in SCD_Business_Key_Columns")
-            continue
         key = [
             strip_brackets(_get(key_rows[0], col))
             for col in ("Business_Key_Column_1", "Business_Key_Column_2")
             if key_rows and _get(key_rows[0], col)
         ]
+        if table.business_key:
+            # Configured only where UKHFD lists no key; UKHFD's own key always wins.
+            if key and key != list(table.business_key):
+                problems.append(
+                    f"{ref}: `business_key` is {list(table.business_key)} but UKHFD's key is "
+                    f"{key}; remove the setting"
+                )
+                continue
+            key = list(table.business_key)
+        elif not key_rows and table.model:
+            # A source-only table (`model: false`) needs no key: most ODS_API objects aren't SCD.
+            problems.append(
+                f"{ref}: no row in SCD_Business_Key_Columns; set `business_key` in its entry "
+                "if UKHFD has none"
+            )
+            continue
         found.sort(key=lambda r: int(_get(r, "ORDINAL_POSITION") or 0))
         key_parts = {}
         for computed_row in computed.get(table.lookup_key, []):

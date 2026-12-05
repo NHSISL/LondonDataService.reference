@@ -25,6 +25,7 @@ class TableConfig:
     history: bool = False
     is_kept_on_discontinue: bool = False
     model: bool = True  # false: declare the source only, for hand-written models
+    business_key: tuple[str, ...] = ()  # only where SCD_Business_Key_Columns has no row
 
     @property
     def ref(self) -> str:
@@ -65,6 +66,15 @@ def _require(mapping: dict, key: str, where: str):
     return mapping[key]
 
 
+def _business_key(entry: dict, where: str) -> tuple[str, ...]:
+    if "business_key" not in entry:
+        return ()
+    key = entry["business_key"]
+    if not isinstance(key, list) or not 1 <= len(key) <= 2:
+        raise ConfigError(f"{where}: `business_key` must list one or two columns")
+    return tuple(str(k) for k in key)
+
+
 def load_config(project_dir: Path) -> Config:
     path = project_dir / CONFIG_PATH
     if not path.exists():
@@ -92,6 +102,7 @@ def load_config(project_dir: Path) -> Config:
             "history",
             "is_kept_on_discontinue",
             "model",
+            "business_key",
         }
         if unknown:
             raise ConfigError(f"{at}: unknown setting(s) {sorted(unknown)}")
@@ -102,6 +113,7 @@ def load_config(project_dir: Path) -> Config:
             history=bool(entry.get("history", False)),
             is_kept_on_discontinue=bool(entry.get("is_kept_on_discontinue", False)),
             model=bool(entry.get("model", True)),
+            business_key=_business_key(entry, at),
         )
         if table.history and not table.model:
             raise ConfigError(f"{at}: `history: true` needs a model; remove `model: false`")

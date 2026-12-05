@@ -10,4 +10,6 @@ Values assumed until someone confirms them. Remove a row once it is confirmed.
 | `In_Source_Table`, `In_Source_Data` | `config/ukhd.yml` `scd_columns.in_source` | The only names of UKHD's in-source flag (seen in samples) | refresh of the 104 tables |
 | `Import_Date`, `Created_Date` | `config/ukhd.yml` `scd_columns.dropped` | UKHD's only other bookkeeping columns (seen in samples) | refresh of the 104 tables |
 | Reserved words | `tools/lds_reference_tools/naming.py` `RESERVED` | Snowflake's reserved keywords plus a few from DuckDB | — |
+| `2030-03-31` end dates | `seeds/lookups/lookups__hosted_provider.csv` `relationship_to` | Stand for "still hosted" rather than a planned end | LDS (owner) |
+| `lookups` | `dbt_project.yml` seeds `+schema` | Schema the lookups load into (Q3) | LDS (owner) |
 | Descriptions | `config/column_descriptions.yml` | Written from UKHD samples, not from a published definition | LDS (owner) |

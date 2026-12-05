@@ -11,7 +11,8 @@ You need read access to the UKHFD share. Only add tables someone will use.
    ```
    Add `history: true` if you need every version. For a table you will write your own models
    over (such as the `ODS_API` objects), add `model: false`: it gets a source, with its columns,
-   and no generated model.
+   and no generated model. If refresh reports no row in `SCD_Business_Key_Columns`, find the key
+   with the table's owner and add `business_key: [<column>]`.
 3. **Refresh the metadata** (rewrites `metadata/ukhd.json` for every configured table):
    ```bash
    lds-reference refresh

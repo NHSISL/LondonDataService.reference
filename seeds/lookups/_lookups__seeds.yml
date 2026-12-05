@@ -1,0 +1,91 @@
+# Lookups kept here rather than read from the share: maintained by LDS, carried over from the
+# ETL01 Dictionary service. Public information (organisation codes and ODS role codes).
+version: 2
+seeds:
+  - name: lookups__hosted_provider
+    description: |
+      Which providers each commissioner hosts, and when: carried over from ETL01's
+      `Staged.NELCSU_HostedProvider2`, by organisation code instead of ETL01's surrogate keys.
+      Maintained by LDS: edit the CSV to change it.
+    config:
+      column_types:
+        organisation_code_commissioner: varchar
+        organisation_name_commissioner: varchar
+        organisation_code_provider: varchar
+        organisation_name_provider: varchar
+        relationship_from: date
+        relationship_to: date
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [organisation_code_commissioner, organisation_code_provider, relationship_from]
+    columns:
+      - name: organisation_code_commissioner
+        description: ODS code of the hosting commissioner.
+        data_tests: [not_null]
+      - name: organisation_name_commissioner
+        description: The commissioner's name, for reading the list (ODS holds the current name).
+      - name: organisation_code_provider
+        description: ODS code of the hosted provider.
+        data_tests: [not_null]
+      - name: organisation_name_provider
+        description: The provider's name, for reading the list (ODS holds the current name).
+      - name: relationship_from
+        description: First day of the hosting.
+        data_tests: [not_null]
+      - name: relationship_to
+        description: Last day of the hosting (inclusive).
+        data_tests: [not_null]
+
+  - name: lookups__organisation_relationship_mapping
+    description: |
+      Which ODS relationships build the organisation tree: an organisation with role
+      `source_role_id` is placed under one with role `target_role_id` through relationship
+      `target_rel_id` (ODS `Rel_Id`, such as RE6 "operated by"). Carried over from ETL01's
+      `Meta.OrganisationRelationshipMapping`; role and relationship codes are in
+      `ODS_API.Concept_SCD`. Maintained by LDS: edit the CSV to change it.
+    config:
+      column_types:
+        source_role_id: varchar
+        target_rel_id: varchar
+        target_role_id: varchar
+        relationship_type: varchar
+        relationship_type_desc: varchar
+        relationship_generation: integer
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns:
+              - source_role_id
+              - target_rel_id
+              - target_role_id
+              - relationship_type
+              - relationship_generation
+    columns:
+      - name: source_role_id
+        description: ODS role (`Role_Id`, such as RO177) of the organisation being placed.
+        data_tests: [not_null]
+      - name: target_rel_id
+        description: ODS relationship (`Rel_Id`, such as RE6) that links it to its target.
+        data_tests: [not_null]
+      - name: target_role_id
+        description: ODS role of the organisation it is placed under.
+        data_tests: [not_null]
+      - name: relationship_type
+        description: "Which tree the link builds: A (authority), P (parent) or R (region)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [A, P, R]
+      - name: relationship_type_desc
+        description: "`relationship_type` spelled out: Authority, Parent or Region."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Authority, Parent, Region]
+      - name: relationship_generation
+        description: |
+          Whether the target is the end of the chain: 0 means the target is the organisation of
+          this type; above 0, ETL01's `dbo_Organisation` follows the target's own link of the same
+          type, and so on until a link with 0.
+        data_tests: [not_null]
