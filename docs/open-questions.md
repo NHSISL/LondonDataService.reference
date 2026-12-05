@@ -9,7 +9,7 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q2 | Materialisation in each environment: tables, views or secure views (for consumers in other accounts)? | Tables |
 | Q3 | Output database and schema names per environment (was the `Dictionary` database on ETL01) | Database from `LDS_REFERENCE_DATABASE`; schema `<target schema>_ukhd` (dbt default) |
 | Q4 | How to present the 31 UKHD tables without SCD columns (pass-through with snake_case names?), including geometry columns | Not presented ([migration.md](migration.md)) |
-| Q5 | How to present the 8 `ODS_API` objects | Not presented; to be hand-written models |
+| Q5 | Which hand-written models to build over the `ODS_API` objects (the organisation tree, ETL01's "Organisation Descendent"), and should `Concept_SCD` and `Organisation_SCD`, which have SCD columns, also get generated models? | All 11 are sources only (`model: false`); no models yet |
 | Q6 | Licence: AGPL-3.0 for now. Decide before accepting outside contributions (relicensing later needs every contributor's consent, or a CLA) | AGPL-3.0 |
 | Q8 | Tables with `Licence_Even_More_Care_Reqd`: refuse them unless a setting confirms the licence was reviewed? | Presented, with `config.meta.is_licence_even_more_care_required` |
 | Q9 | Run CI on dbt v2 (the Apache-2.0 build of the Fusion engine) as well as dbt Core 1.x? | dbt Core 1.12 only |

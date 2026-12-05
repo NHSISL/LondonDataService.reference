@@ -15,7 +15,7 @@ share it is `<Schema>`, and the table is `dim_<Table>`.
 | UKHD `_SCD` tables, current | 93 | The generator: listed in `config/ukhd.yml` | Configured and refreshed |
 | UKHD `_SCD` tables UKHFD marks discontinued | 11 | Commented out in `config/ukhd.yml` | Q14 |
 | UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | Pass-through models (to build) | Q4 |
-| `ODS_API` | 8 | Hand-written models outside the generator | Q5 |
+| `ODS_API` | 8 (of 11 in the share) | Sources from the generator (`model: false`); hand-written models over them | Q5 |
 
 The 31 tables without SCD columns:
 `CQC.Locations_LinkTable_Specialisms`, `ICD10.Codes_And_Titles_And_MetaData`,
@@ -27,8 +27,9 @@ The 31 tables without SCD columns:
 `MSOA_DEC_2021_EW_BFE`, the 2001, 2011 and 2021 population-weighted centroids of LSOAs, MSOAs and
 OAs, and the 2001, 2011 and 2021 OA boundaries).
 
-The `ODS_API` objects: `Concept_SCD`, `Organisation_Date`, `Organisation_SCD`, `Rel`, `Rel_Date`,
-`Role`, `Role_Date`, `Succ`.
+The `ODS_API` objects ETL01 reads: `Concept_SCD`, `Organisation_Date`, `Organisation_SCD`, `Rel`,
+`Rel_Date`, `Role`, `Role_Date`, `Succ`. All 11 in the share are configured as sources, adding
+`Organisation_Contact`, `Other` and `Register`.
 
 ## Discontinued tables ETL01 reads
 

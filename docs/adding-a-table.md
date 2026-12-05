@@ -9,7 +9,9 @@ You need read access to the UKHFD share. Only add tables someone will use.
    ```yaml
      - { schema: Data_Dictionary, table: Treatment_Function_Code_SCD }
    ```
-   Add `history: true` if you need every version.
+   Add `history: true` if you need every version. For a table you will write your own models
+   over (such as the `ODS_API` objects), add `model: false`: it gets a source, with its columns,
+   and no generated model.
 3. **Refresh the metadata** (rewrites `metadata/ukhd.json` for every configured table):
    ```bash
    lds-reference refresh

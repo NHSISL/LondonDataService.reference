@@ -34,3 +34,4 @@ tables:
   - { schema: Data_Dictionary, table: Example_Ward_Type_SCD, history: true }
   - { schema: Example_Lookups, table: Lookup_Shade_SCD }
   - { schema: Example_Lookups, table: Service_Pair_SCD, history: true }
+  - { schema: Example_Api, table: Example_Link, model: false }

@@ -1,5 +1,5 @@
 {
-  "refreshed_on": "2026-12-04",
+  "refreshed_on": "2026-12-05",
   "tables": {
     "Data_Dictionary.Example_Ward_Type_SCD": {
       "source_db": "UKHD",
@@ -89,6 +89,35 @@
         {
           "name": "Effective_To",
           "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Example_Api.Example_Link": {
+      "source_db": "UKHD",
+      "schema": "Example_Api",
+      "object": "dim_Example_Link",
+      "description": "Synthetic non-SCD view shaped like an ODS_API table.",
+      "source_notes": "https://example.org/api",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "TargetExtension",
+          "type": "TEXT"
+        },
+        {
+          "name": "derived",
+          "type": "BOOLEAN"
         }
       ]
     },

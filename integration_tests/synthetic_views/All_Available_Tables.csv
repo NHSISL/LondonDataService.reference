@@ -3,3 +3,4 @@ UKHD,Data_Dictionary,Example_Ward_Type_SCD,Synthetic code list shaped like a Dat
 UKHD,Example_Lookups,Lookup_Shade_SCD,Synthetic lookup shaped like a DM+D lookup; UKHD’s descriptions use curly quotes.,https://example.org/shade,Example Public Licence,Synthetic,FALSE,Dimension,FALSE,INFORMATION_SCHEMA_UKHD,Example_Lookups,Lookup_Shade_SCD,
 UKHD,Example_Lookups,Service_Pair_SCD,Synthetic table with a two-column key.,https://example.org/service,Example Restricted Licence,Synthetic,FALSE,Dimension,TRUE,INFORMATION_SCHEMA_UKHD,Example_Lookups,Service_Pair_SCD,
 UKHD,Example_Lookups,Retired_Thing_SCD,Synthetic discontinued table.,,Example Public Licence,Synthetic,TRUE,Dimension,FALSE,INFORMATION_SCHEMA_UKHD,Example_Lookups,Retired_Thing_SCD,
+UKHD,Example_Api,Example_Link,Synthetic non-SCD view shaped like an ODS_API table.,https://example.org/api,Example Public Licence,Synthetic,FALSE,Dimension,FALSE,INFORMATION_SCHEMA_UKHD,Example_Api,Example_Link,

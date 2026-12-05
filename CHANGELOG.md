@@ -21,6 +21,10 @@
   `PropertyMovedToConfigDeprecation` warnings).
 
 ### Added
+- `model: false` table setting: declares a UKHFD table as a dbt source, with its columns and data
+  types, for hand-written models, without a generated model or the SCD checks. The 11 `ODS_API`
+  objects are configured this way; **run `lds-reference refresh`** to add them to
+  `metadata/ukhd.json` and generate their sources.
 - Models for the 93 current SCD tables ETL01 reads, with `metadata/ukhd.json`.
 - `lds-reference refresh` reports each step as it goes (signing in, each view read, with row
   counts and timings), instead of appearing to hang.

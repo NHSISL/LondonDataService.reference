@@ -1,0 +1,9 @@
+# Column types, so empty or numeric-looking columns load as the share holds them.
+version: 2
+seeds:
+  - name: dim_Example_Link
+    config:
+      column_types:
+        register_id: integer
+        TargetExtension: varchar
+        derived: boolean

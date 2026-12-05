@@ -14,6 +14,7 @@
 | `tables[].schema`, `.table` | The table as UKHFD's `Release_Details` views name it (no `dim_` prefix) |
 | `tables[].source_db` | `Source_DB` in `All_Available_Tables`; default `UKHD` |
 | `tables[].history` | Also make a `__history` model; default false |
+| `tables[].model` | `false` declares the table as a dbt source only, with its columns and data types, for hand-written models; no SCD columns or business key needed. Default true. Can't be combined with `history: true` |
 | `tables[].is_kept_on_discontinue` | Keep presenting the table after UKHFD marks it discontinued (it is then frozen, and its description says so); default false, which refuses it. A warning if set on a table that isn't discontinued |
 
 `config/column_descriptions.yml` maps recurring source columns (any case) to descriptions, which

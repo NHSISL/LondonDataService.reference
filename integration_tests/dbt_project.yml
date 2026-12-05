@@ -28,6 +28,8 @@ seeds:
         +schema: Data_Dictionary
       Example_Lookups:
         +schema: Example_Lookups
+      Example_Api:
+        +schema: Example_Api
 
 models:
   lds_reference_integration_tests:

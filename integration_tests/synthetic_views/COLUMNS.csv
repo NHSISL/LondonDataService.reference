@@ -33,3 +33,6 @@ Example_Lookups,dim_Service_Pair_SCD,Created_Date,5,TIMESTAMP_NTZ
 Example_Lookups,dim_Service_Pair_SCD,Is_Latest,6,NUMBER
 Example_Lookups,dim_Service_Pair_SCD,Effective_From,7,TIMESTAMP_NTZ
 Example_Lookups,dim_Service_Pair_SCD,Effective_To,8,TIMESTAMP_NTZ
+Example_Api,dim_Example_Link,register_id,1,NUMBER
+Example_Api,dim_Example_Link,TargetExtension,2,TEXT
+Example_Api,dim_Example_Link,derived,3,BOOLEAN
