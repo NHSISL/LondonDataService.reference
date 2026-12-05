@@ -3,6 +3,9 @@
 ## 0.1.0 (unreleased)
 
 ### Fixed
+- `check_environment` said a role lacked the `WRITER` database role when it had it: Snowflake's
+  `IS_DATABASE_ROLE_IN_SESSION` answers FALSE for a qualified name (`DB.WRITER`) and needs the
+  bare name, looked up in the current database.
 - An empty `LDS_REFERENCE_DATABASE` (`LDS_REFERENCE_DATABASE=` in `.env`) was taken as a value,
   so dbt sent Snowflake `show objects in .<schema>` and failed with a syntax error at position 16.
   dbt now stops at once and says the variable is empty (`macros/generate_database_name.sql`).

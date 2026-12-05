@@ -25,7 +25,10 @@ class CompilerError(Exception):
 GOOD = {
     "select current_user()": [("SVC", "DEPLOYER", "WH_XS", "DB")],
     "show database roles": [{"name": "READER"}, {"name": "WRITER"}],
-    "select is_database_role_in_session": [(True,)],
+    # As Snowflake answers (checked on a real account): the function takes a database role's
+    # bare name, in the current database; a qualified name is FALSE even when the role has it.
+    "select is_database_role_in_session('WRITER')": [(True,)],
+    "select is_database_role_in_session('DB.WRITER')": [(False,)],
     "show databases like 'UKHFD'": [{"name": "UKHFD"}],
     "show schemas in database UKHFD": [{"name": "Release_Details"}, {"name": "ODS"}],
 }
@@ -77,7 +80,7 @@ def test_a_ready_environment_passes_and_says_where_models_go():
     log, queries = check(GOOD)
     assert log[-1] == "check_environment: ready to build"
     assert "  models build in schemas such as DB.UKHD" in log
-    assert "select is_database_role_in_session('DB.WRITER')" in queries
+    assert "select is_database_role_in_session('WRITER')" in queries
     assert not any(q.lower().startswith(("create", "grant", "drop", "alter")) for q in queries)
 
 
@@ -93,7 +96,7 @@ def test_dev_models_go_in_prefixed_schemas():
         ({"show database roles": [{"name": "READER"}]}, "database DB has no database role WRITER"),
         ({"show database roles": []}, "has no database role READER or WRITER"),
         (
-            {"select is_database_role_in_session": [(False,)]},
+            {"select is_database_role_in_session('WRITER')": [(False,)]},
             "role DEPLOYER doesn't have DB.WRITER",
         ),
         ({"show databases like 'UKHFD'": []}, "can't see the UKHFD share as database UKHFD"),
