@@ -1,0 +1,74 @@
+organisation_code_commissioner,organisation_name_commissioner,organisation_code_provider,organisation_name_provider,relationship_from,relationship_to
+07L,NHS Barking and Dagenham CCG,RAT,North East London NHS Foundation Trust,2017-04-01,2024-03-31
+07M,NHS Barnet CCG,RAL,Royal Free London NHS Foundation Trust,2017-04-01,2024-03-31
+07M,NHS Barnet CCG,RAN,Royal National Orthopaedic Hospital NHS Trust,2017-04-01,2024-03-31
+07P,NHS Brent CCG,R1K,London North West University Healthcare NHS Trust,2017-04-01,2024-03-31
+07P,NHS Brent CCG,RRU,London Ambulance Service NHS Trust,2017-04-01,2024-03-31
+07R,NHS Camden CCG,RNK,Tavistock and Portman NHS Foundation Trust,2017-04-01,2024-03-31
+07R,NHS Camden CCG,RP4,Great Ormond Street Hospital for Children NHS Foundation Trust,2017-04-01,2024-03-31
+07R,NHS Camden CCG,RRV,University College London Hospitals NHS Foundation Trust,2017-04-01,2024-03-31
+07T,NHS City and Hackney CCG,RQX,Homerton Healthcare NHS Foundation Trust,2017-04-01,2024-03-31
+07V,NHS Croydon CCG,RJ6,Croydon Health Services NHS Trust,2017-04-01,2024-03-31
+07W,NHS Ealing CCG,RKL,West London NHS Trust,2017-04-01,2024-03-31
+07X,NHS Enfield CCG,RRP,"Barnet, Enfield and Haringey Mental Health NHS Trust",2017-04-01,2024-03-31
+07Y,NHS Hounslow CCG,RY9,Hounslow and Richmond Community Healthcare NHS Trust,2017-04-01,2024-03-31
+08A,NHS Greenwich CCG,RPG,Oxleas NHS Foundation Trust,2017-04-01,2024-03-31
+08C,NHS Hammersmith and Fulham CCG,RYJ,Imperial College Healthcare NHS Trust,2017-04-01,2024-03-31
+08D,NHS Haringey CCG,RAP,North Middlesex University Hospital NHS Trust,2017-04-01,2024-03-31
+08E,NHS Harrow CCG,RV3,Central and North West London NHS Foundation Trust,2017-04-01,2024-03-31
+08F,NHS Havering CCG,RF4,"Barking, Havering and Redbridge University Hospitals NHS Trust",2017-04-01,2024-03-31
+08G,NHS Hillingdon CCG,RAS,The Hillingdon Hospitals NHS Foundation Trust,2017-04-01,2024-03-31
+08G,NHS Hillingdon CCG,RT3,Royal Brompton & Harefield NHS Foundation Trust,2017-04-01,2021-03-31
+08H,NHS Islington CCG,RKE,Whittington Health NHS Trust,2017-04-01,2024-03-31
+08H,NHS Islington CCG,RP6,Moorfields Eye Hospital NHS Foundation Trust,2017-04-01,2024-03-31
+08H,NHS Islington CCG,RRQ,Camden and Islington Mental Health NHS Trust,2017-04-01,2024-03-31
+08H,NHS Islington CCG,TAF,Camden and Islington NHS Foundation Trust,2017-04-01,2024-03-31
+08J,NHS Kingston CCG,RAX,Kingston and Richmond NHS Foundation Trust,2017-04-01,2024-03-31
+08K,NHS Lambeth CCG,RJ1,Guy's and St Thomas' NHS Foundation Trust,2017-04-01,2024-03-31
+08K,NHS Lambeth CCG,RT3,Royal Brompton & Harefield NHS Foundation Trust,2017-04-01,2020-03-31
+08L,NHS Lewisham CCG,RJ2,Lewisham and Greenwich NHS Trust,2017-04-01,2024-03-31
+08M,NHS Newham CCG,R1H,Barts Health NHS Trust,2017-04-01,2024-03-31
+08M,NHS Newham CCG,RWK,East London NHS Foundation Trust,2017-04-01,2024-03-31
+08Q,NHS Southwark CCG,RJZ,King's College Hospital NHS Foundation Trust,2017-04-01,2024-03-31
+08R,NHS Merton CCG,RQY,South West London and St George's Mental Health NHS Trust,2017-04-01,2024-03-31
+08T,NHS Sutton CCG,RPY,The Royal Marsden NHS Foundation Trust,2017-04-01,2024-03-31
+08T,NHS Sutton CCG,RVR,Epsom and St Helier University Hospitals NHS Trust,2017-04-01,2024-03-31
+08X,NHS Wandsworth CCG,RJ7,St George's University Hospitals NHS Foundation Trust,2017-04-01,2024-03-31
+08Y,NHS West London CCG,RQM,Chelsea and Westminster Hospital NHS Foundation Trust,2017-04-01,2024-03-31
+09A,NHS Central London (Westminster) CCG,RYX,Central London Community Healthcare NHS Trust,2017-04-01,2024-03-31
+36L,NHS South West London ICB - 36L,RAX,Kingston and Richmond NHS Foundation Trust,2020-04-01,2030-03-31
+36L,NHS South West London ICB - 36L,RJ6,Croydon Health Services NHS Trust,2020-04-01,2030-03-31
+36L,NHS South West London ICB - 36L,RJ7,St George's University Hospitals NHS Foundation Trust,2020-04-01,2030-03-31
+36L,NHS South West London ICB - 36L,RPY,The Royal Marsden NHS Foundation Trust,2020-04-01,2030-03-31
+36L,NHS South West London ICB - 36L,RQY,South West London and St George's Mental Health NHS Trust,2020-04-01,2030-03-31
+36L,NHS South West London ICB - 36L,RVR,Epsom and St Helier University Hospitals NHS Trust,2020-04-01,2030-03-31
+72Q,NHS South East London ICB - 72Q,RJ1,Guy's and St Thomas' NHS Foundation Trust,2020-04-01,2030-03-31
+72Q,NHS South East London ICB - 72Q,RJ2,Lewisham and Greenwich NHS Trust,2020-04-01,2030-03-31
+72Q,NHS South East London ICB - 72Q,RJZ,King's College Hospital NHS Foundation Trust,2020-04-01,2030-03-31
+72Q,NHS South East London ICB - 72Q,RPG,Oxleas NHS Foundation Trust,2020-04-01,2030-03-31
+72Q,NHS South East London ICB - 72Q,RT3,Royal Brompton & Harefield NHS Foundation Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RAL,Royal Free London NHS Foundation Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RAN,Royal National Orthopaedic Hospital NHS Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RAP,North Middlesex University Hospital NHS Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RKE,Whittington Health NHS Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RNK,Tavistock and Portman NHS Foundation Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RP4,Great Ormond Street Hospital for Children NHS Foundation Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RP6,Moorfields Eye Hospital NHS Foundation Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RRP,"Barnet, Enfield and Haringey Mental Health NHS Trust",2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RRQ,Camden and Islington Mental Health NHS Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,RRV,University College London Hospitals NHS Foundation Trust,2020-04-01,2030-03-31
+93C,NHS West and North London ICB - 93C,TAF,Camden and Islington NHS Foundation Trust,2020-04-01,2030-03-31
+A3A8R,NHS North East London ICB - A3a8r,R1H,Barts Health NHS Trust,2021-04-01,2030-03-31
+A3A8R,NHS North East London ICB - A3a8r,RAT,North East London NHS Foundation Trust,2021-04-01,2030-03-31
+A3A8R,NHS North East London ICB - A3a8r,RF4,"Barking, Havering and Redbridge University Hospitals NHS Trust",2021-04-01,2030-03-31
+A3A8R,NHS North East London ICB - A3a8r,RQX,Homerton Healthcare NHS Foundation Trust,2021-04-01,2030-03-31
+A3A8R,NHS North East London ICB - A3a8r,RWK,East London NHS Foundation Trust,2021-04-01,2030-03-31
+W2U3Z,NHS West and North London ICB - W2u3z,R1K,London North West University Healthcare NHS Trust,2021-04-01,2030-03-31
+W2U3Z,NHS West and North London ICB - W2u3z,RAS,The Hillingdon Hospitals NHS Foundation Trust,2021-04-01,2030-03-31
+W2U3Z,NHS West and North London ICB - W2u3z,RKL,West London NHS Trust,2021-04-01,2030-03-31
+W2U3Z,NHS West and North London ICB - W2u3z,RQM,Chelsea and Westminster Hospital NHS Foundation Trust,2021-04-01,2030-03-31
+W2U3Z,NHS West and North London ICB - W2u3z,RRU,London Ambulance Service NHS Trust,2021-04-01,2030-03-31
+W2U3Z,NHS West and North London ICB - W2u3z,RV3,Central and North West London NHS Foundation Trust,2021-04-01,2030-03-31
+W2U3Z,NHS West and North London ICB - W2u3z,RY9,Hounslow and Richmond Community Healthcare NHS Trust,2021-04-01,2030-03-31
+W2U3Z,NHS West and North London ICB - W2u3z,RYJ,Imperial College Healthcare NHS Trust,2021-04-01,2030-03-31
+W2U3Z,NHS West and North London ICB - W2u3z,RYX,Central London Community Healthcare NHS Trust,2021-04-01,2030-03-31

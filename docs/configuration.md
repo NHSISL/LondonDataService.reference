@@ -12,8 +12,10 @@
 | `column_renames` | Source column name (any case) to output name, where snake_case would be a reserved word or unclear |
 | `schema_aliases` | UKHFD schema to the folder and model-name prefix (and, for a physical schema, the source name), where snake_case of the schema isn't wanted |
 | `tables[].schema`, `.table` | The table as UKHFD's `Release_Details` views name it (no `dim_` prefix) |
-| `tables[].source_db` | `Source_DB` in `All_Available_Tables`; default `UKHD` |
+| `tables[].source_db` | `Source_DB` in `All_Available_Tables`, which picks the table's catalogue row: a dataset label, not a database (every object is read from the share's database, `ukhfd_database`). Default `UKHD`; `ODS_API` for the `ODS_API` tables |
 | `tables[].history` | Also make a `__history` model; default false |
+| `tables[].business_key` | One or two columns: the table's business key, only where `SCD_Business_Key_Columns` has no row for it. Refresh refuses a value that differs from UKHFD's own key |
+| `tables[].model` | `false` declares the table as a dbt source only, with its columns and data types, for hand-written models; no SCD columns or business key needed. Default true. Can't be combined with `history: true` |
 | `tables[].is_kept_on_discontinue` | Keep presenting the table after UKHFD marks it discontinued (it is then frozen, and its description says so); default false, which refuses it. A warning if set on a table that isn't discontinued |
 
 `config/column_descriptions.yml` maps recurring source columns (any case) to descriptions, which

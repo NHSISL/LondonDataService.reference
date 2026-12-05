@@ -1,5 +1,5 @@
 {
-  "refreshed_on": "2026-12-04",
+  "refreshed_on": "2026-12-05",
   "tables": {
     "BNF.BNF_Code_Information_SCD": {
       "source_db": "UKHD",
@@ -9473,6 +9473,553 @@
         {
           "name": "PK_NonStaticID",
           "type": "NUMBER"
+        }
+      ]
+    },
+    "ODS_API.Concept_SCD": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Concept_SCD",
+      "description": "Rel_Id values, Role_Id values and OrgRecordClass values. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "id"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "id",
+          "type": "TEXT"
+        },
+        {
+          "name": "Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Display_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Code_System_Id",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Created_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "ODS_API.Organisation_Contact": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Organisation_Contact",
+      "description": "Contact details",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/guidance-for-developers/ods-ord-api-endpoints",
+      "licence": "NHS Digital",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Unique_Record_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ContactType",
+          "type": "TEXT"
+        },
+        {
+          "name": "ContactValue",
+          "type": "TEXT"
+        }
+      ]
+    },
+    "ODS_API.Organisation_Date": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Organisation_Date",
+      "description": "This contains various dates erlevant to the organisation. Better to query Organisation_SCD where Is_Latest = 1. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Unique_Record_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DateType",
+          "type": "TEXT"
+        },
+        {
+          "name": "DateStart",
+          "type": "DATE"
+        },
+        {
+          "name": "DateEnd",
+          "type": "DATE"
+        }
+      ]
+    },
+    "ODS_API.Organisation_SCD": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Organisation_SCD",
+      "description": "This is the table to query. Left join the other tables on register_id and where Is_Latest = 1",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "OrgId_Extension"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "OrgId_Root",
+          "type": "TEXT"
+        },
+        {
+          "name": "OrgId_assigningAuthorityName",
+          "type": "TEXT"
+        },
+        {
+          "name": "OrgId_extension",
+          "type": "TEXT"
+        },
+        {
+          "name": "OrgRecordClass",
+          "type": "TEXT"
+        },
+        {
+          "name": "Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "AddrLn1",
+          "type": "TEXT"
+        },
+        {
+          "name": "AddrLn2",
+          "type": "TEXT"
+        },
+        {
+          "name": "AddrLn3",
+          "type": "TEXT"
+        },
+        {
+          "name": "Town",
+          "type": "TEXT"
+        },
+        {
+          "name": "County",
+          "type": "TEXT"
+        },
+        {
+          "name": "PostCode",
+          "type": "TEXT"
+        },
+        {
+          "name": "Country",
+          "type": "TEXT"
+        },
+        {
+          "name": "UPRN",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LastChangeDate",
+          "type": "DATE"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Char_8_ASCII_Index",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    "ODS_API.Other": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Other",
+      "description": "At time of writing, this was empty. Better to query Organisation_SCD where Is_Latest = 1. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Unique_Record_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "root",
+          "type": "TEXT"
+        },
+        {
+          "name": "assigningAuthorityName",
+          "type": "TEXT"
+        },
+        {
+          "name": "Organisation_Id",
+          "type": "NUMBER"
+        }
+      ]
+    },
+    "ODS_API.Register": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Register",
+      "description": "This is the base table that records every API call. Better to query Organisation_SCD where Is_Latest = 1. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OrgId_extension",
+          "type": "TEXT"
+        },
+        {
+          "name": "URI",
+          "type": "TEXT"
+        },
+        {
+          "name": "JSON",
+          "type": "TEXT"
+        },
+        {
+          "name": "API_Call_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "API_Call_DateTime",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Execution_ID",
+          "type": "TEXT"
+        }
+      ]
+    },
+    "ODS_API.Rel": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Rel",
+      "description": "Better to query Organisation_SCD where Is_Latest = 1. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "TargetRoot",
+          "type": "TEXT"
+        },
+        {
+          "name": "TargetAssigningAuthorityName",
+          "type": "TEXT"
+        },
+        {
+          "name": "TargetExtension",
+          "type": "TEXT"
+        },
+        {
+          "name": "Rel_Id",
+          "type": "TEXT"
+        },
+        {
+          "name": "Rel_Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "TargetprimaryRoleId",
+          "type": "TEXT"
+        },
+        {
+          "name": "TargetprimaryuniqueRoleId",
+          "type": "NUMBER"
+        },
+        {
+          "name": "uniqueRelId",
+          "type": "NUMBER"
+        },
+        {
+          "name": "derived",
+          "type": "BOOLEAN"
+        }
+      ]
+    },
+    "ODS_API.Rel_Date": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Rel_Date",
+      "description": "Better to query Organisation_SCD where Is_Latest = 1. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "uniqueRelId",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DateType",
+          "type": "TEXT"
+        },
+        {
+          "name": "DateStart",
+          "type": "DATE"
+        },
+        {
+          "name": "DateEnd",
+          "type": "DATE"
+        }
+      ]
+    },
+    "ODS_API.Role": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Role",
+      "description": "Better to query Organisation_SCD where Is_Latest = 1. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Role_id",
+          "type": "TEXT"
+        },
+        {
+          "name": "uniqueRoleId",
+          "type": "NUMBER"
+        },
+        {
+          "name": "primaryRole",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Status",
+          "type": "TEXT"
+        }
+      ]
+    },
+    "ODS_API.Role_Date": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Role_Date",
+      "description": "Better to query Organisation_SCD where Is_Latest = 1. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "uniqueRoleId",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DateType",
+          "type": "TEXT"
+        },
+        {
+          "name": "DateStart",
+          "type": "DATE"
+        },
+        {
+          "name": "DateEnd",
+          "type": "DATE"
+        }
+      ]
+    },
+    "ODS_API.Succ": {
+      "source_db": "ODS_API",
+      "schema": "ODS_API",
+      "object": "dim_Succ",
+      "description": "Better to query Organisation_SCD where Is_Latest = 1. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/",
+      "source_notes": "https://digital.nhs.uk/services/organisation-data-service/organisation-data-service-apis/technical-guidance-ord",
+      "licence": "NHS England (Formerly NHS Digital)",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Unique_Record_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "register_id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "uniqueSuccId",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DateType",
+          "type": "TEXT"
+        },
+        {
+          "name": "DateStart",
+          "type": "DATE"
+        },
+        {
+          "name": "DateEnd",
+          "type": "DATE"
+        },
+        {
+          "name": "Type",
+          "type": "TEXT"
+        },
+        {
+          "name": "TargetRoot",
+          "type": "TEXT"
+        },
+        {
+          "name": "TargetAssigningAuthorityName",
+          "type": "TEXT"
+        },
+        {
+          "name": "TargetExtension",
+          "type": "TEXT"
+        },
+        {
+          "name": "TargetprimaryRoleId",
+          "type": "TEXT"
+        },
+        {
+          "name": "TargetprimaryuniqueRoleId",
+          "type": "NUMBER"
+        },
+        {
+          "name": "forwardSuccession",
+          "type": "BOOLEAN"
         }
       ]
     },

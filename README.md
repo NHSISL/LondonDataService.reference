@@ -68,6 +68,7 @@ To add a table, see [docs/adding-a-table.md](docs/adding-a-table.md). To contrib
 | [docs/design.md](docs/design.md) | What the models hold and why: keys, periods, retired codes |
 | [docs/configuration.md](docs/configuration.md) | `config/ukhd.yml`, dbt variables, environment variables |
 | [docs/adding-a-table.md](docs/adding-a-table.md) | Adding a table, step by step |
+| [docs/organisation.md](docs/organisation.md) | The organisation tree over `ODS_API`: models, rules, differences from ETL01 |
 | [docs/migration.md](docs/migration.md) | Moving from the ETL01 Dictionary service |
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still to make, and those made |
 | [docs/placeholders.md](docs/placeholders.md) | Values assumed until someone confirms them |

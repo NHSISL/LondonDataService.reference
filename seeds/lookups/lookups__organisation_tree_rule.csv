@@ -1,0 +1,10 @@
+rule,relationship_id,role_id,note
+exclude_relationship,RE9,,Financial relationships (typically GP practice to PCN)
+keep_relationship_between_roles,RE5,RO98,Geography (RE5) only between ICBs and sub-ICB locations
+keep_relationship_between_roles,RE5,RO261,Geography (RE5) only between ICBs and sub-ICB locations
+exclude_relationship_to_role,RE8,RO261,Is partner to an ICB or strategic partnership (added 2024-09-04)
+exclude_organisation_with_role,,RO327,Sub-ICB reporting entities: ODS keeps incorrect historic relationships for them (added 2024-09-04)
+stop_descent_from_role,RE5,RO173,Not in the geography of a pathology lab
+alternate_code_role,,RO98,Sub-ICB location (formerly CCG): add an ALT node with code + 00
+alternate_code_role,,RO179,PCT: add an ALT node with code + 00
+alternate_code_role,,RO197,NHS trust: add an ALT node with code + 00

@@ -1,0 +1,53 @@
+# Column types, so empty or numeric-looking columns load as the share holds them.
+version: 2
+seeds:
+  - name: dim_Organisation_SCD
+    config:
+      column_types:
+        register_id: integer
+        AddrLn2: varchar
+        AddrLn3: varchar
+        County: varchar
+        UPRN: varchar
+        LastChangeDate: date
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Concept_SCD
+    config:
+      column_types:
+        Created_Date: date
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Organisation_Date
+    config:
+      column_types:
+        DateStart: date
+        DateEnd: date
+  - name: dim_Rel
+    config:
+      column_types:
+        TargetExtension: varchar
+        TargetprimaryuniqueRoleId: integer
+        derived: boolean
+  - name: dim_Rel_Date
+    config:
+      column_types:
+        DateStart: date
+        DateEnd: date
+  - name: dim_Role
+    config:
+      column_types:
+        primaryRole: boolean
+  - name: dim_Role_Date
+    config:
+      column_types:
+        DateStart: date
+        DateEnd: date
+  - name: dim_Succ
+    config:
+      column_types:
+        DateStart: date
+        DateEnd: date
+        TargetExtension: varchar
+        TargetprimaryuniqueRoleId: integer
+        forwardSuccession: boolean

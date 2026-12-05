@@ -26,3 +26,13 @@ models:
       # (docs/open-questions.md Q2, Q3).
       +materialized: table
       +schema: ukhd
+    organisation:
+      # Hand-written models over ODS_API: the organisation tree (docs/organisation.md).
+      +materialized: table
+      +schema: organisation
+
+seeds:
+  lds_reference:
+    lookups:
+      # Schema naming in each environment is an open question (docs/open-questions.md Q3).
+      +schema: lookups

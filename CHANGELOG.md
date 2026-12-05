@@ -21,6 +21,23 @@
   `PropertyMovedToConfigDeprecation` warnings).
 
 ### Added
+- `ODS_API.Concept_SCD` and `Organisation_SCD` refreshed, with `business_key` set (UKHFD lists
+  none); the integration tests build this project's own models of them over synthetic tables.
+- The organisation tree over `ODS_API` (`models/organisation/`, docs/organisation.md): roles,
+  relationships, successions with the final successor, organisations with their authority, parent
+  and region, the tree's links and paths (ETL01's `OrganisationDescendent`) and the dissemination
+  view, keyed by ODS code. Its rules, provider roles and London anchors are seeds
+  (`lookups__organisation_tree_rule`, `lookups__organisation_role_group`,
+  `lookups__dissemination_anchor`). Integration tests build it over a synthetic ODS network.
+- Seeds `lookups__hosted_provider` and `lookups__organisation_relationship_mapping` (from ETL01),
+  documented and tested, loaded into the `lookups` schema.
+- `business_key` table setting, for a table `SCD_Business_Key_Columns` has no row for.
+- `ODS_API.Concept_SCD` and `ODS_API.Organisation_SCD` get generated models; the 11 `ODS_API`
+  entries set `source_db: ODS_API`, the label UKHFD's catalogue gives them.
+- `model: false` table setting: declares a UKHFD table as a dbt source, with its columns and data
+  types, for hand-written models, without a generated model or the SCD checks. Nine `ODS_API`
+  objects are configured this way; **run `lds-reference refresh`** to add them to
+  `metadata/ukhd.json` and generate their sources.
 - Models for the 93 current SCD tables ETL01 reads, with `metadata/ukhd.json`.
 - `lds-reference refresh` reports each step as it goes (signing in, each view read, with row
   counts and timings), instead of appearing to hang.

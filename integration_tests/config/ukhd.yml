@@ -34,3 +34,12 @@ tables:
   - { schema: Data_Dictionary, table: Example_Ward_Type_SCD, history: true }
   - { schema: Example_Lookups, table: Lookup_Shade_SCD }
   - { schema: Example_Lookups, table: Service_Pair_SCD, history: true }
+  - { schema: Example_Api, table: Example_Link, model: false }
+  - { schema: ODS_API, table: Concept_SCD, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Organisation_SCD, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Organisation_Date, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Rel, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Rel_Date, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Role, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Role_Date, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Succ, source_db: ODS_API, model: false }

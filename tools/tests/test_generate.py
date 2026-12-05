@@ -314,7 +314,8 @@ def test_check_reports_a_changed_file(project, capsys):
 
 def test_generate_without_a_snapshot_warns_for_every_table(project, capsys):
     assert generate(project) == 0
-    assert capsys.readouterr().err.count("not in metadata/ukhd.json yet") == 3
+    configured = yaml.safe_load((project / "config/ukhd.yml").read_text("utf-8"))["tables"]
+    assert capsys.readouterr().err.count("not in metadata/ukhd.json yet") == len(configured)
 
 
 # --- config ---------------------------------------------------------------------------------
@@ -492,9 +493,9 @@ def test_refresh_reports_each_step_as_it_goes(project, capsys):
     ):
         assert f"reading Release_Details.{view} ..." in err
         assert any(line.startswith(f"reading Release_Details.{view}: done (") for line in err)
-    assert "reading INFORMATION_SCHEMA.COLUMNS for 2 schema(s): done (" in "\n".join(err)
-    assert "reading Release_Details.All_Available_Tables: done (4 rows, " in "\n".join(err)
-    assert "checking 3 configured table(s)" in err
+    assert "reading INFORMATION_SCHEMA.COLUMNS for 4 schema(s): done (" in "\n".join(err)
+    assert "reading Release_Details.All_Available_Tables: done (13 rows, " in "\n".join(err)
+    assert "checking 12 configured table(s)" in err
 
 
 def test_the_generated_header_names_files_with_forward_slashes_on_windows():
@@ -554,7 +555,9 @@ def test_a_source_read_from_several_folders_is_declared_in_sources(project):
     declared = sorted(p.relative_to(root).as_posix() for p in root.rglob("*__sources.yml"))
     assert declared == [
         "_sources/_ukhd__data_dictionary__sources.yml",
+        "example_api/_ukhd__example_api__sources.yml",
         "example_lookups/_ukhd__example_lookups__sources.yml",
+        "ods_api/_ukhd__ods_api__sources.yml",
     ]
 
 
@@ -569,3 +572,101 @@ def test_two_physical_schemas_making_one_source_is_an_error(project, capsys):
         in err
     )
     assert not (project / "models/ukhd").exists()
+
+
+# --- source-only tables (`model: false`) ------------------------------------------------------
+
+LINK = "Example_Api.Example_Link"
+
+
+def test_refresh_reads_a_source_only_table_without_a_business_key(project):
+    assert refresh(project) == 0
+    link = snapshot(project)["tables"][LINK]
+    assert link["object"] == "dim_Example_Link"
+    assert link["business_key"] == []
+    assert [c["name"] for c in link["columns"]] == ["register_id", "TargetExtension", "derived"]
+
+
+def test_a_source_only_table_is_declared_with_its_columns_and_gets_no_model(project):
+    refresh(project)
+    assert generate(project) == 0
+    folder = project / "models/ukhd/example_api"
+    assert sorted(p.name for p in folder.iterdir()) == ["_ukhd__example_api__sources.yml"]
+    source = yaml.safe_load((folder / "_ukhd__example_api__sources.yml").read_text("utf-8"))
+    [declared] = source["sources"]
+    assert (declared["name"], declared["schema"]) == ("ukhd__example_api", "Example_Api")
+    [table] = declared["tables"]
+    assert table["name"] == "dim_Example_Link"
+    assert table["description"].startswith("Synthetic non-SCD view")
+    assert table["config"]["meta"] == {
+        "is_source_only": True,
+        "licence": "Example Public Licence",
+        "is_licence_even_more_care_required": False,
+    }
+    assert [(c["name"], c["data_type"]) for c in table["columns"]] == [
+        ("register_id", "NUMBER"),
+        ("TargetExtension", "TEXT"),
+        ("derived", "BOOLEAN"),
+    ]
+
+
+def test_a_model_table_source_lists_no_columns(project):
+    refresh(project)
+    generate(project)
+    path = project / "models/ukhd/example_lookups/_ukhd__example_lookups__sources.yml"
+    for table in yaml.safe_load(path.read_text("utf-8"))["sources"][0]["tables"]:
+        assert "columns" not in table
+
+
+def test_a_discontinued_source_only_table_is_refused(project):
+    edit_csv(
+        project / "views" / "All_Available_Tables.csv",
+        "ODS_API table.,https://example.org/api,Example Public Licence,Synthetic,FALSE",
+        "ODS_API table.,https://example.org/api,Example Public Licence,Synthetic,TRUE",
+    )
+    refresh(project)
+    assert generate(project) == 1
+
+
+def test_history_needs_a_model(project, capsys):
+    set_config(project, lambda d: d["tables"][-1].update(history=True))
+    assert generate(project) == 1
+    assert "`history: true` needs a model" in capsys.readouterr().err
+
+
+# --- business_key in config -------------------------------------------------------------------
+
+
+def _drop_shade_key(project: Path) -> None:
+    edit_csv(
+        project / "views" / "SCD_Business_Key_Columns.csv",
+        "Example_Lookups,Lookup_Shade_SCD,[Unique_Column],\n",
+        "",
+    )
+
+
+def test_a_table_without_a_key_row_says_how_to_configure_one(project, capsys):
+    _drop_shade_key(project)
+    assert refresh(project) == 1
+    assert "no row in SCD_Business_Key_Columns; set `business_key`" in capsys.readouterr().err
+
+
+def test_business_key_in_config_stands_in_for_a_missing_key_row(project):
+    _drop_shade_key(project)
+    set_config(project, lambda d: d["tables"][1].update(business_key=["CD"]))
+    assert refresh(project) == 0
+    assert snapshot(project)["tables"]["Example_Lookups.Lookup_Shade_SCD"]["business_key"] == ["CD"]
+    assert generate(project) == 0
+
+
+def test_business_key_in_config_differing_from_ukhfd_is_an_error(project, capsys):
+    set_config(project, lambda d: d["tables"][1].update(business_key=["CD"]))
+    assert refresh(project) == 1
+    assert "UKHFD's key is ['Unique_Column']" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("key", [[], "CD", ["A", "B", "C"]])
+def test_business_key_must_be_a_list_of_one_or_two_columns(project, capsys, key):
+    set_config(project, lambda d: d["tables"][1].update(business_key=key))
+    assert generate(project) == 1
+    assert "`business_key` must list one or two columns" in capsys.readouterr().err
