@@ -7,7 +7,6 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 |---|---|---|
 | Q1 | Should models keep `unique_column` (UKHD's built key), or only the columns it is built from? | Kept, and tested unique; `config.meta.business_key_built_from` lists its parts |
 | Q2 | Materialisation in each environment: tables, views or secure views (for consumers in other accounts)? | Tables |
-| Q3 | Output database and schema names per environment (was the `Dictionary` database on ETL01) | Database from `LDS_REFERENCE_DATABASE`; schema `<target schema>_ukhd` (dbt default) |
 | Q4 | How to present the 31 UKHD tables without SCD columns (pass-through with snake_case names?), including geometry columns | Not presented ([migration.md](migration.md)) |
 | Q15 | Hand-crafted links in the organisation tree (links ODS doesn't have), say a seed `organisation__edge` would add like hosting | Not built: a second step |
 | Q16 | ETL01's final successor was always the immediate successor (its update matched only a chain's first step). Is following the chain to its end, as `organisation__successor` does, what consumers want? | Followed to the end |
@@ -18,10 +17,11 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q8 | Tables with `Licence_Even_More_Care_Reqd`: refuse them unless a setting confirms the licence was reviewed? | Presented, with `config.meta.is_licence_even_more_care_required` |
 | Q9 | Run CI on dbt v2 (the Apache-2.0 build of the Fusion engine) as well as dbt Core 1.x? | dbt Core 1.12 only |
 | Q10 | Warn in CI when `Release_Details.Column_Changes` shows a change to a column we present | Not built |
-| Q11 | Where and how the models run on a schedule (Snowflake task, CI job with a service user, orchestrator) | Not decided |
+| Q11 | Should the models also rebuild on a schedule, or when UKHFD publishes a release (Snowflake task, scheduled pipeline run, orchestrator)? | Built on change only: Azure Pipelines runs `scripts/deploy.sh` on merge to `main` (test) and on release tags (uat, prod) ([environments.md](environments.md)) |
 | Q12 | Should `DMPlusD` (snake_case `dm_plus_d`) and other schemas get `schema_aliases`? | snake_case of the schema |
 | Q13 | Map each ETL01 Dictionary output table to its new model, for consumers moving over | Not done |
 | Q14 | For each of the 11 discontinued tables ETL01 reads ([migration.md](migration.md)): keep it frozen (`is_kept_on_discontinue: true`), move consumers to UKHFD's suggested replacement, or drop it? | Commented out of `config/ukhd.yml`, so not presented |
+| Q20 | Separate test and UAT Snowflake accounts (being requested), and until then the service users, roles and Azure DevOps names for the interim test and UAT databases in the development account | Interim: test and UAT are `_TEST` and `_UAT` databases in the development account, each with its own warehouse and roles ([environments.md](environments.md#accounts)); pipeline names are `TBC_` placeholders |
 
 ## Resolved
 
@@ -42,3 +42,5 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q7: publishing UKHFD's list of tables and columns here (in `metadata/ukhd.json` and the generated models) is non-sensitive (owner). |
 | UKHFD names are mixed case (quoted), and share objects carry a `dim_` prefix. |
 | No UKHD business key has more than two columns. |
+| Q3: one Snowflake account per environment (dev, test, uat, prod) with the database named the same in each (`LDS_REFERENCE_DATABASE`). Deployed environments (test, uat, prod) use plain schema names (`ukhd`); dev and consumers' own builds prefix them with the target schema (`dbt_<user>_ukhd`) ([environments.md](environments.md)). |
+| Deployment is by Azure Pipelines first (`azure-pipelines.yml` running `scripts/deploy.sh`), GitHub Actions later. Pull requests never reach Snowflake. |

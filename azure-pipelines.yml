@@ -1,0 +1,49 @@
+# Deploys lds.reference with scripts/deploy.sh (docs/environments.md). Pull requests are checked
+# by GitHub Actions (.github/workflows/ci.yml), which holds no secrets; this pipeline never runs
+# for them.
+#
+#   push to main      -> test
+#   tag vX.Y.Z        -> uat, then prod once approved (approvals are set on the Azure DevOps
+#                        environment, not here)
+#
+# Names starting TBC_ are placeholders: create them in Azure DevOps and replace them here
+# (docs/placeholders.md). Each variable group holds that environment's SNOWFLAKE_ACCOUNT,
+# SNOWFLAKE_USER, SNOWFLAKE_ROLE, SNOWFLAKE_WAREHOUSE, LDS_REFERENCE_DATABASE and the secret
+# SNOWFLAKE_PRIVATE_KEY_PASSPHRASE; the secure file is the service user's private key.
+
+trigger:
+  branches:
+    include: [main]
+  tags:
+    include: ["v*"]
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+stages:
+  - template: .azure-pipelines/deploy-stage.yml
+    parameters:
+      target: test
+      condition: eq(variables['Build.SourceBranch'], 'refs/heads/main')
+      variableGroup: TBC_lds_reference_test
+      environment: TBC_lds_reference_test
+      privateKeyFile: TBC_lds_reference_test.p8
+
+  - template: .azure-pipelines/deploy-stage.yml
+    parameters:
+      target: uat
+      condition: startsWith(variables['Build.SourceBranch'], 'refs/tags/v')
+      variableGroup: TBC_lds_reference_uat
+      environment: TBC_lds_reference_uat
+      privateKeyFile: TBC_lds_reference_uat.p8
+
+  - template: .azure-pipelines/deploy-stage.yml
+    parameters:
+      target: prod
+      dependsOn: [deploy_uat]
+      condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+      variableGroup: TBC_lds_reference_prod
+      environment: TBC_lds_reference_prod
+      privateKeyFile: TBC_lds_reference_prod.p8

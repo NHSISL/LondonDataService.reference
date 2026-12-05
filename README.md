@@ -67,6 +67,7 @@ To add a table, see [docs/adding-a-table.md](docs/adding-a-table.md). To contrib
 |---|---|
 | [docs/design.md](docs/design.md) | What the models hold and why: keys, periods, retired codes |
 | [docs/configuration.md](docs/configuration.md) | `config/ukhd.yml`, dbt variables, environment variables |
+| [docs/environments.md](docs/environments.md) | Dev, test, UAT and prod: accounts, schemas, Snowflake setup, deployment |
 | [docs/adding-a-table.md](docs/adding-a-table.md) | Adding a table, step by step |
 | [docs/organisation.md](docs/organisation.md) | The organisation tree over `ODS_API`: models, rules, differences from ETL01 |
 | [docs/migration.md](docs/migration.md) | Moving from the ETL01 Dictionary service |
