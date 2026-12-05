@@ -20,6 +20,37 @@ rule as (
     select * from {{ ref('lookups__organisation_tree_rule') }}
 ),
 
+-- Each rule as a set to join to (Snowflake can't run these as nested correlated subqueries).
+excluded_type as (
+    select distinct relationship_id from rule where rule = 'exclude_relationship'
+),
+
+-- relationship types kept only between listed roles, and those roles
+kept_type as (
+    select distinct relationship_id from rule where rule = 'keep_relationship_between_roles'
+),
+
+kept_role as (
+    select distinct relationship_id, role_id
+    from rule
+    where rule = 'keep_relationship_between_roles'
+),
+
+excluded_parent_role as (
+    select distinct relationship_id, role_id
+    from rule
+    where rule = 'exclude_relationship_to_role'
+),
+
+-- organisations with an excluded role (any role, primary or not), left out as children
+excluded_organisation as (
+    select distinct child_role.organisation_code
+    from {{ ref('organisation__role') }} as child_role
+    inner join rule
+        on rule.rule = 'exclude_organisation_with_role'
+        and child_role.role_id = rule.role_id
+),
+
 relationship as (
     select
         relationship.organisation_code as organisation_code_child,
@@ -41,44 +72,29 @@ relationship as (
         on relationship.organisation_code = child.organisation_code
     inner join organisation as parent
         on relationship.organisation_code_target = parent.organisation_code
-    where relationship.relationship_id not in (
-            select relationship_id from rule where rule = 'exclude_relationship'
+    left join excluded_type
+        on relationship.relationship_id = excluded_type.relationship_id
+    left join kept_type
+        on relationship.relationship_id = kept_type.relationship_id
+    left join kept_role as kept_child
+        on relationship.relationship_id = kept_child.relationship_id
+        and child.primary_role_id = kept_child.role_id
+    left join kept_role as kept_parent
+        on relationship.relationship_id = kept_parent.relationship_id
+        and parent.primary_role_id = kept_parent.role_id
+    left join excluded_parent_role
+        on relationship.relationship_id = excluded_parent_role.relationship_id
+        and parent.primary_role_id = excluded_parent_role.role_id
+    left join excluded_organisation
+        on relationship.organisation_code = excluded_organisation.organisation_code
+    where excluded_type.relationship_id is null
+        -- a kept-between-roles type needs one of its roles at both ends (no role is not one)
+        and (
+            kept_type.relationship_id is null
+            or (kept_child.role_id is not null and kept_parent.role_id is not null)
         )
-        -- relationships kept only between listed roles: both ends must have one of them
-        and not exists (
-            select 1
-            from rule as kept
-            where kept.rule = 'keep_relationship_between_roles'
-                and kept.relationship_id = relationship.relationship_id
-                and (
-                    coalesce(child.primary_role_id, '') not in (
-                        select role_id from rule as r
-                        where r.rule = 'keep_relationship_between_roles'
-                            and r.relationship_id = relationship.relationship_id
-                    )
-                    or coalesce(parent.primary_role_id, '') not in (
-                        select role_id from rule as r
-                        where r.rule = 'keep_relationship_between_roles'
-                            and r.relationship_id = relationship.relationship_id
-                    )
-                )
-        )
-        and not exists (
-            select 1
-            from rule as excluded
-            where excluded.rule = 'exclude_relationship_to_role'
-                and excluded.relationship_id = relationship.relationship_id
-                and excluded.role_id = parent.primary_role_id
-        )
-        -- organisations with an excluded role (any role, primary or not) are left out as children
-        and not exists (
-            select 1
-            from {{ ref('organisation__role') }} as child_role
-            inner join rule as excluded
-                on excluded.rule = 'exclude_organisation_with_role'
-                and child_role.role_id = excluded.role_id
-            where child_role.organisation_code = relationship.organisation_code
-        )
+        and excluded_parent_role.relationship_id is null
+        and excluded_organisation.organisation_code is null
 ),
 
 link as (

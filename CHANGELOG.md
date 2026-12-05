@@ -3,6 +3,12 @@
 ## Unreleased
 
 ### Fixed
+- `organisation__edge` failed on Snowflake ("Unsupported subquery type cannot be evaluated"): the
+  `keep_relationship_between_roles` rule used a subquery inside a correlated `not exists`, which
+  DuckDB runs and Snowflake doesn't. The tree rules, the `ALT` code check in
+  `organisation__descendent` and the anchor and provider checks in
+  `organisation__dissemination_descendent` are now joins; results are unchanged (integration
+  tests). A test keeps subqueries out of the hand-written models.
 - Every model failed on Snowflake with `syntax error ... unexpected '{'`: the sources' database was
   the text `{{ env_var('LDS_REFERENCE_UKHFD_DATABASE', 'UKHFD') }}`. The var `ukhfd_database`
   held that call, and dbt puts a var's text into a source without rendering it again. The
