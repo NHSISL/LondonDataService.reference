@@ -31,6 +31,11 @@ The `ODS_API` objects ETL01 reads: `Concept_SCD`, `Organisation_Date`, `Organisa
 `Rel_Date`, `Role`, `Role_Date`, `Succ`. All 11 in the share are configured as sources, adding
 `Organisation_Contact`, `Other` and `Register`.
 
+The organisation tables ETL01 built from them (`dbo.Organisation`, `OrganisationRole`,
+`OrganisationRelationship`, `OrganisationSuccessor`, `OrganisationDescendent` and the
+`NELCSU.OrganisationDisseminationDescendent` view) are the models in `models/organisation/`
+([organisation.md](organisation.md)), keyed by ODS code instead of surrogate keys.
+
 ETL01's `Staged.NELCSU_HostedProvider2` and `Meta.OrganisationRelationshipMapping` are seeds in
 `seeds/lookups/` ([design.md](design.md#lookups-seeds)); the hosted provider list is keyed by
 organisation code instead of ETL01's surrogate keys.

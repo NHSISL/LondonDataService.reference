@@ -110,6 +110,9 @@ the `lookups` schema and documented and tested in `_lookups__seeds.yml`:
 - `lookups__hosted_provider`: which providers each commissioner hosts, and when.
 - `lookups__organisation_relationship_mapping`: which ODS roles and relationships build the
   organisation tree (authority, parent and region), as ETL01's `dbo_Organisation` used it.
+- `lookups__organisation_tree_rule`, `lookups__organisation_role_group` and
+  `lookups__dissemination_anchor`: the tree's rules, the provider roles and London's anchor
+  organisations ([organisation.md](organisation.md)).
 
 Both are public information. Edit the CSV to change one.
 

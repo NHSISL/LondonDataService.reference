@@ -1,0 +1,9 @@
+register_id,uniqueRelId,DateType,DateStart,DateEnd
+101,2001,Operational,2022-07-01,
+103,2002,Legal,2022-07-01,
+103,2002,Operational,2020-04-01,
+104,2003,Legal,2018-04-01,2020-03-31
+106,2005,Operational,2010-01-01,
+107,2006,Legal,2020-04-01,
+107,2007,Legal,2013-04-01,2020-03-31
+108,2011,Operational,2019-07-01,

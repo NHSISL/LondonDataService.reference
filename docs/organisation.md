@@ -1,0 +1,87 @@
+# The organisation tree
+
+Hand-written models in `models/organisation/` (schema `organisation`) rebuild ETL01's organisation
+tables over UKHFD's `ODS_API` schema, keyed by ODS code. ETL01's surrogate keys (`SK_*`) are
+deliberately not carried over: every model joins on the codes ODS gives.
+
+| Model | ETL01 | What it holds |
+|---|---|---|
+| `organisation__role` | `dbo.OrganisationRole` | Each organisation's roles, with their legal and operational periods |
+| `organisation__relationship` | `dbo.OrganisationRelationship` | Each organisation's relationships to other organisations ODS knows |
+| `organisation__successor` | `dbo.OrganisationSuccessor` | Successions, with the final successor |
+| `organisation__grouping` | part of `dbo_Organisation` | Each organisation's authority, parent and region |
+| `organisation__organisation` | `dbo.Organisation` | One row per organisation: name, address, primary role, dates, grouping |
+| `organisation__edge` | `#StageOrganisationEdge` in `dbo_OrganisationDescendent` | The tree's links |
+| `organisation__descendent` | `dbo.OrganisationDescendent` | Every path down the tree, with its period |
+| `organisation__dissemination_descendent` | `NELCSU.OrganisationDisseminationDescendent` | The descendents of London's anchor organisations |
+
+All of them read each organisation's latest ODS record (`ods_api__organisation`, the current model
+of `ODS_API.Organisation_SCD`) and the `ODS_API` tables joined to it by `register_id`. They are
+rebuilt in full on each run: ETL01's merges deleted rows that were gone from the source, so a
+rebuilt table holds the same.
+
+## Inputs maintained by LDS
+
+Seeds in `seeds/lookups/` ([design.md](design.md#lookups-seeds)):
+
+- `lookups__organisation_relationship_mapping`: which relationships give an organisation's
+  authority, parent and region (`organisation__grouping`).
+- `lookups__organisation_tree_rule`: the rules that shape the tree (below).
+- `lookups__hosted_provider`: hosting links (`HO1`).
+- `lookups__organisation_role_group`: the `provider` roles (`is_provider`).
+- `lookups__dissemination_anchor`: the organisations `organisation__dissemination_descendent`
+  lists descendents of.
+
+## The links (`organisation__edge`)
+
+Each link places a child organisation under a parent for a period:
+
+- **ODS relationships**, typed by ODS `Rel_Id` (RE4 "is commissioned by", RE6 "is operated by" and
+  so on), over the earliest start and latest end of the relationship's legal and operational
+  periods; open where ODS gives no date.
+- **Successions** (`SU1`): an organisation under its final successor, for all time, so the
+  successor inherits its history.
+- **Hosting** (`HO1`): a hosted provider under its host commissioner, for the hosting period.
+
+Links are merged per child, parent and type (earliest start, latest end). Rules in
+`lookups__organisation_tree_rule` (each row is one rule):
+
+| Rule | Effect | ETL01's rules |
+|---|---|---|
+| `exclude_relationship` | No link of the relationship | RE9 (financial) |
+| `keep_relationship_between_roles` | Links of the relationship only where both organisations have one of the listed roles | RE5 (geography) only between ICBs (RO261) and sub-ICB locations (RO98) |
+| `exclude_relationship_to_role` | No link of the relationship to a parent with the role | RE8 (is partner to) an ICB (RO261) |
+| `exclude_organisation_with_role` | An organisation with the role (primary or not) is never a child | Sub-ICB reporting entities (RO327) |
+| `stop_descent_from_role` | No descent through the relationship below an organisation with the role | RE5 below a pathology lab (RO173) |
+| `alternate_code_role` | An organisation with the primary role gets an `ALT` child, its code + 00, unless that code exists | Sub-ICB locations (RO98), PCTs (RO179), NHS trusts (RO197) |
+
+## The paths (`organisation__descendent`)
+
+Every organisation that is a parent in some link is a root, and its own descendent at depth 0
+(`SELF`). Walking down, each descendent's children are added at the next depth; nothing is walked
+below an `ALT` node, and a path that would return to an organisation already on it is not
+followed (ETL01 would have failed on such a loop). `path` spells the route:
+`[QZZ]-<-{RE5}-<-[99A]-<-{RE4}-<-[Z00001]`.
+
+The path's period narrows as it goes, as ETL01's did: a link starting inside the path's period
+moves its start; a link ending inside it moves its end. A link wholly outside the path's period
+leaves it as it was (open question Q17).
+
+## Where it differs from ETL01
+
+- **Keys**: ODS codes only; no surrogate keys.
+- **Final successor**: followed to the end of the chain. ETL01's update matched only the first
+  step of each chain, so its `FinalSuccessor` was always the immediate successor (Q16).
+- **Organisations**: those in `ODS_API.Organisation_SCD`, with the primary role from `ODS_API.Role`.
+  ETL01 read `Dictionary_SCD.dbo.Organisation`, which these models don't reproduce (Q18).
+- **Grouping**: a relationship's dates are read for its own ODS record (`register_id`); ETL01 read
+  them across every record of the relationship.
+- **Open dates**: the tree's open start and end are the configured `lds_reference_open_start` and
+  `lds_reference_open_end` (1900-01-01 and 9999-12-31 where those are null).
+
+## Tests
+
+`integration_tests/` builds these models over a small synthetic ODS network (`seeds/ukhfd/ODS_API/`)
+that exercises every rule, a succession chain, hosting and `ALT` nodes, and compares each model
+with its expected rows (`seeds/expected/expected_organisation__*.csv`). The synthetic hosted
+provider list and anchors in `integration_tests/seeds/organisation/` stand in for the real ones.

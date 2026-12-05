@@ -9,7 +9,11 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q2 | Materialisation in each environment: tables, views or secure views (for consumers in other accounts)? | Tables |
 | Q3 | Output database and schema names per environment (was the `Dictionary` database on ETL01) | Database from `LDS_REFERENCE_DATABASE`; schema `<target schema>_ukhd` (dbt default) |
 | Q4 | How to present the 31 UKHD tables without SCD columns (pass-through with snake_case names?), including geometry columns | Not presented ([migration.md](migration.md)) |
-| Q15 | Which hand-written models to build over the `ODS_API` sources: the organisation tree (ETL01's `dbo_Organisation`, `dbo_OrganisationDescendent` and the "Organisation Dissemination Descendent" view), roles, relationships and successors | None yet |
+| Q15 | Hand-crafted links in the organisation tree (links ODS doesn't have), say a seed `organisation__edge` would add like hosting | Not built: a second step |
+| Q16 | ETL01's final successor was always the immediate successor (its update matched only a chain's first step). Is following the chain to its end, as `organisation__successor` does, what consumers want? | Followed to the end |
+| Q17 | A link wholly outside a path's period leaves the period as it was (as ETL01): such a path is reported for a period when it didn't hold. Keep for parity, or drop such paths? | Kept, as ETL01 |
+| Q18 | ETL01's organisations came from `Dictionary_SCD.dbo.Organisation`. Does it hold organisations beyond ODS (hand-added, non-ODS), or primary roles chosen differently? | Organisations from `ODS_API.Organisation_SCD`; primary role from `ODS_API.Role` |
+| Q19 | Parity: compare `organisation__descendent` and `organisation__dissemination_descendent` with ETL01's output (export to come from the owner) | Not done |
 | Q6 | Licence: AGPL-3.0 for now. Decide before accepting outside contributions (relicensing later needs every contributor's consent, or a CLA) | AGPL-3.0 |
 | Q8 | Tables with `Licence_Even_More_Care_Reqd`: refuse them unless a setting confirms the licence was reviewed? | Presented, with `config.meta.is_licence_even_more_care_required` |
 | Q9 | Run CI on dbt v2 (the Apache-2.0 build of the Fusion engine) as well as dbt Core 1.x? | dbt Core 1.12 only |
@@ -32,6 +36,8 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | `ODS_API` objects need a custom approach beside the generator. |
 | Q5: `ODS_API.Concept_SCD` and `Organisation_SCD` (SCD tables) get generated models; the other nine `ODS_API` objects are sources only (`model: false`), the base for hand-written models (owner). |
 | The hosted provider list and ETL01's `Meta.OrganisationRelationshipMapping` are public information, kept as seeds in `seeds/lookups/` (owner). |
+| Surrogate keys (`SK_*`) are not carried over from ETL01: models use ODS codes and other business keys only (owner). |
+| The organisation tree's rules are a seed (`lookups__organisation_tree_rule`), not code (owner). |
 | A table UKHFD discontinues is refused unless its entry sets `is_kept_on_discontinue: true`, a deliberate per-table choice. |
 | Q7: publishing UKHFD's list of tables and columns here (in `metadata/ukhd.json` and the generated models) is non-sensitive (owner). |
 | UKHFD names are mixed case (quoted), and share objects carry a `dim_` prefix. |

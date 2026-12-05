@@ -30,6 +30,16 @@ seeds:
         +schema: Example_Lookups
       Example_Api:
         +schema: Example_Api
+      ODS_API:
+        +schema: ODS_API
+  # The package's real hosted provider list and anchors name real organisations; the synthetic
+  # stand-ins in seeds/organisation/ name the synthetic ones.
+  lds_reference:
+    lookups:
+      lookups__hosted_provider:
+        +enabled: false
+      lookups__dissemination_anchor:
+        +enabled: false
 
 models:
   lds_reference_integration_tests:
@@ -37,8 +47,10 @@ models:
       +materialized: table
   # The package under test (../) brings its own generated models over the real share. They
   # can't build here: these tests build the models generated from the synthetic tables instead.
+  # Its hand-written models (organisation/) build here, over those.
   lds_reference:
-    +enabled: false
+    ukhd:
+      +enabled: false
 
 sources:
   lds_reference:

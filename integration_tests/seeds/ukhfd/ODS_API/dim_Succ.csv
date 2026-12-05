@@ -1,0 +1,4 @@
+Unique_Record_ID,register_id,uniqueSuccId,DateType,DateStart,DateEnd,Type,TargetRoot,TargetAssigningAuthorityName,TargetExtension,TargetprimaryRoleId,TargetprimaryuniqueRoleId,forwardSuccession
+1,104,3001,Legal,2020-04-01,,Successor,2.16.840.1.113883.2.1.3.2.4.18.48,HSCIC,99A,RO98,,true
+2,103,3002,Legal,2020-04-01,,Predecessor,2.16.840.1.113883.2.1.3.2.4.18.48,HSCIC,99B,RO98,,false
+3,112,3003,Legal,2018-04-01,,Successor,2.16.840.1.113883.2.1.3.2.4.18.48,HSCIC,99B,RO98,,true

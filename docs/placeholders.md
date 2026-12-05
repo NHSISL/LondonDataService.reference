@@ -12,4 +12,6 @@ Values assumed until someone confirms them. Remove a row once it is confirmed.
 | Reserved words | `tools/lds_reference_tools/naming.py` `RESERVED` | Snowflake's reserved keywords plus a few from DuckDB | — |
 | `2030-03-31` end dates | `seeds/lookups/lookups__hosted_provider.csv` `relationship_to` | Stand for "still hosted" rather than a planned end | LDS (owner) |
 | `lookups` | `dbt_project.yml` seeds `+schema` | Schema the lookups load into (Q3) | LDS (owner) |
+| `ODS_API.Organisation_SCD` key `OrgId_extension`, `Concept_SCD` key `id` | `integration_tests/synthetic_views/SCD_Business_Key_Columns.csv` | UKHFD's keys for them (ETL01 joined organisations on `OrgId_extension`); the real ones come from refresh | refresh |
+| 50 | `models/organisation/*.sql` (`step < 50`, `depth < 50`) | Deepest succession chain, grouping walk and tree path | LDS (owner) |
 | Descriptions | `config/column_descriptions.yml` | Written from UKHD samples, not from a published definition | LDS (owner) |

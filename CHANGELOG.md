@@ -21,6 +21,12 @@
   `PropertyMovedToConfigDeprecation` warnings).
 
 ### Added
+- The organisation tree over `ODS_API` (`models/organisation/`, docs/organisation.md): roles,
+  relationships, successions with the final successor, organisations with their authority, parent
+  and region, the tree's links and paths (ETL01's `OrganisationDescendent`) and the dissemination
+  view, keyed by ODS code. Its rules, provider roles and London anchors are seeds
+  (`lookups__organisation_tree_rule`, `lookups__organisation_role_group`,
+  `lookups__dissemination_anchor`). Integration tests build it over a synthetic ODS network.
 - Seeds `lookups__hosted_provider` and `lookups__organisation_relationship_mapping` (from ETL01),
   documented and tested, loaded into the `lookups` schema.
 - `business_key` table setting, for a table `SCD_Business_Key_Columns` has no row for.

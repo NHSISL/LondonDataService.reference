@@ -1,0 +1,11 @@
+role_group,role_id,note
+provider,RO107,Care trust
+provider,RO108,Care trust site
+provider,RO104,Social care provider
+provider,RO101,Social care site
+provider,RO166,Optical headquarters
+provider,RO167,Optical site
+provider,RO172,Independent sector healthcare provider
+provider,RO176,Independent sector healthcare provider site
+provider,RO197,NHS trust
+provider,RO198,NHS trust site

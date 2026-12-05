@@ -314,7 +314,8 @@ def test_check_reports_a_changed_file(project, capsys):
 
 def test_generate_without_a_snapshot_warns_for_every_table(project, capsys):
     assert generate(project) == 0
-    assert capsys.readouterr().err.count("not in metadata/ukhd.json yet") == 4
+    configured = yaml.safe_load((project / "config/ukhd.yml").read_text("utf-8"))["tables"]
+    assert capsys.readouterr().err.count("not in metadata/ukhd.json yet") == len(configured)
 
 
 # --- config ---------------------------------------------------------------------------------
@@ -492,9 +493,9 @@ def test_refresh_reports_each_step_as_it_goes(project, capsys):
     ):
         assert f"reading Release_Details.{view} ..." in err
         assert any(line.startswith(f"reading Release_Details.{view}: done (") for line in err)
-    assert "reading INFORMATION_SCHEMA.COLUMNS for 3 schema(s): done (" in "\n".join(err)
-    assert "reading Release_Details.All_Available_Tables: done (5 rows, " in "\n".join(err)
-    assert "checking 4 configured table(s)" in err
+    assert "reading INFORMATION_SCHEMA.COLUMNS for 4 schema(s): done (" in "\n".join(err)
+    assert "reading Release_Details.All_Available_Tables: done (13 rows, " in "\n".join(err)
+    assert "checking 12 configured table(s)" in err
 
 
 def test_the_generated_header_names_files_with_forward_slashes_on_windows():
@@ -556,6 +557,7 @@ def test_a_source_read_from_several_folders_is_declared_in_sources(project):
         "_sources/_ukhd__data_dictionary__sources.yml",
         "example_api/_ukhd__example_api__sources.yml",
         "example_lookups/_ukhd__example_lookups__sources.yml",
+        "ods_api/_ukhd__ods_api__sources.yml",
     ]
 
 
