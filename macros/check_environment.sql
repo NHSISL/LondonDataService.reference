@@ -38,7 +38,9 @@
         {%- if missing -%}
             {%- do problems.append("database " ~ database ~ " has no database role " ~ missing | join(' or ') ~ " (scripts/snowflake-setup.sh)") -%}
         {%- else -%}
-            {%- set has_writer = run_query("select is_database_role_in_session('" ~ database ~ ".WRITER')").rows[0][0] -%}
+            {#- The function takes the bare name and looks in the current database (the target's):
+                given the qualified name it answers FALSE even when the role has it. -#}
+            {%- set has_writer = run_query("select is_database_role_in_session('WRITER')").rows[0][0] -%}
             {%- if has_writer -%}
                 {{ log("  ok: role " ~ session[1] ~ " has " ~ database ~ ".WRITER", info=True) }}
             {%- else -%}
