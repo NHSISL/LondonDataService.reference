@@ -3,6 +3,13 @@
 ## 0.1.0 (unreleased)
 
 ### Fixed
+- Models read each table from the schema UKHFD keeps it in (`Underlying_Table_Schema`), not the
+  schema it is configured under. Most `ODS` tables are in `ODS_Replica`, so 31 `ods__` models
+  read objects that don't exist in `ODS`. Sources are now declared once per physical schema
+  (`ukhd__ods_replica`, `ukhd__ods`).
+- The integration tests built the project's own generated models (over the real share) as well
+  as the synthetic ones, and failed once there were any. They now switch the package's models and
+  sources off.
 - On Windows, the first line of every generated file named `config\ukhd.yml` with a backslash,
   so files generated there differed from CI's and `generate --check` failed. It now uses `/`
   everywhere; run `lds-reference generate` again to rewrite them.
@@ -14,6 +21,7 @@
   `PropertyMovedToConfigDeprecation` warnings).
 
 ### Added
+- Models for the 93 current SCD tables ETL01 reads, with `metadata/ukhd.json`.
 - `lds-reference refresh` reports each step as it goes (signing in, each view read, with row
   counts and timings), instead of appearing to hang.
 - `is_kept_on_discontinue` table setting: keeps presenting a table UKHFD has discontinued, with

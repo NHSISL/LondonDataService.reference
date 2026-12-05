@@ -1,8 +1,10 @@
 """Generating the dbt models for the configured UKHFD tables.
 
 Inputs: `config/ukhd.yml` (what to present) and `metadata/ukhd.json` (what the share holds).
-Outputs, under `models/ukhd/<schema>/`: a sources file per schema, and for each table a model
-(one row per business key) and its YAML, plus a `__history` model and YAML when asked for.
+Outputs, under `models/ukhd/<schema>/`: for each table a model (one row per business key) and
+its YAML, plus a `__history` model and YAML when asked for. Sources are declared once per
+physical UKHFD schema (where the share object lives, which can differ from the configured
+schema), next to the models that read them, or in `_sources/` when models in several folders do.
 Every output starts with GENERATED_MARK; outputs no longer produced are removed.
 """
 
@@ -62,6 +64,11 @@ def model_name(config: Config, table: TableConfig) -> tuple[str, str]:
     schema = config.schema_aliases.get(table.schema) or snake_case(table.schema)
     name = snake_case(table.table).removesuffix("_scd")
     return schema, f"{schema}__{name}"
+
+
+def source_name(config: Config, physical_schema: str) -> str:
+    """The dbt source for a physical UKHFD schema: `ODS_Replica` -> `ukhd__ods_replica`."""
+    return f"ukhd__{config.schema_aliases.get(physical_schema) or snake_case(physical_schema)}"
 
 
 def _renamed(snapshot: dict, table: TableConfig) -> dict | None:
@@ -153,10 +160,10 @@ def _quote(value: str) -> str:
 
 def render_sql(config: Config, plan: TablePlan, history: bool) -> str:
     macro = "ukhd_history" if history else "ukhd_current"
-    source_name = f"ukhd__{plan.schema_dir}"
+    source = source_name(config, plan.meta["schema"])
     columns = [f"[{_quote(c.source)}, {_quote(c.output)}]" for c in plan.columns]
     args = [
-        f"source({_quote(source_name)}, {_quote(plan.meta['object'])})",
+        f"source({_quote(source)}, {_quote(plan.meta['object'])})",
         f"columns={_sql_list(columns, '    ')}",
         f"key=[{', '.join(_quote(c.source) for c in plan.key)}]",
         f"in_source={_quote(plan.in_source) if plan.in_source else 'none'}",
@@ -277,8 +284,7 @@ def render_model_yml(config: Config, plan: TablePlan, history: bool) -> str:
     return _yaml(document)
 
 
-def render_sources(schema_dir: str, plans: list[TablePlan]) -> str:
-    schema = plans[0].meta["schema"]
+def render_sources(name: str, schema: str, plans: list[TablePlan]) -> str:
     tables = [
         {"name": p.meta["object"], "description": p.meta.get("description") or ""}
         for p in sorted(plans, key=lambda p: p.meta["object"].lower())
@@ -287,7 +293,7 @@ def render_sources(schema_dir: str, plans: list[TablePlan]) -> str:
         "version": 2,
         "sources": [
             {
-                "name": f"ukhd__{schema_dir}",
+                "name": name,
                 "description": f"UKHFD schema `{schema}` (UK Health Dimensions), from the share.",
                 "database": "{{ var('ukhfd_database') }}",
                 "schema": schema,
@@ -329,9 +335,9 @@ def generate(config: Config, snapshot: dict, project_dir: Path) -> Result:
         return result
 
     root = project_dir / MODELS_PATH
-    by_schema: dict[str, list[TablePlan]] = {}
+    by_source: dict[str, list[TablePlan]] = {}
     for plan in plans:
-        by_schema.setdefault(plan.schema_dir, []).append(plan)
+        by_source.setdefault(source_name(config, plan.meta["schema"]), []).append(plan)
         folder = root / plan.schema_dir
         result.files[folder / f"{plan.model}.sql"] = render_sql(config, plan, history=False)
         result.files[folder / f"{plan.model}.yml"] = render_model_yml(config, plan, history=False)
@@ -339,9 +345,20 @@ def generate(config: Config, snapshot: dict, project_dir: Path) -> Result:
             history = f"{plan.model}__history"
             result.files[folder / f"{history}.sql"] = render_sql(config, plan, history=True)
             result.files[folder / f"{history}.yml"] = render_model_yml(config, plan, history=True)
-    for schema_dir, schema_plans in by_schema.items():
-        path = root / schema_dir / f"_ukhd__{schema_dir}__sources.yml"
-        result.files[path] = render_sources(schema_dir, schema_plans)
+    for name, source_plans in by_source.items():
+        schemas = {p.meta["schema"] for p in source_plans}
+        if len(schemas) > 1:
+            result.errors.append(
+                f"source {name} would read UKHFD schemas {', '.join(sorted(schemas))}; "
+                "give them different `schema_aliases`"
+            )
+            continue
+        folders = {p.schema_dir for p in source_plans}
+        folder = folders.pop() if len(folders) == 1 else "_sources"
+        path = root / folder / f"_{name}__sources.yml"
+        result.files[path] = render_sources(name, schemas.pop(), source_plans)
+    if result.errors:
+        result.files.clear()
     return result
 
 
