@@ -19,8 +19,9 @@ vars:
   # null to leave those dates empty instead. See docs/design.md.
   lds_reference_open_start: "1900-01-01"
   lds_reference_open_end: "9999-12-31"
-  # Targets whose schemas are named without the target schema as a prefix (`ukhd`, not
-  # `dbt_<user>_ukhd`): see macros/generate_schema_name.sql and docs/environments.md.
+  # Targets never given prefixed schemas (`dbt_<user>_ukhd`), even when env
+  # LDS_REFERENCE_PREFIX_SCHEMAS is on: see macros/generate_schema_name.sql and
+  # docs/environments.md.
   lds_reference_deployed_targets: ["test", "uat", "prod"]
 
 models:

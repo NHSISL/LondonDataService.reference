@@ -34,7 +34,7 @@ GOOD = {
 }
 
 
-def check(answers: dict, target_name: str = "prod", target_type: str = "snowflake"):
+def check(answers: dict, target_name: str = "prod", target_type: str = "snowflake", environ=None):
     """Run the macro; return its log, or raise CompilerError with its message."""
     queries, log = [], []
 
@@ -62,7 +62,7 @@ def check(answers: dict, target_name: str = "prod", target_type: str = "snowflak
         "var": lambda name, default=None: {"lds_reference_deployed_targets": deployed}.get(
             name, default
         ),
-        "env_var": lambda name, default=None: default,
+        "env_var": lambda name, default=None: (environ or {}).get(name, default),
     }
     schema_module = env.from_string(schema_macro).make_module(names)
     module = env.from_string(source).make_module(
@@ -86,8 +86,10 @@ def test_a_ready_environment_passes_and_says_where_models_go():
     assert not any(q.lower().startswith(("create", "grant", "drop", "alter")) for q in queries)
 
 
-def test_dev_models_go_in_prefixed_schemas():
+def test_dev_models_go_in_plain_schemas_unless_prefixes_are_opted_in():
     log, _ = check(GOOD, target_name="dev")
+    assert "  models build in schemas such as DB.UKHD" in log
+    log, _ = check(GOOD, target_name="dev", environ={"LDS_REFERENCE_PREFIX_SCHEMAS": "true"})
     assert "  models build in schemas such as DB.DBT_ME_UKHD" in log
 
 

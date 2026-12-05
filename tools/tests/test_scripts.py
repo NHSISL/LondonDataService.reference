@@ -196,7 +196,7 @@ def test_deploy_needs_a_private_key_for_deployed_targets():
     assert "set SNOWFLAKE_PRIVATE_KEY_PATH for target prod" in result.stderr
 
 
-def schemas(target: str, user: str) -> set[str]:
+def schemas(target: str, user: str, **extra: str) -> set[str]:
     env = dict(
         SNOWFLAKE_ACCOUNT="parse-only",
         SNOWFLAKE_USER=user,
@@ -205,6 +205,7 @@ def schemas(target: str, user: str) -> set[str]:
         LDS_REFERENCE_DATABASE="d",
         SNOWFLAKE_PRIVATE_KEY_PATH="/no/key.p8",
         DO_NOT_TRACK="1",
+        **extra,
     )
     clean = {k: v for k, v in os.environ.items() if not k.startswith(SNOWFLAKE_VARS)}
     result = subprocess.run(
@@ -234,12 +235,18 @@ def schemas(target: str, user: str) -> set[str]:
 
 
 @pytest.mark.skipif(shutil.which("dbt") is None, reason="dbt is not installed")
-def test_schemas_are_prefixed_in_dev_and_plain_in_deployed_targets():
+def test_schemas_are_plain_in_every_target_unless_dev_opts_in_to_prefixes():
+    # Engineers each have their own database (a clone), so dev uses the same names as prod.
     deployed = schemas("prod", "svc_lds_reference")
     assert {"ukhd", "organisation"} <= deployed
-    assert schemas("dev", "First.Last@example.org") == {
+    assert schemas("dev", "First.Last@example.org") == deployed
+    assert schemas("dev", "u", LDS_REFERENCE_PREFIX_SCHEMAS="false") == deployed
+    # Opting in (engineers sharing one database) prefixes dev's schemas with the target schema.
+    assert schemas("dev", "First.Last@example.org", LDS_REFERENCE_PREFIX_SCHEMAS="true") == {
         f"dbt_first_last_example_org_{schema}" for schema in deployed
     }
+    # Never in a deployed target, whatever the environment says.
+    assert schemas("prod", "svc", LDS_REFERENCE_PREFIX_SCHEMAS="true") == deployed
 
 
 def test_env_example_lists_every_variable_the_code_reads():

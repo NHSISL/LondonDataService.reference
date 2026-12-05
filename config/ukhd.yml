@@ -113,7 +113,7 @@ tables:
   # - { schema: ODS, table: Primary_Care_Trust_Sites_SCD }  # discontinued 2015-03-13; UKHFD: use the ODS_API schema
   # - { schema: ODS, table: Prisons_Eng_And_Wal_SCD }  # discontinued 2026-02-17; UKHFD: see the ODS_API schema
   - { schema: ODS, table: Schools_In_England_SCD }
-  - { schema: ODS, table: SHAs_ITClusters_GORs_SCD }
+  # - { schema: ODS, table: SHAs_ITClusters_GORs_SCD }  # not presented: UKHD flags several latest rows for 26 codes (Dec 2026), and SHAs, IT clusters and GORs are obsolete (open-questions.md)
   - { schema: ODS, table: Special_HAs_SCD }
   # - { schema: ODS, table: Ward_Health_Matrix_SCD }  # discontinued 2017-08-27; UKHFD: see the ONS_Codes schema
   - { schema: ODS, table: Welsh_LHBs_And_Sites_SCD }

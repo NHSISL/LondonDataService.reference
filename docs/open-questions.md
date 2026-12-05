@@ -42,5 +42,6 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q7: publishing UKHFD's list of tables and columns here (in `metadata/ukhd.json` and the generated models) is non-sensitive (owner). |
 | UKHFD names are mixed case (quoted), and share objects carry a `dim_` prefix. |
 | No UKHD business key has more than two columns. |
-| Q3: one Snowflake account per environment (dev, test, uat, prod) with the database named the same in each (`LDS_REFERENCE_DATABASE`). Deployed environments (test, uat, prod) use plain schema names (`ukhd`); dev and consumers' own builds prefix them with the target schema (`dbt_<user>_ukhd`) ([environments.md](environments.md)). |
+| Q3: one Snowflake account per environment (dev, test, uat, prod) with the database named the same in each (`LDS_REFERENCE_DATABASE`). Every target, dev included, uses plain schema names (`ukhd`); each engineer has their own database, cloned in the development account (`<database>_<initials>`). Prefixed dev schemas (`dbt_<user>_ukhd`) are an opt-in for engineers sharing a database ([environments.md](environments.md)). |
 | Deployment is by Azure Pipelines first (`azure-pipelines.yml` running `scripts/deploy.sh`), GitHub Actions later. Pull requests never reach Snowflake. |
+| `ODS.SHAs_ITClusters_GORs_SCD` is not presented: UKHD flags several latest rows for 26 codes (113 rows, within as well as across its feeds; seen Dec 2026), and SHAs, IT clusters and GORs are obsolete. |

@@ -9,7 +9,7 @@ and the Azure DevOps variable groups.
 
 | Target | Purpose | Who builds it | When | Schemas |
 |---|---|---|---|---|
-| `dev` | Each engineer's own work. Consumers can build their own copy the same way in their own account | You, signed in as yourself | Whenever you run dbt | `dbt_<user>_ukhd`, ... |
+| `dev` | Each engineer's own work, in their own database ([below](#engineers-own-databases)). Consumers can build their own copy the same way in their own account | You, signed in as yourself | Whenever you run dbt | `ukhd`, ... |
 | `test` | Internal test: does the code build and pass its tests against the real share? | The pipeline's service user | Each merge to `main` | `ukhd`, ... |
 | `uat` | User acceptance: consumers look at amended logic before it goes live | The pipeline's service user | Each release tag (`vX.Y.Z`) | `ukhd`, ... |
 | `prod` | What consumers use | The pipeline's service user | The same tag, once approved | `ukhd`, ... |
@@ -20,15 +20,41 @@ variables, not code.
 
 ### Schema names
 
-[`macros/generate_schema_name.sql`](../macros/generate_schema_name.sql) names schemas:
+[`macros/generate_schema_name.sql`](../macros/generate_schema_name.sql) names schemas.
+Every target uses each folder's `+schema` as it is: `ukhd`, `organisation`, `lookups`. Every
+environment, dev included, has the same schemas, so a query works in all of them; engineers are
+kept apart by having a database each, not by schema names.
 
-- **Deployed targets** (`test`, `uat`, `prod`: the var `lds_reference_deployed_targets` in
-  `dbt_project.yml`) use each folder's `+schema` as it is: `ukhd`. Every deployed environment
-  has the same schemas, so a consumer's query works in all of them.
-- **Any other target** (`dev`, or a consumer's own) prefixes it with the target schema:
-  `dbt_<user>_ukhd`. Engineers share the dev database without overwriting each other.
-  `<user>` is `SNOWFLAKE_USER` in lower case with `.`, `@` and `-` made `_`; set
-  `LDS_REFERENCE_SCHEMA` to choose another prefix.
+**Prefixed schemas (opt-in):** engineers who share one database instead can set
+`LDS_REFERENCE_PREFIX_SCHEMAS=true` in `.env`. Their `dev` schemas are then prefixed with the
+target schema: `dbt_<user>_ukhd`, where `<user>` is `SNOWFLAKE_USER` in lower case with `.`, `@`
+and `-` made `_` (set `LDS_REFERENCE_SCHEMA` for another prefix). Deployed targets (`test`, `uat`,
+`prod`: the var `lds_reference_deployed_targets`) are never prefixed, whatever the setting.
+
+### Engineers' own databases
+
+Each engineer builds in a database of their own in the development account, named
+`<database>_<initials>`:
+
+1. Someone who can create databases (`SYSADMIN`) clones an existing one:
+   `CREATE DATABASE <database>_<initials> CLONE <database>;`
+2. Set `LDS_REFERENCE_DATABASE` in your `.env` to the clone, and load `.env` again.
+3. Check it: `dbt run-operation check_environment`. A clone keeps the grants on the schemas and
+   tables inside it, but not those on the database itself, and its database roles may not be
+   granted to your role. If the check reports a problem, run the setup for the clone, using the
+   dev warehouse:
+   `scripts/snowflake-setup.sh --database <database>_<initials> --warehouse <dev warehouse> --writer-role <your role>`.
+4. Build: `dbt build --profiles-dir profiles`.
+
+Things to know:
+
+- **What you clone is what you start with.** A colleague's database may hold their unmerged work,
+  and tables of models that no longer exist. A full build takes about a minute, so build after
+  cloning (or clone test or prod once they exist, or start from an empty database).
+- **Tables dbt no longer makes stay.** dbt doesn't drop the table of a model that was removed
+  (as `ods__sh_as_it_clusters_go_rs` was); drop it yourself, or empty the schemas and build again.
+- **Clean up.** A clone costs nothing at first, but its storage grows as it changes: drop the
+  databases of engineers who have left.
 
 ### Consumers' own builds
 

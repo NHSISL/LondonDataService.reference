@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Changed
+- Schemas are named the same in every target, dev included (`ukhd`, `organisation`, `lookups`):
+  each engineer builds in a database of their own, cloned in the development account
+  ([docs/environments.md](docs/environments.md#engineers-own-databases)). Prefixed dev schemas
+  (`dbt_<user>_ukhd`) are now an opt-in, `LDS_REFERENCE_PREFIX_SCHEMAS=true`, for engineers
+  sharing a database. Deployed targets are never prefixed.
+
+### Removed
+- `ods__sh_as_it_clusters_go_rs` (`ODS.SHAs_ITClusters_GORs_SCD`): UKHD flags several latest rows
+  for 26 codes, so its unique test failed, and the organisations are obsolete. Drop its table
+  from databases that have it.
+
 ### Fixed
 - `organisation__edge` failed on Snowflake ("Unsupported subquery type cannot be evaluated"): the
   `keep_relationship_between_roles` rule used a subquery inside a correlated `not exists`, which

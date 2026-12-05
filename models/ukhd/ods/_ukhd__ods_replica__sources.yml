@@ -155,11 +155,6 @@ sources:
           for before then. See Data_Source column. If all you want is the code, name and address, then
           best table is always: ODS.All_Codes. Note: This is description of underlying table. See Underlying_Table
           cols for more info.'
-      - name: dim_SHAs_ITClusters_GORs_SCD
-        description: 'Fed by ODS_DSE.[eauth_SCD] since 9th Feb 2026 and legacy table, ODS.[SHAs_ITClusters_GORs_SCD]
-          for before then. See Data_Source column. If all you want is the code, name and address, then
-          best table is always: ODS.All_Codes. Note: This is description of underlying table. See Underlying_Table
-          cols for more info.'
       - name: dim_Special_HAs_SCD
         description: 'Fed by ODS_DSE.[espha_SCD] since 9th Feb 2026 and legacy table, ODS.[Special_HAs_SCD]
           for before then. See Data_Source column. If all you want is the code, name and address, then

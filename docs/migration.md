@@ -12,7 +12,7 @@ share it is `<Schema>`, and the table is `dim_<Table>`.
 
 | Group | Count | Handled by | Status |
 |---|---|---|---|
-| UKHD `_SCD` tables, current | 93 | The generator: listed in `config/ukhd.yml` | Configured and refreshed |
+| UKHD `_SCD` tables, current | 93 | The generator: listed in `config/ukhd.yml` (92; `ODS.SHAs_ITClusters_GORs_SCD` is not presented: see the Resolved decisions in [open-questions.md](open-questions.md)) | Configured and refreshed |
 | UKHD `_SCD` tables UKHFD marks discontinued | 11 | Commented out in `config/ukhd.yml` | Q14 |
 | UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | Pass-through models (to build) | Q4 |
 | `ODS_API` | 8 (of 11 in the share) | `Concept_SCD` and `Organisation_SCD`: generated models; the rest: sources (`model: false`) for hand-written models | Q15 |
@@ -61,7 +61,7 @@ in `config/ukhd.yml`; to keep one, restore its entry with `is_kept_on_discontinu
 
 ## Still to do
 
-- Generate and build the models for the 93 current tables (`docs/adding-a-table.md`, steps 4 to 7).
+- Generate and build the models for the 92 current tables presented (`docs/adding-a-table.md`, steps 4 to 7).
 - Decide, for each discontinued table, whether to keep it, replace it, or drop it (Q14).
 - Map each ETL01 output table to its new model, so consumers can move (Q13).
 - Rebuild ETL01's cleaning, union and fan-out steps as models on top of the generated ones, starting
