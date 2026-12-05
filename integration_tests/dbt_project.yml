@@ -51,6 +51,11 @@ models:
   lds_reference:
     ukhd:
       +enabled: false
+      # The package's own ODS_API models, over the synthetic ODS_API tables (configured here as
+      # sources only, so their names aren't made twice).
+      ods_api:
+        +enabled: true
+        +materialized: table
 
 sources:
   lds_reference:

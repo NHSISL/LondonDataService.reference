@@ -85,3 +85,8 @@ leaves it as it was (open question Q17).
 that exercises every rule, a succession chain, hosting and `ALT` nodes, and compares each model
 with its expected rows (`seeds/expected/expected_organisation__*.csv`). The synthetic hosted
 provider list and anchors in `integration_tests/seeds/organisation/` stand in for the real ones.
+
+The integration project configures the `ODS_API` tables as sources only and builds this project's
+own `ods_api__concept` and `ods_api__organisation` over them (dbt allows one model of each name),
+so the synthetic tables must keep the real tables' column names: after a refresh changes those
+models' columns, change the synthetic tables to match.

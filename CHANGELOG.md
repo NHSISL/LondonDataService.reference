@@ -21,6 +21,8 @@
   `PropertyMovedToConfigDeprecation` warnings).
 
 ### Added
+- `ODS_API.Concept_SCD` and `Organisation_SCD` refreshed, with `business_key` set (UKHFD lists
+  none); the integration tests build this project's own models of them over synthetic tables.
 - The organisation tree over `ODS_API` (`models/organisation/`, docs/organisation.md): roles,
   relationships, successions with the final successor, organisations with their authority, parent
   and region, the tree's links and paths (ETL01's `OrganisationDescendent`) and the dissemination
