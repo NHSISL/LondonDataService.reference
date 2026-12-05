@@ -253,3 +253,26 @@ def test_env_example_lists_every_variable_the_code_reads():
     listed = set(re.findall(r"^#? ?([A-Z_]+)=", (REPO / ".env.example").read_text("utf-8"), re.M))
     assert read, "found no variables: has the code moved?"
     assert read <= listed, f"add to .env.example: {sorted(read - listed)}"
+
+
+@pytest.mark.skipif(shutil.which("dbt") is None, reason="dbt is not installed")
+def test_an_empty_database_variable_fails_before_anything_reaches_snowflake():
+    # dbt takes an empty variable as a value, so Snowflake used to see `show objects in .dbt_..`.
+    env = dict(
+        SNOWFLAKE_ACCOUNT="parse-only",
+        SNOWFLAKE_USER="u",
+        SNOWFLAKE_ROLE="r",
+        SNOWFLAKE_WAREHOUSE="w",
+        LDS_REFERENCE_DATABASE="",
+        DO_NOT_TRACK="1",
+    )
+    clean = {k: v for k, v in os.environ.items() if not k.startswith(SNOWFLAKE_VARS)}
+    result = subprocess.run(
+        ["dbt", "--no-use-colors", "parse", "--profiles-dir", "profiles", "--target", "dev"],
+        capture_output=True,
+        text=True,
+        cwd=REPO,
+        env={**clean, **env},
+    )
+    assert result.returncode != 0
+    assert "LDS_REFERENCE_DATABASE is empty" in result.stdout + result.stderr

@@ -49,6 +49,11 @@ account-specific value from environment variables (listed below).
 4. Read the metadata: `lds-reference refresh`. With `SNOWFLAKE_AUTHENTICATOR=externalbrowser` a
    browser window opens to sign in, once for `refresh` and once per dbt command.
 
+dbt doesn't read `.env` itself: load it again after every change to it, and in every new terminal.
+Reloading only adds or overwrites, so a line you remove keeps its old value until you open a new
+terminal. If a variable is set but empty, dbt takes it as a value; an empty `LDS_REFERENCE_DATABASE`
+stops dbt with "LDS_REFERENCE_DATABASE is empty".
+
 If you keep your own `~/.dbt/profiles.yml`, you can copy the `lds_reference` profile into it
 instead of using `profiles/`.
 

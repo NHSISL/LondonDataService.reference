@@ -3,6 +3,9 @@
 ## 0.1.0 (unreleased)
 
 ### Fixed
+- An empty `LDS_REFERENCE_DATABASE` (`LDS_REFERENCE_DATABASE=` in `.env`) was taken as a value,
+  so dbt sent Snowflake `show objects in .<schema>` and failed with a syntax error at position 16.
+  dbt now stops at once and says the variable is empty (`macros/generate_database_name.sql`).
 - `lds-reference refresh` ignored a key-pair passphrase, so it couldn't use an encrypted key. It
   now reads `SNOWFLAKE_PRIVATE_KEY_PASSPHRASE`, as the dbt profile does; `.env.example` lists it
   (a test now checks `.env.example` lists every variable the code reads).
