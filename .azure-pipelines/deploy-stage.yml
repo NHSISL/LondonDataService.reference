@@ -1,0 +1,54 @@
+# One environment's deployment: a dry run (no connection), then scripts/deploy.sh.
+# Used by azure-pipelines.yml.
+parameters:
+  - name: target
+    type: string
+  - name: condition
+    type: string
+  - name: dependsOn
+    type: object
+    default: []
+  - name: variableGroup
+    type: string
+  - name: environment
+    type: string
+  - name: privateKeyFile
+    type: string
+
+stages:
+  - stage: deploy_${{ parameters.target }}
+    displayName: Deploy to ${{ parameters.target }}
+    dependsOn: ${{ parameters.dependsOn }}
+    condition: ${{ parameters.condition }}
+    variables:
+      - group: ${{ parameters.variableGroup }}
+    jobs:
+      - deployment: deploy
+        displayName: dbt build (${{ parameters.target }})
+        environment: ${{ parameters.environment }}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: UsePythonVersion@0
+                  inputs:
+                    versionSpec: "3.13"
+                - script: pip install -r requirements-dev.txt && pip install -e .
+                  displayName: Install
+                - task: DownloadSecureFile@1
+                  name: privateKey
+                  inputs:
+                    secureFile: ${{ parameters.privateKeyFile }}
+                - script: scripts/deploy.sh --target ${{ parameters.target }} --dry-run
+                  displayName: Dry run
+                  env:
+                    SNOWFLAKE_PRIVATE_KEY_PATH: $(privateKey.secureFilePath)
+                    DO_NOT_TRACK: "1"
+                - script: scripts/deploy.sh --target ${{ parameters.target }}
+                  displayName: Build
+                  env:
+                    SNOWFLAKE_PRIVATE_KEY_PATH: $(privateKey.secureFilePath)
+                    # Secret variables reach a script only when mapped.
+                    SNOWFLAKE_PRIVATE_KEY_PASSPHRASE: $(SNOWFLAKE_PRIVATE_KEY_PASSPHRASE)
+                    DO_NOT_TRACK: "1"

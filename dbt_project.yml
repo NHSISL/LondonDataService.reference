@@ -18,11 +18,24 @@ vars:
   # null to leave those dates empty instead. See docs/design.md.
   lds_reference_open_start: "1900-01-01"
   lds_reference_open_end: "9999-12-31"
+  # Targets whose schemas are named without the target schema as a prefix (`ukhd`, not
+  # `dbt_<user>_ukhd`): see macros/generate_schema_name.sql and docs/environments.md.
+  lds_reference_deployed_targets: ["test", "uat", "prod"]
 
 models:
   lds_reference:
     ukhd:
-      # Materialisation and schema naming in each environment are open questions
-      # (docs/open-questions.md Q2, Q3).
+      # Materialisation in each environment is open question Q2. Schema naming per
+      # environment: docs/environments.md.
       +materialized: table
       +schema: ukhd
+    organisation:
+      # Hand-written models over ODS_API: the organisation tree (docs/organisation.md).
+      +materialized: table
+      +schema: organisation
+
+seeds:
+  lds_reference:
+    lookups:
+      # Schema naming in each environment is an open question (docs/open-questions.md Q3).
+      +schema: lookups

@@ -46,3 +46,80 @@ seeds:
         service_code: varchar
         effective_from: timestamp
         effective_to: timestamp
+  - name: expected_organisation__organisation
+    config:
+      column_types:
+        organisation_code: varchar
+        organisation_name: varchar
+        organisation_record_class: varchar
+        status: varchar
+        is_active: boolean
+        primary_role_id: varchar
+        primary_role_name: varchar
+        address_line_1: varchar
+        address_line_2: varchar
+        address_line_3: varchar
+        town: varchar
+        county: varchar
+        postcode: varchar
+        country: varchar
+        uprn: varchar
+        legal_start_date: date
+        legal_end_date: date
+        operational_start_date: date
+        operational_end_date: date
+        start_date: date
+        end_date: date
+        last_change_date: date
+        organisation_code_health_authority: varchar
+        organisation_code_parent: varchar
+        organisation_code_national_grouping: varchar
+        is_in_source: boolean
+  - name: expected_organisation__successor
+    config:
+      column_types:
+        organisation_code: varchar
+        organisation_code_successor: varchar
+        successor_type: varchar
+        successor_primary_role_id: varchar
+        successor_assigned_by: varchar
+        succession_effective_date: date
+        organisation_code_final_successor: varchar
+        unique_successor_id: integer
+  - name: expected_organisation__edge
+    config:
+      column_types:
+        organisation_code_child: varchar
+        primary_role_id_child: varchar
+        organisation_code_parent: varchar
+        primary_role_id_parent: varchar
+        relationship_type: varchar
+        relationship_start_date: date
+        relationship_end_date: date
+  - name: expected_organisation__descendent
+    config:
+      column_types:
+        organisation_code_root: varchar
+        primary_role_id_root: varchar
+        organisation_code_parent: varchar
+        primary_role_id_parent: varchar
+        organisation_code_child: varchar
+        primary_role_id_child: varchar
+        relationship_type: varchar
+        relationship_start_date: date
+        relationship_end_date: date
+        path: varchar
+        depth: integer
+        path_start_date: date
+        path_end_date: date
+  - name: expected_organisation__dissemination_descendent
+    config:
+      column_types:
+        organisation_code_anchor: varchar
+        organisation_code_descendent: varchar
+        primary_role_id_descendent: varchar
+        relationship_effective_start_date: date
+        relationship_effective_end_date: date
+        is_provider: boolean
+        is_hosted_provider: boolean
+        depth: integer

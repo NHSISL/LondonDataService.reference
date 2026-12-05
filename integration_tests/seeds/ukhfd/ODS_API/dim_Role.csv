@@ -1,0 +1,16 @@
+register_id,Role_id,uniqueRoleId,primaryRole,Status
+93,RO98,1093,true,Active
+101,RO261,1001,true,Active
+102,RO209,1002,true,Active
+103,RO98,1003,true,Active
+104,RO98,1004,true,Inactive
+105,RO197,1005,true,Active
+106,RO198,1006,true,Active
+107,RO177,1007,true,Active
+107,RO76,1017,false,Active
+108,RO272,1008,true,Active
+109,RO98,1009,true,Active
+109,RO327,1019,false,Active
+110,RO172,1010,true,Active
+111,RO98,1011,true,Active
+112,RO98,1012,true,Inactive

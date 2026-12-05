@@ -13,7 +13,7 @@ import datetime as dt
 import json
 import os
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import Protocol
 
@@ -57,29 +57,33 @@ class CsvReader:
             return list(csv.DictReader(f))
 
 
+def connection_params(environ: Mapping[str, str]) -> dict:
+    """Snowflake connector settings, from the same variables as the dbt profile."""
+    params = {
+        "account": environ["SNOWFLAKE_ACCOUNT"],
+        "user": environ["SNOWFLAKE_USER"],
+        "role": environ.get("SNOWFLAKE_ROLE"),
+        "warehouse": environ.get("SNOWFLAKE_WAREHOUSE"),
+        "authenticator": environ.get("SNOWFLAKE_AUTHENTICATOR", "externalbrowser"),
+        # Refresh runs only queries that finish before it disconnects, so always log out
+        # (the connector warns when this isn't set).
+        "enable_server_session_keep_alive_auto_detection": False,
+    }
+    if environ.get("SNOWFLAKE_PRIVATE_KEY_PATH"):
+        params["private_key_file"] = environ["SNOWFLAKE_PRIVATE_KEY_PATH"]
+        params["private_key_password"] = environ.get("SNOWFLAKE_PRIVATE_KEY_PASSPHRASE")
+        params.pop("authenticator")
+    return {k: v for k, v in params.items() if v is not None and v != ""}
+
+
 class SnowflakeReader:  # pragma: no cover - needs a Snowflake account
     """Reads the views from the share, with the same settings as the dbt profile."""
 
     def __init__(self, database: str):
         import snowflake.connector
 
-        params = {
-            "account": os.environ["SNOWFLAKE_ACCOUNT"],
-            "user": os.environ["SNOWFLAKE_USER"],
-            "role": os.environ.get("SNOWFLAKE_ROLE"),
-            "warehouse": os.environ.get("SNOWFLAKE_WAREHOUSE"),
-            "authenticator": os.environ.get("SNOWFLAKE_AUTHENTICATOR", "externalbrowser"),
-            # Refresh runs only queries that finish before it disconnects, so always log out
-            # (the connector warns when this isn't set).
-            "enable_server_session_keep_alive_auto_detection": False,
-        }
-        if os.environ.get("SNOWFLAKE_PRIVATE_KEY_PATH"):
-            params["private_key_file"] = os.environ["SNOWFLAKE_PRIVATE_KEY_PATH"]
-            params.pop("authenticator")
         self.database = database
-        self.connection = snowflake.connector.connect(
-            **{k: v for k, v in params.items() if v is not None and v != ""}
-        )
+        self.connection = snowflake.connector.connect(**connection_params(os.environ))
 
     def close(self) -> None:
         self.connection.close()
@@ -193,14 +197,27 @@ def build_snapshot(config: Config, reader: Reader, progress: Progress = _silent)
             problems.append(f"{ref}: no columns found for {schema}.{object_name}")
             continue
         key_rows = keys.get(table.lookup_key, [])
-        if not key_rows:
-            problems.append(f"{ref}: no row in SCD_Business_Key_Columns")
-            continue
         key = [
             strip_brackets(_get(key_rows[0], col))
             for col in ("Business_Key_Column_1", "Business_Key_Column_2")
-            if _get(key_rows[0], col)
+            if key_rows and _get(key_rows[0], col)
         ]
+        if table.business_key:
+            # Configured only where UKHFD lists no key; UKHFD's own key always wins.
+            if key and key != list(table.business_key):
+                problems.append(
+                    f"{ref}: `business_key` is {list(table.business_key)} but UKHFD's key is "
+                    f"{key}; remove the setting"
+                )
+                continue
+            key = list(table.business_key)
+        elif not key_rows and table.model:
+            # A source-only table (`model: false`) needs no key: most ODS_API objects aren't SCD.
+            problems.append(
+                f"{ref}: no row in SCD_Business_Key_Columns; set `business_key` in its entry "
+                "if UKHFD has none"
+            )
+            continue
         found.sort(key=lambda r: int(_get(r, "ORDINAL_POSITION") or 0))
         key_parts = {}
         for computed_row in computed.get(table.lookup_key, []):

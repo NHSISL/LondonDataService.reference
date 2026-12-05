@@ -1,0 +1,122 @@
+"""macros/check_environment.sql, rendered with canned Snowflake answers.
+
+The macro only runs against Snowflake, so these tests stand in for it: each query the macro runs
+gets the answer Snowflake would give for the case.
+"""
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import jinja2
+import pytest
+
+REPO = Path(__file__).resolve().parents[2]
+
+
+@dataclass
+class Result:
+    rows: list
+
+
+class CompilerError(Exception):
+    pass
+
+
+GOOD = {
+    "select current_user()": [("SVC", "DEPLOYER", "WH_XS", "DB")],
+    "show database roles": [{"name": "READER"}, {"name": "WRITER"}],
+    "select is_database_role_in_session": [(True,)],
+    "show databases like 'UKHFD'": [{"name": "UKHFD"}],
+    "show schemas in database UKHFD": [{"name": "Release_Details"}, {"name": "ODS"}],
+}
+
+
+def check(answers: dict, target_name: str = "prod", target_type: str = "snowflake"):
+    """Run the macro; return its log, or raise CompilerError with its message."""
+    queries, log = [], []
+
+    def run_query(sql):
+        queries.append(sql)
+        return Result(next(rows for start, rows in answers.items() if sql.startswith(start)))
+
+    def raise_compiler_error(message):
+        raise CompilerError(message)
+
+    env = jinja2.Environment(extensions=["jinja2.ext.do"])
+    source = (REPO / "macros" / "check_environment.sql").read_text(encoding="utf-8")
+    schema_macro = (REPO / "macros" / "generate_schema_name.sql").read_text(encoding="utf-8")
+    deployed = ["test", "uat", "prod"]
+    target = {
+        "type": target_type,
+        "name": target_name,
+        "database": "db",
+        "warehouse": "wh_xs",
+        "schema": "dbt_me",
+    }
+    names = {
+        "target": target,
+        "var": lambda name: {"ukhfd_database": "UKHFD", "lds_reference_deployed_targets": deployed}[
+            name
+        ],
+    }
+    schema_module = env.from_string(schema_macro).make_module(names)
+    module = env.from_string(source).make_module(
+        {
+            **names,
+            "run_query": run_query,
+            "log": lambda message, info=False: log.append(message) or "",
+            "exceptions": {"raise_compiler_error": raise_compiler_error},
+            "generate_schema_name": schema_module.generate_schema_name,
+        }
+    )
+    module.check_environment()
+    return log, queries
+
+
+def test_a_ready_environment_passes_and_says_where_models_go():
+    log, queries = check(GOOD)
+    assert log[-1] == "check_environment: ready to build"
+    assert "  models build in schemas such as DB.UKHD" in log
+    assert "select is_database_role_in_session('DB.WRITER')" in queries
+    assert not any(q.lower().startswith(("create", "grant", "drop", "alter")) for q in queries)
+
+
+def test_dev_models_go_in_prefixed_schemas():
+    log, _ = check(GOOD, target_name="dev")
+    assert "  models build in schemas such as DB.DBT_ME_UKHD" in log
+
+
+@pytest.mark.parametrize(
+    ("change", "problem"),
+    [
+        ({"select current_user()": [("SVC", "DEPLOYER", None, "DB")]}, "can't use warehouse wh_xs"),
+        ({"show database roles": [{"name": "READER"}]}, "database DB has no database role WRITER"),
+        ({"show database roles": []}, "has no database role READER or WRITER"),
+        (
+            {"select is_database_role_in_session": [(False,)]},
+            "role DEPLOYER doesn't have DB.WRITER",
+        ),
+        ({"show databases like 'UKHFD'": []}, "can't see the UKHFD share as database UKHFD"),
+        ({"show schemas in database UKHFD": [{"name": "PUBLIC"}]}, "has no Release_Details schema"),
+    ],
+)
+def test_each_problem_is_named(change, problem):
+    with pytest.raises(CompilerError, match="found 1 problem") as error:
+        check({**GOOD, **change})
+    assert problem in str(error.value)
+
+
+def test_every_problem_is_listed_and_checks_that_need_the_database_are_skipped():
+    answers = {
+        **GOOD,
+        "select current_user()": [("ME", "R", None, None)],
+        "show databases like 'UKHFD'": [],
+    }
+    with pytest.raises(CompilerError, match="found 3 problem") as error:
+        check(answers)
+    assert "can't use database DB" in str(error.value)
+
+
+def test_only_checks_snowflake():
+    with pytest.raises(CompilerError, match="checks a Snowflake target; ci is duckdb"):
+        check(GOOD, target_name="ci", target_type="duckdb")

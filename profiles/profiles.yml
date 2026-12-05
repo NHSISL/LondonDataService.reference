@@ -1,8 +1,10 @@
 # dbt profile for lds.reference. Use with `--profiles-dir profiles` or DBT_PROFILES_DIR.
 # Every account-specific value comes from the environment: never commit them.
+# Targets and what each is for: docs/environments.md.
 lds_reference:
   target: "{{ env_var('LDS_REFERENCE_TARGET', 'dev') }}"
   outputs:
+    # An engineer's (or a consumer's) own build: signs in as you, schemas prefixed with yours.
     dev:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
@@ -11,5 +13,24 @@ lds_reference:
       role: "{{ env_var('SNOWFLAKE_ROLE') }}"
       warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
       database: "{{ env_var('LDS_REFERENCE_DATABASE') }}"
-      schema: "{{ env_var('LDS_REFERENCE_SCHEMA', 'dbt_' ~ env_var('SNOWFLAKE_USER', 'dev') | lower) }}"
+      # Default dbt_<user>, with any character that can't be in an unquoted name (as in
+      # first.last@example.org) made `_`.
+      schema: "{{ env_var('LDS_REFERENCE_SCHEMA', 'dbt_' ~ env_var('SNOWFLAKE_USER', 'dev') | lower | replace('.', '_') | replace('@', '_') | replace('-', '_')) }}"
       threads: 8
+
+    # Deployed environments (scripts/deploy.sh): a service user with key-pair sign-in, and
+    # plain schema names (`ukhd`). The pipeline sets the variables for each environment.
+    test: &deployed
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH') }}"
+      private_key_passphrase: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PASSPHRASE', '') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
+      database: "{{ env_var('LDS_REFERENCE_DATABASE') }}"
+      # Only for anything without a `+schema`; every model and seed has one.
+      schema: "{{ env_var('LDS_REFERENCE_SCHEMA', 'lds_reference') }}"
+      threads: 8
+    uat: *deployed
+    prod: *deployed

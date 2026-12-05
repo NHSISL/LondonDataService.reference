@@ -1,0 +1,4 @@
+organisation_code,organisation_code_successor,successor_type,successor_primary_role_id,successor_assigned_by,succession_effective_date,organisation_code_final_successor,unique_successor_id
+99A,99B,Predecessor,RO98,HSCIC,2020-04-01,99B,3002
+99B,99A,Successor,RO98,HSCIC,2020-04-01,99A,3001
+99C,99B,Successor,RO98,HSCIC,2018-04-01,99A,3003

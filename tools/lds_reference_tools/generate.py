@@ -2,9 +2,10 @@
 
 Inputs: `config/ukhd.yml` (what to present) and `metadata/ukhd.json` (what the share holds).
 Outputs, under `models/ukhd/<schema>/`: for each table a model (one row per business key) and
-its YAML, plus a `__history` model and YAML when asked for. Sources are declared once per
-physical UKHFD schema (where the share object lives, which can differ from the configured
-schema), next to the models that read them, or in `_sources/` when models in several folders do.
+its YAML, plus a `__history` model and YAML when asked for; a table with `model: false` gets
+none, only its source, for hand-written models. Sources are declared once per physical UKHFD
+schema (where the share object lives, which can differ from the configured schema), next to the
+models that read them, or in `_sources/` when models in several folders do.
 Every output starts with GENERATED_MARK; outputs no longer produced are removed.
 """
 
@@ -102,6 +103,14 @@ def plan_table(config: Config, table: TableConfig, meta: dict, snapshot: dict, e
             f"{where}: renamed to {rename['new']} ({rename['change_request']}, effective "
             f"{rename['effective_from']}); configure the new table instead"
         )
+
+    if not table.model:
+        # Source only: hand-written models choose the columns, so none of the checks below.
+        if problems:
+            errors.extend(problems)
+            return None
+        schema_dir, _ = model_name(config, table)
+        return TablePlan(table, meta, schema_dir, "", (), (), None)
 
     scd = config.scd
     names = {c["name"].lower(): c["name"] for c in meta["columns"]}
@@ -284,11 +293,26 @@ def render_model_yml(config: Config, plan: TablePlan, history: bool) -> str:
     return _yaml(document)
 
 
+def _source_table(plan: TablePlan) -> dict:
+    meta = plan.meta
+    table = {"name": meta["object"], "description": meta.get("description") or ""}
+    if not plan.table.model:
+        # Hand-written models read it directly, so document what they read.
+        table["config"] = {
+            "meta": {
+                "is_source_only": True,
+                "licence": meta.get("licence", ""),
+                "is_licence_even_more_care_required": meta.get(
+                    "is_licence_even_more_care_required", False
+                ),
+            }
+        }
+        table["columns"] = [{"name": c["name"], "data_type": c["type"]} for c in meta["columns"]]
+    return table
+
+
 def render_sources(name: str, schema: str, plans: list[TablePlan]) -> str:
-    tables = [
-        {"name": p.meta["object"], "description": p.meta.get("description") or ""}
-        for p in sorted(plans, key=lambda p: p.meta["object"].lower())
-    ]
+    tables = [_source_table(p) for p in sorted(plans, key=lambda p: p.meta["object"].lower())]
     document = {
         "version": 2,
         "sources": [
@@ -326,6 +350,8 @@ def generate(config: Config, snapshot: dict, project_dir: Path) -> Result:
 
     names: dict[str, str] = {}
     for plan in plans:
+        if not plan.table.model:
+            continue
         if plan.model in names:
             result.errors.append(
                 f"{plan.table.ref} and {names[plan.model]} both make model {plan.model}"
@@ -338,6 +364,8 @@ def generate(config: Config, snapshot: dict, project_dir: Path) -> Result:
     by_source: dict[str, list[TablePlan]] = {}
     for plan in plans:
         by_source.setdefault(source_name(config, plan.meta["schema"]), []).append(plan)
+        if not plan.table.model:
+            continue
         folder = root / plan.schema_dir
         result.files[folder / f"{plan.model}.sql"] = render_sql(config, plan, history=False)
         result.files[folder / f"{plan.model}.yml"] = render_model_yml(config, plan, history=False)

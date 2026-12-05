@@ -26,7 +26,8 @@ column_renames:
 schema_aliases: {}
 
 # One entry per table: schema and table as UKHFD's Release_Details views name them (without
-# the `dim_` prefix). `history: true` also makes a `__history` model with every version.
+# the `dim_` prefix). `history: true` also makes a `__history` model with every version;
+# `model: false` declares the source only, for hand-written models over it.
 # Starting list: the SCD tables the ETL01 Dictionary service reads (docs/migration.md).
 # A table UKHFD marks discontinued is refused unless its entry has `is_kept_on_discontinue: true`
 # (it is then presented, frozen, with a note in its description). The 11 discontinued tables ETL01
@@ -117,6 +118,20 @@ tables:
   # - { schema: ODS, table: Ward_Health_Matrix_SCD }  # discontinued 2017-08-27; UKHFD: see the ONS_Codes schema
   - { schema: ODS, table: Welsh_LHBs_And_Sites_SCD }
   - { schema: ODS, table: Welsh_LHBs_Sites_SCD }
+  # ODS_API: the base of the organisation tree. UKHFD's catalogue labels these `Source_DB: ODS_API`;
+  # the objects are in the share's database like the rest. Concept_SCD and Organisation_SCD are SCD
+  # tables, so get models; the others have no SCD columns: sources only, for hand-written models.
+  - { schema: ODS_API, table: Concept_SCD, source_db: ODS_API, business_key: [id] }
+  - { schema: ODS_API, table: Organisation_SCD, source_db: ODS_API, business_key: [OrgId_Extension] }
+  - { schema: ODS_API, table: Organisation_Contact, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Organisation_Date, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Other, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Register, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Rel, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Rel_Date, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Role, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Role_Date, source_db: ODS_API, model: false }
+  - { schema: ODS_API, table: Succ, source_db: ODS_API, model: false }
   - { schema: Other, table: CCG_To_STP_Map_SCD }
   - { schema: PbR, table: All_HRGs_SCD }
   - { schema: Primary_Care_Domain, table: Ref_Set_SCD }

@@ -1,0 +1,140 @@
+{#-
+  The links of the organisation tree (ETL01 dbo_OrganisationDescendent, #StageOrganisationEdge):
+  each places a child organisation under a parent for a period.
+
+  - ODS relationships (organisation__relationship), relationship type the ODS `Rel_Id`, less those
+    lookups__organisation_tree_rule excludes. The period is the earliest start and latest end of
+    the relationship's legal and operational periods.
+  - Successions (`SU1`): an organisation is placed under its final successor, for all time, so
+    its history is inherited.
+  - Hosting (`HO1`): a hosted provider is placed under its host commissioner, for the hosting
+    period (lookups__hosted_provider).
+
+  One row per child, parent and type: the earliest start and latest end of its links.
+-#}
+with organisation as (
+    select organisation_code, primary_role_id from {{ ref('organisation__organisation') }}
+),
+
+rule as (
+    select * from {{ ref('lookups__organisation_tree_rule') }}
+),
+
+relationship as (
+    select
+        relationship.organisation_code as organisation_code_child,
+        relationship.organisation_code_target as organisation_code_parent,
+        relationship.relationship_id as relationship_type,
+        -- the earliest and latest of the dates there are; open where there are none
+        least(
+            coalesce(relationship.start_date, {{ lds_reference.tree_end() }}),
+            coalesce(relationship.legal_start_date, {{ lds_reference.tree_end() }}),
+            coalesce(relationship.operational_start_date, {{ lds_reference.tree_end() }})
+        ) as earliest_start,
+        greatest(
+            coalesce(relationship.end_date, {{ lds_reference.tree_start() }}),
+            coalesce(relationship.legal_end_date, {{ lds_reference.tree_start() }}),
+            coalesce(relationship.operational_end_date, {{ lds_reference.tree_start() }})
+        ) as latest_end
+    from {{ ref('organisation__relationship') }} as relationship
+    inner join organisation as child
+        on relationship.organisation_code = child.organisation_code
+    inner join organisation as parent
+        on relationship.organisation_code_target = parent.organisation_code
+    where relationship.relationship_id not in (
+            select relationship_id from rule where rule = 'exclude_relationship'
+        )
+        -- relationships kept only between listed roles: both ends must have one of them
+        and not exists (
+            select 1
+            from rule as kept
+            where kept.rule = 'keep_relationship_between_roles'
+                and kept.relationship_id = relationship.relationship_id
+                and (
+                    coalesce(child.primary_role_id, '') not in (
+                        select role_id from rule as r
+                        where r.rule = 'keep_relationship_between_roles'
+                            and r.relationship_id = relationship.relationship_id
+                    )
+                    or coalesce(parent.primary_role_id, '') not in (
+                        select role_id from rule as r
+                        where r.rule = 'keep_relationship_between_roles'
+                            and r.relationship_id = relationship.relationship_id
+                    )
+                )
+        )
+        and not exists (
+            select 1
+            from rule as excluded
+            where excluded.rule = 'exclude_relationship_to_role'
+                and excluded.relationship_id = relationship.relationship_id
+                and excluded.role_id = parent.primary_role_id
+        )
+        -- organisations with an excluded role (any role, primary or not) are left out as children
+        and not exists (
+            select 1
+            from {{ ref('organisation__role') }} as child_role
+            inner join rule as excluded
+                on excluded.rule = 'exclude_organisation_with_role'
+                and child_role.role_id = excluded.role_id
+            where child_role.organisation_code = relationship.organisation_code
+        )
+),
+
+link as (
+    select
+        organisation_code_child,
+        organisation_code_parent,
+        relationship_type,
+        case
+            when earliest_start = {{ lds_reference.tree_end() }} then {{ lds_reference.tree_start() }}
+            else earliest_start
+        end as relationship_start_date,
+        case
+            when latest_end = {{ lds_reference.tree_start() }} then {{ lds_reference.tree_end() }}
+            else latest_end
+        end as relationship_end_date
+    from relationship
+
+    union all
+
+    select
+        successor.organisation_code,
+        successor.organisation_code_final_successor,
+        'SU1',
+        {{ lds_reference.tree_start() }},
+        {{ lds_reference.tree_end() }}
+    from {{ ref('organisation__successor') }} as successor
+    where successor.successor_type = 'Successor'
+        and successor.organisation_code_final_successor is not null
+
+    union all
+
+    select
+        hosted.organisation_code_provider,
+        hosted.organisation_code_commissioner,
+        'HO1',
+        hosted.relationship_from,
+        hosted.relationship_to
+    from {{ ref('lookups__hosted_provider') }} as hosted
+)
+
+select
+    link.organisation_code_child,
+    child.primary_role_id as primary_role_id_child,
+    link.organisation_code_parent,
+    parent.primary_role_id as primary_role_id_parent,
+    link.relationship_type,
+    min(link.relationship_start_date) as relationship_start_date,
+    max(link.relationship_end_date) as relationship_end_date
+from link
+inner join organisation as child
+    on link.organisation_code_child = child.organisation_code
+inner join organisation as parent
+    on link.organisation_code_parent = parent.organisation_code
+group by
+    link.organisation_code_child,
+    child.primary_role_id,
+    link.organisation_code_parent,
+    parent.primary_role_id,
+    link.relationship_type

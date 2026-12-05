@@ -1,0 +1,296 @@
+# Hand-written models over ODS_API: the organisation tree. See docs/organisation.md.
+version: 2
+
+models:
+  - name: organisation__role
+    description: |
+      Each organisation's ODS roles (ETL01 `dbo.OrganisationRole`), from its latest ODS record:
+      one row per organisation and role, named from `ods_api__concept`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [organisation_code, unique_role_id]
+    columns:
+      - name: organisation_code
+        description: ODS code of the organisation.
+        data_tests: [not_null]
+      - name: role_id
+        description: ODS role code (`Role_id`, such as RO98).
+        data_tests: [not_null]
+      - name: role_name
+        description: The role's name (ODS `Concept_SCD.Display_Name`).
+      - name: is_primary_role
+        description: Whether this is the organisation's primary role.
+      - name: is_active
+        description: Whether ODS gives the role as active.
+      - name: legal_start_date
+        description: '{{ doc("ods_legal_start_date") }}'
+      - name: legal_end_date
+        description: '{{ doc("ods_legal_end_date") }}'
+      - name: operational_start_date
+        description: '{{ doc("ods_operational_start_date") }}'
+      - name: operational_end_date
+        description: '{{ doc("ods_operational_end_date") }}'
+      - name: start_date
+        description: '{{ doc("ods_start_date") }}'
+      - name: end_date
+        description: '{{ doc("ods_end_date") }}'
+      - name: unique_role_id
+        description: ODS's identifier of the role (`uniqueRoleId`).
+
+  - name: organisation__relationship
+    description: |
+      Each organisation's ODS relationships to other organisations (ETL01
+      `dbo.OrganisationRelationship`), from its latest ODS record. Only relationships to
+      organisations ODS knows are kept.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [organisation_code, unique_relationship_id]
+    columns:
+      - name: organisation_code
+        description: ODS code of the organisation.
+        data_tests: [not_null]
+      - name: organisation_code_target
+        description: ODS code of the organisation it is related to.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('organisation__organisation')
+                field: organisation_code
+      - name: relationship_id
+        description: ODS relationship code (`Rel_Id`, such as RE4 "is commissioned by").
+        data_tests: [not_null]
+      - name: target_primary_role_id
+        description: The target's primary role, as ODS gives it on the relationship.
+      - name: target_assigned_by
+        description: Who assigned the target's code (ODS `TargetAssigningAuthorityName`).
+      - name: is_active
+        description: Whether ODS gives the relationship as active.
+      - name: legal_start_date
+        description: '{{ doc("ods_legal_start_date") }}'
+      - name: legal_end_date
+        description: '{{ doc("ods_legal_end_date") }}'
+      - name: operational_start_date
+        description: '{{ doc("ods_operational_start_date") }}'
+      - name: operational_end_date
+        description: '{{ doc("ods_operational_end_date") }}'
+      - name: start_date
+        description: '{{ doc("ods_start_date") }}'
+      - name: end_date
+        description: '{{ doc("ods_end_date") }}'
+      - name: unique_relationship_id
+        description: ODS's identifier of the relationship (`uniqueRelId`).
+
+  - name: organisation__successor
+    description: |
+      ODS successions (ETL01 `dbo.OrganisationSuccessor`), from each organisation's latest ODS
+      record, with the final successor: the end of the chain of `Successor` links, each taking
+      effect after the one before. Only successions to organisations ODS knows are kept.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [organisation_code, organisation_code_successor, succession_effective_date]
+    columns:
+      - name: organisation_code
+        description: ODS code of the organisation.
+        data_tests: [not_null]
+      - name: organisation_code_successor
+        description: ODS code of the organisation named in the succession.
+        data_tests: [not_null]
+      - name: successor_type
+        description: "`Successor` (the other organisation succeeded this one) or `Predecessor`."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Successor, Predecessor]
+      - name: successor_primary_role_id
+        description: The other organisation's primary role, as ODS gives it on the succession.
+      - name: successor_assigned_by
+        description: Who assigned the other organisation's code.
+      - name: succession_effective_date
+        description: When the succession took effect.
+      - name: organisation_code_final_successor
+        description: |
+          The end of the chain of successions from `organisation_code_successor`: followed through
+          each `Successor` link that takes effect later than the one before.
+      - name: unique_successor_id
+        description: ODS's identifier of the succession (`uniqueSuccId`).
+
+  - name: organisation__grouping
+    description: |
+      Each organisation's authority, parent and region (national grouping), as ETL01's
+      `dbo_Organisation` worked them out through `lookups__organisation_relationship_mapping`. See
+      the model's SQL for how.
+    columns:
+      - name: organisation_code
+        description: ODS code of the organisation.
+        data_tests: [unique, not_null]
+      - name: organisation_code_health_authority
+        description: The organisation's authority (mapping type A).
+      - name: organisation_code_parent
+        description: The organisation's parent (mapping type P).
+      - name: organisation_code_national_grouping
+        description: The organisation's region or national grouping (mapping type R).
+
+  - name: organisation__organisation
+    description: |
+      One row per organisation ODS knows, from its latest ODS record (ETL01 `dbo.Organisation`),
+      keyed by ODS code: name, address, primary role, dates, and its authority, parent and region.
+    columns:
+      - name: organisation_code
+        description: ODS code of the organisation (ODS `OrgId_extension`).
+        data_tests: [unique, not_null]
+      - name: organisation_name
+        description: The organisation's name.
+      - name: organisation_record_class
+        description: ODS record class (`OrgRecordClass`, such as RC1 organisation, RC2 site).
+      - name: status
+        description: ODS status (`Active` or `Inactive`).
+      - name: is_active
+        description: Whether ODS gives the organisation as active.
+      - name: primary_role_id
+        description: The organisation's primary ODS role.
+      - name: primary_role_name
+        description: The primary role's name.
+      - name: address_line_1
+        description: First line of the address.
+      - name: address_line_2
+        description: Second line of the address.
+      - name: address_line_3
+        description: Third line of the address.
+      - name: town
+        description: Town of the address.
+      - name: county
+        description: County of the address.
+      - name: postcode
+        description: Postcode of the address.
+      - name: country
+        description: Country of the address.
+      - name: uprn
+        description: Unique property reference number of the address.
+      - name: legal_start_date
+        description: '{{ doc("ods_legal_start_date") }}'
+      - name: legal_end_date
+        description: '{{ doc("ods_legal_end_date") }}'
+      - name: operational_start_date
+        description: '{{ doc("ods_operational_start_date") }}'
+      - name: operational_end_date
+        description: '{{ doc("ods_operational_end_date") }}'
+      - name: start_date
+        description: '{{ doc("ods_start_date") }}'
+      - name: end_date
+        description: '{{ doc("ods_end_date") }}'
+      - name: last_change_date
+        description: When ODS last changed the record.
+      - name: organisation_code_health_authority
+        description: The organisation's authority (organisation__grouping).
+      - name: organisation_code_parent
+        description: The organisation's parent (organisation__grouping).
+      - name: organisation_code_national_grouping
+        description: The organisation's region or national grouping (organisation__grouping).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+
+  - name: organisation__edge
+    description: |
+      The links of the organisation tree: each places a child organisation under a parent for a
+      period. ODS relationships (less those `lookups__organisation_tree_rule` excludes), successions
+      (`SU1`, for all time) and hosting (`HO1`, from `lookups__hosted_provider`). One row per child,
+      parent and type.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [organisation_code_child, organisation_code_parent, relationship_type]
+    columns:
+      - name: organisation_code_child
+        description: ODS code of the child organisation.
+        data_tests: [not_null]
+      - name: primary_role_id_child
+        description: The child's primary ODS role.
+      - name: organisation_code_parent
+        description: ODS code of the parent organisation.
+        data_tests: [not_null]
+      - name: primary_role_id_parent
+        description: The parent's primary ODS role.
+      - name: relationship_type
+        description: '{{ doc("tree_relationship_type") }}'
+        data_tests: [not_null]
+      - name: relationship_start_date
+        description: First day of the link.
+        data_tests: [not_null]
+      - name: relationship_end_date
+        description: Last day of the link.
+        data_tests: [not_null]
+
+  - name: organisation__descendent
+    description: |
+      Every organisation under each organisation in the tree (ETL01 `dbo.OrganisationDescendent`),
+      by every path through `organisation__edge`, with the period the whole path holds. Each
+      organisation that is a parent somewhere is a root, and its own descendent at depth 0. See
+      docs/organisation.md.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [path, path_start_date]
+    columns:
+      - name: organisation_code_root
+        description: The organisation at the top of the path.
+        data_tests: [not_null]
+      - name: primary_role_id_root
+        description: The root's primary ODS role.
+      - name: organisation_code_parent
+        description: The organisation directly above the child on the path.
+        data_tests: [not_null]
+      - name: primary_role_id_parent
+        description: The parent's primary ODS role.
+      - name: organisation_code_child
+        description: The organisation at the bottom of the path (an `ALT` node's code ends in 00).
+        data_tests: [not_null]
+      - name: primary_role_id_child
+        description: The child's primary ODS role.
+      - name: relationship_type
+        description: '{{ doc("tree_relationship_type") }}'
+      - name: relationship_start_date
+        description: First day of the last link on the path.
+      - name: relationship_end_date
+        description: Last day of the last link on the path.
+      - name: path
+        description: "The path from the root: `[root]-<-{type}-<-[child]-<-...`."
+        data_tests: [not_null]
+      - name: depth
+        description: How many links the path has (0 for the root itself).
+      - name: path_start_date
+        description: First day the whole path holds (see docs/organisation.md).
+      - name: path_end_date
+        description: Last day the whole path holds (see docs/organisation.md).
+
+  - name: organisation__dissemination_descendent
+    description: |
+      The descendents of each anchor organisation (`lookups__dissemination_anchor`: London's ICBs
+      and national grouping), one row per anchor and descendent (ETL01
+      `NELCSU.OrganisationDisseminationDescendent`).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [organisation_code_anchor, organisation_code_descendent]
+    columns:
+      - name: organisation_code_anchor
+        description: The anchor organisation.
+        data_tests: [not_null]
+      - name: organisation_code_descendent
+        description: An organisation under it (or the anchor itself, at depth 0).
+        data_tests: [not_null]
+      - name: primary_role_id_descendent
+        description: The descendent's primary ODS role.
+      - name: relationship_effective_start_date
+        description: The earliest start of the paths from the anchor to the descendent.
+      - name: relationship_effective_end_date
+        description: The latest end of the paths from the anchor to the descendent.
+      - name: is_provider
+        description: Whether the descendent's primary role is in the `provider` role group.
+      - name: is_hosted_provider
+        description: Whether any path from the anchor to the descendent goes through a hosting link.
+      - name: depth
+        description: The fewest links between the anchor and the descendent.

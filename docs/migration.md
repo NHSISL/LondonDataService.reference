@@ -15,7 +15,7 @@ share it is `<Schema>`, and the table is `dim_<Table>`.
 | UKHD `_SCD` tables, current | 93 | The generator: listed in `config/ukhd.yml` | Configured and refreshed |
 | UKHD `_SCD` tables UKHFD marks discontinued | 11 | Commented out in `config/ukhd.yml` | Q14 |
 | UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | Pass-through models (to build) | Q4 |
-| `ODS_API` | 8 | Hand-written models outside the generator | Q5 |
+| `ODS_API` | 8 (of 11 in the share) | `Concept_SCD` and `Organisation_SCD`: generated models; the rest: sources (`model: false`) for hand-written models | Q15 |
 
 The 31 tables without SCD columns:
 `CQC.Locations_LinkTable_Specialisms`, `ICD10.Codes_And_Titles_And_MetaData`,
@@ -27,8 +27,18 @@ The 31 tables without SCD columns:
 `MSOA_DEC_2021_EW_BFE`, the 2001, 2011 and 2021 population-weighted centroids of LSOAs, MSOAs and
 OAs, and the 2001, 2011 and 2021 OA boundaries).
 
-The `ODS_API` objects: `Concept_SCD`, `Organisation_Date`, `Organisation_SCD`, `Rel`, `Rel_Date`,
-`Role`, `Role_Date`, `Succ`.
+The `ODS_API` objects ETL01 reads: `Concept_SCD`, `Organisation_Date`, `Organisation_SCD`, `Rel`,
+`Rel_Date`, `Role`, `Role_Date`, `Succ`. All 11 in the share are configured as sources, adding
+`Organisation_Contact`, `Other` and `Register`.
+
+The organisation tables ETL01 built from them (`dbo.Organisation`, `OrganisationRole`,
+`OrganisationRelationship`, `OrganisationSuccessor`, `OrganisationDescendent` and the
+`NELCSU.OrganisationDisseminationDescendent` view) are the models in `models/organisation/`
+([organisation.md](organisation.md)), keyed by ODS code instead of surrogate keys.
+
+ETL01's `Staged.NELCSU_HostedProvider2` and `Meta.OrganisationRelationshipMapping` are seeds in
+`seeds/lookups/` ([design.md](design.md#lookups-seeds)); the hosted provider list is keyed by
+organisation code instead of ETL01's surrogate keys.
 
 ## Discontinued tables ETL01 reads
 
