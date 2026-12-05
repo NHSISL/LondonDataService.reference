@@ -30,8 +30,10 @@ may use doc blocks from `models/docs/`.
 | `lds_reference_open_start` | `1900-01-01` | `effective_from` of a record's first version; null leaves it empty |
 | `lds_reference_open_end` | `9999-12-31` | `effective_to` of the latest version; null leaves it empty |
 
-Models under `models/ukhd/` are tables in schema `ukhd` (dbt's default naming: `<target schema>_ukhd`);
-see open questions Q2 and Q3.
+| `lds_reference_deployed_targets` | `["test", "uat", "prod"]` | Targets whose schemas are not prefixed with the target schema ([environments.md](environments.md#schema-names)) |
+
+Models under `models/ukhd/` are tables (open question Q2) in schema `ukhd`: `dbt_<user>_ukhd` in
+`dev`, `ukhd` in deployed targets ([environments.md](environments.md#schema-names)).
 
 ## Connecting to Snowflake
 
@@ -60,10 +62,11 @@ Nothing account-specific is committed. The dbt profile (`profiles/profiles.yml`)
 | `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER` | both | Account and user |
 | `SNOWFLAKE_ROLE`, `SNOWFLAKE_WAREHOUSE` | both | Role and warehouse |
 | `SNOWFLAKE_AUTHENTICATOR` | both | Default `externalbrowser` |
-| `SNOWFLAKE_PRIVATE_KEY_PATH` | refresh | Key-pair authentication instead |
+| `SNOWFLAKE_PRIVATE_KEY_PATH` | both | Key-pair authentication: optional for `refresh`, required by dbt's deployed targets (`test`, `uat`, `prod`), which never use `SNOWFLAKE_AUTHENTICATOR` |
+| `SNOWFLAKE_PRIVATE_KEY_PASSPHRASE` | dbt | The key's passphrase, if it has one (deployed targets) |
 | `LDS_REFERENCE_DATABASE` | dbt | Database the models are built in |
-| `LDS_REFERENCE_SCHEMA` | dbt | Target schema; default `dbt_<user>` |
-| `LDS_REFERENCE_TARGET` | dbt | Profile target; default `dev` |
+| `LDS_REFERENCE_SCHEMA` | dbt | Target schema: the schema prefix in `dev` (default `dbt_<user>`, `.`, `@` and `-` made `_`); in deployed targets only for anything without a `+schema` (default `lds_reference`) |
+| `LDS_REFERENCE_TARGET` | dbt | Profile target: `dev` (default), `test`, `uat` or `prod` ([environments.md](environments.md)) |
 | `LDS_REFERENCE_UKHFD_DATABASE` | dbt | The share's database, if not `UKHFD` |
 
 `lds-reference refresh --database NAME` reads a share mounted under another name.

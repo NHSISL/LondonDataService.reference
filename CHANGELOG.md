@@ -3,6 +3,9 @@
 ## 0.1.0 (unreleased)
 
 ### Fixed
+- The `dev` target's default schema (`dbt_<user>`) kept any `.`, `@` or `-` in the user name, so a
+  user such as `first.last@example.org` got a schema name Snowflake can't create unquoted. Those
+  characters are now `_`.
 - Models read each table from the schema UKHFD keeps it in (`Underlying_Table_Schema`), not the
   schema it is configured under. Most `ODS` tables are in `ODS_Replica`, so 31 `ods__` models
   read objects that don't exist in `ODS`. Sources are now declared once per physical schema
@@ -21,6 +24,14 @@
   `PropertyMovedToConfigDeprecation` warnings).
 
 ### Added
+- Environments ([docs/environments.md](docs/environments.md)): `test`, `uat` and `prod` targets in
+  `profiles/profiles.yml` (service user, key-pair sign-in, every value from the environment).
+  Deployed targets use plain schema names (`ukhd`); `dev` keeps `dbt_<user>_ukhd`
+  (`macros/generate_schema_name.sql`, var `lds_reference_deployed_targets`). Resolves Q3.
+- `scripts/deploy.sh --target <env> [--dry-run]`, and `azure-pipelines.yml`: test on merge to
+  `main`, uat then approved prod on release tags. Pipeline names are `TBC_` placeholders.
+- `scripts/snowflake-setup.sh`: prints the SQL for one environment's database, warehouse, `READER`
+  and `WRITER` database roles and grants. It never connects.
 - Models for the 93 current SCD tables ETL01 reads, with `metadata/ukhd.json`.
 - `lds-reference refresh` reports each step as it goes (signing in, each view read, with row
   counts and timings), instead of appearing to hang.

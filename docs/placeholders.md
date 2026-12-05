@@ -10,4 +10,7 @@ Values assumed until someone confirms them. Remove a row once it is confirmed.
 | `In_Source_Table`, `In_Source_Data` | `config/ukhd.yml` `scd_columns.in_source` | The only names of UKHD's in-source flag (seen in samples) | refresh of the 104 tables |
 | `Import_Date`, `Created_Date` | `config/ukhd.yml` `scd_columns.dropped` | UKHD's only other bookkeeping columns (seen in samples) | refresh of the 104 tables |
 | Reserved words | `tools/lds_reference_tools/naming.py` `RESERVED` | Snowflake's reserved keywords plus a few from DuckDB | — |
+| `TBC_lds_reference_{test,uat,prod}` | `azure-pipelines.yml`: variable groups and Azure DevOps environments | Names to create in Azure DevOps (Q20) | LDS (owner) |
+| `TBC_lds_reference_{test,uat,prod}.p8` | `azure-pipelines.yml`: secure files holding each service user's private key | As above | LDS (owner) |
+| `XSMALL`, 60 s auto-suspend | `scripts/snowflake-setup.sh` | Enough for the builds; `--warehouse-size` changes the size | LDS (owner), after the first deployed builds |
 | Descriptions | `config/column_descriptions.yml` | Written from UKHD samples, not from a published definition | LDS (owner) |
