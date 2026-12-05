@@ -4,15 +4,16 @@
 # the output, then run it in Snowsight or SnowSQL as a user who can use SYSADMIN and SECURITYADMIN.
 # See docs/environments.md.
 #
-#   scripts/snowflake-setup.sh --database NAME --warehouse NAME \
-#       [--writer-role ROLE]... [--reader-role ROLE]... [--warehouse-size SIZE] \
-#       [--ukhfd-database NAME] > exports/setup.sql
+#   scripts/snowflake-setup.sh [--database NAME] [--warehouse-size SIZE] [--warehouse NAME] \
+#       [--writer-role ROLE]... [--reader-role ROLE]... [--ukhfd-database NAME] > exports/setup.sql
 #
-# Names are passed on the command line, never committed (they are account-specific).
+# Without --database it sets up the environment your .env describes: the database
+# LDS_REFERENCE_DATABASE, with SNOWFLAKE_ROLE as its writer unless roles are given. The warehouse
+# is <DATABASE>_WH_<size> (XS for XSMALL, the default size) unless --warehouse names it.
 set -euo pipefail
 
 usage() {
-    sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' >&2
+    sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//' >&2
     exit 2
 }
 
@@ -25,6 +26,23 @@ fail() {
 identifier() {
     [[ $2 =~ ^[A-Za-z_][A-Za-z0-9_$]*$ ]] || fail "$1 '$2' is not a plain identifier (letters, digits, _ and \$)"
     printf '%s' "${2^^}"
+}
+
+# The short form of a warehouse size, for its name: XSMALL -> XS, XXLARGE -> 2XL.
+size_suffix() {
+    case $1 in
+        XSMALL) echo XS ;;
+        SMALL) echo S ;;
+        MEDIUM) echo M ;;
+        LARGE) echo L ;;
+        XLARGE) echo XL ;;
+        XXLARGE) echo 2XL ;;
+        XXXLARGE) echo 3XL ;;
+        X4LARGE) echo 4XL ;;
+        X5LARGE) echo 5XL ;;
+        X6LARGE) echo 6XL ;;
+        *) fail "--warehouse-size '$1' is not a warehouse size (XSMALL, SMALL, MEDIUM, LARGE, XLARGE, XXLARGE, ...)" ;;
+    esac
 }
 
 database=""
@@ -49,15 +67,30 @@ while [[ $# -gt 0 ]]; do
     shift 2
 done
 
-[[ -n $database ]] || fail "--database is required"
-[[ -n $warehouse ]] || fail "--warehouse is required"
+suffix=$(size_suffix "$size")
+from_env=false
+if [[ -z $database ]]; then
+    # Only for the environment .env describes: another database never takes .env's role.
+    [[ -n ${LDS_REFERENCE_DATABASE:-} ]] || fail "give --database, or set LDS_REFERENCE_DATABASE (load your .env)"
+    from_env=true
+    database=$(identifier LDS_REFERENCE_DATABASE "$LDS_REFERENCE_DATABASE")
+    if [[ ${#writers[@]} -eq 0 && ${#readers[@]} -eq 0 && -n ${SNOWFLAKE_ROLE:-} ]]; then
+        writers=("$(identifier SNOWFLAKE_ROLE "$SNOWFLAKE_ROLE")")
+    fi
+fi
+[[ -n $warehouse ]] || warehouse="${database}_WH_$suffix"
 [[ ${#writers[@]} -gt 0 || ${#readers[@]} -gt 0 ]] || fail "give at least one --writer-role or --reader-role"
+
+if $from_env && [[ -n ${SNOWFLAKE_WAREHOUSE:-} && ${SNOWFLAKE_WAREHOUSE^^} != "$warehouse" ]]; then
+    echo "snowflake-setup: note: this makes warehouse $warehouse, but SNOWFLAKE_WAREHOUSE is $SNOWFLAKE_WAREHOUSE" >&2
+fi
 
 reader="$database.READER"
 writer="$database.WRITER"
-args=(--database "$database" --warehouse "$warehouse")
+args=(--database "$database" --warehouse-size "$size" --warehouse "$warehouse")
 for role in "${writers[@]}"; do args+=(--writer-role "$role"); done
 for role in "${readers[@]}"; do args+=(--reader-role "$role"); done
+[[ -z $ukhfd ]] || args+=(--ukhfd-database "$ukhfd")
 
 cat <<SQL
 -- Made by: scripts/snowflake-setup.sh ${args[*]}

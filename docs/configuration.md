@@ -60,10 +60,10 @@ Nothing account-specific is committed. The dbt profile (`profiles/profiles.yml`)
 | Variable | Used by | Meaning |
 |---|---|---|
 | `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER` | both | Account and user |
-| `SNOWFLAKE_ROLE`, `SNOWFLAKE_WAREHOUSE` | both | Role and warehouse |
+| `SNOWFLAKE_ROLE`, `SNOWFLAKE_WAREHOUSE` | both | Role and warehouse (`scripts/snowflake-setup.sh` makes `<database>_WH_<size>`) |
 | `SNOWFLAKE_AUTHENTICATOR` | both | Default `externalbrowser` |
 | `SNOWFLAKE_PRIVATE_KEY_PATH` | both | Key-pair authentication: optional for `refresh`, required by dbt's deployed targets (`test`, `uat`, `prod`), which never use `SNOWFLAKE_AUTHENTICATOR` |
-| `SNOWFLAKE_PRIVATE_KEY_PASSPHRASE` | dbt | The key's passphrase, if it has one (deployed targets) |
+| `SNOWFLAKE_PRIVATE_KEY_PASSPHRASE` | both | The key's passphrase, if it has one |
 | `LDS_REFERENCE_DATABASE` | dbt | Database the models are built in |
 | `LDS_REFERENCE_SCHEMA` | dbt | Target schema: the schema prefix in `dev` (default `dbt_<user>`, `.`, `@` and `-` made `_`); in deployed targets only for anything without a `+schema` (default `lds_reference`) |
 | `LDS_REFERENCE_TARGET` | dbt | Profile target: `dev` (default), `test`, `uat` or `prod` ([environments.md](environments.md)) |

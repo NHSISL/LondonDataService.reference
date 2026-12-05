@@ -13,7 +13,7 @@ import datetime as dt
 import json
 import os
 import time
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import Protocol
 
@@ -57,29 +57,33 @@ class CsvReader:
             return list(csv.DictReader(f))
 
 
+def connection_params(environ: Mapping[str, str]) -> dict:
+    """Snowflake connector settings, from the same variables as the dbt profile."""
+    params = {
+        "account": environ["SNOWFLAKE_ACCOUNT"],
+        "user": environ["SNOWFLAKE_USER"],
+        "role": environ.get("SNOWFLAKE_ROLE"),
+        "warehouse": environ.get("SNOWFLAKE_WAREHOUSE"),
+        "authenticator": environ.get("SNOWFLAKE_AUTHENTICATOR", "externalbrowser"),
+        # Refresh runs only queries that finish before it disconnects, so always log out
+        # (the connector warns when this isn't set).
+        "enable_server_session_keep_alive_auto_detection": False,
+    }
+    if environ.get("SNOWFLAKE_PRIVATE_KEY_PATH"):
+        params["private_key_file"] = environ["SNOWFLAKE_PRIVATE_KEY_PATH"]
+        params["private_key_password"] = environ.get("SNOWFLAKE_PRIVATE_KEY_PASSPHRASE")
+        params.pop("authenticator")
+    return {k: v for k, v in params.items() if v is not None and v != ""}
+
+
 class SnowflakeReader:  # pragma: no cover - needs a Snowflake account
     """Reads the views from the share, with the same settings as the dbt profile."""
 
     def __init__(self, database: str):
         import snowflake.connector
 
-        params = {
-            "account": os.environ["SNOWFLAKE_ACCOUNT"],
-            "user": os.environ["SNOWFLAKE_USER"],
-            "role": os.environ.get("SNOWFLAKE_ROLE"),
-            "warehouse": os.environ.get("SNOWFLAKE_WAREHOUSE"),
-            "authenticator": os.environ.get("SNOWFLAKE_AUTHENTICATOR", "externalbrowser"),
-            # Refresh runs only queries that finish before it disconnects, so always log out
-            # (the connector warns when this isn't set).
-            "enable_server_session_keep_alive_auto_detection": False,
-        }
-        if os.environ.get("SNOWFLAKE_PRIVATE_KEY_PATH"):
-            params["private_key_file"] = os.environ["SNOWFLAKE_PRIVATE_KEY_PATH"]
-            params.pop("authenticator")
         self.database = database
-        self.connection = snowflake.connector.connect(
-            **{k: v for k, v in params.items() if v is not None and v != ""}
-        )
+        self.connection = snowflake.connector.connect(**connection_params(os.environ))
 
     def close(self) -> None:
         self.connection.close()

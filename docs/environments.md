@@ -76,18 +76,30 @@ Nothing in the repository changes:
 environment; it never connects. Review the SQL, then run it in Snowsight or SnowSQL as a user who
 can use `SYSADMIN` and `SECURITYADMIN`. It is safe to run again.
 
+For the environment your `.env` describes (your dev database), load `.env` and give no names:
+the database is `LDS_REFERENCE_DATABASE` and the writer is `SNOWFLAKE_ROLE`.
+
 ```bash
-scripts/snowflake-setup.sh --database <database> --warehouse <warehouse> \
-    --writer-role <role that builds> [--reader-role <role that reads>]... \
-    [--ukhfd-database UKHFD] > exports/setup.sql
+scripts/snowflake-setup.sh > exports/setup.sql
 ```
+
+For any other environment, name it. `.env`'s role is then never used, so a dev role can't be
+made a test or UAT writer by accident:
+
+```bash
+scripts/snowflake-setup.sh --database <database> \
+    --writer-role <role that builds> [--reader-role <role that reads>]... \
+    [--warehouse-size SIZE] [--warehouse <name>] [--ukhfd-database UKHFD] > exports/setup.sql
+```
+
+The first line of the SQL repeats every choice, so you can make it again.
 
 It makes:
 
 | Object | Owner | What it's for |
 |---|---|---|
 | The database | `SYSADMIN` | The models; dbt creates its schemas |
-| A warehouse (`XSMALL`, suspends after 60 s) | `SYSADMIN` | Builds; `USAGE` and `MONITOR` for writers, `USAGE` for readers |
+| A warehouse, `<database>_WH_<size>` (`XSMALL` by default, so `_WH_XS`; suspends after 60 s) | `SYSADMIN` | Builds; `USAGE` and `MONITOR` for writers, `USAGE` for readers |
 | Database role `<database>.READER` | `SYSADMIN` | `USAGE` on the database and every schema, `SELECT` on every table and view, now and in future |
 | Database role `<database>.WRITER` | `SYSADMIN` | `READER`, plus `CREATE SCHEMA` (dbt's role then owns the schemas and tables it creates) |
 
@@ -96,9 +108,33 @@ as `SECURITYADMIN` (they need `MANAGE GRANTS`). `--ukhfd-database` adds
 `GRANT IMPORTED PRIVILEGES` on the share to each writer role, as `ACCOUNTADMIN`; leave it out if
 the roles can already read the share.
 
+**Warehouse names carry their size.** To build on a bigger warehouse, make a new one (run the
+script with `--warehouse-size`, e.g. `SMALL` makes `<database>_WH_S`) and change
+`SNOWFLAKE_WAREHOUSE`; don't resize the existing one, or its name stops being true. Sizes are
+shortened as Snowflake's are: `XS`, `S`, `M`, `L`, `XL`, `2XL`, ... `--warehouse` names a
+warehouse that doesn't follow this. If your `.env`'s `SNOWFLAKE_WAREHOUSE` differs from the one
+the script makes, it says so.
+
 For the interim test and UAT databases in the development account, use a service role as the
 writer (created by your administrators: Q20) and, if engineers should see those builds, the
 engineers' role as a reader.
+
+### Checking an environment
+
+```bash
+dbt run-operation check_environment [--target <target>]
+```
+
+[`macros/check_environment.sql`](../macros/check_environment.sql) checks, as the target's role
+and without changing anything, that:
+
+- the role can use the warehouse and the database;
+- the database has the `READER` and `WRITER` database roles, and the role has `WRITER`;
+- the role can see the UKHFD share (`ukhfd_database`), with its `Release_Details` schema.
+
+It also says which schemas the models build in. It lists every problem it finds, then fails if
+there were any. `scripts/deploy.sh` runs it before every `test`, `uat` and `prod` build. It
+doesn't check the future grants (seeing them needs more than the build role has).
 
 ## Deployment
 
@@ -108,8 +144,8 @@ scripts/deploy.sh --target dev|test|uat|prod [--dry-run]
 
 [`scripts/deploy.sh`](../scripts/deploy.sh) checks the variables the target needs (deployed
 targets also need `SNOWFLAKE_PRIVATE_KEY_PATH`), checks the generated models are current
-(`lds-reference generate --check`) and runs `dbt build --target <target>`: seeds, models and their
-tests. `--dry-run` parses the project and lists `database.schema.name` of everything it would
+(`lds-reference generate --check`), checks a deployed environment (`check_environment`, above)
+and runs `dbt build --target <target>`: seeds, models and their tests. `--dry-run` parses the project and lists `database.schema.name` of everything it would
 build, without connecting, so placeholder values for the variables are enough.
 
 [`azure-pipelines.yml`](../azure-pipelines.yml) runs it (each stage is

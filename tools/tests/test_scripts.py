@@ -6,6 +6,7 @@ runs, and `dbt ls` reads the project without a connection.
 
 import json
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -82,8 +83,11 @@ def test_setup_sql_grants_the_share_to_writers_only_when_asked():
 @pytest.mark.parametrize(
     ("args", "message"),
     [
-        (["--warehouse", "W", "--writer-role", "R"], "--database is required"),
-        (["--database", "D", "--writer-role", "R"], "--warehouse is required"),
+        (["--writer-role", "R"], "give --database, or set LDS_REFERENCE_DATABASE"),
+        (
+            ["--database", "D", "--warehouse-size", "HUGE", "--writer-role", "R"],
+            "'HUGE' is not a warehouse size",
+        ),
         (["--database", "D", "--warehouse", "W"], "at least one --writer-role or --reader-role"),
         (
             ["--database", "D; DROP DATABASE X", "--warehouse", "W", "--writer-role", "R"],
@@ -102,6 +106,50 @@ def test_setup_refuses_missing_or_unsafe_names(args, message):
     assert result.returncode == 2
     assert message in result.stderr
     assert result.stdout == ""
+
+
+def test_setup_names_the_warehouse_after_the_database_and_its_size():
+    sql = run(SETUP, "--database", "D_TEST", "--writer-role", "R").stdout
+    assert "CREATE WAREHOUSE IF NOT EXISTS D_TEST_WH_XS\n    WAREHOUSE_SIZE = XSMALL" in sql
+    sql = run(SETUP, "--database", "D", "--warehouse-size", "xxlarge", "--writer-role", "R").stdout
+    assert "CREATE WAREHOUSE IF NOT EXISTS D_WH_2XL\n    WAREHOUSE_SIZE = XXLARGE" in sql
+    # The first line repeats every choice, so the SQL can be made again.
+    assert sql.startswith(
+        "-- Made by: scripts/snowflake-setup.sh --database D --warehouse-size XXLARGE "
+        "--warehouse D_WH_2XL --writer-role R\n"
+    )
+
+
+def test_setup_defaults_to_the_environment_in_dot_env():
+    result = run(
+        SETUP,
+        LDS_REFERENCE_DATABASE="my_db",
+        SNOWFLAKE_ROLE="dev_role",
+        SNOWFLAKE_WAREHOUSE="MY_DB_WH_XS",
+    )
+    assert result.returncode == 0, result.stderr
+    assert "CREATE DATABASE IF NOT EXISTS MY_DB" in result.stdout
+    assert "CREATE WAREHOUSE IF NOT EXISTS MY_DB_WH_XS" in result.stdout
+    assert "GRANT DATABASE ROLE MY_DB.WRITER TO ROLE DEV_ROLE;" in result.stdout
+    assert result.stderr == ""
+
+
+def test_setup_says_when_dot_env_names_another_warehouse():
+    result = run(
+        SETUP, LDS_REFERENCE_DATABASE="D", SNOWFLAKE_ROLE="R", SNOWFLAKE_WAREHOUSE="OLD_WH"
+    )
+    assert "makes warehouse D_WH_XS, but SNOWFLAKE_WAREHOUSE is OLD_WH" in result.stderr
+
+
+def test_setup_never_gives_dot_env_role_another_database():
+    env = dict(LDS_REFERENCE_DATABASE="D", SNOWFLAKE_ROLE="DEV_ROLE")
+    result = run(SETUP, "--database", "D_TEST", **env)
+    assert result.returncode == 2
+    assert "at least one --writer-role or --reader-role" in result.stderr
+    # Roles given on the command line replace .env's.
+    sql = run(SETUP, "--reader-role", "ANALYST", **env).stdout
+    assert "TO ROLE ANALYST;" in sql
+    assert "DEV_ROLE" not in sql
 
 
 def test_setup_help():
@@ -189,3 +237,19 @@ def schemas(target: str, user: str) -> set[str]:
 def test_schemas_are_prefixed_in_dev_and_plain_in_deployed_targets():
     assert schemas("dev", "First.Last@example.org") == {"dbt_first_last_example_org_ukhd"}
     assert schemas("prod", "svc_lds_reference") == {"ukhd"}
+
+
+def test_env_example_lists_every_variable_the_code_reads():
+    sources = [REPO / "profiles" / "profiles.yml", REPO / "dbt_project.yml"]
+    sources += [
+        *(REPO / "scripts").glob("*.sh"),
+        *(REPO / "tools" / "lds_reference_tools").glob("*.py"),
+    ]
+    read = set()
+    for path in sources:
+        read |= set(
+            re.findall(r"\b(?:SNOWFLAKE|LDS_REFERENCE)_[A-Z_]*[A-Z]\b", path.read_text("utf-8"))
+        )
+    listed = set(re.findall(r"^#? ?([A-Z_]+)=", (REPO / ".env.example").read_text("utf-8"), re.M))
+    assert read, "found no variables: has the code moved?"
+    assert read <= listed, f"add to .env.example: {sorted(read - listed)}"

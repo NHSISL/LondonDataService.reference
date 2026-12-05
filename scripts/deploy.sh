@@ -4,7 +4,8 @@
 #   scripts/deploy.sh --target dev|test|uat|prod [--dry-run]
 #
 # Reads every account-specific value from environment variables (docs/configuration.md). Checks
-# the generated models are current, then runs `dbt build` (seeds, models and their tests).
+# the generated models are current, then runs `dbt build` (seeds, models and their tests). For
+# test, uat and prod it first runs `dbt run-operation check_environment` (read-only).
 # --dry-run checks the same and lists what would be built, without connecting to Snowflake
 # (placeholder values for the variables are enough).
 set -euo pipefail
@@ -12,7 +13,7 @@ set -euo pipefail
 targets=(dev test uat prod)
 
 usage() {
-    sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//' >&2
+    sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//' >&2
     exit 2
 }
 
@@ -68,4 +69,7 @@ if $dry_run; then
     exit 0
 fi
 
+# Deployed environments are set up by scripts/snowflake-setup.sh; check before building.
+# (A dev database, ours or a consumer's, may be set up differently.)
+[[ $target == dev ]] || "${dbt[@]}" run-operation check_environment --target "$target"
 "${dbt[@]}" build --target "$target"
