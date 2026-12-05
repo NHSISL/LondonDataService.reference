@@ -11,8 +11,9 @@ test-paths: ["tests"]
 clean-targets: ["target", "dbt_packages"]
 
 vars:
-  # The database the UKHFD share is mounted as in this account.
-  ukhfd_database: "{{ env_var('LDS_REFERENCE_UKHFD_DATABASE', 'UKHFD') }}"
+  # The database the UKHFD share is mounted as is env LDS_REFERENCE_UKHFD_DATABASE, else UKHFD.
+  # (Not set here as a var holding env_var(): dbt would put that text into the sources as it is.
+  # A project that installs this one can set var `ukhfd_database` instead.)
   # Fill the start and end of open periods (effective_from of a first version, effective_to of
   # the latest) with these dates, so date-range joins need no null handling. Set either to
   # null to leave those dates empty instead. See docs/design.md.

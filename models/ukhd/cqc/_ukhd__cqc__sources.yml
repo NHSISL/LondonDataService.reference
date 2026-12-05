@@ -3,7 +3,8 @@ version: 2
 sources:
   - name: ukhd__cqc
     description: UKHFD schema `CQC` (UK Health Dimensions), from the share.
-    database: '{{ var(''ukhfd_database'') }}'
+    database: '{{ var(''ukhfd_database'', env_var(''LDS_REFERENCE_UKHFD_DATABASE'', '''') or ''UKHFD'')
+      }}'
     schema: CQC
     quoting:
       database: false

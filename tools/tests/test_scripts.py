@@ -235,8 +235,11 @@ def schemas(target: str, user: str) -> set[str]:
 
 @pytest.mark.skipif(shutil.which("dbt") is None, reason="dbt is not installed")
 def test_schemas_are_prefixed_in_dev_and_plain_in_deployed_targets():
-    assert schemas("dev", "First.Last@example.org") == {"dbt_first_last_example_org_ukhd"}
-    assert schemas("prod", "svc_lds_reference") == {"ukhd"}
+    deployed = schemas("prod", "svc_lds_reference")
+    assert {"ukhd", "organisation"} <= deployed
+    assert schemas("dev", "First.Last@example.org") == {
+        f"dbt_first_last_example_org_{schema}" for schema in deployed
+    }
 
 
 def test_env_example_lists_every_variable_the_code_reads():
@@ -276,3 +279,45 @@ def test_an_empty_database_variable_fails_before_anything_reaches_snowflake():
     )
     assert result.returncode != 0
     assert "LDS_REFERENCE_DATABASE is empty" in result.stdout + result.stderr
+
+
+def source_databases(**env: str) -> set[str]:
+    base = dict(
+        SNOWFLAKE_ACCOUNT="parse-only",
+        SNOWFLAKE_USER="u",
+        SNOWFLAKE_ROLE="r",
+        SNOWFLAKE_WAREHOUSE="w",
+        LDS_REFERENCE_DATABASE="d",
+        DO_NOT_TRACK="1",
+    )
+    clean = {k: v for k, v in os.environ.items() if not k.startswith(SNOWFLAKE_VARS)}
+    result = subprocess.run(
+        [
+            "dbt",
+            "--quiet",
+            "--no-use-colors",
+            "ls",
+            "--profiles-dir",
+            "profiles",
+            "--resource-type",
+            "source",
+            "--output",
+            "json",
+            "--output-keys",
+            "database",
+        ],
+        capture_output=True,
+        text=True,
+        cwd=REPO,
+        env={**clean, **base, **env},
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    return {json.loads(line)["database"] for line in result.stdout.splitlines()}
+
+
+@pytest.mark.skipif(shutil.which("dbt") is None, reason="dbt is not installed")
+def test_sources_read_the_share_database_named_by_the_environment():
+    # A var holding `{{ env_var(...) }}` reached Snowflake as that text (dbt renders it once).
+    assert source_databases() == {"UKHFD"}
+    assert source_databases(LDS_REFERENCE_UKHFD_DATABASE="UKHFD_TEST") == {"UKHFD_TEST"}
+    assert source_databases(LDS_REFERENCE_UKHFD_DATABASE="") == {"UKHFD"}

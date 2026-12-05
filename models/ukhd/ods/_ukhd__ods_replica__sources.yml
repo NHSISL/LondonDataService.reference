@@ -3,7 +3,8 @@ version: 2
 sources:
   - name: ukhd__ods_replica
     description: UKHFD schema `ODS_Replica` (UK Health Dimensions), from the share.
-    database: '{{ var(''ukhfd_database'') }}'
+    database: '{{ var(''ukhfd_database'', env_var(''LDS_REFERENCE_UKHFD_DATABASE'', '''') or ''UKHFD'')
+      }}'
     schema: ODS_Replica
     quoting:
       database: false

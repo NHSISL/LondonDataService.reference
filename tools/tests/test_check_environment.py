@@ -58,9 +58,11 @@ def check(answers: dict, target_name: str = "prod", target_type: str = "snowflak
     }
     names = {
         "target": target,
-        "var": lambda name: {"ukhfd_database": "UKHFD", "lds_reference_deployed_targets": deployed}[
-            name
-        ],
+        # As in the root project: no `ukhfd_database` var, and the share's env variable unset.
+        "var": lambda name, default=None: {"lds_reference_deployed_targets": deployed}.get(
+            name, default
+        ),
+        "env_var": lambda name, default=None: default,
     }
     schema_module = env.from_string(schema_macro).make_module(names)
     module = env.from_string(source).make_module(

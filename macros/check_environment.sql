@@ -14,7 +14,7 @@
 
     {%- set problems = [] -%}
     {%- set database = target.database | upper -%}
-    {%- set ukhfd = var('ukhfd_database') | upper -%}
+    {%- set ukhfd = (var('ukhfd_database', env_var('LDS_REFERENCE_UKHFD_DATABASE', '') or 'UKHFD')) | upper -%}
 
     {%- set session = run_query(
         "select current_user(), current_role(), current_warehouse(), current_database()"

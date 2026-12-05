@@ -311,6 +311,13 @@ def _source_table(plan: TablePlan) -> dict:
     return table
 
 
+# The share's database: var `ukhfd_database` if set (integration_tests sets it), else env
+# LDS_REFERENCE_UKHFD_DATABASE, else UKHFD. An empty variable counts as unset.
+UKHFD_DATABASE = (
+    "{{ var('ukhfd_database', env_var('LDS_REFERENCE_UKHFD_DATABASE', '') or 'UKHFD') }}"
+)
+
+
 def render_sources(name: str, schema: str, plans: list[TablePlan]) -> str:
     tables = [_source_table(p) for p in sorted(plans, key=lambda p: p.meta["object"].lower())]
     document = {
@@ -319,7 +326,9 @@ def render_sources(name: str, schema: str, plans: list[TablePlan]) -> str:
             {
                 "name": name,
                 "description": f"UKHFD schema `{schema}` (UK Health Dimensions), from the share.",
-                "database": "{{ var('ukhfd_database') }}",
+                # Not `var('ukhfd_database')` holding an env_var() call: dbt puts a var's text into
+                # a source as it is, without rendering it again.
+                "database": UKHFD_DATABASE,
                 "schema": schema,
                 "quoting": {"database": False, "schema": True, "identifier": True},
                 "tables": tables,

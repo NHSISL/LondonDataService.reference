@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Every model failed on Snowflake with `syntax error ... unexpected '{'`: the sources' database was
+  the text `{{ env_var('LDS_REFERENCE_UKHFD_DATABASE', 'UKHFD') }}`. The var `ukhfd_database`
+  held that call, and dbt puts a var's text into a source without rendering it again. The
+  generated sources now read the variable themselves (var `ukhfd_database` if a project sets it,
+  else env `LDS_REFERENCE_UKHFD_DATABASE`, else `UKHFD`), and a test checks the database dbt
+  resolves. Run `lds-reference generate` to rewrite the sources. The integration tests didn't
+  catch it because they set the var to a plain name.
+
 ## 0.1.0 (unreleased)
 
 ### Fixed

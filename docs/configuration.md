@@ -28,7 +28,7 @@ may use doc blocks from `models/docs/`.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `ukhfd_database` | env `LDS_REFERENCE_UKHFD_DATABASE`, else `UKHFD` | The database the share is mounted as |
+| `ukhfd_database` | Not set: env `LDS_REFERENCE_UKHFD_DATABASE`, else `UKHFD` | The database the share is mounted as. A project that installs this one (as `integration_tests/` does) can set the var; it then wins over the environment |
 | `lds_reference_open_start` | `1900-01-01` | `effective_from` of a record's first version; null leaves it empty |
 | `lds_reference_open_end` | `9999-12-31` | `effective_to` of the latest version; null leaves it empty |
 
