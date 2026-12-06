@@ -93,7 +93,7 @@
             {{ log("  ok: role " ~ session[1] ~ " can replace the " ~ replaceable | length ~ " tables the build makes that exist", info=True) }}
         {%- endif -%}
 
-        {{ log("  models build in schemas such as " ~ database ~ "." ~ generate_schema_name('ukhd', none) | upper, info=True) }}
+        {{ log("  the build uses " ~ build | length ~ " schemas in " ~ database ~ ": " ~ build.keys() | sort | join(", "), info=True) }}
     {%- endif -%}
 
     {#- SHOW lists only databases the role can see, so a share it can't read is just missing. -#}

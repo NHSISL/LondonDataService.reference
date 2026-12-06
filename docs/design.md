@@ -21,13 +21,28 @@ with `In_Source_* = 0`. The business key of each table is in `Release_Details.SC
 (`Release_Details.ComputedColumnDefinitions`): for Data Dictionary tables `Attr_Name`, `Main_Code_Text`
 and the three sub-codes joined with `_`.
 
+## Names in Snowflake
+
+Each UKHD schema has a schema of its own, `ukhd__<schema>` (config/ukhd.yml `output_schema`), and
+a table is named without its schema: UKHFD's `Data_Dictionary.dim_Treatment_Function_Code_SCD` is
+the table `ukhd__data_dictionary.treatment_function_code`. The hand-written models and the seeds
+do the same in their schemas: `organisation.edge`, `lookups.hosted_provider`.
+
+dbt model names keep the prefix (`data_dictionary__treatment_function_code`, `organisation__edge`,
+`lookups__hosted_provider`), as every model name in a project must be unique: `ref()` and dbt's
+docs use the model name, consumers' queries the table name. The generator writes each table's
+schema and name into its model's YAML (`config.schema`, `config.alias`); for the rest,
+[`macros/generate_alias_name.sql`](../macros/generate_alias_name.sql) drops the folder from the
+name. The schema names in dev are the same, unless you opt in to prefixed ones
+([environments.md](environments.md#schema-names)).
+
 ## The two models
 
 Each configured table gets a **current** model; `history: true` adds a **history** model. They are
 separate models so that a model's grain never changes: a consumer of the current model can't be
 switched to many rows per key by a setting.
 
-| | `<schema>__<table>` | `<schema>__<table>__history` |
+| | `ukhd__<schema>.<table>` | `ukhd__<schema>.<table>__history` |
 |---|---|---|
 | Rows | the latest version of each business key | every version |
 | Business columns | snake_case, in the source's order | the same |
@@ -105,7 +120,8 @@ way.
 ## Lookups (seeds)
 
 `seeds/lookups/` holds lookups LDS maintains, carried over from ETL01, loaded with `dbt seed` into
-the `lookups` schema and documented and tested in `_lookups__seeds.yml`:
+the `lookups` schema (each named without `lookups__`: `lookups.hosted_provider`) and documented and
+tested in `_lookups__seeds.yml`:
 
 - `lookups__hosted_provider`: which providers each commissioner hosts, and when.
 - `lookups__organisation_relationship_mapping`: which ODS roles and relationships build the

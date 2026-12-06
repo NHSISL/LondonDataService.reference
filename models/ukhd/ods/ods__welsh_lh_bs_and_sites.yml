@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5
     config:
+      schema: ukhd__ods
+      alias: welsh_lh_bs_and_sites
       meta:
         source_table: ODS.dim_Welsh_LHBs_And_Sites_SCD
         business_key:

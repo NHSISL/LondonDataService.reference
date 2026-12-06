@@ -87,7 +87,6 @@ def check(answers: dict, target_name: str = "prod", target_type: str = "snowflak
 
     env = jinja2.Environment(extensions=["jinja2.ext.do"])
     source = (REPO / "macros" / "check_environment.sql").read_text(encoding="utf-8")
-    schema_macro = (REPO / "macros" / "generate_schema_name.sql").read_text(encoding="utf-8")
     deployed = ["test", "uat", "prod"]
     target = {
         "type": target_type,
@@ -105,14 +104,12 @@ def check(answers: dict, target_name: str = "prod", target_type: str = "snowflak
         ),
         "env_var": lambda name, default=None: (environ or {}).get(name, default),
     }
-    schema_module = env.from_string(schema_macro).make_module(names)
     module = env.from_string(source).make_module(
         {
             **names,
             "run_query": run_query,
             "log": lambda message, info=False: log.append(message) or "",
             "exceptions": {"raise_compiler_error": raise_compiler_error},
-            "generate_schema_name": schema_module.generate_schema_name,
         }
     )
     module.check_environment()
@@ -122,16 +119,11 @@ def check(answers: dict, target_name: str = "prod", target_type: str = "snowflak
 def test_a_ready_environment_passes_and_says_where_models_go():
     log, queries = check(GOOD)
     assert log[-1] == "check_environment: ready to build"
-    assert "  models build in schemas such as DB.UKHD" in log
+    # The schemas dbt will build in, as its graph has them (prefixes are tested with dbt itself,
+    # in test_scripts.py).
+    assert "  the build uses 3 schemas in DB: LOOKUPS, ORGANISATION, UKHD" in log
     assert "select is_database_role_in_session('WRITER')" in queries
     assert not any(q.lower().startswith(("create", "grant", "drop", "alter")) for q in queries)
-
-
-def test_dev_models_go_in_plain_schemas_unless_prefixes_are_opted_in():
-    log, _ = check(GOOD, target_name="dev")
-    assert "  models build in schemas such as DB.UKHD" in log
-    log, _ = check(GOOD, target_name="dev", environ={"LDS_REFERENCE_PREFIX_SCHEMAS": "true"})
-    assert "  models build in schemas such as DB.DBT_ME_UKHD" in log
 
 
 @pytest.mark.parametrize(

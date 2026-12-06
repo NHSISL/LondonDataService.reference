@@ -9,10 +9,10 @@ and the Azure DevOps variable groups.
 
 | Target | Purpose | Who builds it | When | Schemas |
 |---|---|---|---|---|
-| `dev` | Each engineer's own work, in their own database ([below](#engineers-own-databases)). Consumers can build their own copy the same way in their own account | You, signed in as yourself | Whenever you run dbt | `ukhd`, ... |
-| `test` | Internal test: does the code build and pass its tests against the real share? | The pipeline's service user | Each merge to `main` | `ukhd`, ... |
-| `uat` | User acceptance: consumers look at amended logic before it goes live | The pipeline's service user | Each release tag (`vX.Y.Z`) | `ukhd`, ... |
-| `prod` | What consumers use | The pipeline's service user | The same tag, once approved | `ukhd`, ... |
+| `dev` | Each engineer's own work, in their own database ([below](#engineers-own-databases)). Consumers can build their own copy the same way in their own account | You, signed in as yourself | Whenever you run dbt | `ukhd__ods`, ... |
+| `test` | Internal test: does the code build and pass its tests against the real share? | The pipeline's service user | Each merge to `main` | `ukhd__ods`, ... |
+| `uat` | User acceptance: consumers look at amended logic before it goes live | The pipeline's service user | Each release tag (`vX.Y.Z`) | `ukhd__ods`, ... |
+| `prod` | What consumers use | The pipeline's service user | The same tag, once approved | `ukhd__ods`, ... |
 
 Each target is an output in [`profiles/profiles.yml`](../profiles/profiles.yml), and every value
 in it comes from the environment, so moving an environment to another account or database changes
@@ -21,13 +21,14 @@ variables, not code.
 ### Schema names
 
 [`macros/generate_schema_name.sql`](../macros/generate_schema_name.sql) names schemas.
-Every target uses each folder's `+schema` as it is: `ukhd`, `organisation`, `lookups`. Every
+Every target uses each model's schema as it is: `ukhd__<schema>` (one per UKHD schema),
+`organisation`, `lookups` ([design.md](design.md#names-in-snowflake)). Every
 environment, dev included, has the same schemas, so a query works in all of them; engineers are
 kept apart by having a database each, not by schema names.
 
 **Prefixed schemas (opt-in):** engineers who share one database instead can set
 `LDS_REFERENCE_PREFIX_SCHEMAS=true` in `.env`. Their `dev` schemas are then prefixed with the
-target schema: `dbt_<user>_ukhd`, where `<user>` is `SNOWFLAKE_USER` in lower case with `.`, `@`
+target schema: `dbt_<user>_ukhd__ods`, where `<user>` is `SNOWFLAKE_USER` in lower case with `.`, `@`
 and `-` made `_` (set `LDS_REFERENCE_SCHEMA` for another prefix). Deployed targets (`test`, `uat`,
 `prod`: the var `lds_reference_deployed_targets`) are never prefixed, whatever the setting.
 

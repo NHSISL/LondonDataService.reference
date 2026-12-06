@@ -1,7 +1,9 @@
 # The organisation tree
 
-Hand-written models in `models/organisation/` (schema `organisation`) rebuild ETL01's organisation
-tables over UKHFD's `ODS_API` schema, keyed by ODS code. ETL01's surrogate keys (`SK_*`) are
+Hand-written models in `models/organisation/` rebuild ETL01's organisation tables over UKHFD's
+`ODS_API` schema, keyed by ODS code. Each is a table in schema `organisation`, named without the
+model's `organisation__`: `organisation__edge` is `organisation.edge`
+([names](design.md#names-in-snowflake)). ETL01's surrogate keys (`SK_*`) are
 deliberately not carried over: every model joins on the codes ODS gives.
 
 | Model | ETL01 | What it holds |

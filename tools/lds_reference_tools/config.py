@@ -58,6 +58,8 @@ class Config:
     schema_aliases: dict[str, str]
     tables: tuple[TableConfig, ...]
     descriptions: dict[str, str] = field(default_factory=dict)
+    # The schema a model's table is built in; `{schema}` is the model's folder.
+    output_schema: str = "ukhd__{schema}"
 
 
 def _require(mapping: dict, key: str, where: str):
@@ -123,6 +125,10 @@ def load_config(project_dir: Path) -> Config:
         tables.append(table)
 
     renames = {str(k).lower(): str(v) for k, v in (raw.get("column_renames") or {}).items()}
+    output_schema = str(raw.get("output_schema", "ukhd__{schema}"))
+    if "{schema}" not in output_schema:
+        # One schema for every UKHD schema would put tables of the same name together.
+        raise ConfigError(f"{path.name}: `output_schema` must contain `{{schema}}`")
     descriptions_path = project_dir / DESCRIPTIONS_PATH
     descriptions = {}
     if descriptions_path.exists():
@@ -137,4 +143,5 @@ def load_config(project_dir: Path) -> Config:
         schema_aliases={str(k): str(v) for k, v in (raw.get("schema_aliases") or {}).items()},
         tables=tuple(tables),
         descriptions=descriptions,
+        output_schema=output_schema,
     )

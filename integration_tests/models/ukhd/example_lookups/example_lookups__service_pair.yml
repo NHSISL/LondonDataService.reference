@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: Synthetic table with a two-column key.
     config:
+      schema: ukhd__example_lookups
+      alias: service_pair
       meta:
         source_table: Example_Lookups.dim_Service_Pair_SCD
         business_key:

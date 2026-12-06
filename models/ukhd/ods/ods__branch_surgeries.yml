@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: Fed by ODS_DSE.[ebranchs_SCD] since 9th Feb 2026 and legacy table, ODS.[Branch_Surgeries_SCD] for before then. See Data_Source column. If all you want is the code, name and address, then best table is always: ODS.All_Codes. Note: This is description of underlying table. See Underlying_Table cols for more info.
     config:
+      schema: ukhd__ods
+      alias: branch_surgeries
       meta:
         source_table: ODS_Replica.dim_Branch_Surgeries_SCD
         business_key:

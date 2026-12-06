@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements are all in this one table.
     config:
+      schema: ukhd__data_dictionary
+      alias: mental_health_act_legal_status_classification_code
       meta:
         source_table: Data_Dictionary.dim_Mental_Health_Act_Legal_Status_Classification_Code_SCD
         business_key:

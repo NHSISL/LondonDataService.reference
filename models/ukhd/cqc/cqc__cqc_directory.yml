@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: https://docs.google.com/folderview?id=0B1jvn_rdpdEzMUtiNVoyeW9rb2M
     config:
+      schema: ukhd__cqc
+      alias: cqc_directory
       meta:
         source_table: CQC.dim_CQC_Directory_SCD
         business_key:

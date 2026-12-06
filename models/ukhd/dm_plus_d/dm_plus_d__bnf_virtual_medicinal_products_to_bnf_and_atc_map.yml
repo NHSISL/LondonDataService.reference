@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6
     config:
+      schema: ukhd__dm_plus_d
+      alias: bnf_virtual_medicinal_products_to_bnf_and_atc_map
       meta:
         source_table: DMPlusD.dim_BNF_Virtual_Medicinal_Products_to_BNF_and_ATC_Map_SCD
         business_key:

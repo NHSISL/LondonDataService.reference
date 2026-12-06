@@ -25,6 +25,11 @@ column_renames:
 # Folder and model-name prefix for a schema, where snake_case of its name isn't wanted.
 schema_aliases: {}
 
+# The schema each model's table is built in; `{schema}` is its folder (snake_case of the UKHD
+# schema, or its alias). The table is named without the folder: model
+# `data_dictionary__ward_type` is the table `ukhd__data_dictionary.ward_type`.
+output_schema: "ukhd__{schema}"
+
 # One entry per table: schema and table as UKHFD's Release_Details views name them (without
 # the `dim_` prefix). `history: true` also makes a `__history` model with every version;
 # `model: false` declares the source only, for hand-written models over it.

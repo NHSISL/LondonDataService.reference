@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements are all in this one table.
     config:
+      schema: ukhd__data_dictionary
+      alias: accident_and_emergency_department_type
       meta:
         source_table: Data_Dictionary.dim_Accident_And_Emergency_Department_Type_SCD
         business_key:

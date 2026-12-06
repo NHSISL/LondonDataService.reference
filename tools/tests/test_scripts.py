@@ -238,7 +238,7 @@ def schemas(target: str, user: str, **extra: str) -> set[str]:
 def test_schemas_are_plain_in_every_target_unless_dev_opts_in_to_prefixes():
     # Engineers each have their own database (a clone), so dev uses the same names as prod.
     deployed = schemas("prod", "svc_lds_reference")
-    assert {"ukhd", "organisation"} <= deployed
+    assert {"ukhd__data_dictionary", "ukhd__ods", "organisation"} <= deployed
     assert schemas("dev", "First.Last@example.org") == deployed
     assert schemas("dev", "u", LDS_REFERENCE_PREFIX_SCHEMAS="false") == deployed
     # Opting in (engineers sharing one database) prefixes dev's schemas with the target schema.
@@ -328,3 +328,49 @@ def test_sources_read_the_share_database_named_by_the_environment():
     assert source_databases() == {"UKHFD"}
     assert source_databases(LDS_REFERENCE_UKHFD_DATABASE="UKHFD_TEST") == {"UKHFD_TEST"}
     assert source_databases(LDS_REFERENCE_UKHFD_DATABASE="") == {"UKHFD"}
+
+
+@pytest.mark.skipif(shutil.which("dbt") is None, reason="dbt is not installed")
+def test_no_table_repeats_its_schema_name():
+    # `ukhd__data_dictionary.example`, `organisation.edge`, `lookups.hosted_provider`: never
+    # `organisation.organisation__edge`.
+    env = dict(
+        SNOWFLAKE_ACCOUNT="parse-only",
+        SNOWFLAKE_USER="u",
+        SNOWFLAKE_ROLE="r",
+        SNOWFLAKE_WAREHOUSE="w",
+        LDS_REFERENCE_DATABASE="d",
+        DO_NOT_TRACK="1",
+        SNOWFLAKE_PRIVATE_KEY_PATH="/no/key.p8",
+    )
+    clean = {k: v for k, v in os.environ.items() if not k.startswith(SNOWFLAKE_VARS)}
+    result = subprocess.run(
+        [
+            "dbt",
+            "--quiet",
+            "--no-use-colors",
+            "ls",
+            "--profiles-dir",
+            "profiles",
+            "--target",
+            "prod",
+            "--resource-type",
+            "model",
+            "seed",
+            "--output",
+            "json",
+            "--output-keys",
+            "name schema alias",
+        ],
+        capture_output=True,
+        text=True,
+        cwd=REPO,
+        env={**clean, **env},
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    nodes = [json.loads(line) for line in result.stdout.splitlines()]
+    relations = [(n["schema"], n["alias"]) for n in nodes]
+    assert len(relations) == len(set(relations))
+    assert {schema for schema, _ in relations} >= {"organisation", "lookups"}
+    repeats = [f"{s}.{a}" for s, a in relations if a.startswith(s.split("__")[-1] + "__")]
+    assert not repeats, f"tables named with their schema's name: {repeats[:5]}"

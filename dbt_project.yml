@@ -27,10 +27,9 @@ vars:
 models:
   lds_reference:
     ukhd:
-      # Materialisation in each environment is open question Q2. Schema naming per
-      # environment: docs/environments.md.
+      # Materialisation in each environment is open question Q2. Each model sets its schema
+      # (config/ukhd.yml `output_schema`: ukhd__<folder>) and table name in its generated YAML.
       +materialized: table
-      +schema: ukhd
     organisation:
       # Hand-written models over ODS_API: the organisation tree (docs/organisation.md).
       +materialized: table
@@ -39,5 +38,5 @@ models:
 seeds:
   lds_reference:
     lookups:
-      # Schema naming in each environment is an open question (docs/open-questions.md Q3).
+      # Tables are named without the folder (lookups.hosted_provider): macros/generate_alias_name.sql.
       +schema: lookups

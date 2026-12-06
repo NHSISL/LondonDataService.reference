@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: Fed by ODS_DSE.[lauthsite_SCD] since 9th Feb 2026 and legacy table, ODS.[Local_Authority_Sites_In_England_And_Wales_SCD] for before then. See Data_Source column. If all you want is the code, name and address, then best table is always: ODS.All_Codes. Note: This is description of underlying table. See Underlying_Table cols for more info.
     config:
+      schema: ukhd__ods
+      alias: local_authority_sites_in_england_and_wales
       meta:
         source_table: ODS_Replica.dim_Local_Authority_Sites_In_England_And_Wales_SCD
         business_key:

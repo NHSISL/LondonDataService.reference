@@ -45,3 +45,4 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | `ODS.SHAs_ITClusters_GORs_SCD` is not presented: UKHD flags several latest rows for 26 codes (113 rows, within as well as across its feeds; seen Dec 2026), and SHAs, IT clusters and GORs are obsolete. |
 | Q16: the final successor follows the succession chain to its end, recursively (`organisation__successor`), not ETL01's immediate successor (owner). |
 | Q19: parity. On Snowflake, `organisation__dissemination_descendent` has as many rows as ETL01's `OrganisationDisseminationDescendent` view: 46,275 in all, and the same count for each anchor (owner, Dec 2026; counts compared, not row by row). |
+| Each UKHD schema is built in a schema of its own, `ukhd__<schema>`, and tables are named without their schema (`ukhd__data_dictionary.treatment_function_code`, `organisation.edge`, `lookups.hosted_provider`); dbt model names keep the prefix (owner). |

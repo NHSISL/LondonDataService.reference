@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements are all in this one table.
     config:
+      schema: ukhd__data_dictionary
+      alias: treatment_function_code
       meta:
         source_table: Data_Dictionary.dim_Treatment_Function_Code_SCD
         business_key:

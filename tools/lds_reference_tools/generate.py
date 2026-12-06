@@ -220,8 +220,12 @@ def render_model_yml(config: Config, plan: TablePlan, history: bool) -> str:
     meta = plan.meta
     source = f"{meta['schema']}.{meta['object']}"
     key = [c.output for c in plan.key]
+    # The table is `<output schema>.<model name without its folder prefix>`: the model name keeps
+    # the prefix, so refs stay unique, but the table doesn't repeat its schema.
+    alias = plan.model.removeprefix(f"{plan.schema_dir}__")
     if history:
         name = f"{plan.model}__history"
+        alias = f"{alias}__history"
         summary = (
             f"Every version of each record of UKHFD `{source}`, one row per business key and "
             f"version, with the period in which UKHD held that version. See "
@@ -284,7 +288,11 @@ def render_model_yml(config: Config, plan: TablePlan, history: bool) -> str:
             {
                 "name": name,
                 "description": "\n\n".join(parts) + "\n",
-                "config": {"meta": model_meta},
+                "config": {
+                    "schema": config.output_schema.format(schema=plan.schema_dir),
+                    "alias": alias,
+                    "meta": model_meta,
+                },
                 "data_tests": tests,
                 "columns": columns,
             }

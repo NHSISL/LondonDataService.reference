@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: Used to be included in TRUD packs, but since discontinuation now available at: https://geoportal.statistics.gov.uk/search?q=PRD_NHSPD
     config:
+      schema: ukhd__ods
+      alias: postcode_grid_refs_eng_wal_sco_and_ni
       meta:
         source_table: ODS.dim_Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD
         business_key:

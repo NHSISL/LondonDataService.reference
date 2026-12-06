@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements are all in this one table.
     config:
+      schema: ukhd__data_dictionary
+      alias: referral_to_treatment_period_status
       meta:
         source_table: Data_Dictionary.dim_Referral_To_Treatment_Period_Status_SCD
         business_key:

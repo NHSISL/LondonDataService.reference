@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/8/subpack/276/releases
     config:
+      schema: ukhd__snomed_history_aid
+      alias: history_substitution_table_concepts
       meta:
         source_table: SNOMED_History_Aid.dim_History_Substitution_Table_Concepts_SCD
         business_key:
