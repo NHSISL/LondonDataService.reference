@@ -13,7 +13,7 @@ share it is `<Schema>`, and the table is `dim_<Table>`.
 | Group | Count | Handled by | Status |
 |---|---|---|---|
 | UKHD `_SCD` tables, current | 93 | The generator: listed in `config/ukhd.yml` (92; `ODS.SHAs_ITClusters_GORs_SCD` is not presented: see the Resolved decisions in [open-questions.md](open-questions.md)) | Configured and refreshed |
-| UKHD `_SCD` tables UKHFD marks discontinued | 11 | Commented out in `config/ukhd.yml` | Q14 |
+| UKHD `_SCD` tables UKHFD marks discontinued | 11 | `SNOMED.Ref_Set_Complex_Map_SCD` kept frozen; the other 10 commented out in `config/ukhd.yml` | Q14 |
 | UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | Pass-through models (to build) | Q4 |
 | `ODS_API` | 8 (of 11 in the share) | `Concept_SCD` and `Organisation_SCD`: generated models; the rest: sources (`model: false`) for hand-written models | Q15 |
 
@@ -51,25 +51,30 @@ own. Those rebuilt here:
 | `NHSD_SnomedReportingModel.*`: NHS Digital's SNOMED CT reporting model, transitive closure included | `models/snomed_reporting_model/` ([snomed.md](snomed.md)) |
 | Organisation tables | `models/organisation/` ([organisation.md](organisation.md)) |
 
-Still to build (Q22), each needing tables not yet in `metadata/ukhd.json`:
+Still to build (Q22). Their tables are configured but not yet in `metadata/ukhd.json`: they need a
+refresh against the share.
 
 - `ECDS_ETOS.*` (`Publish.ECDS_ETOS_*`): 28 tables, each the rows of one sheet (`Sheet_Name`) of
   the latest file in `ECDS_TOS.Code_Sets`, with a `dv_IsActive` flag from `Valid_To`.
 - `dbo.OutputArea` (`Publish.dbo_OutputArea`): OAs, LSOAs and MSOAs for the 2001, 2011 and 2021
   censuses from 18 `Ordnance_Survey` tables (boundaries and population-weighted centroids), with
-  MSOA names to add. The procedure only selects the rows (its merge is not there), and fills
+  MSOA names from `MSOA_Names.House_Of_Commons_Library_MSOA_Names_v3_SCD`. Geometry columns are
+  not presented. The procedure only selects the rows (its merge is not there), and fills
   neither `SK_OutputAreaParentID` nor `TownsendScore`.
 - `Snomed.Ref_Set_Complex_Map` (`Publish.Snomed_Ref_Set_Complex_Map`): the current rows of
-  `SNOMED.Ref_Set_Complex_Map_SCD`, which UKHFD discontinued in 2017 (Q14).
+  `SNOMED.Ref_Set_Complex_Map_SCD`, which UKHFD discontinued in 2017. It is kept frozen
+  (`is_kept_on_discontinue: true`), so its generated model comes with the refresh.
 
-`Snomed.Primary_Care_Domain_Ref_Set` is `ukhd__primary_care_domain.ref_set`, without ETL01's
-`ActiveFrom`, `FirstCreated`, `ActiveTo` and `LastUpdated` (from every version of a row); a
-`history: true` entry would give those versions.
+`Snomed.Primary_Care_Domain_Ref_Set` is `ukhd__primary_care_domain.ref_set`. ETL01 also gave each
+row `ActiveFrom` and `FirstCreated` (from its first version) and `ActiveTo`; every version is in
+`ukhd__primary_care_domain.ref_set__history` (`history: true`), so a row's first `effective_from`
+and its periods come from there.
 
 ## Discontinued tables ETL01 reads
 
 UKHFD no longer updates these (from `Release_Details.Discontinued_Tables`). Each is commented out
-in `config/ukhd.yml`; to keep one, restore its entry with `is_kept_on_discontinue: true`.
+in `config/ukhd.yml` but `SNOMED.Ref_Set_Complex_Map_SCD`, kept; to keep another, restore its entry
+with `is_kept_on_discontinue: true`.
 
 | Table | Discontinued | UKHFD's note |
 |---|---|---|

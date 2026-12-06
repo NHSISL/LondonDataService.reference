@@ -13,6 +13,11 @@
   closure, as ETL01's `NHSD_SnomedReportingModel` ([docs/snomed.md](docs/snomed.md)). Vars
   `lds_reference_snomed_max_depth` and `lds_reference_snomed_closure_etl01_rows` (Q21).
 - The integration tests build both over synthetic EBSX and SNOMED tables.
+- `primary_care_domain__ref_set__history` (`ukhd__primary_care_domain.ref_set__history`): every
+  version of the primary care domain reference set, for ETL01's first-active dates.
+- Configured, for the next refresh: `ECDS_TOS.Code_Sets` and 18 `Ordnance_Survey` output area
+  tables (sources for ETL01's ECDS_ETOS and output area models, Q22), the House of Commons Library
+  MSOA names (v3), and `SNOMED.Ref_Set_Complex_Map_SCD`, kept though discontinued (Q14).
 
 ### Changed
 - **Every table moves.** Each UKHD schema is built in a schema of its own, `ukhd__<schema>`
