@@ -4,7 +4,7 @@
 lds_reference:
   target: "{{ env_var('LDS_REFERENCE_TARGET', 'dev') }}"
   outputs:
-    # An engineer's (or a consumer's) own build: signs in as you, schemas prefixed with yours.
+    # An engineer's (or a consumer's) own build, in their own database: signs in as you.
     dev:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
@@ -13,7 +13,7 @@ lds_reference:
       role: "{{ env_var('SNOWFLAKE_ROLE') }}"
       warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE') }}"
       database: "{{ env_var('LDS_REFERENCE_DATABASE') }}"
-      # Default dbt_<user>, with any character that can't be in an unquoted name (as in
+      # The prefix if LDS_REFERENCE_PREFIX_SCHEMAS is on. Default dbt_<user>, with any character that can't be in an unquoted name (as in
       # first.last@example.org) made `_`.
       schema: "{{ env_var('LDS_REFERENCE_SCHEMA', 'dbt_' ~ env_var('SNOWFLAKE_USER', 'dev') | lower | replace('.', '_') | replace('@', '_') | replace('-', '_')) }}"
       threads: 8

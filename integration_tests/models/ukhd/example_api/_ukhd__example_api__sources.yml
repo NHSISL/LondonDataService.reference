@@ -3,7 +3,8 @@ version: 2
 sources:
   - name: ukhd__example_api
     description: UKHFD schema `Example_Api` (UK Health Dimensions), from the share.
-    database: '{{ var(''ukhfd_database'') }}'
+    database: '{{ var(''ukhfd_database'', env_var(''LDS_REFERENCE_UKHFD_DATABASE'', '''') or ''UKHFD'')
+      }}'
     schema: Example_Api
     quoting:
       database: false

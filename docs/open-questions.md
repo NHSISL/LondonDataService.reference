@@ -9,10 +9,8 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q2 | Materialisation in each environment: tables, views or secure views (for consumers in other accounts)? | Tables |
 | Q4 | How to present the 31 UKHD tables without SCD columns (pass-through with snake_case names?), including geometry columns | Not presented ([migration.md](migration.md)) |
 | Q15 | Hand-crafted links in the organisation tree (links ODS doesn't have), say a seed `organisation__edge` would add like hosting | Not built: a second step |
-| Q16 | ETL01's final successor was always the immediate successor (its update matched only a chain's first step). Is following the chain to its end, as `organisation__successor` does, what consumers want? | Followed to the end |
-| Q17 | A link wholly outside a path's period leaves the period as it was (as ETL01): such a path is reported for a period when it didn't hold. Keep for parity, or drop such paths? | Kept, as ETL01 |
+| Q17 | A link wholly outside a path's period leaves the period as it was (as ETL01): such a path is reported for a period when it didn't hold. Keep for parity, or drop such paths? | Kept, as ETL01 (owner, Dec 2026: keep for now; still open) |
 | Q18 | ETL01's organisations came from `Dictionary_SCD.dbo.Organisation`. Does it hold organisations beyond ODS (hand-added, non-ODS), or primary roles chosen differently? | Organisations from `ODS_API.Organisation_SCD`; primary role from `ODS_API.Role` |
-| Q19 | Parity: compare `organisation__descendent` and `organisation__dissemination_descendent` with ETL01's output (export to come from the owner) | Not done |
 | Q6 | Licence: AGPL-3.0 for now. Decide before accepting outside contributions (relicensing later needs every contributor's consent, or a CLA) | AGPL-3.0 |
 | Q8 | Tables with `Licence_Even_More_Care_Reqd`: refuse them unless a setting confirms the licence was reviewed? | Presented, with `config.meta.is_licence_even_more_care_required` |
 | Q9 | Run CI on dbt v2 (the Apache-2.0 build of the Fusion engine) as well as dbt Core 1.x? | dbt Core 1.12 only |
@@ -42,5 +40,8 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q7: publishing UKHFD's list of tables and columns here (in `metadata/ukhd.json` and the generated models) is non-sensitive (owner). |
 | UKHFD names are mixed case (quoted), and share objects carry a `dim_` prefix. |
 | No UKHD business key has more than two columns. |
-| Q3: one Snowflake account per environment (dev, test, uat, prod) with the database named the same in each (`LDS_REFERENCE_DATABASE`). Deployed environments (test, uat, prod) use plain schema names (`ukhd`); dev and consumers' own builds prefix them with the target schema (`dbt_<user>_ukhd`) ([environments.md](environments.md)). |
+| Q3: one Snowflake account per environment (dev, test, uat, prod) with the database named the same in each (`LDS_REFERENCE_DATABASE`). Every target, dev included, uses plain schema names (`ukhd`); each engineer has their own database, cloned in the development account (`<database>_<initials>`). Prefixed dev schemas (`dbt_<user>_ukhd`) are an opt-in for engineers sharing a database ([environments.md](environments.md)). |
 | Deployment is by Azure Pipelines first (`azure-pipelines.yml` running `scripts/deploy.sh`), GitHub Actions later. Pull requests never reach Snowflake. |
+| `ODS.SHAs_ITClusters_GORs_SCD` is not presented: UKHD flags several latest rows for 26 codes (113 rows, within as well as across its feeds; seen Dec 2026), and SHAs, IT clusters and GORs are obsolete. |
+| Q16: the final successor follows the succession chain to its end, recursively (`organisation__successor`), not ETL01's immediate successor (owner). |
+| Q19: parity. On Snowflake, `organisation__dissemination_descendent` has as many rows as ETL01's `OrganisationDisseminationDescendent` view: 46,275 in all, and the same count for each anchor (owner, Dec 2026; counts compared, not row by row). |

@@ -1,5 +1,48 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- Schemas are named the same in every target, dev included (`ukhd`, `organisation`, `lookups`):
+  each engineer builds in a database of their own, cloned in the development account
+  ([docs/environments.md](docs/environments.md#engineers-own-databases)). Prefixed dev schemas
+  (`dbt_<user>_ukhd`) are now an opt-in, `LDS_REFERENCE_PREFIX_SCHEMAS=true`, for engineers
+  sharing a database. Deployed targets are never prefixed.
+
+- Decisions: the final successor follows the whole succession chain (Q16); ETL01's path dates
+  are kept for now (Q17, open). `organisation__dissemination_descendent` matches ETL01's view on
+  Snowflake: 46,275 rows, and the same for each anchor (Q19). The `ODS_API` keys
+  (`Organisation_SCD` on `OrgId_extension`, `Concept_SCD` on `id`) are confirmed by their unique
+  tests on the share.
+
+- `check_environment` also checks that the models' tables, if they exist, are owned by a role
+  the target's role has (an account role, or a database role by its bare name): a clone keeps
+  its owners, and dbt can't replace a table otherwise. A schema or a seed owned by another role
+  is a warning, not a problem: the build needs grants on it the check can't see (`USAGE` and
+  `CREATE TABLE`; `TRUNCATE` and `INSERT`). `docs/environments.md` says to clone only
+  within the development account (a clone can't cross accounts) and how to take over a clone's
+  tables.
+
+### Removed
+- `ods__sh_as_it_clusters_go_rs` (`ODS.SHAs_ITClusters_GORs_SCD`): UKHD flags several latest rows
+  for 26 codes, so its unique test failed, and the organisations are obsolete. Drop its table
+  from databases that have it.
+
+### Fixed
+- `organisation__edge` failed on Snowflake ("Unsupported subquery type cannot be evaluated"): the
+  `keep_relationship_between_roles` rule used a subquery inside a correlated `not exists`, which
+  DuckDB runs and Snowflake doesn't. The tree rules, the `ALT` code check in
+  `organisation__descendent` and the anchor and provider checks in
+  `organisation__dissemination_descendent` are now joins; results are unchanged (integration
+  tests). A test keeps subqueries out of the hand-written models.
+- Every model failed on Snowflake with `syntax error ... unexpected '{'`: the sources' database was
+  the text `{{ env_var('LDS_REFERENCE_UKHFD_DATABASE', 'UKHFD') }}`. The var `ukhfd_database`
+  held that call, and dbt puts a var's text into a source without rendering it again. The
+  generated sources now read the variable themselves (var `ukhfd_database` if a project sets it,
+  else env `LDS_REFERENCE_UKHFD_DATABASE`, else `UKHFD`), and a test checks the database dbt
+  resolves. Run `lds-reference generate` to rewrite the sources. The integration tests didn't
+  catch it because they set the var to a plain name.
+
 ## 0.1.0 (unreleased)
 
 ### Fixed

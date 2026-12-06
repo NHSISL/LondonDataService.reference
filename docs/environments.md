@@ -9,7 +9,7 @@ and the Azure DevOps variable groups.
 
 | Target | Purpose | Who builds it | When | Schemas |
 |---|---|---|---|---|
-| `dev` | Each engineer's own work. Consumers can build their own copy the same way in their own account | You, signed in as yourself | Whenever you run dbt | `dbt_<user>_ukhd`, ... |
+| `dev` | Each engineer's own work, in their own database ([below](#engineers-own-databases)). Consumers can build their own copy the same way in their own account | You, signed in as yourself | Whenever you run dbt | `ukhd`, ... |
 | `test` | Internal test: does the code build and pass its tests against the real share? | The pipeline's service user | Each merge to `main` | `ukhd`, ... |
 | `uat` | User acceptance: consumers look at amended logic before it goes live | The pipeline's service user | Each release tag (`vX.Y.Z`) | `ukhd`, ... |
 | `prod` | What consumers use | The pipeline's service user | The same tag, once approved | `ukhd`, ... |
@@ -20,15 +20,58 @@ variables, not code.
 
 ### Schema names
 
-[`macros/generate_schema_name.sql`](../macros/generate_schema_name.sql) names schemas:
+[`macros/generate_schema_name.sql`](../macros/generate_schema_name.sql) names schemas.
+Every target uses each folder's `+schema` as it is: `ukhd`, `organisation`, `lookups`. Every
+environment, dev included, has the same schemas, so a query works in all of them; engineers are
+kept apart by having a database each, not by schema names.
 
-- **Deployed targets** (`test`, `uat`, `prod`: the var `lds_reference_deployed_targets` in
-  `dbt_project.yml`) use each folder's `+schema` as it is: `ukhd`. Every deployed environment
-  has the same schemas, so a consumer's query works in all of them.
-- **Any other target** (`dev`, or a consumer's own) prefixes it with the target schema:
-  `dbt_<user>_ukhd`. Engineers share the dev database without overwriting each other.
-  `<user>` is `SNOWFLAKE_USER` in lower case with `.`, `@` and `-` made `_`; set
-  `LDS_REFERENCE_SCHEMA` to choose another prefix.
+**Prefixed schemas (opt-in):** engineers who share one database instead can set
+`LDS_REFERENCE_PREFIX_SCHEMAS=true` in `.env`. Their `dev` schemas are then prefixed with the
+target schema: `dbt_<user>_ukhd`, where `<user>` is `SNOWFLAKE_USER` in lower case with `.`, `@`
+and `-` made `_` (set `LDS_REFERENCE_SCHEMA` for another prefix). Deployed targets (`test`, `uat`,
+`prod`: the var `lds_reference_deployed_targets`) are never prefixed, whatever the setting.
+
+### Engineers' own databases
+
+Each engineer builds in a database of their own in the development account, named
+`<database>_<initials>`:
+
+1. Someone who can create databases (`SYSADMIN`) clones a database **in the development
+   account**: another engineer's, or the interim test database. A clone can't be made across
+   accounts, so prod (and test and UAT, once they have accounts of their own) can't be cloned
+   from: they would need replication or a share first. Start from an empty database instead.
+   `CREATE DATABASE <database>_<initials> CLONE <database>;`
+2. Set `LDS_REFERENCE_DATABASE` in your `.env` to the clone, and load `.env` again.
+3. Check it: `dbt run-operation check_environment`. A clone keeps the grants on the schemas and
+   tables inside it, but not those on the database itself, and its database roles may not be
+   granted to your role. If the check says so, run the setup for the clone, using the dev
+   warehouse:
+   `scripts/snowflake-setup.sh --database <database>_<initials> --warehouse <dev warehouse> --writer-role <your role>`.
+4. **Owners.** A clone also keeps its schemas' and tables' owners. dbt replaces a table by making
+   it again, which needs the table's owner's role, and `USAGE` and `CREATE TABLE` on its schema
+   (a schema's owner has those). The setup grants `CREATE SCHEMA` and reading, not these.
+   Engineers who all use one role (as now) own each other's objects, so there is nothing to do.
+   Otherwise the check reports each model's table that is owned by a role you don't have (and
+   warns about seeds and schemas): either drop those tables (or their schemas), and the build makes them again (it takes
+   about a minute), or, as `SECURITYADMIN`, give them to your role, with the schema or the
+   privileges on it:
+   ```sql
+   GRANT OWNERSHIP ON ALL TABLES IN SCHEMA <clone>.<schema> TO ROLE <your role> COPY CURRENT GRANTS;
+   GRANT OWNERSHIP ON SCHEMA <clone>.<schema> TO ROLE <your role> COPY CURRENT GRANTS;
+   -- or, to leave the schema with its owner:
+   GRANT USAGE, CREATE TABLE ON SCHEMA <clone>.<schema> TO ROLE <your role>;
+   ```
+5. Build: `dbt build --profiles-dir profiles`.
+
+Things to know:
+
+- **What you clone is what you start with.** A colleague's database may hold their unmerged work,
+  and tables of models that no longer exist. A full build takes about a minute, so build after
+  cloning, or start from an empty database.
+- **Tables dbt no longer makes stay.** dbt doesn't drop the table of a model that was removed
+  (as `ods__sh_as_it_clusters_go_rs` was); drop it yourself, or empty the schemas and build again.
+- **Clean up.** A clone costs nothing at first, but its storage grows as it changes: drop the
+  databases of engineers who have left.
 
 ### Consumers' own builds
 
@@ -130,6 +173,12 @@ and without changing anything, that:
 
 - the role can use the warehouse and the database;
 - the database has the `READER` and `WRITER` database roles, and the role has `WRITER`;
+- the models' tables that already exist are owned by a role it has, an account role or a
+  database role: dbt replaces them by making them again, which it can't do otherwise (a clone
+  keeps its owners). Two cases are warnings, not problems, because what they need is grants the
+  check can't see: a schema another role owns (the build needs `USAGE` and `CREATE TABLE` on
+  it), and a seed another role owns (the build reloads it with `TRUNCATE` and `INSERT`; only
+  `--full-refresh`, or a change to its columns, needs its owner);
 - the role can see the UKHFD share (`ukhfd_database`), with its `Release_Details` schema.
 
 It also says which schemas the models build in. It lists every problem it finds, then fails if

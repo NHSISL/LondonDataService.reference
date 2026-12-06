@@ -37,10 +37,10 @@ alternate as (
     inner join rule
         on rule.rule = 'alternate_code_role'
         and organisation.primary_role_id = rule.role_id
-    where not exists (
-        select 1 from organisation as existing
-        where existing.organisation_code = organisation.organisation_code || '00'
-    )
+    -- not where an organisation already has that code
+    left join organisation as existing
+        on organisation.organisation_code || '00' = existing.organisation_code
+    where existing.organisation_code is null
 ),
 
 stop as (

@@ -3,7 +3,8 @@ version: 2
 sources:
   - name: ukhd__pb_r
     description: UKHFD schema `PbR` (UK Health Dimensions), from the share.
-    database: '{{ var(''ukhfd_database'') }}'
+    database: '{{ var(''ukhfd_database'', env_var(''LDS_REFERENCE_UKHFD_DATABASE'', '''') or ''UKHFD'')
+      }}'
     schema: PbR
     quoting:
       database: false

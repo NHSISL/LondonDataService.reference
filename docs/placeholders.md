@@ -12,7 +12,6 @@ Values assumed until someone confirms them. Remove a row once it is confirmed.
 | Reserved words | `tools/lds_reference_tools/naming.py` `RESERVED` | Snowflake's reserved keywords plus a few from DuckDB | — |
 | `2030-03-31` end dates | `seeds/lookups/lookups__hosted_provider.csv` `relationship_to` | Stand for "still hosted" rather than a planned end | LDS (owner) |
 | `lookups` | `dbt_project.yml` seeds `+schema` | Schema the lookups load into (Q3) | LDS (owner) |
-| `ODS_API.Organisation_SCD` key `OrgId_extension`, `Concept_SCD` key `id` | `config/ukhd.yml` `business_key` (UKHFD lists none) | One latest row per value (ETL01 joined organisations on `OrgId_extension`) | LDS (owner): no duplicates among `Is_Latest = 1` rows |
 | 50 | `models/organisation/*.sql` (`step < 50`, `depth < 50`) | Deepest succession chain, grouping walk and tree path | LDS (owner) |
 | `TBC_lds_reference_{test,uat,prod}` | `azure-pipelines.yml`: variable groups and Azure DevOps environments | Names to create in Azure DevOps (Q20) | LDS (owner) |
 | `TBC_lds_reference_{test,uat,prod}.p8` | `azure-pipelines.yml`: secure files holding each service user's private key | As above | LDS (owner) |

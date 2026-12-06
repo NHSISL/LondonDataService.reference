@@ -3,7 +3,8 @@ version: 2
 sources:
   - name: ukhd__ods_replica
     description: UKHFD schema `ODS_Replica` (UK Health Dimensions), from the share.
-    database: '{{ var(''ukhfd_database'') }}'
+    database: '{{ var(''ukhfd_database'', env_var(''LDS_REFERENCE_UKHFD_DATABASE'', '''') or ''UKHFD'')
+      }}'
     schema: ODS_Replica
     quoting:
       database: false
@@ -151,11 +152,6 @@ sources:
           cols for more info.'
       - name: dim_Schools_In_England_SCD
         description: 'Fed by ODS_DSE.[eschools_SCD] since 9th Feb 2026 and legacy table, ODS.[Schools_In_England_SCD]
-          for before then. See Data_Source column. If all you want is the code, name and address, then
-          best table is always: ODS.All_Codes. Note: This is description of underlying table. See Underlying_Table
-          cols for more info.'
-      - name: dim_SHAs_ITClusters_GORs_SCD
-        description: 'Fed by ODS_DSE.[eauth_SCD] since 9th Feb 2026 and legacy table, ODS.[SHAs_ITClusters_GORs_SCD]
           for before then. See Data_Source column. If all you want is the code, name and address, then
           best table is always: ODS.All_Codes. Note: This is description of underlying table. See Underlying_Table
           cols for more info.'

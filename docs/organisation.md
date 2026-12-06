@@ -71,7 +71,8 @@ leaves it as it was (open question Q17).
 
 - **Keys**: ODS codes only; no surrogate keys.
 - **Final successor**: followed to the end of the chain. ETL01's update matched only the first
-  step of each chain, so its `FinalSuccessor` was always the immediate successor (Q16).
+  step of each chain, so its `FinalSuccessor` was always the immediate successor (Q16, decided:
+  follow the chain).
 - **Organisations**: those in `ODS_API.Organisation_SCD`, with the primary role from `ODS_API.Role`.
   ETL01 read `Dictionary_SCD.dbo.Organisation`, which these models don't reproduce (Q18).
 - **Grouping**: a relationship's dates are read for its own ODS record (`register_id`); ETL01 read
