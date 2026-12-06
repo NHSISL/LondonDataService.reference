@@ -10,7 +10,8 @@ without the model's `e_referral__` ([names](design.md#names-in-snowflake)).
 ## Code lists
 
 EBSX03 holds every e-RS code list in one table; its `Usage` column says which list a code is in.
-Each `e_referral__<list>` model is the current codes with one `Usage`, which its YAML names in
+Each `e_referral__<list>` model (24: ETL01's 22, and `SEX` and `ADVICEAUTHORISATIONTYPE`, which
+e-RS added since) is the current codes with one `Usage`, which its YAML names in
 `config.meta.ebsx_usage`. Columns: `code`, `meaning`, `display`, `is_in_source` and
 `effective_from`, as `ebsx__ebsx03_codified_fields` has them.
 
@@ -20,6 +21,7 @@ Each `e_referral__<list>` model is the current codes with one `Usage`, which its
 | `e_referral__additional_requirement_status` | `ADDITIONALREQUIREMENTSTATUS` | `E-Referral.AdditionalRequirementStatus` |
 | `e_referral__additional_requirement_type` | `ADDITIONALREQUIREMENTTYPE` | `E-Referral.AdditionalRequirementType` |
 | `e_referral__advice_close_reason` | `ADVICECLOSEREASON` | `E-Referral.AdviceCloseReason` |
+| `e_referral__advice_authorisation_type` | `ADVICEAUTHORISATIONTYPE` | (new: not in ETL01) |
 | `e_referral__advice_response_outcome` | `ADVICERESPONSEOUTCOME` | `E-Referral.AdviceResponseOutcome` |
 | `e_referral__appointment_type` | `APPTTYPE` | `E-Referral.AppointmentType` |
 | `e_referral__assessment_outcome` | `ASSESSOUTCOME` | `E-Referral.AssessmentOutcome` |
@@ -35,6 +37,7 @@ Each `e_referral__<list>` model is the current codes with one `Usage`, which its
 | `e_referral__priority` | `PRIORITY` | `E-Referral.Priority` |
 | `e_referral__rejection_reason` | `REJECTREASON` | `E-Referral.RejectionReason` |
 | `e_referral__restrict_reason` | `RESTRICTREASON` | `E-Referral.RestrictReason` |
+| `e_referral__sex` | `SEX` | (new: not in ETL01) |
 | `e_referral__specialty` | `SPECIALTY` | `E-Referral.Specialty` |
 | `e_referral__triage_outcome_type` | `TRIAGEOUTCOMETYPE` | `E-Referral.TriageOutcomeType` |
 | `e_referral__worklist_removal_type` | `WORKLISTREMOVALTYPE` | `E-Referral.WorklistRemovalType` |

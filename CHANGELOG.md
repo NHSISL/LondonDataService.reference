@@ -3,8 +3,9 @@
 ## Unreleased
 
 ### Added
-- e-Referral models (`models/e_referral/`, schema `e_referral`): the 22 code lists in UKHD's
-  EBSX03 codified fields, one table each, and organisation roles, service clinic types and
+- e-Referral models (`models/e_referral/`, schema `e_referral`): the 24 code lists in UKHD's
+  EBSX03 codified fields, one table each (ETL01's 22, and `SEX` and `ADVICEAUTHORISATIONTYPE`,
+  which e-RS added since), and organisation roles, service clinic types and
   polling days split out of their `|`-separated lists, as ETL01's `E-Referral` tables
   ([docs/e-referral.md](docs/e-referral.md)). A test warns when e-RS adds a code list.
 - NHS Digital's SNOMED CT reporting model (`models/snomed_reporting_model/`, schema

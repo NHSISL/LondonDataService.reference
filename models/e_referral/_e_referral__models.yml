@@ -530,6 +530,54 @@ models:
       - name: effective_from
         description: '{{ doc("effective_from") }}'
 
+  - name: e_referral__advice_authorisation_type
+    description: |
+      e-Referral Service codes with `Usage` ADVICEAUTHORISATIONTYPE in UKHD's EBSX03 codified fields: one row
+      per code, current version. (Not in ETL01, which predates the list.)
+    config:
+      meta:
+        ebsx_usage: ADVICEAUTHORISATIONTYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__sex
+    description: |
+      e-Referral Service codes with `Usage` SEX in UKHD's EBSX03 codified fields: one row
+      per code, current version. (Not in ETL01, which predates the list.)
+    config:
+      meta:
+        ebsx_usage: SEX
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
   - name: e_referral__organisation_organisation_role
     description: |
       The e-RS roles of each e-Referral organisation (ETL01 `E-Referral.OrganisationOrganisationRole`):

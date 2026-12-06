@@ -18,5 +18,4 @@ Values assumed until someone confirms them. Remove a row once it is confirmed.
 | `XSMALL`, 60 s auto-suspend | `scripts/snowflake-setup.sh` | Enough for the builds; `--warehouse-size` changes the size | LDS (owner), after the first deployed builds |
 | Descriptions | `config/column_descriptions.yml` | Written from UKHD samples, not from a published definition | LDS (owner) |
 | 40 | `dbt_project.yml` `lds_reference_snomed_max_depth` | Enough steps for SNOMED's deepest IS-A chain (its test fails if not) | LDS (owner), after the first Snowflake build |
-| `MSOA_Code` | `config/ukhd.yml` `business_key` of `MSOA_Names.House_Of_Commons_Library_MSOA_Names_v3_SCD` | UKHFD lists no key; the code is unique in each version (its unique test) | LDS (owner), with the first Snowflake build |
 | The latest `Created_Date` | `models/ecds_etos/ecds_etos__code_set.sql` | The file UKHD loaded last is the current specification, as ETL01 chose it | LDS (owner) |
