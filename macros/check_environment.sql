@@ -48,23 +48,37 @@
             {%- endif -%}
         {%- endif -%}
 
-        {#- dbt replaces a table by recreating it, which needs the schema's owner (and the table's).
-            A cloned database keeps its schemas' owners, so a clone of someone else's can pass the
-            checks above and still fail to build. -#}
-        {%- set build_schemas = [] -%}
+        {#- dbt replaces a table by making it again: that needs the table's owner (checked here),
+            and USAGE and CREATE TABLE on its schema. A schema's owner has those; another role's
+            grants on a schema may not be visible to this role, so a schema it doesn't own is
+            only a warning. A cloned database keeps its owners. -#}
+        {%- set build = {} -%}
         {%- for node in graph.nodes.values() if node.resource_type in ['model', 'seed'] and node.database | upper == database -%}
-            {%- do build_schemas.append(node.schema | upper) -%}
+            {%- do build.setdefault(node.schema | upper, []).append(node.alias | upper) -%}
         {%- endfor -%}
-        {%- set owned = [] -%}
-        {%- for schema in run_query("show schemas in database " ~ database).rows if schema['name'] | upper in build_schemas -%}
-            {%- if run_query("select is_role_in_session('" ~ schema['owner'] ~ "')").rows[0][0] -%}
-                {%- do owned.append(schema['name']) -%}
-            {%- else -%}
-                {%- do problems.append("schema " ~ database ~ "." ~ schema['name'] ~ " is owned by role " ~ schema['owner'] ~ ", which " ~ session[1] ~ " doesn't have, so dbt can't replace its tables (drop the schema for dbt to make again, or transfer its ownership and its tables': docs/environments.md)") -%}
+        {%- set in_session = {} -%}
+        {%- set replaceable = [] -%}
+        {%- for schema in run_query("show schemas in database " ~ database).rows if schema['name'] | upper in build -%}
+            {%- set tables = [] -%}
+            {%- for table in run_query("show tables in schema " ~ database ~ "." ~ schema['name']).rows if table['name'] | upper in build[schema['name'] | upper] -%}
+                {%- do tables.append(table) -%}
+            {%- endfor -%}
+            {%- for owner in [schema['owner']] + tables | map(attribute='owner') | list if owner not in in_session -%}
+                {%- do in_session.update({owner: run_query("select is_role_in_session('" ~ owner ~ "')").rows[0][0]}) -%}
+            {%- endfor -%}
+            {%- if not in_session[schema['owner']] -%}
+                {{ log("  warning: schema " ~ database ~ "." ~ schema['name'] ~ " is owned by role " ~ schema['owner'] ~ ", which " ~ session[1] ~ " doesn't have: the build needs USAGE and CREATE TABLE on it (not checked)", info=True) }}
             {%- endif -%}
+            {%- for table in tables -%}
+                {%- if in_session[table['owner']] -%}
+                    {%- do replaceable.append(table['name']) -%}
+                {%- else -%}
+                    {%- do problems.append("table " ~ database ~ "." ~ schema['name'] ~ "." ~ table['name'] ~ " is owned by role " ~ table['owner'] ~ ", which " ~ session[1] ~ " doesn't have, so dbt can't replace it (drop it for dbt to make again, or transfer its ownership: docs/environments.md)") -%}
+                {%- endif -%}
+            {%- endfor -%}
         {%- endfor -%}
-        {%- if owned -%}
-            {{ log("  ok: the " ~ owned | length ~ " schemas the build uses that exist are owned by roles " ~ session[1] ~ " has", info=True) }}
+        {%- if replaceable -%}
+            {{ log("  ok: role " ~ session[1] ~ " can replace the " ~ replaceable | length ~ " tables the build makes that exist", info=True) }}
         {%- endif -%}
 
         {{ log("  models build in schemas such as " ~ database ~ "." ~ generate_schema_name('ukhd', none) | upper, info=True) }}

@@ -15,10 +15,12 @@
   (`Organisation_SCD` on `OrgId_extension`, `Concept_SCD` on `id`) are confirmed by their unique
   tests on the share.
 
-- `check_environment` also checks that the schemas the build uses, if they exist, are owned by a
-  role the target's role has: a clone keeps its owners, and dbt can't replace tables otherwise.
-  `docs/environments.md` says to clone only within the development account (a clone can't
-  cross accounts) and how to take ownership of a clone's schemas.
+- `check_environment` also checks that the tables the build makes, if they exist, are owned by a
+  role the target's role has: a clone keeps its owners, and dbt can't replace a table otherwise.
+  A build schema owned by another role is a warning (the build needs `USAGE` and `CREATE TABLE`
+  on it, which the check can't see), not a problem. `docs/environments.md` says to clone only
+  within the development account (a clone can't cross accounts) and how to take over a clone's
+  tables.
 
 ### Removed
 - `ods__sh_as_it_clusters_go_rs` (`ODS.SHAs_ITClusters_GORs_SCD`): UKHD flags several latest rows

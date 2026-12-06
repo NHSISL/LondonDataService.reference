@@ -47,16 +47,19 @@ Each engineer builds in a database of their own in the development account, name
    granted to your role. If the check says so, run the setup for the clone, using the dev
    warehouse:
    `scripts/snowflake-setup.sh --database <database>_<initials> --warehouse <dev warehouse> --writer-role <your role>`.
-4. **Owners.** A clone also keeps its schemas' and tables' owners, and dbt replaces a table by
-   making it again, which needs its owner's role. The setup grants `CREATE SCHEMA` and reading,
-   not ownership. Engineers who all use one role (as now) own each other's objects, so there is
-   nothing to do. Otherwise the check reports each schema owned by a role you don't have: either
-   drop those schemas, and the build makes them again (it takes about a minute), or, as
-   `SECURITYADMIN`, give them and their tables to your role:
+4. **Owners.** A clone also keeps its schemas' and tables' owners. dbt replaces a table by making
+   it again, which needs the table's owner's role, and `USAGE` and `CREATE TABLE` on its schema
+   (a schema's owner has those). The setup grants `CREATE SCHEMA` and reading, not these.
+   Engineers who all use one role (as now) own each other's objects, so there is nothing to do.
+   Otherwise the check reports each table the build makes that is owned by a role you don't
+   have: either drop those tables (or their schemas), and the build makes them again (it takes
+   about a minute), or, as `SECURITYADMIN`, give them to your role, with the schema or the
+   privileges on it:
    ```sql
-   GRANT OWNERSHIP ON SCHEMA <clone>.<schema> TO ROLE <your role> COPY CURRENT GRANTS;
    GRANT OWNERSHIP ON ALL TABLES IN SCHEMA <clone>.<schema> TO ROLE <your role> COPY CURRENT GRANTS;
-   GRANT OWNERSHIP ON ALL VIEWS IN SCHEMA <clone>.<schema> TO ROLE <your role> COPY CURRENT GRANTS;
+   GRANT OWNERSHIP ON SCHEMA <clone>.<schema> TO ROLE <your role> COPY CURRENT GRANTS;
+   -- or, to leave the schema with its owner:
+   GRANT USAGE, CREATE TABLE ON SCHEMA <clone>.<schema> TO ROLE <your role>;
    ```
 5. Build: `dbt build --profiles-dir profiles`.
 
@@ -170,8 +173,10 @@ and without changing anything, that:
 
 - the role can use the warehouse and the database;
 - the database has the `READER` and `WRITER` database roles, and the role has `WRITER`;
-- the schemas the build uses that already exist are owned by a role it has (dbt can't replace
-  tables otherwise: a clone keeps its owners). It checks the schemas, not each table;
+- the tables the build makes that already exist are owned by a role it has: dbt can't replace
+  them otherwise (a clone keeps its owners). A schema owned by a role it doesn't have is a
+  warning, not a problem: the build then needs `USAGE` and `CREATE TABLE` on it, which the
+  check doesn't see;
 - the role can see the UKHFD share (`ukhfd_database`), with its `Release_Details` schema.
 
 It also says which schemas the models build in. It lists every problem it finds, then fails if

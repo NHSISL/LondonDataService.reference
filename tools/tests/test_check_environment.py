@@ -31,22 +31,35 @@ GOOD = {
     "select is_database_role_in_session('DB.WRITER')": [(False,)],
     "show databases like 'UKHFD'": [{"name": "UKHFD"}],
     "show schemas in database UKHFD": [{"name": "Release_Details"}, {"name": "ODS"}],
-    # The build's schemas that already exist, and who owns them (a clone keeps its owners).
+    # The build's schemas and tables that already exist, and who owns them (a clone keeps its
+    # owners). dbt replaces a table by making it again: that needs the table's owner, and USAGE
+    # and CREATE TABLE on the schema, not the schema's owner.
     "show schemas in database DB": [
         {"name": "UKHD", "owner": "DEPLOYER"},
-        {"name": "ORGANISATION", "owner": "PARENT_ROLE"},
+        {"name": "ORGANISATION", "owner": "ADMIN"},  # another role administers it
         {"name": "SOMEONE_ELSES", "owner": "STRANGER"},
     ],
+    "show tables in schema DB.UKHD": [
+        {"name": "A_MODEL", "owner": "DEPLOYER"},
+        {"name": "OLD_TABLE", "owner": "STRANGER"},  # not one the build makes
+    ],
+    "show tables in schema DB.ORGANISATION": [{"name": "B_MODEL", "owner": "PARENT_ROLE"}],
     "select is_role_in_session('DEPLOYER')": [(True,)],
     "select is_role_in_session('PARENT_ROLE')": [(True,)],  # granted to the current role
+    "select is_role_in_session('ADMIN')": [(False,)],
 }
 
 # The models and seeds dbt builds, as `graph.nodes` gives them (resolved names).
 NODES = {
-    "model.a": {"resource_type": "model", "database": "db", "schema": "ukhd"},
-    "model.b": {"resource_type": "model", "database": "db", "schema": "organisation"},
-    "seed.c": {"resource_type": "seed", "database": "db", "schema": "lookups"},  # not built yet
-    "test.d": {"resource_type": "test", "database": "db", "schema": "someone_elses"},
+    "model.a": {"resource_type": "model", "database": "db", "schema": "ukhd", "alias": "a_model"},
+    "model.b": {
+        "resource_type": "model",
+        "database": "db",
+        "schema": "organisation",
+        "alias": "b_model",
+    },
+    "seed.c": {"resource_type": "seed", "database": "db", "schema": "lookups", "alias": "c"},
+    "test.d": {"resource_type": "test", "database": "db", "schema": "someone_elses", "alias": "d"},
 }
 
 
@@ -146,18 +159,30 @@ def test_only_checks_snowflake():
         check(GOOD, target_name="ci", target_type="duckdb")
 
 
-def test_schemas_the_build_replaces_must_be_owned_by_a_role_in_session():
+def test_the_tables_the_build_replaces_must_be_owned_by_a_role_in_session():
     log, queries = check(GOOD)
-    assert "  ok: the 2 schemas the build uses that exist are owned by roles DEPLOYER has" in log
-    # Only the build's own schemas are checked: not a test's, nor ones that don't exist yet.
+    assert "  ok: role DEPLOYER can replace the 2 tables the build makes that exist" in log
+    assert log[-1] == "check_environment: ready to build"
+    # Only the build's own schemas and tables: not a test's, nor other tables, nor ones that
+    # don't exist yet.
     assert "select is_role_in_session('STRANGER')" not in queries
+    # A role is looked up once, though it owns a schema and a table.
+    assert queries.count("select is_role_in_session('DEPLOYER')") == 1
 
 
-def test_a_cloned_schema_owned_by_another_role_is_a_problem():
+def test_a_schema_another_role_owns_is_a_warning_not_a_problem():
+    log, _ = check(GOOD)
+    assert (
+        "  warning: schema DB.ORGANISATION is owned by role ADMIN, which DEPLOYER doesn't have: "
+        "the build needs USAGE and CREATE TABLE on it (not checked)"
+    ) in log
+
+
+def test_a_table_owned_by_another_role_is_a_problem():
     answers = {**GOOD, "select is_role_in_session('PARENT_ROLE')": [(False,)]}
     with pytest.raises(CompilerError, match="found 1 problem") as error:
         check(answers)
     assert (
-        "schema DB.ORGANISATION is owned by role PARENT_ROLE, which DEPLOYER doesn't have, so dbt "
-        "can't replace its tables" in str(error.value)
+        "table DB.ORGANISATION.B_MODEL is owned by role PARENT_ROLE, which DEPLOYER doesn't have, "
+        "so dbt can't replace it" in str(error.value)
     )
