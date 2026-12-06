@@ -34,9 +34,10 @@ select distinct
 -#}
 {% macro snomed_transitive_closure(is_a) -%}
     {%- set setting = var('lds_reference_snomed_max_depth', 40) -%}
-    {#- `int` makes anything that is not a whole number 0, so it is refused too. -#}
+    {#- `int` makes text that is not a number 0, and cuts 2.5 to 2: comparing with `float` refuses
+        those. -#}
     {%- set depth = setting | int -%}
-    {%- if depth < 1 -%}
+    {%- if depth < 1 or depth != setting | float -%}
         {{ exceptions.raise_compiler_error("var lds_reference_snomed_max_depth must be a whole number of at least 1 (got " ~ setting ~ "); see docs/configuration.md") }}
     {%- endif -%}
 step_1 as (

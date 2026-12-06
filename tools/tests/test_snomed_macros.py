@@ -54,7 +54,12 @@ def test_a_depth_below_one_is_refused_naming_the_setting(max_depth):
         closure(max_depth)
 
 
-@pytest.mark.parametrize("max_depth", ["forty", None])
+@pytest.mark.parametrize("max_depth", ["forty", None, 2.5, "2.5"])
 def test_a_depth_that_is_not_a_whole_number_is_refused(max_depth):
     with pytest.raises(CompilerError, match="lds_reference_snomed_max_depth"):
         closure(max_depth)
+
+
+@pytest.mark.parametrize("max_depth", [40, "40", 40.0])
+def test_a_whole_number_is_accepted_however_it_is_written(max_depth):
+    assert "step_40 as (" in closure(max_depth)
