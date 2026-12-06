@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: Synthetic lookup shaped like a DM+D lookup; UKHD’s descriptions use curly quotes.
     config:
+      schema: ukhd__example_lookups
+      alias: lookup_shade
       meta:
         source_table: Example_Lookups.dim_Lookup_Shade_SCD
         business_key:

@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: Derived from the other PbR Tables
     config:
+      schema: ukhd__pb_r
+      alias: all_hr_gs
       meta:
         source_table: PbR.dim_All_HRGs_SCD
         business_key:

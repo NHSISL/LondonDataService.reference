@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: https://docs.google.com/spreadsheets/d/1qbCiwCcsW3O9MOsNw2oUbSO_BjNhm0VNq5NEiMqxMf4/edit#gid=0
     config:
+      schema: ukhd__snomed_extra
+      alias: intl_namespace_id_list
       meta:
         source_table: SNOMED_Extra.dim_Intl_Namespace_Id_List_SCD
         business_key:

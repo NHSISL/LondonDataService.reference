@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: This is the table to query. Left join the other tables on register_id and where Is_Latest = 1
     config:
+      schema: ukhd__ods_api
+      alias: organisation
       meta:
         source_table: ODS_API.dim_Organisation_SCD
         business_key:

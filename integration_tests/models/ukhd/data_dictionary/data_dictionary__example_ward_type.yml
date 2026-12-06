@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: Synthetic code list shaped like a Data Dictionary table.
     config:
+      schema: ukhd__data_dictionary
+      alias: example_ward_type
       meta:
         source_table: Data_Dictionary.dim_Example_Ward_Type_SCD
         business_key:

@@ -204,6 +204,29 @@ def test_model_yml_documents_columns_tests_and_licence(project):
     assert names[-4:] == ["is_in_source", "effective_from", "effective_to", "is_latest"]
 
 
+def test_models_build_in_a_schema_per_ukhd_schema_named_without_its_prefix(project):
+    # `data_dictionary__example_ward_type` is the table `ukhd__data_dictionary.example_ward_type`:
+    # the model name keeps the prefix (refs stay unique), the table doesn't repeat its schema.
+    refresh(project)
+    generate(project)
+    folder = project / "models/ukhd/data_dictionary"
+    for file, alias in [
+        ("data_dictionary__example_ward_type.yml", "example_ward_type"),
+        ("data_dictionary__example_ward_type__history.yml", "example_ward_type__history"),
+    ]:
+        config = yaml.safe_load((folder / file).read_text(encoding="utf-8"))["models"][0]["config"]
+        assert (config["schema"], config["alias"]) == ("ukhd__data_dictionary", alias)
+
+
+def test_output_schema_is_configurable(project):
+    set_config(project, lambda d: d.update(output_schema="ref_{schema}"))
+    refresh(project)
+    generate(project)
+    file = project / "models/ukhd/data_dictionary/data_dictionary__example_ward_type.yml"
+    config = yaml.safe_load(file.read_text(encoding="utf-8"))["models"][0]["config"]
+    assert config["schema"] == "ref_data_dictionary"
+
+
 def test_sql_passes_source_names_and_drops_scd_and_fivetran_columns(project):
     refresh(project)
     generate(project)
@@ -332,6 +355,16 @@ def test_generate_without_a_snapshot_warns_for_every_table(project, capsys):
             "unknown setting(s) ['histroy']",
         ),
         (lambda d: d["tables"].append(dict(d["tables"][0])), "is listed twice"),
+        (lambda d: d.update(output_schema="ukhd"), "`output_schema` must contain `{schema}`"),
+        # Escaped braces are literal text: every folder would get the schema `ukhd__{schema}`.
+        (lambda d: d.update(output_schema="ukhd__{{schema}}"), "must contain `{schema}`"),
+        (
+            lambda d: d.update(output_schema="ref_{database}_{schema}"),
+            "`output_schema` can only use `{schema}`, not `{database}`",
+        ),
+        (lambda d: d.update(output_schema="ukhd__{schema!r}"), "can only use `{schema}`"),
+        (lambda d: d.update(output_schema="ukhd__{schema:>9}"), "can only use `{schema}`"),
+        (lambda d: d.update(output_schema="ukhd__{schema"), "`output_schema` is not a template"),
     ],
 )
 def test_config_errors(project, capsys, change, message):

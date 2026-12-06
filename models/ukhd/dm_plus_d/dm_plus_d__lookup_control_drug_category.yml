@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/6
     config:
+      schema: ukhd__dm_plus_d
+      alias: lookup_control_drug_category
       meta:
         source_table: DMPlusD.dim_Lookup_Control_Drug_Category_SCD
         business_key:

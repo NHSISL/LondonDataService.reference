@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: https://applications.nhsbsa.nhs.uk/infosystems/welcome
     config:
+      schema: ukhd__bnf
+      alias: bnf_code_information
       meta:
         source_table: BNF.dim_BNF_Code_Information_SCD
         business_key:

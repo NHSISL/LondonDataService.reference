@@ -11,6 +11,7 @@
 | `drop_column_prefixes` | Source columns starting with these (any case) are not presented |
 | `column_renames` | Source column name (any case) to output name, where snake_case would be a reserved word or unclear |
 | `schema_aliases` | UKHFD schema to the folder and model-name prefix (and, for a physical schema, the source name), where snake_case of the schema isn't wanted |
+| `output_schema` | The schema each model's table is built in; `{schema}` is its folder. Default `ukhd__{schema}`; it must contain `{schema}` once, and no other `{...}` field (`{{` and `}}` are literal braces). The table is named without the folder ([design.md](design.md#names-in-snowflake)) |
 | `tables[].schema`, `.table` | The table as UKHFD's `Release_Details` views name it (no `dim_` prefix) |
 | `tables[].source_db` | `Source_DB` in `All_Available_Tables`, which picks the table's catalogue row: a dataset label, not a database (every object is read from the share's database, `ukhfd_database`). Default `UKHD`; `ODS_API` for the `ODS_API` tables |
 | `tables[].history` | Also make a `__history` model; default false |
@@ -31,12 +32,12 @@ may use doc blocks from `models/docs/`.
 | `ukhfd_database` | Not set: env `LDS_REFERENCE_UKHFD_DATABASE`, else `UKHFD` | The database the share is mounted as. A project that installs this one (as `integration_tests/` does) can set the var; it then wins over the environment |
 | `lds_reference_open_start` | `1900-01-01` | `effective_from` of a record's first version; null leaves it empty |
 | `lds_reference_open_end` | `9999-12-31` | `effective_to` of the latest version; null leaves it empty |
-
-| `lds_reference_prefix_schemas` | Not set: env `LDS_REFERENCE_PREFIX_SCHEMAS`, else `false` | Prefix `dev` schemas with the target schema (`dbt_<user>_ukhd`), for engineers sharing one database ([environments.md](environments.md#schema-names)) |
+| `lds_reference_prefix_schemas` | Not set: env `LDS_REFERENCE_PREFIX_SCHEMAS`, else `false` | Prefix `dev` schemas with the target schema (`dbt_<user>_ukhd__ods`), for engineers sharing one database ([environments.md](environments.md#schema-names)) |
 | `lds_reference_deployed_targets` | `["test", "uat", "prod"]` | Targets never prefixed, whatever `lds_reference_prefix_schemas` says |
 
-Models under `models/ukhd/` are tables (open question Q2) in schema `ukhd` in every target, unless
-you opt in to prefixed schemas ([environments.md](environments.md#schema-names)).
+Models under `models/ukhd/` are tables (open question Q2) in a schema per UKHD schema
+(`output_schema`: `ukhd__ods`, ...) in every target, unless you opt in to prefixed schemas
+([environments.md](environments.md#schema-names)).
 
 ## Connecting to Snowflake
 

@@ -6,14 +6,15 @@ Dimensions (UKHD) tables in the UKHFD Snowflake share, for anyone who uses that 
 UKHD presents each code list or lookup as a slowly changing dimension (SCD2): every version of every
 record, with UKHD's load dates. This project turns each table you ask for into:
 
-- **`<schema>__<table>`**: the current version of each record, one row per business key, with
-  snake_case column names. Records that have gone from the supplier's file are kept, flagged
+- **`ukhd__<schema>.<table>`**: the current version of each record, one row per business key,
+  with snake_case column names. Records that have gone from the supplier's file are kept, flagged
   `is_in_source = false`, so older data can still be decoded.
-- **`<schema>__<table>__history`** (when asked for): every version, with `effective_from`,
+- **`ukhd__<schema>.<table>__history`** (when asked for): every version, with `effective_from`,
   `effective_to` and `is_latest`, as half-open periods that meet with no gaps.
 
-For example, UKHFD's `Data_Dictionary.dim_Treatment_Function_Code_SCD` becomes
-`data_dictionary__treatment_function_code`. Every model has its own YAML file describing each column,
+For example, UKHFD's `Data_Dictionary.dim_Treatment_Function_Code_SCD` becomes the table
+`ukhd__data_dictionary.treatment_function_code` (the dbt model
+`data_dictionary__treatment_function_code`: [names](docs/design.md#names-in-snowflake)). Every model has its own YAML file describing each column,
 including how UKHD's `effective_*` dates differ from the Data Dictionary's `valid_*` dates
 ([docs/design.md](docs/design.md)).
 

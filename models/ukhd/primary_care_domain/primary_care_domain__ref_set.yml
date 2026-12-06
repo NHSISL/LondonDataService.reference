@@ -8,6 +8,8 @@ models:
       \ are clusters of codes used within the business rules authored and maintained by NHS Digital’s\
       \ primary care domain.\n"
     config:
+      schema: ukhd__primary_care_domain
+      alias: ref_set
       meta:
         source_table: Primary_Care_Domain.dim_Ref_Set_SCD
         business_key:

@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: Rel_Id values, Role_Id values and OrgRecordClass values. For more info see https://developer.nhs.uk/library/identifiers/ods-ord-api-implementation-guide/
     config:
+      schema: ukhd__ods_api
+      alias: concept
       meta:
         source_table: ODS_API.dim_Concept_SCD
         business_key:

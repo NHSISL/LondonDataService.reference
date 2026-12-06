@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26
     config:
+      schema: ukhd__snomed
+      alias: text_definition
       meta:
         source_table: SNOMED.dim_Text_Definition_SCD
         business_key:

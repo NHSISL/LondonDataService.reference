@@ -7,6 +7,8 @@ models:
 
       UKHFD's description: API: http://www.cqc.org.uk/content/how-get-and-re-use-cqc-information-and-data#api. See UKHD User manual for how to link these CQC.Location... Tables.
     config:
+      schema: ukhd__cqc
+      alias: locations
       meta:
         source_table: CQC.dim_Locations_SCD
         business_key:
