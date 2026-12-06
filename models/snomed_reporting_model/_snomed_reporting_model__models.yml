@@ -1,0 +1,233 @@
+# Hand-written models: NHS Digital's SNOMED CT reporting model over UKHD's SNOMED tables.
+# See docs/snomed.md.
+version: 2
+
+models:
+  - name: snomed_reporting_model__sct_concept
+    description: |
+      SNOMED CT concepts in NHS Digital's reporting model shape (ETL01
+      `NHSD_SnomedReportingModel.SCT_Concept`): the current version of each concept, from
+      `snomed__concepts`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [id]
+    columns:
+      - name: id
+        description: The concept's SNOMED CT identifier.
+        data_tests: [not_null]
+      - name: effective_time
+        description: '{{ doc("snomed_effective_time") }}'
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: is_active
+        description: Whether the concept is active.
+      - name: module_id
+        description: The module the concept is in.
+      - name: definition_status_id
+        description: Whether the concept is fully defined or primitive.
+
+  - name: snomed_reporting_model__sct_description
+    description: |
+      SNOMED CT descriptions in NHS Digital's reporting model shape (ETL01
+      `NHSD_SnomedReportingModel.SCT_Description`): the current version of each description,
+      from `snomed__descriptions`, with its type in the UK clinical and pharmacy language
+      reference sets.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [id]
+    columns:
+      - name: id
+        description: The description's SNOMED CT identifier.
+        data_tests: [not_null]
+      - name: effective_time
+        description: '{{ doc("snomed_effective_time") }}'
+      - name: is_active
+        description: Whether the description is active.
+      - name: module_id
+        description: The module the description is in.
+      - name: concept_id
+        description: The concept the description describes.
+      - name: language_code
+        description: The description's language (`en`).
+      - name: type_id
+        description: Fully specified name (900000000000003001) or synonym (900000000000013009).
+      - name: term
+        description: The description's text.
+      - name: case_significance_id
+        description: Whether the term's case matters.
+      - name: description_type
+        description: |
+          From the active rows of the UK clinical (999001261000000100) and pharmacy
+          (999000691000001104) language reference sets: `F` the preferred fully specified name,
+          `P` a preferred synonym (the preferred term), `S` an acceptable synonym; null if the
+          description is in neither.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [F, P, S]
+
+  - name: snomed_reporting_model__sct_history
+    description: |
+      NHS Digital's SNOMED CT history substitution table (ETL01
+      `NHSD_SnomedReportingModel.SCT_History`): for an inactive concept, the active concepts
+      to use in its place. From `snomed_history_aid__history_substitution_table_concepts`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [old_concept_id, new_concept_id]
+    columns:
+      - name: old_concept_id
+        description: The inactive concept.
+        data_tests: [not_null]
+      - name: old_concept_status
+        description: The inactive concept's status.
+      - name: new_concept_id
+        description: An active concept to use in its place.
+        data_tests: [not_null]
+      - name: new_concept_status
+        description: The new concept's status.
+      - name: path
+        description: The chain of historical associations from the old concept to the new.
+      - name: is_ambiguous
+        description: Whether the old concept has more than one replacement.
+      - name: iterations
+        description: How many historical associations the path follows.
+      - name: old_concept_fully_specified_name
+        description: The old concept's fully specified name.
+      - name: old_concept_fully_specified_name_tag_count
+        description: How many semantic tags the old concept's fully specified name has.
+      - name: new_concept_fully_specified_name
+        description: The new concept's fully specified name.
+      - name: new_concept_fully_specified_name_status
+        description: The status of the new concept's fully specified name.
+      - name: is_top_level_hierarchy_identical
+        description: Whether the two concepts are in the same top-level hierarchy (`TLH_Identical_Flag`).
+      - name: is_fully_specified_name_tagless_identical
+        description: Whether the two fully specified names are the same without their semantic tags.
+      - name: is_fully_specified_name_tag_identical
+        description: Whether the two fully specified names have the same semantic tag.
+
+  - name: snomed_reporting_model__sct_query
+    description: |
+      NHS Digital's SNOMED CT query table (ETL01 `NHSD_SnomedReportingModel.SCT_Query`): each
+      concept with its super types, inactive concepts included, so queries written for older
+      releases still find them. From `snomed_history_aid__query_table_core_uk`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [super_type_id, sub_type_id]
+    columns:
+      - name: super_type_id
+        description: The super type.
+        data_tests: [not_null]
+      - name: sub_type_id
+        description: A concept below it.
+        data_tests: [not_null]
+      - name: provenance
+        description: How the pair was derived (NHS Digital's provenance code).
+
+  - name: snomed_reporting_model__sct_refset_lang
+    description: |
+      SNOMED CT language reference set members in NHS Digital's reporting model shape (ETL01
+      `NHSD_SnomedReportingModel.SCT_RefSet_Lang`), from `snomed__ref_set_language`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [id]
+    columns:
+      - name: id
+        description: The member's identifier (a UUID).
+        data_tests: [not_null]
+      - name: effective_time
+        description: '{{ doc("snomed_effective_time") }}'
+      - name: is_active
+        description: Whether the member is active.
+      - name: module_id
+        description: The module the member is in.
+      - name: ref_set_id
+        description: The language reference set.
+      - name: referenced_component_id
+        description: The description.
+      - name: acceptability_id
+        description: Preferred (900000000000548007) or acceptable (900000000000549004).
+
+  - name: snomed_reporting_model__sct_refset_simple
+    description: |
+      SNOMED CT simple reference set members in NHS Digital's reporting model shape (ETL01
+      `NHSD_SnomedReportingModel.SCT_RefSet_Simple`), from `snomed__ref_set_simple`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [id]
+    columns:
+      - name: id
+        description: The member's identifier (a UUID).
+        data_tests: [not_null]
+      - name: effective_time
+        description: '{{ doc("snomed_effective_time") }}'
+      - name: is_active
+        description: Whether the member is active.
+      - name: module_id
+        description: The module the member is in.
+      - name: ref_set_id
+        description: The reference set.
+      - name: referenced_component_id
+        description: The component in the reference set.
+
+  - name: snomed_reporting_model__sct_relationship
+    description: |
+      SNOMED CT relationships in NHS Digital's reporting model shape (ETL01
+      `NHSD_SnomedReportingModel.SCT_Relationship`), from `snomed__relationships`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [id]
+    columns:
+      - name: id
+        description: The relationship's SNOMED CT identifier.
+        data_tests: [not_null]
+      - name: effective_time
+        description: '{{ doc("snomed_effective_time") }}'
+      - name: is_active
+        description: Whether the relationship is active.
+      - name: module_id
+        description: The module the relationship is in.
+      - name: source_id
+        description: The concept the relationship is from.
+      - name: destination_id
+        description: The concept the relationship is to.
+      - name: relationship_group
+        description: The group of relationships it belongs to (0 if none).
+      - name: type_id
+        description: The kind of relationship (116680003 for IS-A).
+      - name: characteristic_type_id
+        description: Inferred, stated or additional.
+      - name: modifier_id
+        description: The relationship's modifier.
+
+  - name: snomed_reporting_model__sct_transitive_closure
+    description: |
+      SNOMED CT's IS-A hierarchy, flattened (ETL01
+      `NHSD_SnomedReportingModel.SCT_Transitive_Closure`): every concept with each of its
+      ancestors, through active IS-A relationships in `snomed__relationships`. With var
+      `lds_reference_snomed_closure_etl01_rows` (default true) it also has ETL01's extra rows:
+      the root concept (138875005) with super type -1, and each top-level concept with itself
+      (open question Q21).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [sub_type_id, super_type_id]
+      - lds_reference.snomed_closure_is_complete:
+          arguments:
+            relationships: ref('snomed__relationships')
+    columns:
+      - name: sub_type_id
+        description: A concept.
+        data_tests: [not_null]
+      - name: super_type_id
+        description: One of its ancestors.
+        data_tests: [not_null]

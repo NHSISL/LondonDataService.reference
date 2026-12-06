@@ -1,0 +1,38 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_History_Substitution_Table_Concepts_SCD
+    config:
+      column_types:
+        Old_Concept_ID: bigint
+        Old_Concept_Status: bigint
+        New_Concept_ID: bigint
+        New_Concept_Status: bigint
+        Path: varchar
+        Is_Ambiguous: bigint
+        Iterations: bigint
+        Old_Concept_Fully_Specified_Name: varchar
+        Old_Concept_Fully_Specified_Name_Tag_Count: bigint
+        New_Concept_Fully_Specified_Name: varchar
+        New_Concept_Fully_Specified_Name_Status: bigint
+        TLH_Identical_Flag: boolean
+        Fully_Specified_Name_Tagless_Identical_Flag: boolean
+        Fully_Specified_Name_Tag_Identical_Flag: boolean
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Query_Table_Core_UK_SCD
+    config:
+      column_types:
+        Super_Type_ID: bigint
+        Sub_Type_ID: bigint
+        Provenance: bigint
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp

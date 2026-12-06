@@ -40,6 +40,32 @@ ETL01's `Staged.NELCSU_HostedProvider2` and `Meta.OrganisationRelationshipMappin
 `seeds/lookups/` ([design.md](design.md#lookups-seeds)); the hosted provider list is keyed by
 organisation code instead of ETL01's surrogate keys.
 
+## ETL01's own models
+
+Beyond the current versions of UKHD tables, ETL01's `Publish` procedures build models of their
+own. Those rebuilt here:
+
+| ETL01 | Here |
+|---|---|
+| `E-Referral.*`: 22 code lists split out of EBSX03 by `Usage`; organisation roles, service clinic types and polling days split out of their lists | `models/e_referral/` ([e-referral.md](e-referral.md)) |
+| `NHSD_SnomedReportingModel.*`: NHS Digital's SNOMED CT reporting model, transitive closure included | `models/snomed_reporting_model/` ([snomed.md](snomed.md)) |
+| Organisation tables | `models/organisation/` ([organisation.md](organisation.md)) |
+
+Still to build (Q22), each needing tables not yet in `metadata/ukhd.json`:
+
+- `ECDS_ETOS.*` (`Publish.ECDS_ETOS_*`): 28 tables, each the rows of one sheet (`Sheet_Name`) of
+  the latest file in `ECDS_TOS.Code_Sets`, with a `dv_IsActive` flag from `Valid_To`.
+- `dbo.OutputArea` (`Publish.dbo_OutputArea`): OAs, LSOAs and MSOAs for the 2001, 2011 and 2021
+  censuses from 18 `Ordnance_Survey` tables (boundaries and population-weighted centroids), with
+  MSOA names to add. The procedure only selects the rows (its merge is not there), and fills
+  neither `SK_OutputAreaParentID` nor `TownsendScore`.
+- `Snomed.Ref_Set_Complex_Map` (`Publish.Snomed_Ref_Set_Complex_Map`): the current rows of
+  `SNOMED.Ref_Set_Complex_Map_SCD`, which UKHFD discontinued in 2017 (Q14).
+
+`Snomed.Primary_Care_Domain_Ref_Set` is `ukhd__primary_care_domain.ref_set`, without ETL01's
+`ActiveFrom`, `FirstCreated`, `ActiveTo` and `LastUpdated` (from every version of a row); a
+`history: true` entry would give those versions.
+
 ## Discontinued tables ETL01 reads
 
 UKHFD no longer updates these (from `Release_Details.Discontinued_Tables`). Each is commented out

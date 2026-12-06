@@ -1,0 +1,2 @@
+ID,Active,Module_ID,Ref_Set_ID,Referenced_Component_ID,Source_File,In_Source_Data,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+b1,true,999000011000000103,999000001000000101,300,sct2_Refset_Simple_UKCLFull_GB1000000_20240410.txt,1,2026-11-01 00:00:00,2024-04-10 00:00:00,1,,

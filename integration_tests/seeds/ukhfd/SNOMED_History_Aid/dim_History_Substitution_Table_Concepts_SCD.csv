@@ -1,0 +1,2 @@
+Old_Concept_ID,Old_Concept_Status,New_Concept_ID,New_Concept_Status,Path,Is_Ambiguous,Iterations,Old_Concept_Fully_Specified_Name,Old_Concept_Fully_Specified_Name_Tag_Count,New_Concept_Fully_Specified_Name,New_Concept_Fully_Specified_Name_Status,TLH_Identical_Flag,Fully_Specified_Name_Tagless_Identical_Flag,Fully_Specified_Name_Tag_Identical_Flag,In_Source_Data,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+600,1,300,0,600-300,0,1,Old disorder (disorder),1,Example disorder (disorder),0,true,false,true,1,2026-11-01 00:00:00,2024-04-10 00:00:00,1,,

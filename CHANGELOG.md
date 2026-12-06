@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Added
+- e-Referral models (`models/e_referral/`, schema `e_referral`): the 22 code lists in UKHD's
+  EBSX03 codified fields, one table each, and organisation roles, service clinic types and
+  polling days split out of their `|`-separated lists, as ETL01's `E-Referral` tables
+  ([docs/e-referral.md](docs/e-referral.md)). A test warns when e-RS adds a code list.
+- NHS Digital's SNOMED CT reporting model (`models/snomed_reporting_model/`, schema
+  `snomed_reporting_model`): concepts, descriptions with their UK description type, history,
+  query table, language and simple reference sets, relationships and the IS-A transitive
+  closure, as ETL01's `NHSD_SnomedReportingModel` ([docs/snomed.md](docs/snomed.md)). Vars
+  `lds_reference_snomed_max_depth` and `lds_reference_snomed_closure_etl01_rows` (Q21).
+- The integration tests build both over synthetic EBSX and SNOMED tables.
+
 ### Changed
 - **Every table moves.** Each UKHD schema is built in a schema of its own, `ukhd__<schema>`
   (config/ukhd.yml `output_schema`), not all in `ukhd`, and tables are named without their

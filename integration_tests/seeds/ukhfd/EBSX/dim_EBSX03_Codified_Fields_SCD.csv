@@ -1,0 +1,8 @@
+Code,Meaning,Display,Usage,In_Source_Data,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+1,Routine,Routine,PRIORITY,1,2026-11-01 00:00:00,2020-01-01 00:00:00,1,,
+2,Urgent referral,Urgent,PRIORITY,1,2026-11-01 00:00:00,2020-01-01 00:00:00,0,,2024-03-31 23:59:59.997
+2,Urgent,Urgent,PRIORITY,1,2026-11-01 00:00:00,2024-04-01 00:00:00,1,2024-04-01 00:00:00,
+3,Two week wait,2WW,PRIORITY,0,2026-11-01 00:00:00,2020-01-01 00:00:00,1,,
+101,Paediatrics,Paediatrics,CLINICTYPE,1,2026-11-01 00:00:00,2020-01-01 00:00:00,1,,
+102,Adult,Adult,CLINICTYPE,1,2026-11-01 00:00:00,2020-01-01 00:00:00,1,,
+307,Provider,Provider,ORGROLE,1,2026-11-01 00:00:00,2020-01-01 00:00:00,1,,

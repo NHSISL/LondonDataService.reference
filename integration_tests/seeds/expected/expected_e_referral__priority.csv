@@ -1,0 +1,4 @@
+code,meaning,display,is_in_source,effective_from
+1,Routine,Routine,true,1900-01-01 00:00:00
+2,Urgent,Urgent,true,2024-04-01 00:00:00
+3,Two week wait,2WW,false,1900-01-01 00:00:00

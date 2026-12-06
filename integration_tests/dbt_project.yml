@@ -32,6 +32,12 @@ seeds:
         +schema: Example_Api
       ODS_API:
         +schema: ODS_API
+      EBSX:
+        +schema: EBSX
+      SNOMED:
+        +schema: SNOMED
+      SNOMED_History_Aid:
+        +schema: SNOMED_History_Aid
   # The package's real hosted provider list and anchors name real organisations; the synthetic
   # stand-ins in seeds/organisation/ name the synthetic ones.
   lds_reference:
@@ -54,6 +60,21 @@ models:
       # The package's own ODS_API models, over the synthetic ODS_API tables (configured here as
       # sources only, so their names aren't made twice).
       ods_api:
+        +enabled: true
+        +materialized: table
+      # Likewise the EBSX and SNOMED models the hand-written e_referral/ and
+      # snomed_reporting_model/ models read.
+      ebsx:
+        +enabled: true
+        +materialized: table
+      snomed:
+        +enabled: true
+        +materialized: table
+        snomed__stated_relationship:
+          +enabled: false
+        snomed__text_definition:
+          +enabled: false
+      snomed_history_aid:
         +enabled: true
         +materialized: table
 

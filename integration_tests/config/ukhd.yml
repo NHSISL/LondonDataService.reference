@@ -48,3 +48,16 @@ tables:
   - { schema: ODS_API, table: Role, source_db: ODS_API, model: false }
   - { schema: ODS_API, table: Role_Date, source_db: ODS_API, model: false }
   - { schema: ODS_API, table: Succ, source_db: ODS_API, model: false }
+  # Shaped as the real tables (columns from ../metadata/ukhd.json): sources only, for the package's
+  # own generated models over them, which its hand-written models read (e_referral/,
+  # snomed_reporting_model/).
+  - { schema: EBSX, table: EBSX03_Codified_Fields_SCD, model: false }
+  - { schema: EBSX, table: EBSX04_Organisations_SCD, model: false }
+  - { schema: EBSX, table: EBSX05_Services_SCD, model: false }
+  - { schema: SNOMED, table: Concepts_SCD, model: false }
+  - { schema: SNOMED, table: Descriptions_SCD, model: false }
+  - { schema: SNOMED, table: Ref_Set_Language_SCD, model: false }
+  - { schema: SNOMED, table: Ref_Set_Simple_SCD, model: false }
+  - { schema: SNOMED, table: Relationships_SCD, model: false }
+  - { schema: SNOMED_History_Aid, table: History_Substitution_Table_Concepts_SCD, model: false }
+  - { schema: SNOMED_History_Aid, table: Query_Table_Core_UK_SCD, model: false }

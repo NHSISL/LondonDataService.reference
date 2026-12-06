@@ -123,3 +123,47 @@ seeds:
         is_provider: boolean
         is_hosted_provider: boolean
         depth: integer
+  - name: expected_e_referral__priority
+    config:
+      column_types:
+        code: varchar
+        effective_from: timestamp
+  - name: expected_e_referral__organisation_organisation_role
+    config:
+      column_types:
+        org_id: varchar
+        role_code: varchar
+  - name: expected_e_referral__service_clinic_type
+    config:
+      column_types:
+        service_id: varchar
+        clinic_type: varchar
+  - name: expected_e_referral__service_polling_day_of_week
+    config:
+      column_types:
+        service_id: varchar
+        polling_day_of_week: varchar
+  - name: expected_snomed_reporting_model__sct_concept
+    config:
+      column_types:
+        id: bigint
+        effective_time: date
+        module_id: bigint
+        definition_status_id: bigint
+  - name: expected_snomed_reporting_model__sct_description
+    config:
+      column_types:
+        id: bigint
+        effective_time: date
+        module_id: bigint
+        concept_id: bigint
+        language_code: varchar
+        type_id: bigint
+        term: varchar
+        case_significance_id: bigint
+        description_type: varchar
+  - name: expected_snomed_reporting_model__sct_transitive_closure
+    config:
+      column_types:
+        sub_type_id: bigint
+        super_type_id: bigint

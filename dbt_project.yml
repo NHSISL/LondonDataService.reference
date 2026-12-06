@@ -23,6 +23,12 @@ vars:
   # LDS_REFERENCE_PREFIX_SCHEMAS is on: see macros/generate_schema_name.sql and
   # docs/environments.md.
   lds_reference_deployed_targets: ["test", "uat", "prod"]
+  # SNOMED's transitive closure is built a step at a time, to this many steps; its test fails if
+  # that is too few (docs/snomed.md).
+  lds_reference_snomed_max_depth: 40
+  # Add ETL01's extra closure rows (the root with super type -1, top-level concepts with
+  # themselves): open question Q21.
+  lds_reference_snomed_closure_etl01_rows: true
 
 models:
   lds_reference:
@@ -34,6 +40,14 @@ models:
       # Hand-written models over ODS_API: the organisation tree (docs/organisation.md).
       +materialized: table
       +schema: organisation
+    e_referral:
+      # Hand-written models over UKHD's EBSX tables: e-RS code lists, split (docs/e-referral.md).
+      +materialized: table
+      +schema: e_referral
+    snomed_reporting_model:
+      # NHS Digital's SNOMED CT reporting model over UKHD's SNOMED tables (docs/snomed.md).
+      +materialized: table
+      +schema: snomed_reporting_model
 
 seeds:
   lds_reference:

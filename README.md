@@ -71,6 +71,8 @@ To add a table, see [docs/adding-a-table.md](docs/adding-a-table.md). To contrib
 | [docs/environments.md](docs/environments.md) | Dev, test, UAT and prod: accounts, schemas, Snowflake setup, deployment |
 | [docs/adding-a-table.md](docs/adding-a-table.md) | Adding a table, step by step |
 | [docs/organisation.md](docs/organisation.md) | The organisation tree over `ODS_API`: models, rules, differences from ETL01 |
+| [docs/e-referral.md](docs/e-referral.md) | e-Referral code lists and lists split into rows, from UKHD's EBSX tables |
+| [docs/snomed.md](docs/snomed.md) | NHS Digital's SNOMED CT reporting model, transitive closure included |
 | [docs/migration.md](docs/migration.md) | Moving from the ETL01 Dictionary service |
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still to make, and those made |
 | [docs/placeholders.md](docs/placeholders.md) | Values assumed until someone confirms them |

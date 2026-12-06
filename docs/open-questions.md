@@ -20,29 +20,5 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q13 | Map each ETL01 Dictionary output table to its new model, for consumers moving over | Not done |
 | Q14 | For each of the 11 discontinued tables ETL01 reads ([migration.md](migration.md)): keep it frozen (`is_kept_on_discontinue: true`), move consumers to UKHFD's suggested replacement, or drop it? | Commented out of `config/ukhd.yml`, so not presented |
 | Q20 | Separate test and UAT Snowflake accounts (being requested), and until then the service users, roles and Azure DevOps names for the interim test and UAT databases in the development account | Interim: test and UAT are `_TEST` and `_UAT` databases in the development account, each with its own warehouse and roles ([environments.md](environments.md#accounts)); pipeline names are `TBC_` placeholders |
-
-## Resolved
-
-| Decision |
-|---|
-| The service and repository are the reference service, `lds.reference` (formerly "Dictionary"); source-agnostic, as it may hold reference data from other sources. |
-| Only configured tables get models; the starting list is the SCD tables ETL01 reads. |
-| Each configured table gets a current (SCD1) model; `history: true` adds a separate `__history` model, so no setting changes a model's grain. |
-| Column names are snake_case. Added columns: `is_in_source`, `effective_from`; history adds `effective_to` and `is_latest`. `Import_Date`, `Created_Date` and UKHD's `Effective_To` are not presented. |
-| Open period ends are filled with fixed dates by default (configurable, or null) so temporal joins are simple. |
-| Every model has its own YAML documenting its columns, including how effective and validity periods differ. |
-| `ODS_API` objects need a custom approach beside the generator. |
-| Q5: `ODS_API.Concept_SCD` and `Organisation_SCD` (SCD tables) get generated models; the other nine `ODS_API` objects are sources only (`model: false`), the base for hand-written models (owner). |
-| The hosted provider list and ETL01's `Meta.OrganisationRelationshipMapping` are public information, kept as seeds in `seeds/lookups/` (owner). |
-| Surrogate keys (`SK_*`) are not carried over from ETL01: models use ODS codes and other business keys only (owner). |
-| The organisation tree's rules are a seed (`lookups__organisation_tree_rule`), not code (owner). |
-| A table UKHFD discontinues is refused unless its entry sets `is_kept_on_discontinue: true`, a deliberate per-table choice. |
-| Q7: publishing UKHFD's list of tables and columns here (in `metadata/ukhd.json` and the generated models) is non-sensitive (owner). |
-| UKHFD names are mixed case (quoted), and share objects carry a `dim_` prefix. |
-| No UKHD business key has more than two columns. |
-| Q3: one Snowflake account per environment (dev, test, uat, prod) with the database named the same in each (`LDS_REFERENCE_DATABASE`). Every target, dev included, uses plain schema names (`ukhd`); each engineer has their own database, cloned in the development account (`<database>_<initials>`). Prefixed dev schemas (`dbt_<user>_ukhd`) are an opt-in for engineers sharing a database ([environments.md](environments.md)). |
-| Deployment is by Azure Pipelines first (`azure-pipelines.yml` running `scripts/deploy.sh`), GitHub Actions later. Pull requests never reach Snowflake. |
-| `ODS.SHAs_ITClusters_GORs_SCD` is not presented: UKHD flags several latest rows for 26 codes (113 rows, within as well as across its feeds; seen Dec 2026), and SHAs, IT clusters and GORs are obsolete. |
-| Q16: the final successor follows the succession chain to its end, recursively (`organisation__successor`), not ETL01's immediate successor (owner). |
-| Q19: parity. On Snowflake, `organisation__dissemination_descendent` has as many rows as ETL01's `OrganisationDisseminationDescendent` view: 46,275 in all, and the same count for each anchor (owner, Dec 2026; counts compared, not row by row). |
-| Each UKHD schema is built in a schema of its own, `ukhd__<schema>`, and tables are named without their schema (`ukhd__data_dictionary.treatment_function_code`, `organisation.edge`, `lookups.hosted_provider`); dbt model names keep the prefix (owner). |
+| Q21 | ETL01's SNOMED transitive closure has extra rows: the root (138875005) with super type -1, and each top-level concept with itself ([snomed.md](snomed.md#the-transitive-closure)). Keep them, or present only the closure? | Kept, for parity: var `lds_reference_snomed_closure_etl01_rows` (true) |
+| Q22 | ETL01's other non-standard models need tables not yet in `metadata/ukhd.json`: the ECDS Technical Output Specification code sets (`ECDS_TOS.Code_Sets`, split by sheet into 28 tables), output areas (OA, LSOA and MSOA boundaries and centroids, 2001 to 2021, with MSOA names), and `SNOMED.Ref_Set_Complex_Map_SCD` (discontinued, Q14). Which tables, and how to present geometry (Q4)? | Not built: their entries need a refresh against the share ([migration.md](migration.md#etl01s-own-models)) |

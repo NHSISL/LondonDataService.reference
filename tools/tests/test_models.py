@@ -6,9 +6,15 @@ from pathlib import Path
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-HAND_WRITTEN = sorted((REPO / "models" / "organisation").glob("*.sql")) + [
-    REPO / "macros" / "organisation.sql"
-]
+# Every model folder but the generated `ukhd/`, and the macros they call.
+HAND_WRITTEN = sorted(
+    path for path in (REPO / "models").glob("*/*.sql") if path.parent.name != "ukhd"
+) + [REPO / "macros" / name for name in ("organisation.sql", "e_referral.sql", "snomed.sql")]
+
+
+def test_every_hand_written_folder_is_checked():
+    folders = {path.parent.name for path in HAND_WRITTEN if path.parent.parent.name == "models"}
+    assert {"organisation", "e_referral", "snomed_reporting_model"} <= folders
 
 
 @pytest.mark.parametrize("path", HAND_WRITTEN, ids=lambda p: p.name)

@@ -1,0 +1,111 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_EBSX03_Codified_Fields_SCD
+    config:
+      column_types:
+        Code: varchar
+        Meaning: varchar
+        Display: varchar
+        Usage: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_EBSX04_Organisations_SCD
+    config:
+      column_types:
+        Org_ID: varchar
+        Org_Name: varchar
+        Org_Code: varchar
+        Parent_Org_ID: varchar
+        Org_Role_Cd: varchar
+        Post_code: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_EBSX05_Services_SCD
+    config:
+      column_types:
+        Service_Id: varchar
+        Service_Name: varchar
+        Appt_Type_Cd: varchar
+        Location_Org_Id: varchar
+        Provider_Org_Id: varchar
+        Specialty_Cd: varchar
+        Publish_Ind: boolean
+        Directly_Bookable_Ind: boolean
+        Beg_Effective_Dt: date
+        End_Effective_Dt: date
+        Routine: varchar
+        Urgent: boolean
+        Two_Week_Wait: bigint
+        Referrer_Alert_Present: boolean
+        Gender_Treated: varchar
+        Min_Age_Treated: bigint
+        Min_Age_Treated_Units: varchar
+        Max_Age_Treated: bigint
+        Max_Age_Treated_Units: varchar
+        Concept_Count: bigint
+        Accepts_Advice_Requests: boolean
+        On_Secondary_Care_Menu: boolean
+        Clinic_Type: varchar
+        Slot_Reservation_Period: bigint
+        Service_Transition_Date: date
+        Service_End_Date_Count: bigint
+        Last_Modified_Date_Of_Service_End_Date: date
+        Service_Transition_Date_Count: bigint
+        Last_Modified_Date_Of_Service_Transition_Date: date
+        IWT_Routine: varchar
+        IWT_Urgent: varchar
+        Advocacy_Ind: boolean
+        Interpreter_Ind: boolean
+        Transport_Ind: boolean
+        Restricted_Ind: boolean
+        Restricted_Dt_Tm: timestamp
+        Restricted_Reason_Cd: varchar
+        Restriction_Comments: varchar
+        Restricted_Count: bigint
+        Auth_Referrer_Count: bigint
+        Auth_Service_Count: bigint
+        Auth_Org_Count: bigint
+        Unpublished_Dt_Tm: timestamp
+        Unpublished_Count: bigint
+        Commissioning_Rule_Count: bigint
+        Endpoint_Id: varchar
+        Polling_Range: bigint
+        Polling_Freq_Type: varchar
+        Polling_Interval: bigint
+        Polling_Days_Of_Week: varchar
+        Capacity_Alert_Type: varchar
+        Capacity_Alert_Beg_Dt: date
+        Capacity_Alert_End_Dt: date
+        Capacity_Alert_Set_Dt_Tm: timestamp
+        Capacity_Alert_Org_Id: varchar
+        Accepts_Appointment_Requests: boolean
+        Accepts_Triage_Requests: boolean
+        Patient_Booking_Window_Start_Routine: varchar
+        Patient_Booking_Window_Start_Unit_Routine: varchar
+        Patient_Booking_Window_End_Routine: varchar
+        Patient_Booking_Window_End_Unit_Routine: varchar
+        Patient_Booking_Window_Start_Urgent: varchar
+        Patient_Booking_Window_Start_Unit_Urgent: varchar
+        Patient_Booking_Window_End_Urgent: varchar
+        Patient_Booking_Window_End_Unit_Urgent: varchar
+        Patient_Booking_Window_Start_2WW: varchar
+        Patient_Booking_Window_Start_Unit_2WW: varchar
+        Patient_Booking_Window_End_2WW: varchar
+        Patient_Booking_Window_End_Unit_2WW: varchar
+        Patient_Booking_Window_Exclude_Saturday: boolean
+        Patient_Booking_Window_Exclude_Sunday: boolean
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
