@@ -9,6 +9,12 @@
   (`dbt_<user>_ukhd`) are now an opt-in, `LDS_REFERENCE_PREFIX_SCHEMAS=true`, for engineers
   sharing a database. Deployed targets are never prefixed.
 
+- Decisions: the final successor follows the whole succession chain (Q16); ETL01's path dates
+  are kept for now (Q17, open). `organisation__dissemination_descendent` matches ETL01's view on
+  Snowflake: 46,275 rows, and the same for each anchor (Q19). The `ODS_API` keys
+  (`Organisation_SCD` on `OrgId_extension`, `Concept_SCD` on `id`) are confirmed by their unique
+  tests on the share.
+
 ### Removed
 - `ods__sh_as_it_clusters_go_rs` (`ODS.SHAs_ITClusters_GORs_SCD`): UKHD flags several latest rows
   for 26 codes, so its unique test failed, and the organisations are obsolete. Drop its table
