@@ -1,0 +1,62 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_Code_Sets
+    config:
+      column_types:
+        Sheet_Name: varchar
+        ECDS_UniqueID: varchar
+        Sort1: varchar
+        Sort2: varchar
+        Sort3: varchar
+        ECDS_Group1: varchar
+        ECDS_Group2: varchar
+        ECDS_Group3: varchar
+        ECDS_Description: varchar
+        ECDS_SearchTerms: varchar
+        SNOMED_Code: varchar
+        SNOMED_Description: varchar
+        SNOMED_TERM: varchar
+        Flag_Inj: varchar
+        Flag_AEC: varchar
+        Flag_Allergy: varchar
+        Flag_NotifiableDisease: varchar
+        Flag_Injury: varchar
+        Flag_Male: varchar
+        Flag_Female: varchar
+        Parent_Term: varchar
+        Maps_To_Self: boolean
+        ECDS_Notes: varchar
+        Notes: varchar
+        CDS10_Mapping_Diagnosis_Condition: varchar
+        CDS10_Mapping_Sub_Analysis_Code: varchar
+        CDS10_Mapping_Anatomical_Area: varchar
+        CDS_Code_Mapping_Used_For_HRG_Grouping: varchar
+        PbR_Category: varchar
+        CDS_Investigation_Mapping_That_Is_Used_For_HRG_Grouping: varchar
+        CDS_Treatment_Mapping_That_Is_Used_For_HRG_Grouping: varchar
+        ICD10_Mapping: varchar
+        Valid_From: date
+        Valid_To: date
+        Notes_For_Completing_The_Observation_Value_Field: varchar
+        Flag_SDEC: varchar
+        Core_List_Term: varchar
+        Core_List_Term_Description: varchar
+        Chief_Complaint_Core_List: varchar
+        Chief_Complaint_Max_List: varchar
+        SNOMED_UK_Preferred_Term: varchar
+        SNOMED_Fully_Specified_Name: varchar
+        Flag_ADS: varchar
+        Sort4: varchar
+        ICD10_Description: varchar
+        ICD11_Mapping: varchar
+        ICD11_Description: varchar
+        REFSET_UniqueID: varchar
+        Flag_Pain: varchar
+        ICD10_Code: varchar
+        Charlson: varchar
+        Elixhauser: varchar
+        File_Name: varchar
+        Unique_Column: varchar
+        Import_Date: timestamp
+        Created_Date: timestamp

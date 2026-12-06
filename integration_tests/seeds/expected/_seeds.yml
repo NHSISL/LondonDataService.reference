@@ -167,3 +167,40 @@ seeds:
       column_types:
         sub_type_id: bigint
         super_type_id: bigint
+  - name: expected_ecds_etos__diagnosis
+    config:
+      column_types:
+        ecds_unique_id: varchar
+        refset_unique_id: varchar
+        snomed_code: varchar
+        snomed_uk_preferred_term: varchar
+        snomed_fully_specified_name: varchar
+        ecds_description: varchar
+        ecds_group1: varchar
+        ecds_group2: varchar
+        ecds_group3: varchar
+        is_allergy: boolean
+        is_notifiable_disease: boolean
+        is_injury: boolean
+        is_male: boolean
+        is_female: boolean
+        is_sdec: boolean
+        is_ads: boolean
+        icd10_mapping: varchar
+        icd10_description: varchar
+        icd11_mapping: varchar
+        icd11_description: varchar
+        sort1: smallint
+        sort2: smallint
+        sort3: smallint
+        sort4: smallint
+        notes: varchar
+        valid_from: date
+        valid_to: date
+  - name: expected_geography__output_area
+    config:
+      column_types:
+        census_year: integer
+        oa_name: varchar
+        msoa_hcl_name: varchar
+        msoa_hcl_name_welsh: varchar

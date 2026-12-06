@@ -14,7 +14,7 @@ share it is `<Schema>`, and the table is `dim_<Table>`.
 |---|---|---|---|
 | UKHD `_SCD` tables, current | 93 | The generator: listed in `config/ukhd.yml` (92; `ODS.SHAs_ITClusters_GORs_SCD` is not presented: see the Resolved decisions in [open-questions.md](open-questions.md)) | Configured and refreshed |
 | UKHD `_SCD` tables UKHFD marks discontinued | 11 | `SNOMED.Ref_Set_Complex_Map_SCD` kept frozen; the other 10 commented out in `config/ukhd.yml` | Q14 |
-| UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | Pass-through models (to build) | Q4 |
+| UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | The 18 Ordnance Survey tables: sources for `geography__output_area` ([geography.md](geography.md)); the rest: pass-through models (to build) | Q4 |
 | `ODS_API` | 8 (of 11 in the share) | `Concept_SCD` and `Organisation_SCD`: generated models; the rest: sources (`model: false`) for hand-written models | Q15 |
 
 The 31 tables without SCD columns:
@@ -50,20 +50,9 @@ own. Those rebuilt here:
 | `E-Referral.*`: 22 code lists split out of EBSX03 by `Usage`; organisation roles, service clinic types and polling days split out of their lists | `models/e_referral/` ([e-referral.md](e-referral.md)) |
 | `NHSD_SnomedReportingModel.*`: NHS Digital's SNOMED CT reporting model, transitive closure included | `models/snomed_reporting_model/` ([snomed.md](snomed.md)) |
 | Organisation tables | `models/organisation/` ([organisation.md](organisation.md)) |
-
-Still to build (Q22). Their tables are configured but not yet in `metadata/ukhd.json`: they need a
-refresh against the share.
-
-- `ECDS_ETOS.*` (`Publish.ECDS_ETOS_*`): 28 tables, each the rows of one sheet (`Sheet_Name`) of
-  the latest file in `ECDS_TOS.Code_Sets`, with a `dv_IsActive` flag from `Valid_To`.
-- `dbo.OutputArea` (`Publish.dbo_OutputArea`): OAs, LSOAs and MSOAs for the 2001, 2011 and 2021
-  censuses from 18 `Ordnance_Survey` tables (boundaries and population-weighted centroids), with
-  MSOA names from `MSOA_Names.House_Of_Commons_Library_MSOA_Names_v3_SCD`. Geometry columns are
-  not presented. The procedure only selects the rows (its merge is not there), and fills
-  neither `SK_OutputAreaParentID` nor `TownsendScore`.
-- `Snomed.Ref_Set_Complex_Map` (`Publish.Snomed_Ref_Set_Complex_Map`): the current rows of
-  `SNOMED.Ref_Set_Complex_Map_SCD`, which UKHFD discontinued in 2017. It is kept frozen
-  (`is_kept_on_discontinue: true`), so its generated model comes with the refresh.
+| `ECDS_ETOS.*`: a table per sheet of the latest ECDS Technical Output Specification | `models/ecds_etos/` ([ecds-etos.md](ecds-etos.md)) |
+| `dbo.OutputArea`: OAs, LSOAs and MSOAs for 2001, 2011 and 2021 | `models/geography/` ([geography.md](geography.md)), without geometry, with MSOA names |
+| `Snomed.Ref_Set_Complex_Map` | `ukhd__snomed.ref_set_complex_map`, generated; kept frozen though discontinued (`is_kept_on_discontinue: true`) |
 
 `Snomed.Primary_Care_Domain_Ref_Set` is `ukhd__primary_care_domain.ref_set`. ETL01 also gave each
 row `ActiveFrom` and `FirstCreated` (from its first version) and `ActiveTo`; every version is in

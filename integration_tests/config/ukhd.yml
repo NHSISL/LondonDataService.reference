@@ -49,8 +49,8 @@ tables:
   - { schema: ODS_API, table: Role_Date, source_db: ODS_API, model: false }
   - { schema: ODS_API, table: Succ, source_db: ODS_API, model: false }
   # Shaped as the real tables (columns from ../metadata/ukhd.json): sources only, for the package's
-  # own generated models over them, which its hand-written models read (e_referral/,
-  # snomed_reporting_model/).
+  # own generated models over them or for its hand-written models (e_referral/,
+  # snomed_reporting_model/, ecds_etos/, geography/).
   - { schema: EBSX, table: EBSX03_Codified_Fields_SCD, model: false }
   - { schema: EBSX, table: EBSX04_Organisations_SCD, model: false }
   - { schema: EBSX, table: EBSX05_Services_SCD, model: false }
@@ -61,3 +61,23 @@ tables:
   - { schema: SNOMED, table: Relationships_SCD, model: false }
   - { schema: SNOMED_History_Aid, table: History_Substitution_Table_Concepts_SCD, model: false }
   - { schema: SNOMED_History_Aid, table: Query_Table_Core_UK_SCD, model: false }
+  - { schema: ECDS_TOS, table: Code_Sets, model: false }
+  - { schema: MSOA_Names, table: House_Of_Commons_Library_MSOA_Names_v3_SCD, source_db: UKHF, model: false }
+  - { schema: Ordnance_Survey, table: LSOA_2011, model: false }
+  - { schema: Ordnance_Survey, table: LSOA_DEC_2021_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: LSOA_FEB_2004, model: false }
+  - { schema: Ordnance_Survey, table: LSOAs_December_2001_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: LSOAs_December_2011_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: LSOAs_December_2021_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: MSOA_2011, model: false }
+  - { schema: Ordnance_Survey, table: MSOA_AUG_2004, model: false }
+  - { schema: Ordnance_Survey, table: MSOA_DEC_2021_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: MSOAs_December_2001_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: MSOAs_December_2011_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: MSOAs_December_2021_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2001_Boundaries_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2001_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2011_Boundaries_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2011_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2021_Boundaries_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2021_Population_Weighted_Centroids, model: false }

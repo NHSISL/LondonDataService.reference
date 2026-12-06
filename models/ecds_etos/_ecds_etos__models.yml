@@ -1,0 +1,1415 @@
+# Hand-written models: the ECDS Technical Output Specification, one table per sheet. See
+# docs/ecds-etos.md.
+version: 2
+
+models:
+  - name: ecds_etos__code_set
+    description: |
+      Every row of the latest ECDS Technical Output Specification file in UKHD's
+      `ECDS_TOS.Code_Sets` (the file loaded most recently), typed. Each `ecds_etos__<sheet>` model
+      is one sheet of it.
+    columns:
+      - name: sheet_name
+        description: "The specification's sheet the row is on."
+        data_tests: [not_null]
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: ecds_group2
+        description: "The second level of the specification's grouping."
+      - name: ecds_group3
+        description: "The third level of the specification's grouping."
+      - name: is_allergy
+        description: "The specification's `Flag_Allergy`."
+      - name: is_notifiable_disease
+        description: "The specification's `Flag_NotifiableDisease`."
+      - name: is_injury
+        description: "The specification's `Flag_Injury`."
+      - name: is_male
+        description: "The specification's `Flag_Male`: valid for males."
+      - name: is_female
+        description: "The specification's `Flag_Female`: valid for females."
+      - name: is_sdec
+        description: "The specification's `Flag_SDEC` (same day emergency care)."
+      - name: is_ads
+        description: "The specification's `Flag_ADS`."
+      - name: is_pain
+        description: "The specification's `Flag_Pain`."
+      - name: icd10_mapping
+        description: 'The ICD-10 code the diagnosis maps to.'
+      - name: icd10_description
+        description: "The ICD-10 code's description."
+      - name: icd11_mapping
+        description: 'The ICD-11 code the diagnosis maps to.'
+      - name: icd11_description
+        description: "The ICD-11 code's description."
+      - name: pbr_category
+        description: 'The payment by results category.'
+      - name: cds_code_mapping_used_for_hrg_grouping
+        description: 'The CDS code used for HRG grouping.'
+      - name: cds_investigation_mapping_used_for_hrg_grouping
+        description: 'The CDS investigation code used for HRG grouping.'
+      - name: cds_treatment_mapping_used_for_hrg_grouping
+        description: 'The CDS treatment code used for HRG grouping.'
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+      - name: file_name
+        description: 'The specification file the row is from (the latest loaded).'
+
+  - name: ecds_etos__accessible_information_professional_required
+    description: |
+      The ECDS Technical Output Specification's accessible info prof req codes (ETL01
+      `ECDS_ETOS.AccessibleInformationProfessionalRequired`): the sheet ending `ACCESSIBLE INFO PROF REQ` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: ACCESSIBLE INFO PROF REQ
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__accommodation_status
+    description: |
+      The ECDS Technical Output Specification's accommodation status codes (ETL01
+      `ECDS_ETOS.AccomodationStatus`): the sheet ending `ACCOMMODATION STATUS` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: ACCOMMODATION STATUS
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__acuity
+    description: |
+      The ECDS Technical Output Specification's acuity codes (ETL01
+      `ECDS_ETOS.Acuity`): the sheet ending `ACUITY` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: ACUITY
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__arrival_mode
+    description: |
+      The ECDS Technical Output Specification's arrival mode codes (ETL01
+      `ECDS_ETOS.ArrivalMode`): the sheet ending `ARRIVAL MODE` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: ARRIVAL MODE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__attendance_source
+    description: |
+      The ECDS Technical Output Specification's attendance source codes (ETL01
+      `ECDS_ETOS.AttendanceSource`): the sheet ending `ATTENDANCE SOURCE` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: ATTENDANCE SOURCE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__chief_complaint
+    description: |
+      The ECDS Technical Output Specification's chief complaint codes (ETL01
+      `ECDS_ETOS.ChiefComplaint`): the sheet ending `CHIEF COMPLAINT` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: CHIEF COMPLAINT
+        etos_columns:
+          - is_pain
+          - is_injury
+          - is_male
+          - is_female
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: is_pain
+        description: "The specification's `Flag_Pain`."
+      - name: is_injury
+        description: "The specification's `Flag_Injury`."
+      - name: is_male
+        description: "The specification's `Flag_Male`: valid for males."
+      - name: is_female
+        description: "The specification's `Flag_Female`: valid for females."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__coded_assessment_tool_type
+    description: |
+      The ECDS Technical Output Specification's coded assessment tool type codes (ETL01
+      `ECDS_ETOS.CodedAssessmentToolType`): the sheet ending `CODED ASSESSMENT TOOL TYPE` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: CODED ASSESSMENT TOOL TYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__coded_finding
+    description: |
+      The ECDS Technical Output Specification's coded finding codes (ETL01
+      `ECDS_ETOS.CodedFinding`): the sheet ending `CODED FINDING` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: CODED FINDING
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__coded_observation
+    description: |
+      The ECDS Technical Output Specification's coded observation codes (ETL01
+      `ECDS_ETOS.CodedObservation`): the sheet ending `CODED OBSERVATION` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: CODED OBSERVATION
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__comorbidity
+    description: |
+      The ECDS Technical Output Specification's comorbidity codes (ETL01
+      `ECDS_ETOS.Comorbidity`): the sheet ending `COMORBIDITY` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: COMORBIDITY
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__diagnosis
+    description: |
+      The ECDS Technical Output Specification's diagnosis codes (ETL01
+      `ECDS_ETOS.Diagnosis`): the sheet ending `DIAGNOSIS` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: DIAGNOSIS
+        etos_columns:
+          - ecds_group2
+          - ecds_group3
+          - is_allergy
+          - is_notifiable_disease
+          - is_injury
+          - is_male
+          - is_female
+          - is_sdec
+          - is_ads
+          - icd10_mapping
+          - icd10_description
+          - icd11_mapping
+          - icd11_description
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: ecds_group2
+        description: "The second level of the specification's grouping."
+      - name: ecds_group3
+        description: "The third level of the specification's grouping."
+      - name: is_allergy
+        description: "The specification's `Flag_Allergy`."
+      - name: is_notifiable_disease
+        description: "The specification's `Flag_NotifiableDisease`."
+      - name: is_injury
+        description: "The specification's `Flag_Injury`."
+      - name: is_male
+        description: "The specification's `Flag_Male`: valid for males."
+      - name: is_female
+        description: "The specification's `Flag_Female`: valid for females."
+      - name: is_sdec
+        description: "The specification's `Flag_SDEC` (same day emergency care)."
+      - name: is_ads
+        description: "The specification's `Flag_ADS`."
+      - name: icd10_mapping
+        description: 'The ICD-10 code the diagnosis maps to.'
+      - name: icd10_description
+        description: "The ICD-10 code's description."
+      - name: icd11_mapping
+        description: 'The ICD-11 code the diagnosis maps to.'
+      - name: icd11_description
+        description: "The ICD-11 code's description."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__diagnosis_qualifier
+    description: |
+      The ECDS Technical Output Specification's diagnosis qualifier codes (ETL01
+      `ECDS_ETOS.DiagnosisQualifier`): the sheet ending `DIAGNOSIS QUALIFIER` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: DIAGNOSIS QUALIFIER
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__discharge_destination
+    description: |
+      The ECDS Technical Output Specification's discharge destination codes (ETL01
+      `ECDS_ETOS.DischargeDestination`): the sheet ending `DISCHARGE DESTINATION` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: DISCHARGE DESTINATION
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__discharge_follow_up
+    description: |
+      The ECDS Technical Output Specification's discharge follow up codes (ETL01
+      `ECDS_ETOS.DischargeFollowUp`): the sheet ending `DISCHARGE FOLLOW UP` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: DISCHARGE FOLLOW UP
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__discharge_status
+    description: |
+      The ECDS Technical Output Specification's discharge status codes (ETL01
+      `ECDS_ETOS.DischargeStatus`): the sheet ending `DISCHARGE STATUS` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: DISCHARGE STATUS
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__injury_activity_status
+    description: |
+      The ECDS Technical Output Specification's injury activity status codes (ETL01
+      `ECDS_ETOS.InjuryActivityStatus`): the sheet ending `INJURY ACTIVITY STATUS` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: INJURY ACTIVITY STATUS
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__injury_activity_type
+    description: |
+      The ECDS Technical Output Specification's injury activity type codes (ETL01
+      `ECDS_ETOS.InjuryActivityType`): the sheet ending `INJURY ACTIVITY TYPE` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: INJURY ACTIVITY TYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__injury_drug_alcohol
+    description: |
+      The ECDS Technical Output Specification's injury drug alcohol codes (ETL01
+      `ECDS_ETOS.InjuryDrugAlcohol`): the sheet ending `INJURY DRUG ALCOHOL` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: INJURY DRUG ALCOHOL
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__injury_intent
+    description: |
+      The ECDS Technical Output Specification's injury intent codes (ETL01
+      `ECDS_ETOS.InjuryIntent`): the sheet ending `INJURY INTENT` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: INJURY INTENT
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__injury_mechanism
+    description: |
+      The ECDS Technical Output Specification's injury mechanism codes (ETL01
+      `ECDS_ETOS.InjuryMechanism`): the sheet ending `INJURY MECHANISM` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: INJURY MECHANISM
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__interpreter_language
+    description: |
+      The ECDS Technical Output Specification's interpreter language codes (ETL01
+      `ECDS_ETOS.InterpreterLanguage`): the sheet ending `INTERPRETER LANGUAGE` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: INTERPRETER LANGUAGE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__investigation
+    description: |
+      The ECDS Technical Output Specification's investigation codes (ETL01
+      `ECDS_ETOS.Investigation`): the sheet ending `INVESTIGATION` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: INVESTIGATION
+        etos_columns:
+          - pbr_category
+          - cds_code_mapping_used_for_hrg_grouping
+          - cds_investigation_mapping_used_for_hrg_grouping
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: pbr_category
+        description: 'The payment by results category.'
+      - name: cds_code_mapping_used_for_hrg_grouping
+        description: 'The CDS code used for HRG grouping.'
+      - name: cds_investigation_mapping_used_for_hrg_grouping
+        description: 'The CDS investigation code used for HRG grouping.'
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__place_of_injury
+    description: |
+      The ECDS Technical Output Specification's place of injury codes (ETL01
+      `ECDS_ETOS.PlaceofInjury`): the sheet ending `PLACE OF INJURY` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: PLACE OF INJURY
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__referred_to_service
+    description: |
+      The ECDS Technical Output Specification's referred to service codes (ETL01
+      `ECDS_ETOS.ReferredToService`): the sheet ending `REFERRED TO SERVICE` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: REFERRED TO SERVICE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__safeguarding
+    description: |
+      The ECDS Technical Output Specification's safeguarding codes (ETL01
+      `ECDS_ETOS.Safeguarding`): the sheet ending `SAFEGUARDING` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: SAFEGUARDING
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__sickness_absence_category
+    description: |
+      The ECDS Technical Output Specification's sickness absence category codes (ETL01
+      `ECDS_ETOS.SicknessAbsenceCategory`): the sheet ending `SICKNESS ABSENCE CATEGORY` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: SICKNESS ABSENCE CATEGORY
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__spoken_language
+    description: |
+      The ECDS Technical Output Specification's spoken language codes (ETL01
+      `ECDS_ETOS.SpokenLanguage`): the sheet ending `SPOKEN LANGUAGE` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: SPOKEN LANGUAGE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."
+
+  - name: ecds_etos__treatment
+    description: |
+      The ECDS Technical Output Specification's treatment codes (ETL01
+      `ECDS_ETOS.Treatment`): the sheet ending `TREATMENT` of the latest specification, one row per
+      SNOMED code.
+    config:
+      meta:
+        etos_sheet: TREATMENT
+        etos_columns:
+          - pbr_category
+          - cds_code_mapping_used_for_hrg_grouping
+          - cds_treatment_mapping_used_for_hrg_grouping
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_code]
+    columns:
+      - name: ecds_unique_id
+        description: "The specification's identifier of the row (`ECDS_UniqueID`)."
+      - name: refset_unique_id
+        description: 'The reference set the code is in (`REFSET_UniqueID`); `Code deprecated` if it is no longer used.'
+      - name: snomed_code
+        description: 'The SNOMED CT code.'
+        data_tests: [not_null]
+      - name: snomed_uk_preferred_term
+        description: "The code's UK preferred term."
+      - name: snomed_fully_specified_name
+        description: "The code's fully specified name."
+      - name: ecds_description
+        description: "The code's description in ECDS."
+      - name: ecds_group1
+        description: "The first level of the specification's grouping."
+      - name: pbr_category
+        description: 'The payment by results category.'
+      - name: cds_code_mapping_used_for_hrg_grouping
+        description: 'The CDS code used for HRG grouping.'
+      - name: cds_treatment_mapping_used_for_hrg_grouping
+        description: 'The CDS treatment code used for HRG grouping.'
+      - name: sort1
+        description: 'Display order, first level.'
+      - name: sort2
+        description: 'Display order, second level.'
+      - name: sort3
+        description: 'Display order, third level.'
+      - name: sort4
+        description: 'Display order, fourth level.'
+      - name: notes
+        description: "The specification's notes."
+      - name: valid_from
+        description: 'The date the code is valid from.'
+      - name: valid_to
+        description: 'The date the code is valid to; null if it has no end.'
+      - name: is_active
+        description: "`false` if the reference set says `Code deprecated` or `valid_to` is on or before the day of the build, as ETL01's `dv_IsActive`."

@@ -15,9 +15,15 @@
 - The integration tests build both over synthetic EBSX and SNOMED tables.
 - `primary_care_domain__ref_set__history` (`ukhd__primary_care_domain.ref_set__history`): every
   version of the primary care domain reference set, for ETL01's first-active dates.
-- Configured, for the next refresh: `ECDS_TOS.Code_Sets` and 18 `Ordnance_Survey` output area
-  tables (sources for ETL01's ECDS_ETOS and output area models, Q22), the House of Commons Library
-  MSOA names (v3), and `SNOMED.Ref_Set_Complex_Map_SCD`, kept though discontinued (Q14).
+- ECDS Technical Output Specification models (`models/ecds_etos/`, schema `ecds_etos`): the
+  latest specification's rows, and a table for each of the 28 sheets ETL01 presented
+  ([docs/ecds-etos.md](docs/ecds-etos.md)). A test warns when the specification adds a sheet.
+- `geography__output_area` (`geography.output_area`): census OAs, LSOAs and MSOAs for 2001, 2011
+  and 2021 from 18 `Ordnance_Survey` tables, with the House of Commons Library's MSOA names, as
+  ETL01's `dbo.OutputArea` without geometry ([docs/geography.md](docs/geography.md)).
+- Sources for `ECDS_TOS.Code_Sets` and the `Ordnance_Survey` tables; generated models for the
+  House of Commons Library MSOA names (v3) and `SNOMED.Ref_Set_Complex_Map_SCD`, kept though
+  UKHFD discontinued it (Q14).
 
 ### Changed
 - **Every table moves.** Each UKHD schema is built in a schema of its own, `ukhd__<schema>`

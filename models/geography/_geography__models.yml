@@ -1,0 +1,40 @@
+# Hand-written models over UKHD's Ordnance Survey and MSOA name tables. See docs/geography.md.
+version: 2
+
+models:
+  - name: geography__output_area
+    description: |
+      Census output areas, lower layer and middle layer super output areas for England and Wales,
+      2001, 2011 and 2021 (ETL01 `dbo.OutputArea`, without its geometry): one row per census,
+      type and code, from the Ordnance Survey boundary and population-weighted centroid tables,
+      with the House of Commons Library's names for MSOAs.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [census_year, oa_type, oa_code]
+    columns:
+      - name: census_year
+        description: The census the area is from (2001, 2011 or 2021).
+        data_tests: [not_null]
+      - name: oa_type
+        description: "`O` output area, `L` lower layer super output area (LSOA), `M` middle layer super output area (MSOA)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [O, L, M]
+      - name: oa_code
+        description: The area's ONS code (`E00000001`, `E01000001`, `E02000001`).
+        data_tests: [not_null]
+      - name: oa_name
+        description: |
+          The area's ONS name, from its boundary table, else its centroid table. An output area,
+          which has no name, is named by its code (as ETL01). Null where neither table has a name
+          (a 2021 LSOA or MSOA only in the centroid table).
+      - name: msoa_hcl_name
+        description: For an MSOA, its House of Commons Library name (`MSOA_HCL_Name`), matched on code.
+      - name: msoa_hcl_name_welsh
+        description: For a Welsh MSOA, its House of Commons Library name in Welsh.
+      - name: has_boundary
+        description: Whether the area is in the census's Ordnance Survey boundary table.
+      - name: has_population_weighted_centroid
+        description: Whether the area is in the census's population-weighted centroid table.

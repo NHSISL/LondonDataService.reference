@@ -1,0 +1,156 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_LSOA_2011
+    config:
+      column_types:
+        ID: bigint
+        LSOA11CD: varchar
+        LSOA11NM: varchar
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_LSOA_DEC_2021_EW_BFE
+    config:
+      column_types:
+        ID: bigint
+        LSOA21CD: varchar
+        LSOA21NM: varchar
+        GlobalID: varchar
+        geom_Varbinary: varchar
+  - name: dim_LSOA_FEB_2004
+    config:
+      column_types:
+        Code: varchar
+        Name: varchar
+        geom: varchar
+        created_date: timestamp
+        import_date: timestamp
+        geom_Varbinary: varchar
+  - name: dim_LSOAs_December_2001_Population_Weighted_Centroids
+    config:
+      column_types:
+        ID: bigint
+        objectid: bigint
+        lsoa01cd: varchar
+        lsoa01nm: varchar
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_LSOAs_December_2011_Population_Weighted_Centroids
+    config:
+      column_types:
+        ID: bigint
+        objectid: bigint
+        lsoa11cd: varchar
+        lsoa11nm: varchar
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_LSOAs_December_2021_Population_Weighted_Centroids
+    config:
+      column_types:
+        ID: bigint
+        LSOA21CD: varchar
+        GlobalID: varchar
+        Geom_Varbinary: varchar
+  - name: dim_MSOA_2011
+    config:
+      column_types:
+        ID: bigint
+        MSOA11CD: varchar
+        MSOA11NM: varchar
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_MSOA_AUG_2004
+    config:
+      column_types:
+        Code: varchar
+        Name: varchar
+        geom: varchar
+        created_date: timestamp
+        import_date: timestamp
+        geom_Varbinary: varchar
+  - name: dim_MSOA_DEC_2021_EW_BFE
+    config:
+      column_types:
+        ID: bigint
+        MSOA21CD: varchar
+        MSOA21NM: varchar
+        GlobalID: varchar
+        geom_Varbinary: varchar
+  - name: dim_MSOAs_December_2001_Population_Weighted_Centroids
+    config:
+      column_types:
+        ID: bigint
+        objectid: bigint
+        msoa01cd: varchar
+        msoa01nm: varchar
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_MSOAs_December_2011_Population_Weighted_Centroids
+    config:
+      column_types:
+        ID: bigint
+        objectid: bigint
+        msoa11cd: varchar
+        msoa11nm: varchar
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_MSOAs_December_2021_Population_Weighted_Centroids
+    config:
+      column_types:
+        ID: bigint
+        MSOA21CD: varchar
+        GlobalID: varchar
+        Geom_Varbinary: varchar
+  - name: dim_OAs_December_2001_Boundaries_EW_BFE
+    config:
+      column_types:
+        ID: bigint
+        FID: bigint
+        OA01CD: varchar
+        OA01CDOLD: varchar
+        Shape__Are: double
+        Shape__Len: double
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_OAs_December_2001_Population_Weighted_Centroids
+    config:
+      column_types:
+        ID: bigint
+        objectid: bigint
+        oa01cd: varchar
+        oa01cdold: varchar
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_OAs_December_2011_Boundaries_EW_BFE
+    config:
+      column_types:
+        ID: bigint
+        FID: bigint
+        OA11CD: varchar
+        LAD11CD: varchar
+        Shape__Are: double
+        Shape__Len: double
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_OAs_December_2011_Population_Weighted_Centroids
+    config:
+      column_types:
+        ID: bigint
+        FID: bigint
+        OA11CD: varchar
+        geom: varchar
+        geom_Varbinary: varchar
+  - name: dim_OAs_December_2021_Boundaries_EW_BFE
+    config:
+      column_types:
+        ID: bigint
+        OA21CD: varchar
+        GlobalID: varchar
+        geom_Varbinary: varchar
+  - name: dim_OAs_December_2021_Population_Weighted_Centroids
+    config:
+      column_types:
+        ID: bigint
+        OA21CD: varchar
+        GlobalID: varchar
+        Geom_Varbinary: varchar

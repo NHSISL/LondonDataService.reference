@@ -9,12 +9,27 @@ REPO = Path(__file__).resolve().parents[2]
 # Every model folder but the generated `ukhd/`, and the macros they call.
 HAND_WRITTEN = sorted(
     path for path in (REPO / "models").glob("*/*.sql") if path.parent.name != "ukhd"
-) + [REPO / "macros" / name for name in ("organisation.sql", "e_referral.sql", "snomed.sql")]
+) + [
+    REPO / "macros" / name
+    for name in (
+        "organisation.sql",
+        "e_referral.sql",
+        "snomed.sql",
+        "ecds_etos.sql",
+        "geography.sql",
+    )
+]
 
 
 def test_every_hand_written_folder_is_checked():
     folders = {path.parent.name for path in HAND_WRITTEN if path.parent.parent.name == "models"}
-    assert {"organisation", "e_referral", "snomed_reporting_model"} <= folders
+    assert {
+        "organisation",
+        "e_referral",
+        "snomed_reporting_model",
+        "ecds_etos",
+        "geography",
+    } <= folders
 
 
 @pytest.mark.parametrize("path", HAND_WRITTEN, ids=lambda p: p.name)

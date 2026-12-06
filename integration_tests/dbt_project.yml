@@ -38,6 +38,12 @@ seeds:
         +schema: SNOMED
       SNOMED_History_Aid:
         +schema: SNOMED_History_Aid
+      ECDS_TOS:
+        +schema: ECDS_TOS
+      MSOA_Names:
+        +schema: MSOA_Names
+      Ordnance_Survey:
+        +schema: Ordnance_Survey
   # The package's real hosted provider list and anchors name real organisations; the synthetic
   # stand-ins in seeds/organisation/ name the synthetic ones.
   lds_reference:
@@ -62,8 +68,8 @@ models:
       ods_api:
         +enabled: true
         +materialized: table
-      # Likewise the EBSX and SNOMED models the hand-written e_referral/ and
-      # snomed_reporting_model/ models read.
+      # Likewise the EBSX, SNOMED and MSOA name models the hand-written e_referral/,
+      # snomed_reporting_model/ and geography/ models read.
       ebsx:
         +enabled: true
         +materialized: table
@@ -74,7 +80,12 @@ models:
           +enabled: false
         snomed__text_definition:
           +enabled: false
+        snomed__ref_set_complex_map:
+          +enabled: false
       snomed_history_aid:
+        +enabled: true
+        +materialized: table
+      msoa_names:
         +enabled: true
         +materialized: table
 

@@ -48,6 +48,14 @@ models:
       # NHS Digital's SNOMED CT reporting model over UKHD's SNOMED tables (docs/snomed.md).
       +materialized: table
       +schema: snomed_reporting_model
+    ecds_etos:
+      # The ECDS Technical Output Specification, a table per sheet (docs/ecds-etos.md).
+      +materialized: table
+      +schema: ecds_etos
+    geography:
+      # Census output areas and their names, over UKHD's Ordnance Survey tables (docs/geography.md).
+      +materialized: table
+      +schema: geography
 
 seeds:
   lds_reference:
