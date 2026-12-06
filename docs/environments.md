@@ -195,7 +195,7 @@ scripts/deploy.sh --target dev|test|uat|prod [--dry-run]
 [`scripts/deploy.sh`](../scripts/deploy.sh) checks the variables the target needs (deployed
 targets also need `SNOWFLAKE_PRIVATE_KEY_PATH`), checks the generated models are current
 (`lds-reference generate --check`), checks a deployed environment (`check_environment`, above)
-and runs `dbt build --target <target>`: seeds, models and their tests. `--dry-run` parses the project and lists `database.schema.name` of everything it would
+and runs `dbt build --target <target>`: seeds, models and their tests. `--dry-run` parses the project and lists `database.schema.table` (the table's name, dbt's alias) of everything it would
 build, without connecting, so placeholder values for the variables are enough.
 
 [`azure-pipelines.yml`](../azure-pipelines.yml) runs it (each stage is

@@ -356,6 +356,15 @@ def test_generate_without_a_snapshot_warns_for_every_table(project, capsys):
         ),
         (lambda d: d["tables"].append(dict(d["tables"][0])), "is listed twice"),
         (lambda d: d.update(output_schema="ukhd"), "`output_schema` must contain `{schema}`"),
+        # Escaped braces are literal text: every folder would get the schema `ukhd__{schema}`.
+        (lambda d: d.update(output_schema="ukhd__{{schema}}"), "must contain `{schema}`"),
+        (
+            lambda d: d.update(output_schema="ref_{database}_{schema}"),
+            "`output_schema` can only use `{schema}`, not `{database}`",
+        ),
+        (lambda d: d.update(output_schema="ukhd__{schema!r}"), "can only use `{schema}`"),
+        (lambda d: d.update(output_schema="ukhd__{schema:>9}"), "can only use `{schema}`"),
+        (lambda d: d.update(output_schema="ukhd__{schema"), "`output_schema` is not a template"),
     ],
 )
 def test_config_errors(project, capsys, change, message):

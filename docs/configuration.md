@@ -11,7 +11,7 @@
 | `drop_column_prefixes` | Source columns starting with these (any case) are not presented |
 | `column_renames` | Source column name (any case) to output name, where snake_case would be a reserved word or unclear |
 | `schema_aliases` | UKHFD schema to the folder and model-name prefix (and, for a physical schema, the source name), where snake_case of the schema isn't wanted |
-| `output_schema` | The schema each model's table is built in; `{schema}` is its folder. Default `ukhd__{schema}`; it must contain `{schema}`. The table is named without the folder ([design.md](design.md#names-in-snowflake)) |
+| `output_schema` | The schema each model's table is built in; `{schema}` is its folder. Default `ukhd__{schema}`; it must contain `{schema}` once, and no other `{...}` field (`{{` and `}}` are literal braces). The table is named without the folder ([design.md](design.md#names-in-snowflake)) |
 | `tables[].schema`, `.table` | The table as UKHFD's `Release_Details` views name it (no `dim_` prefix) |
 | `tables[].source_db` | `Source_DB` in `All_Available_Tables`, which picks the table's catalogue row: a dataset label, not a database (every object is read from the share's database, `ukhfd_database`). Default `UKHD`; `ODS_API` for the `ODS_API` tables |
 | `tables[].history` | Also make a `__history` model; default false |

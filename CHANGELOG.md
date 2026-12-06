@@ -11,7 +11,10 @@
   ([docs/design.md](docs/design.md#names-in-snowflake)). dbt model names, and so `ref()`, are
   unchanged. Drop the old `ukhd` schema and the old organisation and lookups tables from
   databases that have them.
-- `check_environment` lists the schemas the build uses.
+- `check_environment` lists the schemas the build uses, and `deploy.sh --dry-run` lists the
+  tables by the names the build gives them (`organisation.edge`), not the model names.
+- `output_schema` must contain `{schema}` once and no other field: `ref_{database}_{schema}` or
+  `ukhd__{{schema}}` (literal braces) is a configuration error, not a failure while generating.
 - Schemas are named the same in every target, dev included (`ukhd`, `organisation`, `lookups`):
   each engineer builds in a database of their own, cloned in the development account
   ([docs/environments.md](docs/environments.md#engineers-own-databases)). Prefixed dev schemas

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import string
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -125,10 +126,7 @@ def load_config(project_dir: Path) -> Config:
         tables.append(table)
 
     renames = {str(k).lower(): str(v) for k, v in (raw.get("column_renames") or {}).items()}
-    output_schema = str(raw.get("output_schema", "ukhd__{schema}"))
-    if "{schema}" not in output_schema:
-        # One schema for every UKHD schema would put tables of the same name together.
-        raise ConfigError(f"{path.name}: `output_schema` must contain `{{schema}}`")
+    output_schema = _output_schema(path.name, str(raw.get("output_schema", "ukhd__{schema}")))
     descriptions_path = project_dir / DESCRIPTIONS_PATH
     descriptions = {}
     if descriptions_path.exists():
@@ -145,3 +143,30 @@ def load_config(project_dir: Path) -> Config:
         descriptions=descriptions,
         output_schema=output_schema,
     )
+
+
+def _output_schema(file: str, template: str) -> str:
+    """`output_schema`, checked: it names each UKHD schema's own schema, with `{schema}` once.
+
+    One schema for every UKHD schema would put tables of the same name together, so `{schema}`
+    must be there; escaped braces (`{{schema}}`) are literal text, and any other field would fail
+    when models are generated.
+    """
+    try:
+        parts = list(string.Formatter().parse(template))
+    except ValueError as error:
+        raise ConfigError(f"{file}: `output_schema` is not a template ({error})") from None
+    fields = [(name, spec, conversion) for _, name, spec, conversion in parts if name is not None]
+    for name, spec, conversion in fields:
+        if name != "schema" or spec or conversion:
+            shown = (
+                "{"
+                + name
+                + (f"!{conversion}" if conversion else "")
+                + (f":{spec}" if spec else "")
+                + "}"
+            )
+            raise ConfigError(f"{file}: `output_schema` can only use `{{schema}}`, not `{shown}`")
+    if len(fields) != 1:
+        raise ConfigError(f"{file}: `output_schema` must contain `{{schema}}` once")
+    return template

@@ -62,9 +62,10 @@ lds-reference generate --check
 if $dry_run; then
     "${dbt[@]}" parse --target "$target"
     echo "deploy: dry run; would build:"
+    # The relations the build makes: a model's alias is its table's name (docs/design.md).
     "${dbt[@]}" --quiet ls --target "$target" --resource-type seed model \
-        --output json --output-keys "database schema name" |
-        python -c 'import json, sys; [print("  {database}.{schema}.{name}".format(**json.loads(line))) for line in sys.stdin]'
+        --output json --output-keys "database schema alias" |
+        python -c 'import json, sys; [print("  {database}.{schema}.{alias}".format(**json.loads(line))) for line in sys.stdin]'
     echo "deploy: dry run; not run: dbt build --target $target"
     exit 0
 fi

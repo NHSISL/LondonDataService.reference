@@ -374,3 +374,26 @@ def test_no_table_repeats_its_schema_name():
     assert {schema for schema, _ in relations} >= {"organisation", "lookups"}
     repeats = [f"{s}.{a}" for s, a in relations if a.startswith(s.split("__")[-1] + "__")]
     assert not repeats, f"tables named with their schema's name: {repeats[:5]}"
+
+
+@pytest.mark.skipif(
+    shutil.which("dbt") is None or shutil.which("lds-reference") is None,
+    reason="dbt or lds-reference is not installed",
+)
+def test_deploy_dry_run_lists_the_tables_the_build_makes():
+    env = dict(
+        SNOWFLAKE_ACCOUNT="parse-only",
+        SNOWFLAKE_USER="u",
+        SNOWFLAKE_ROLE="r",
+        SNOWFLAKE_WAREHOUSE="w",
+        LDS_REFERENCE_DATABASE="D",
+        DO_NOT_TRACK="1",
+        SNOWFLAKE_PRIVATE_KEY_PATH="/no/key.p8",
+    )
+    result = run(DEPLOY, "--target", "prod", "--dry-run", **env)
+    assert result.returncode == 0, result.stdout + result.stderr
+    listed = [line.strip() for line in result.stdout.splitlines() if line.startswith("  D.")]
+    assert "D.organisation.edge" in listed
+    assert "D.lookups.hosted_provider" in listed
+    assert "D.ukhd__ods_api.concept" in listed
+    assert not [t for t in listed if "organisation__" in t or "lookups__" in t]
