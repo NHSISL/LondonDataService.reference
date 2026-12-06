@@ -11,13 +11,29 @@ sources:
       schema: true
       identifier: true
     tables:
+      - name: dim_CV2_ATC_Map_SCD
+        description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
       - name: dim_CV2_BNF_Map_SCD
         description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
       - name: dim_CV2_SCD
+        description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
+      - name: dim_CV3_Description_Change_SCD
         description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
       - name: dim_CV3_Description_SCD
         description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
       - name: dim_CV3_Hierarchy_SCD
         description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
+      - name: dim_CV3_ICD10_Cross_Mapping_SCD
+        description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
+      - name: dim_CV3_ICD9_Cross_Mapping_SCD
+        description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
+      - name: dim_CV3_OPCS4_Anatomical_Cross_Mapping_SCD
+        description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
+      - name: dim_CV3_OPCS4_Cross_Mapping_SCD
+        description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
+      - name: dim_CV3_Template_SCD
+        description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
       - name: dim_CV3_Terms_SCD
+        description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9
+      - name: dim_KV2_SCD
         description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9

@@ -13,3 +13,74 @@ sources:
     tables:
       - name: dim_All_HRGs_SCD
         description: Derived from the other PbR Tables
+      - name: dim_APC_and_OPROC
+        description: '201415 data: https://www.gov.uk/government/publications/national-tariff-payment-system-2014-to-2015
+          and https://www.gov.uk/government/publications/national-tariff-information-workbook-201415'
+        config:
+          meta:
+            is_source_only: true
+            licence: See Licence_Notes column
+            is_licence_even_more_care_required: false
+        columns:
+          - name: HRG_Code
+            data_type: TEXT
+          - name: HRG_Name
+            data_type: TEXT
+          - name: Outpatient_Procedure_tariff
+            data_type: NUMBER
+          - name: Combined_Daycase_Elective_tariff
+            data_type: NUMBER
+          - name: Daycase_tariff
+            data_type: NUMBER
+          - name: Elective_spell_tariff
+            data_type: NUMBER
+          - name: Elective_long_stay_trimpoint_days
+            data_type: NUMBER
+          - name: Non_elective_spell_tariff
+            data_type: NUMBER
+          - name: Non_elective_long_stay_trimpoint_days
+            data_type: NUMBER
+          - name: Per_day_long_stay_payment_for_days_exceeding_trimpoint
+            data_type: NUMBER
+          - name: Reduced_short_stay_emergency_tariff_applicable
+            data_type: BOOLEAN
+          - name: Pct_applied_in_calculation_of_Reduced_short_stay_emerg_tariff
+            data_type: FLOAT
+          - name: Reduced_short_stay_emergency_tariff
+            data_type: NUMBER
+          - name: Eligible_for_Specialist_Top_up
+            data_type: BOOLEAN
+          - name: HRGs_Within_Scope_Of_BPTs
+            data_type: BOOLEAN
+          - name: BPT_Applies_At_HRG_Level_Sub_HRG_Level_Or_Other
+            data_type: TEXT
+          - name: Area_BPT_Name_Applies
+            data_type: TEXT
+          - name: Where_BPT_Applies
+            data_type: TEXT
+          - name: SUS_Will_Automate_Which_BPT_Price
+            data_type: TEXT
+          - name: The_Price_Automated_By_SUS
+            data_type: TEXT
+          - name: BPT_Flag
+            data_type: TEXT
+          - name: Notes
+            data_type: TEXT
+          - name: Filename
+            data_type: TEXT
+          - name: PbR_Type
+            data_type: TEXT
+          - name: Road_Test
+            data_type: NUMBER
+          - name: Unique_Column
+            data_type: TEXT
+          - name: Sign_Off_Date
+            data_type: TIMESTAMP_NTZ
+          - name: Import_Date
+            data_type: TIMESTAMP_NTZ
+          - name: Created_Date
+            data_type: TIMESTAMP_NTZ
+          - name: Effective_From
+            data_type: TIMESTAMP_NTZ
+          - name: Effective_To
+            data_type: TIMESTAMP_NTZ

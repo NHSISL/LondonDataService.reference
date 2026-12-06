@@ -40,8 +40,8 @@ output_schema: "ukhd__{schema}"
 tables:
   - { schema: BNF, table: BNF_Code_Information_SCD }
   # Pseudo postcodes for countries outside the UK (ZZ99 ...), for postcode/ (docs/postcode.md).
-  - { schema: Commissioner_Assignment_Method, table: EU_Pseudo_Postcode_Lookup_SCD, source_db: UKHF }
-  - { schema: Commissioner_Assignment_Method, table: Pseudo_Postcode_Non_EEA_Lookup_SCD, source_db: UKHF }
+  - { schema: Commissioner_Assignment_Method, table: EU_Pseudo_Postcode_Lookup_SCD, source_db: UKHF, business_key: [Country] }
+  - { schema: Commissioner_Assignment_Method, table: Pseudo_Postcode_Non_EEA_Lookup_SCD, source_db: UKHF, business_key: [Country] }
   - { schema: CQC, table: CQC_Directory_SCD }
   - { schema: CQC, table: Locations_SCD }
   - { schema: Data_Dictionary, table: Accident_And_Emergency_Department_Type_SCD }

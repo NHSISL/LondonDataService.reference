@@ -11,6 +11,8 @@ sources:
       schema: true
       identifier: true
     tables:
+      - name: dim_Postcode_Country_Pseudo_Codes_SCD
+        description: Could only be pulled in manually
       - name: dim_Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD
         description: 'Used to be included in TRUD packs, but since discontinuation now available at: https://geoportal.statistics.gov.uk/search?q=PRD_NHSPD'
       - name: dim_Welsh_LHBs_And_Sites_SCD
