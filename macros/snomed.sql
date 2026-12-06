@@ -33,7 +33,12 @@ select distinct
     chain is far shorter. The model's test `snomed_closure_is_complete` fails if it is not.
 -#}
 {% macro snomed_transitive_closure(is_a) -%}
-    {%- set depth = var('lds_reference_snomed_max_depth', 40) | int -%}
+    {%- set setting = var('lds_reference_snomed_max_depth', 40) -%}
+    {#- `int` makes anything that is not a whole number 0, so it is refused too. -#}
+    {%- set depth = setting | int -%}
+    {%- if depth < 1 -%}
+        {{ exceptions.raise_compiler_error("var lds_reference_snomed_max_depth must be a whole number of at least 1 (got " ~ setting ~ "); see docs/configuration.md") }}
+    {%- endif -%}
 step_1 as (
     select sub_type_id, super_type_id
     from {{ is_a }}

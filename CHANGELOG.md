@@ -65,6 +65,9 @@
   from databases that have it.
 
 ### Fixed
+- `lds_reference_snomed_max_depth` below 1 (or not a whole number) now stops the build with an
+  error naming the setting, instead of a SQL syntax error from an empty closure. Tested in
+  `tools/tests/test_snomed_macros.py`.
 - `docs/open-questions.md` had lost its "Resolved" decisions in this branch; they are back,
   with the new decisions added below them. New test `tools/tests/test_docs.py` checks that every
   Markdown table row has as many cells as its header and that the earlier decisions stay on record.
