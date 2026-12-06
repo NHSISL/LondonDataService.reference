@@ -1,5 +1,5 @@
 {
-  "refreshed_on": "2026-12-05",
+  "refreshed_on": "2026-12-06",
   "tables": {
     "BNF.BNF_Code_Information_SCD": {
       "source_db": "UKHD",
@@ -3845,6 +3845,323 @@
         {
           "name": "Created_Date",
           "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "ECDS_TOS.Code_Sets": {
+      "source_db": "UKHD",
+      "schema": "ECDS_TOS",
+      "object": "dim_Code_Sets",
+      "description": "https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-sets/emergency-care-data-set-ecds/ecds-guidance",
+      "source_notes": "https://digital.nhs.uk/data-and-information/data-collections-and-data-sets/data-sets/emergency-care-data-set-ecds/ecds-guidance Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {
+        "Unique_Column": [
+          "Sheet_Name",
+          "SNOMED_Code",
+          "ECDS_Group1",
+          "ECDS_Group2",
+          "ECDS_Group3",
+          "File_Name"
+        ]
+      },
+      "columns": [
+        {
+          "name": "Sheet_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_UniqueID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sort1",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sort2",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sort3",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_Group1",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_Group2",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_Group3",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_SearchTerms",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_TERM",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Inj",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_AEC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Allergy",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_NotifiableDisease",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Injury",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Male",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Female",
+          "type": "TEXT"
+        },
+        {
+          "name": "Parent_Term",
+          "type": "TEXT"
+        },
+        {
+          "name": "Maps_To_Self",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "ECDS_Notes",
+          "type": "TEXT"
+        },
+        {
+          "name": "Notes",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS10_Mapping_Diagnosis_Condition",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS10_Mapping_Sub_Analysis_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS10_Mapping_Anatomical_Area",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS_Code_Mapping_Used_For_HRG_Grouping",
+          "type": "TEXT"
+        },
+        {
+          "name": "PbR_Category",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS_Investigation_Mapping_That_Is_Used_For_HRG_Grouping",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS_Treatment_Mapping_That_Is_Used_For_HRG_Grouping",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD10_Mapping",
+          "type": "TEXT"
+        },
+        {
+          "name": "Valid_From",
+          "type": "DATE"
+        },
+        {
+          "name": "Valid_To",
+          "type": "DATE"
+        },
+        {
+          "name": "Notes_For_Completing_The_Observation_Value_Field",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_SDEC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Core_List_Term",
+          "type": "TEXT"
+        },
+        {
+          "name": "Core_List_Term_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Chief_Complaint_Core_List",
+          "type": "TEXT"
+        },
+        {
+          "name": "Chief_Complaint_Max_List",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_UK_Preferred_Term",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_Fully_Specified_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_ADS",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sort4",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD10_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD11_Mapping",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD11_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "REFSET_UniqueID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Pain",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD10_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Charlson",
+          "type": "TEXT"
+        },
+        {
+          "name": "Elixhauser",
+          "type": "TEXT"
+        },
+        {
+          "name": "File_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "MSOA_Names.House_Of_Commons_Library_MSOA_Names_v3_SCD": {
+      "source_db": "UKHF",
+      "schema": "MSOA_Names",
+      "object": "dim_House_Of_Commons_Library_MSOA_Names_v3_SCD",
+      "description": "House of Commons Library MSOA Names with non-year specifica columns names now. This replaces the v2 table.",
+      "source_notes": "https://houseofcommonslibrary.github.io/msoanames/",
+      "licence": "Open Parliament Licence Public Licence",
+      "licence_notes": "https://www.parliament.uk/site-information/copyright-parliament/open-parliament-licence/ - Detailed Notes: Visit URL for T&Cs",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "MSOA_Code"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "MSOA_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_Name_Welsh",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_HCL_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_HCL_Name_Welsh",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_LA_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Type",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_Snapshot_Date",
+          "type": "DATE"
         },
         {
           "name": "Is_Latest",
@@ -8653,173 +8970,6 @@
         }
       ]
     },
-    "ODS.SHAs_ITClusters_GORs_SCD": {
-      "source_db": "UKHD",
-      "schema": "ODS_Replica",
-      "object": "dim_SHAs_ITClusters_GORs_SCD",
-      "description": "Fed by ODS_DSE.[eauth_SCD] since 9th Feb 2026 and legacy table, ODS.[SHAs_ITClusters_GORs_SCD] for before then. See Data_Source column. If all you want is the code, name and address, then best table is always: ODS.All_Codes. Note: This is description of underlying table. See Underlying_Table cols for more info.",
-      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/5 Also see Table_Description",
-      "licence": "See TRUD website and Licence_Notes column",
-      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
-      "is_licence_even_more_care_required": false,
-      "is_discontinued": false,
-      "discontinued_on": "2025-10-01",
-      "discontinued_notes": "Was fed from TRUD CSV Files. See ODS_Replica table of same name.",
-      "business_key": [
-        "Organisation_Code"
-      ],
-      "computed_columns": {},
-      "columns": [
-        {
-          "name": "Register_ID",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Data_Source",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Organisation_Name",
-          "type": "TEXT"
-        },
-        {
-          "name": "National_Grouping_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "High_Level_Health_Authority_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_1",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_2",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_3",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_4",
-          "type": "TEXT"
-        },
-        {
-          "name": "Address_Line_5",
-          "type": "TEXT"
-        },
-        {
-          "name": "Postcode",
-          "type": "TEXT"
-        },
-        {
-          "name": "Open_Date",
-          "type": "DATE"
-        },
-        {
-          "name": "Close_Date",
-          "type": "DATE"
-        },
-        {
-          "name": "Unused_Field_13",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Organisation_Sub_Type_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Parent_Organisation_Code",
-          "type": "TEXT"
-        },
-        {
-          "name": "Join_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Left_Parent_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Contact_Telephone_Number",
-          "type": "TEXT"
-        },
-        {
-          "name": "Contact_Name",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Unused_Field_20",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Unused_Field_21",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Amended_Record_Indicator",
-          "type": "TEXT"
-        },
-        {
-          "name": "Unused_Field_23",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Unused_Field_24",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Unused_Field_25",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Unused_Field_26",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Unused_Field_27",
-          "type": "NUMBER"
-        },
-        {
-          "name": "In_Source_Data",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Import_Date",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Created_Date",
-          "type": "DATE"
-        },
-        {
-          "name": "Is_Latest",
-          "type": "NUMBER"
-        },
-        {
-          "name": "Effective_From",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Effective_To",
-          "type": "TIMESTAMP_NTZ"
-        },
-        {
-          "name": "Char_8_ASCII_Index",
-          "type": "NUMBER"
-        },
-        {
-          "name": "PK_NonStaticID",
-          "type": "NUMBER"
-        }
-      ]
-    },
     "ODS.Schools_In_England_SCD": {
       "source_db": "UKHD",
       "schema": "ODS_Replica",
@@ -10023,6 +10173,708 @@
         }
       ]
     },
+    "Ordnance_Survey.LSOA_2011": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOA_2011",
+      "description": "From ONS. http://geoportal.statistics.gov.uk",
+      "source_notes": "http://geoportal.statistics.gov.uk Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LSOA11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "LSOA11NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOA_DEC_2021_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOA_DEC_2021_EW_BFE",
+      "description": "https://geoportal.statistics.gov.uk/datasets/lower-layer-super-output-areas-december-2011-population-weighted-centroids",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/lower-layer-super-output-areas-december-2011-population-weighted-centroids Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LSOA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "LSOA21NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOA_FEB_2004": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOA_FEB_2004",
+      "description": "From ONS. http://geoportal.statistics.gov.uk. This table was added into UKHD when we had just started. We hadn't kept the source unfortunately. Although the table is called 2004, it is 2001 data. 2004 (I think) relates to wards.",
+      "source_notes": "http://geoportal.statistics.gov.uk. This table was added into UKHD when we had just started. We hadn't kept the source unfortunately. Although the table is called 2004, it is 2001 data. 2004 (I think) relates to wards. Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "created_date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "import_date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOAs_December_2001_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOAs_December_2001_Population_Weighted_Centroids",
+      "description": "https://geoportal.statistics.gov.uk/datasets/lower-layer-super-output-areas-december-2001-population-weighted-centroids",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/lower-layer-super-output-areas-december-2001-population-weighted-centroids Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "lsoa01cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "lsoa01nm",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOAs_December_2011_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOAs_December_2011_Population_Weighted_Centroids",
+      "description": "https://geoportal.statistics.gov.uk/datasets/lower-layer-super-output-areas-december-2011-population-weighted-centroids",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/lower-layer-super-output-areas-december-2011-population-weighted-centroids Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "lsoa11cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "lsoa11nm",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOAs_December_2021_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOAs_December_2021_Population_Weighted_Centroids",
+      "description": "https://geoportal.statistics.gov.uk/search?categories=%252Fcategories%252Fboundaries%2520-%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2011%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2021%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpostcode%2520centroids&collection=Dataset&tags=all(BDY_LSOA%2CDEC_2021)",
+      "source_notes": "https://geoportal.statistics.gov.uk/search?categories=%252Fcategories%252Fboundaries%2520-%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2011%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2021%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpostcode%2520centroids&collection=Dataset&tags=all(BDY_LSOA%2CDEC_2021) Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LSOA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOA_2011": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOA_2011",
+      "description": "From ONS. http://geoportal.statistics.gov.uk",
+      "source_notes": "http://geoportal.statistics.gov.uk Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MSOA11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA11NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOA_AUG_2004": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOA_AUG_2004",
+      "description": "From ONS. http://geoportal.statistics.gov.uk. This table was added into UKHD when we had just started. We hadn't kept the source unfortunately. Although the table is called 2004, it is 2001 data. 2004 (I think) relates to wards.",
+      "source_notes": "http://geoportal.statistics.gov.uk. This table was added into UKHD when we had just started. We hadn't kept the source unfortunately. Although the table is called 2004, it is 2001 data. 2004 (I think) relates to wards. Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "created_date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "import_date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOA_DEC_2021_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOA_DEC_2021_EW_BFE",
+      "description": "https://geoportal.statistics.gov.uk/datasets/middle-layer-super-output-areas-december-2011-population-weighted-centroids",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/middle-layer-super-output-areas-december-2011-population-weighted-centroids Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MSOA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA21NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOAs_December_2001_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOAs_December_2001_Population_Weighted_Centroids",
+      "description": "https://geoportal.statistics.gov.uk/datasets/middle-layer-super-output-areas-december-2001-population-weighted-centroids",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/middle-layer-super-output-areas-december-2001-population-weighted-centroids Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "msoa01cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "msoa01nm",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOAs_December_2011_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOAs_December_2011_Population_Weighted_Centroids",
+      "description": "https://geoportal.statistics.gov.uk/datasets/middle-layer-super-output-areas-december-2011-population-weighted-centroids",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/middle-layer-super-output-areas-december-2011-population-weighted-centroids Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "msoa11cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "msoa11nm",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOAs_December_2021_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOAs_December_2021_Population_Weighted_Centroids",
+      "description": "https://geoportal.statistics.gov.uk/search?categories=%252Fcategories%252Fboundaries%2520-%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2011%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2021%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpostcode%2520centroids&collection=Dataset&tags=all(BDY_LSOA%2CDEC_2021)",
+      "source_notes": "https://geoportal.statistics.gov.uk/search?categories=%252Fcategories%252Fboundaries%2520-%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2011%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2021%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpostcode%2520centroids&collection=Dataset&tags=all(BDY_LSOA%2CDEC_2021) Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MSOA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2001_Boundaries_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2001_Boundaries_EW_BFE",
+      "description": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2001-boundaries-ew-bfe",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2001-boundaries-ew-bfe Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA01CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "OA01CDOLD",
+          "type": "TEXT"
+        },
+        {
+          "name": "Shape__Are",
+          "type": "FLOAT"
+        },
+        {
+          "name": "Shape__Len",
+          "type": "FLOAT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2001_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2001_Population_Weighted_Centroids",
+      "description": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2001-population-weighted-centroids",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2001-population-weighted-centroids Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "oa01cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "oa01cdold",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2011_Boundaries_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2011_Boundaries_EW_BFE",
+      "description": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2011-boundaries-ew-bfe",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2011-boundaries-ew-bfe Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "LAD11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "Shape__Are",
+          "type": "FLOAT"
+        },
+        {
+          "name": "Shape__Len",
+          "type": "FLOAT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2011_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2011_Population_Weighted_Centroids",
+      "description": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2011-population-weighted-centroids",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2011-population-weighted-centroids Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2021_Boundaries_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2021_Boundaries_EW_BFE",
+      "description": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2011-boundaries-ew-bfe",
+      "source_notes": "https://geoportal.statistics.gov.uk/datasets/output-areas-december-2011-boundaries-ew-bfe Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2021_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2021_Population_Weighted_Centroids",
+      "description": "https://geoportal.statistics.gov.uk/search?categories=%252Fcategories%252Fboundaries%2520-%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2011%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2021%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpostcode%2520centroids&collection=Dataset&tags=all(BDY_LSOA%2CDEC_2021)",
+      "source_notes": "https://geoportal.statistics.gov.uk/search?categories=%252Fcategories%252Fboundaries%2520-%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Faddress%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2001%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2011%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpopulation%2520weighted%2520centroids%252F2021%2C%252Fcategories%252Fboundaries%2520-%2520centroids%252Fpostcode%2520centroids&collection=Dataset&tags=all(BDY_LSOA%2CDEC_2021) Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.ordnancesurvey.co.uk/opendatadownload/products.html",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
     "Other.CCG_To_STP_Map_SCD": {
       "source_db": "UKHD",
       "schema": "Other",
@@ -10651,6 +11503,101 @@
         },
         {
           "name": "Case_Significance_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Source_File",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "SNOMED.Ref_Set_Complex_Map_SCD": {
+      "source_db": "UKHD",
+      "schema": "SNOMED",
+      "object": "dim_Ref_Set_Complex_Map_SCD",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26\nTABLE DISCONTINUED NOTES: Initial list of discontinued tables, entered here in Aug 2023",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/101/licences. https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26/subpack/105/licences",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": true,
+      "discontinued_on": "2017-10-01",
+      "discontinued_notes": "Initial list of discontinued tables, entered here in Aug 2023",
+      "business_key": [
+        "ID"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Active",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Module_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Ref_Set_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Referenced_Component_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Map_Group",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Map_Priority",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Map_Rule",
+          "type": "TEXT"
+        },
+        {
+          "name": "Map_Advice",
+          "type": "TEXT"
+        },
+        {
+          "name": "Map_Target",
+          "type": "TEXT"
+        },
+        {
+          "name": "Correlation_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Map_Block",
           "type": "NUMBER"
         },
         {

@@ -142,7 +142,7 @@ tables:
   - { schema: ODS_API, table: Succ, source_db: ODS_API, model: false }
   # House of Commons Library MSOA names (v3, with 2021 codes; v1 and v2 are discontinued). UKHFD
   # catalogues it as UKHF.
-  - { schema: MSOA_Names, table: House_Of_Commons_Library_MSOA_Names_v3_SCD, source_db: UKHF }
+  - { schema: MSOA_Names, table: House_Of_Commons_Library_MSOA_Names_v3_SCD, source_db: UKHF, business_key: [MSOA_Code] }
   # Output areas, LSOAs and MSOAs for 2001, 2011 and 2021 (ETL01 dbo.OutputArea): no SCD columns,
   # sources for a hand-written model. Geometry columns are not presented (owner, Dec 2026).
   - { schema: Ordnance_Survey, table: LSOA_2011, model: false }
