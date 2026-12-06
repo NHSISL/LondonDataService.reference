@@ -65,6 +65,9 @@
   from databases that have it.
 
 ### Fixed
+- `docs/open-questions.md` had lost its "Resolved" decisions in this branch; they are back,
+  with the new decisions added below them. New test `tools/tests/test_docs.py` checks that every
+  Markdown table row has as many cells as its header and that the earlier decisions stay on record.
 - `organisation__edge` failed on Snowflake ("Unsupported subquery type cannot be evaluated"): the
   `keep_relationship_between_roles` rule used a subquery inside a correlated `not exists`, which
   DuckDB runs and Snowflake doesn't. The tree rules, the `ALT` code check in
