@@ -34,16 +34,26 @@ GOOD = {
     # The build's schemas and tables that already exist, and who owns them (a clone keeps its
     # owners). dbt replaces a table by making it again: that needs the table's owner, and USAGE
     # and CREATE TABLE on the schema, not the schema's owner.
+    # An owner is an account role or a database role (`owner_role_type`).
     "show schemas in database DB": [
-        {"name": "UKHD", "owner": "DEPLOYER"},
-        {"name": "ORGANISATION", "owner": "ADMIN"},  # another role administers it
-        {"name": "SOMEONE_ELSES", "owner": "STRANGER"},
+        {"name": "UKHD", "owner": "DEPLOYER", "owner_role_type": "ROLE"},
+        {"name": "ORGANISATION", "owner": "ADMIN", "owner_role_type": "ROLE"},  # administered
+        {"name": "LOOKUPS", "owner": "DEPLOYER", "owner_role_type": "ROLE"},
+        {"name": "SOMEONE_ELSES", "owner": "STRANGER", "owner_role_type": "ROLE"},
     ],
     "show tables in schema DB.UKHD": [
-        {"name": "A_MODEL", "owner": "DEPLOYER"},
-        {"name": "OLD_TABLE", "owner": "STRANGER"},  # not one the build makes
+        {"name": "A_MODEL", "owner": "DEPLOYER", "owner_role_type": "ROLE"},
+        {"name": "A2_MODEL", "owner": "WRITER", "owner_role_type": "DATABASE_ROLE"},
+        {"name": "OLD_TABLE", "owner": "STRANGER", "owner_role_type": "ROLE"},  # not the build's
     ],
-    "show tables in schema DB.ORGANISATION": [{"name": "B_MODEL", "owner": "PARENT_ROLE"}],
+    "show tables in schema DB.ORGANISATION": [
+        {"name": "B_MODEL", "owner": "PARENT_ROLE", "owner_role_type": "ROLE"}
+    ],
+    # A seed is reloaded with TRUNCATE and INSERT, which don't need its owner.
+    "show tables in schema DB.LOOKUPS": [
+        {"name": "C", "owner": "LOADER", "owner_role_type": "ROLE"}
+    ],
+    "select is_role_in_session('LOADER')": [(False,)],
     "select is_role_in_session('DEPLOYER')": [(True,)],
     "select is_role_in_session('PARENT_ROLE')": [(True,)],  # granted to the current role
     "select is_role_in_session('ADMIN')": [(False,)],
@@ -52,6 +62,7 @@ GOOD = {
 # The models and seeds dbt builds, as `graph.nodes` gives them (resolved names).
 NODES = {
     "model.a": {"resource_type": "model", "database": "db", "schema": "ukhd", "alias": "a_model"},
+    "model.a2": {"resource_type": "model", "database": "db", "schema": "ukhd", "alias": "a2_model"},
     "model.b": {
         "resource_type": "model",
         "database": "db",
@@ -130,7 +141,13 @@ def test_dev_models_go_in_plain_schemas_unless_prefixes_are_opted_in():
         ({"show database roles": [{"name": "READER"}]}, "database DB has no database role WRITER"),
         ({"show database roles": []}, "has no database role READER or WRITER"),
         (
-            {"select is_database_role_in_session('WRITER')": [(False,)]},
+            {
+                "select is_database_role_in_session('WRITER')": [(False,)],
+                # (without the table WRITER owns, which would be a second problem)
+                "show tables in schema DB.UKHD": [
+                    {"name": "A_MODEL", "owner": "DEPLOYER", "owner_role_type": "ROLE"}
+                ],
+            },
             "role DEPLOYER doesn't have DB.WRITER",
         ),
         ({"show databases like 'UKHFD'": []}, "can't see the UKHFD share as database UKHFD"),
@@ -161,13 +178,32 @@ def test_only_checks_snowflake():
 
 def test_the_tables_the_build_replaces_must_be_owned_by_a_role_in_session():
     log, queries = check(GOOD)
-    assert "  ok: role DEPLOYER can replace the 2 tables the build makes that exist" in log
+    assert "  ok: role DEPLOYER can replace the 3 tables the build makes that exist" in log
     assert log[-1] == "check_environment: ready to build"
     # Only the build's own schemas and tables: not a test's, nor other tables, nor ones that
     # don't exist yet.
     assert "select is_role_in_session('STRANGER')" not in queries
-    # A role is looked up once, though it owns a schema and a table.
+    # A role is looked up once, though it owns schemas and a table.
     assert queries.count("select is_role_in_session('DEPLOYER')") == 1
+    # A database role owner is looked up as one, by its bare name.
+    assert "select is_database_role_in_session('WRITER')" in queries
+    assert "select is_role_in_session('WRITER')" not in queries
+
+
+def test_a_database_role_owner_given_with_its_database_is_found():
+    rows = [{"name": "A2_MODEL", "owner": "DB.WRITER", "owner_role_type": "DATABASE_ROLE"}]
+    log, queries = check({**GOOD, "show tables in schema DB.UKHD": rows})
+    assert log[-1] == "check_environment: ready to build"
+    assert "select is_database_role_in_session('WRITER')" in queries
+
+
+def test_a_seed_another_role_owns_is_a_warning_not_a_problem():
+    log, _ = check(GOOD)
+    assert (
+        "  warning: seed DB.LOOKUPS.C is owned by role LOADER, which DEPLOYER doesn't have: the "
+        "build reloads it with TRUNCATE and INSERT (not checked); --full-refresh, or a change to "
+        "its columns, needs its owner"
+    ) in log
 
 
 def test_a_schema_another_role_owns_is_a_warning_not_a_problem():

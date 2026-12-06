@@ -15,10 +15,11 @@
   (`Organisation_SCD` on `OrgId_extension`, `Concept_SCD` on `id`) are confirmed by their unique
   tests on the share.
 
-- `check_environment` also checks that the tables the build makes, if they exist, are owned by a
-  role the target's role has: a clone keeps its owners, and dbt can't replace a table otherwise.
-  A build schema owned by another role is a warning (the build needs `USAGE` and `CREATE TABLE`
-  on it, which the check can't see), not a problem. `docs/environments.md` says to clone only
+- `check_environment` also checks that the models' tables, if they exist, are owned by a role
+  the target's role has (an account role, or a database role by its bare name): a clone keeps
+  its owners, and dbt can't replace a table otherwise. A schema or a seed owned by another role
+  is a warning, not a problem: the build needs grants on it the check can't see (`USAGE` and
+  `CREATE TABLE`; `TRUNCATE` and `INSERT`). `docs/environments.md` says to clone only
   within the development account (a clone can't cross accounts) and how to take over a clone's
   tables.
 

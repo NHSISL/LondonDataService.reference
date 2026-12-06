@@ -48,32 +48,44 @@
             {%- endif -%}
         {%- endif -%}
 
-        {#- dbt replaces a table by making it again: that needs the table's owner (checked here),
-            and USAGE and CREATE TABLE on its schema. A schema's owner has those; another role's
-            grants on a schema may not be visible to this role, so a schema it doesn't own is
-            only a warning. A cloned database keeps its owners. -#}
+        {#- dbt replaces a model's table by making it again: that needs the table's owner
+            (checked), and USAGE and CREATE TABLE on its schema. A schema's owner has those;
+            another role's grants may not be visible to this role, so a schema it doesn't own is
+            a warning. A seed is reloaded with TRUNCATE and INSERT, which don't need its owner,
+            so a seed it doesn't own is a warning too. A cloned database keeps its owners.
+            An owner is an account role or a database role (`owner_role_type`); a database role
+            is looked up by its bare name, in the current database (the target's). -#}
         {%- set build = {} -%}
         {%- for node in graph.nodes.values() if node.resource_type in ['model', 'seed'] and node.database | upper == database -%}
-            {%- do build.setdefault(node.schema | upper, []).append(node.alias | upper) -%}
+            {%- do build.setdefault(node.schema | upper, {}).update({node.alias | upper: node.resource_type}) -%}
         {%- endfor -%}
         {%- set in_session = {} -%}
         {%- set replaceable = [] -%}
         {%- for schema in run_query("show schemas in database " ~ database).rows if schema['name'] | upper in build -%}
-            {%- set tables = [] -%}
-            {%- for table in run_query("show tables in schema " ~ database ~ "." ~ schema['name']).rows if table['name'] | upper in build[schema['name'] | upper] -%}
-                {%- do tables.append(table) -%}
+            {%- set built = build[schema['name'] | upper] -%}
+            {%- set objects = [schema] -%}
+            {%- for table in run_query("show tables in schema " ~ database ~ "." ~ schema['name']).rows if table['name'] | upper in built -%}
+                {%- do objects.append(table) -%}
             {%- endfor -%}
-            {%- for owner in [schema['owner']] + tables | map(attribute='owner') | list if owner not in in_session -%}
-                {%- do in_session.update({owner: run_query("select is_role_in_session('" ~ owner ~ "')").rows[0][0]}) -%}
-            {%- endfor -%}
-            {%- if not in_session[schema['owner']] -%}
-                {{ log("  warning: schema " ~ database ~ "." ~ schema['name'] ~ " is owned by role " ~ schema['owner'] ~ ", which " ~ session[1] ~ " doesn't have: the build needs USAGE and CREATE TABLE on it (not checked)", info=True) }}
-            {%- endif -%}
-            {%- for table in tables -%}
-                {%- if in_session[table['owner']] -%}
-                    {%- do replaceable.append(table['name']) -%}
+            {%- for object in objects -%}
+                {%- set key = object['owner_role_type'] ~ ":" ~ object['owner'] -%}
+                {%- if key not in in_session -%}
+                    {%- if object['owner_role_type'] == 'DATABASE_ROLE' -%}
+                        {%- set lookup = "select is_database_role_in_session('" ~ object['owner'].split('.')[-1] ~ "')" -%}
+                    {%- else -%}
+                        {%- set lookup = "select is_role_in_session('" ~ object['owner'] ~ "')" -%}
+                    {%- endif -%}
+                    {%- do in_session.update({key: run_query(lookup).rows[0][0]}) -%}
+                {%- endif -%}
+                {%- set owner = (object['owner_role_type'] | replace('_', ' ') | lower) ~ " " ~ object['owner'] -%}
+                {%- if in_session[key] -%}
+                    {%- if not loop.first -%}{%- do replaceable.append(object['name']) -%}{%- endif -%}
+                {%- elif loop.first -%}
+                    {{ log("  warning: schema " ~ database ~ "." ~ object['name'] ~ " is owned by " ~ owner ~ ", which " ~ session[1] ~ " doesn't have: the build needs USAGE and CREATE TABLE on it (not checked)", info=True) }}
+                {%- elif built[object['name'] | upper] == 'seed' -%}
+                    {{ log("  warning: seed " ~ database ~ "." ~ schema['name'] ~ "." ~ object['name'] ~ " is owned by " ~ owner ~ ", which " ~ session[1] ~ " doesn't have: the build reloads it with TRUNCATE and INSERT (not checked); --full-refresh, or a change to its columns, needs its owner", info=True) }}
                 {%- else -%}
-                    {%- do problems.append("table " ~ database ~ "." ~ schema['name'] ~ "." ~ table['name'] ~ " is owned by role " ~ table['owner'] ~ ", which " ~ session[1] ~ " doesn't have, so dbt can't replace it (drop it for dbt to make again, or transfer its ownership: docs/environments.md)") -%}
+                    {%- do problems.append("table " ~ database ~ "." ~ schema['name'] ~ "." ~ object['name'] ~ " is owned by " ~ owner ~ ", which " ~ session[1] ~ " doesn't have, so dbt can't replace it (drop it for dbt to make again, or transfer its ownership: docs/environments.md)") -%}
                 {%- endif -%}
             {%- endfor -%}
         {%- endfor -%}

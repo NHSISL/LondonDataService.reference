@@ -51,8 +51,8 @@ Each engineer builds in a database of their own in the development account, name
    it again, which needs the table's owner's role, and `USAGE` and `CREATE TABLE` on its schema
    (a schema's owner has those). The setup grants `CREATE SCHEMA` and reading, not these.
    Engineers who all use one role (as now) own each other's objects, so there is nothing to do.
-   Otherwise the check reports each table the build makes that is owned by a role you don't
-   have: either drop those tables (or their schemas), and the build makes them again (it takes
+   Otherwise the check reports each model's table that is owned by a role you don't have (and
+   warns about seeds and schemas): either drop those tables (or their schemas), and the build makes them again (it takes
    about a minute), or, as `SECURITYADMIN`, give them to your role, with the schema or the
    privileges on it:
    ```sql
@@ -173,10 +173,12 @@ and without changing anything, that:
 
 - the role can use the warehouse and the database;
 - the database has the `READER` and `WRITER` database roles, and the role has `WRITER`;
-- the tables the build makes that already exist are owned by a role it has: dbt can't replace
-  them otherwise (a clone keeps its owners). A schema owned by a role it doesn't have is a
-  warning, not a problem: the build then needs `USAGE` and `CREATE TABLE` on it, which the
-  check doesn't see;
+- the models' tables that already exist are owned by a role it has, an account role or a
+  database role: dbt replaces them by making them again, which it can't do otherwise (a clone
+  keeps its owners). Two cases are warnings, not problems, because what they need is grants the
+  check can't see: a schema another role owns (the build needs `USAGE` and `CREATE TABLE` on
+  it), and a seed another role owns (the build reloads it with `TRUNCATE` and `INSERT`; only
+  `--full-refresh`, or a change to its columns, needs its owner);
 - the role can see the UKHFD share (`ukhfd_database`), with its `Release_Details` schema.
 
 It also says which schemas the models build in. It lists every problem it finds, then fails if
