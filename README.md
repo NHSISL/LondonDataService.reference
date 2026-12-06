@@ -75,6 +75,9 @@ To add a table, see [docs/adding-a-table.md](docs/adding-a-table.md). To contrib
 | [docs/snomed.md](docs/snomed.md) | NHS Digital's SNOMED CT reporting model, transitive closure included |
 | [docs/ecds-etos.md](docs/ecds-etos.md) | The ECDS Technical Output Specification, a table per sheet |
 | [docs/geography.md](docs/geography.md) | Census output areas, LSOAs and MSOAs, with MSOA names |
+| [docs/dm-plus-d.md](docs/dm-plus-d.md) | DM+D products with their codes described and BNF codes |
+| [docs/bnf.md](docs/bnf.md) | The BNF hierarchy: chapters to presentations |
+| [docs/hrg.md](docs/hrg.md) | HRG trim points: sources and rules (to build after a refresh) |
 | [docs/migration.md](docs/migration.md) | Moving from the ETL01 Dictionary service |
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still to make, and those made |
 | [docs/placeholders.md](docs/placeholders.md) | Values assumed until someone confirms them |

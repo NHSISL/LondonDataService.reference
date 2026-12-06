@@ -1,0 +1,9 @@
+chapter_code,chapter_number,chapter_name,chapter_path,chapter_depth,parent_chapter_code,is_in_source
+04,4,Central Nervous System,Central Nervous System,1,,true
+0407,4.7,Analgesics,Central Nervous System > Analgesics,2,04,true
+040701,4.7.1,Non-opioid analgesics and compound preparations,Central Nervous System > Analgesics > Non-opioid analgesics and compound preparations,3,0407,true
+0407011,4.7.1.1,Synthetic subparagraph,Central Nervous System > Analgesics > Non-opioid analgesics and compound preparations > Synthetic subparagraph,4,040701,true
+05,5,Infections,Infections,1,,false
+0501,5.1,Antibacterial drugs,Infections > Antibacterial drugs,2,05,false
+050101,5.1.1,Penicillins,Infections > Antibacterial drugs > Penicillins,3,0501,false
+0501011,5.1.1.1,Benzylpenicillin and phenoxymethylpenicillin,Infections > Antibacterial drugs > Penicillins > Benzylpenicillin and phenoxymethylpenicillin,4,050101,false

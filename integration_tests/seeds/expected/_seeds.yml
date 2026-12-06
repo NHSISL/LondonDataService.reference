@@ -204,3 +204,117 @@ seeds:
         oa_name: varchar
         msoa_hcl_name: varchar
         msoa_hcl_name_welsh: varchar
+  - name: expected_dm_plus_d__virtual_medicinal_product
+    config:
+      column_types:
+        vpid: bigint
+        vtmid: bigint
+        name: varchar
+        bnf_code: varchar
+        bnf_subparagraph_code: varchar
+        atc_code: varchar
+        prescribing_status_code: bigint
+        prescribing_status: varchar
+        dose_form_indicator_code: bigint
+        dose_form_indicator: varchar
+        unit_dose_form_size: double
+        unit_dose_form_unit: varchar
+        unit_dose_unit_of_measure: varchar
+        defined_daily_dose: bigint
+        defined_daily_dose_unit: varchar
+        ontology_form_route: varchar
+        drug_form: varchar
+        drug_route: varchar
+        control_drug_category: varchar
+        is_sugar_free: boolean
+        is_gluten_free: boolean
+        is_preservative_free: boolean
+        is_cfc_free: boolean
+        is_invalid: boolean
+        combination_product_code: bigint
+        is_combination_product: boolean
+        is_component_only_product: boolean
+        is_actual_product_not_available: boolean
+        actual_product_not_available_from: date
+        is_in_source: boolean
+        effective_from: timestamp
+  - name: expected_dm_plus_d__actual_medicinal_product
+    config:
+      column_types:
+        apid: bigint
+        vpid: bigint
+        name: varchar
+        bnf_code: varchar
+        bnf_subparagraph_code: varchar
+        supplier_code: bigint
+        supplier: varchar
+        flavour_code: bigint
+        flavour: varchar
+        availability_restriction_code: bigint
+        availability_restriction: varchar
+        is_invalid: boolean
+        combination_product_code: bigint
+        is_combination_product: boolean
+        is_component_only_product: boolean
+        is_in_source: boolean
+        effective_from: timestamp
+  - name: expected_dm_plus_d__actual_medicinal_product_pack
+    config:
+      column_types:
+        appid: bigint
+        apid: bigint
+        vppid: bigint
+        vpid: bigint
+        name: varchar
+        bnf_code: varchar
+        bnf_subparagraph_code: varchar
+        sub_pack: varchar
+        is_invalid: boolean
+        combination_pack_code: bigint
+        is_combination_pack: boolean
+        is_component_only_pack: boolean
+        is_in_source: boolean
+        effective_from: timestamp
+  - name: expected_dm_plus_d__virtual_medicinal_product_pack
+    config:
+      column_types:
+        vppid: bigint
+        vpid: bigint
+        name: varchar
+        bnf_code: varchar
+        bnf_subparagraph_code: varchar
+        pack_quantity: double
+        pack_quantity_unit: varchar
+        payment_category: varchar
+        price: bigint
+        price_applies_from: date
+        is_invalid: boolean
+        combination_pack_code: bigint
+        is_combination_pack: boolean
+        is_component_only_pack: boolean
+        is_in_source: boolean
+        effective_from: timestamp
+  - name: expected_bnf__chapter
+    config:
+      column_types:
+        chapter_code: varchar
+        chapter_number: varchar
+        chapter_name: varchar
+        chapter_path: varchar
+        chapter_depth: integer
+        parent_chapter_code: varchar
+        is_in_source: boolean
+  - name: expected_bnf__substance_product_presentation
+    config:
+      column_types:
+        code: varchar
+        level: varchar
+        level_number: integer
+        name: varchar
+        path: varchar
+        path_depth: integer
+        parent_code: varchar
+        chapter_code: varchar
+        is_generic: boolean
+        generic_equivalent_code: varchar
+        is_in_source: boolean

@@ -1,0 +1,209 @@
+# Hand-written models over UKHD's DMPlusD tables: DM+D products with their codes described. See
+# docs/dm-plus-d.md.
+version: 2
+
+models:
+  - name: dm_plus_d__virtual_medicinal_product
+    description: |
+      Each virtual medicinal product (VMP) in DM+D, from the current version of each UKHFD
+      DMPlusD table, with its BNF and ATC codes, defined daily dose, forms, route, controlled
+      drug category and the descriptions of its codes (ETL01 `DM+D.VirtualMedicinalProduct`, keyed
+      by VPID instead of surrogate keys). Where a VMP has several rows in a table (several
+      routes, say), one is used, as ETL01 did (docs/dm-plus-d.md).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [vpid]
+    columns:
+      - name: vpid
+        description: The VMP's DM+D identifier (SNOMED CT concept id).
+        data_tests: [not_null]
+      - name: vtmid
+        description: Its virtual therapeutic moiety's identifier.
+      - name: name
+        description: The VMP's name.
+      - name: bnf_code
+        description: '{{ doc("dm_plus_d_bnf_code") }} From the VMP to BNF and ATC map.'
+      - name: bnf_subparagraph_code
+        description: '{{ doc("dm_plus_d_bnf_subparagraph_code") }}'
+      - name: atc_code
+        description: The VMP's Anatomical Therapeutic Chemical (ATC) code, from the VMP to BNF and ATC map.
+      - name: prescribing_status_code
+        description: The VMP's prescribing status (`PRES_STATCD`).
+      - name: prescribing_status
+        description: The description of its prescribing status.
+      - name: dose_form_indicator_code
+        description: Its dose form indicator (`DF_INDCD`).
+      - name: dose_form_indicator
+        description: The description of its dose form indicator (discrete, continuous, not applicable).
+      - name: unit_dose_form_size
+        description: Its unit dose form size (`UDFS`; ETL01's `DoseForm`).
+      - name: unit_dose_form_unit
+        description: The unit of its unit dose form size (ETL01's `DoseFormUnit`).
+      - name: unit_dose_unit_of_measure
+        description: Its unit dose unit of measure (ETL01's `DoseFormMeasure`).
+      - name: defined_daily_dose
+        description: Its WHO defined daily dose, from the VMP to BNF and ATC map.
+      - name: defined_daily_dose_unit
+        description: The unit of its defined daily dose.
+      - name: ontology_form_route
+        description: Its ontology form and route (one, where it has several).
+      - name: drug_form
+        description: Its formulation (one, where it has several).
+      - name: drug_route
+        description: Its route of administration (one, where it has several).
+      - name: control_drug_category
+        description: Its controlled drug category.
+      - name: is_sugar_free
+        description: Whether DM+D flags it sugar free.
+      - name: is_gluten_free
+        description: Whether DM+D flags it gluten free.
+      - name: is_preservative_free
+        description: Whether DM+D flags it preservative free.
+      - name: is_cfc_free
+        description: Whether DM+D flags it CFC free.
+      - name: is_invalid
+        description: Whether DM+D flags it invalid.
+      - name: combination_product_code
+        description: '{{ doc("dm_plus_d_combination_code") }}'
+      - name: is_combination_product
+        description: Whether it is a combination product (code 1).
+      - name: is_component_only_product
+        description: Whether it is a component only product (code 2).
+      - name: is_actual_product_not_available
+        description: Whether DM+D says no actual products are available for it (`NON_AVAILCD` 1).
+      - name: actual_product_not_available_from
+        description: The date from which no actual products are available (`NON_AVAILDT`).
+      - name: is_in_source
+        description: '{{ doc("dm_plus_d_is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("dm_plus_d_effective_from") }}'
+
+  - name: dm_plus_d__actual_medicinal_product
+    description: |
+      Each actual medicinal product (AMP) in DM+D with its supplier, flavour, availability
+      restriction and BNF code (ETL01 `DM+D.ActualMedicinalProduct`, keyed by APID). As ETL01,
+      the BNF code is its VMP's, from the VMP to BNF and ATC map (open question Q23).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [apid]
+    columns:
+      - name: apid
+        description: The AMP's DM+D identifier (SNOMED CT concept id).
+        data_tests: [not_null]
+      - name: vpid
+        description: Its VMP's identifier.
+      - name: name
+        description: The AMP's name.
+      - name: bnf_code
+        description: '{{ doc("dm_plus_d_bnf_code") }} Its VMP''s, from the VMP to BNF and ATC map (as ETL01).'
+      - name: bnf_subparagraph_code
+        description: '{{ doc("dm_plus_d_bnf_subparagraph_code") }}'
+      - name: supplier_code
+        description: Its supplier's code (`SUPPCD`).
+      - name: supplier
+        description: Its supplier's name.
+      - name: flavour_code
+        description: Its flavour's code (`FLAVOURCD`).
+      - name: flavour
+        description: Its flavour.
+      - name: availability_restriction_code
+        description: Its availability restriction's code (`AVAIL_RESTRICTCD`).
+      - name: availability_restriction
+        description: The description of its availability restriction.
+      - name: is_invalid
+        description: Whether DM+D flags it invalid.
+      - name: combination_product_code
+        description: '{{ doc("dm_plus_d_combination_code") }}'
+      - name: is_combination_product
+        description: Whether it is a combination product (code 1).
+      - name: is_component_only_product
+        description: Whether it is a component only product (code 2).
+      - name: is_in_source
+        description: '{{ doc("dm_plus_d_is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("dm_plus_d_effective_from") }}'
+
+  - name: dm_plus_d__actual_medicinal_product_pack
+    description: |
+      Each actual medicinal product pack (AMPP) in DM+D with its AMP's VMP and BNF code (ETL01
+      `DM+D.ActualMedicinalProductPack`, keyed by APPID).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [appid]
+    columns:
+      - name: appid
+        description: The AMPP's DM+D identifier (SNOMED CT concept id).
+        data_tests: [not_null]
+      - name: apid
+        description: Its AMP's identifier.
+      - name: vppid
+        description: Its VMPP's identifier.
+      - name: vpid
+        description: Its AMP's VMP's identifier.
+      - name: name
+        description: The AMPP's name.
+      - name: bnf_code
+        description: '{{ doc("dm_plus_d_bnf_code") }} Its AMP''s, from the AMP to BNF map.'
+      - name: bnf_subparagraph_code
+        description: '{{ doc("dm_plus_d_bnf_subparagraph_code") }}'
+      - name: sub_pack
+        description: Its sub-pack information (`SUBP`).
+      - name: is_invalid
+        description: Whether DM+D flags it invalid.
+      - name: combination_pack_code
+        description: '{{ doc("dm_plus_d_combination_code") }}'
+      - name: is_combination_pack
+        description: Whether it is a combination pack (code 1).
+      - name: is_component_only_pack
+        description: Whether it is a component only pack (code 2).
+      - name: is_in_source
+        description: '{{ doc("dm_plus_d_is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("dm_plus_d_effective_from") }}'
+
+  - name: dm_plus_d__virtual_medicinal_product_pack
+    description: |
+      Each virtual medicinal product pack (VMPP) in DM+D with its pack quantity, Drug Tariff
+      payment category and price, and its VMP's BNF code (ETL01
+      `DM+D.VirtualMedicinalProductPack`, keyed by VPPID).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [vppid]
+    columns:
+      - name: vppid
+        description: The VMPP's DM+D identifier (SNOMED CT concept id).
+        data_tests: [not_null]
+      - name: vpid
+        description: Its VMP's identifier.
+      - name: name
+        description: The VMPP's name.
+      - name: bnf_code
+        description: '{{ doc("dm_plus_d_bnf_code") }} Its VMP''s, from the VMP to BNF and ATC map.'
+      - name: bnf_subparagraph_code
+        description: '{{ doc("dm_plus_d_bnf_subparagraph_code") }}'
+      - name: pack_quantity
+        description: The quantity in the pack (`QTYVAL`).
+      - name: pack_quantity_unit
+        description: The unit of the pack quantity.
+      - name: payment_category
+        description: Its Drug Tariff payment category.
+      - name: price
+        description: Its Drug Tariff price (`PRICE`), as DM+D gives it (in pence).
+      - name: price_applies_from
+        description: The date its Drug Tariff price applies from (`DT`).
+      - name: is_invalid
+        description: Whether DM+D flags it invalid.
+      - name: combination_pack_code
+        description: '{{ doc("dm_plus_d_combination_code") }}'
+      - name: is_combination_pack
+        description: Whether it is a combination pack (code 1).
+      - name: is_component_only_pack
+        description: Whether it is a component only pack (code 2).
+      - name: is_in_source
+        description: '{{ doc("dm_plus_d_is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("dm_plus_d_effective_from") }}'

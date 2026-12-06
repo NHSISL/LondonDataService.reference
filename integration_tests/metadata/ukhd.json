@@ -1,6 +1,1573 @@
 {
   "refreshed_on": "2026-12-06",
   "tables": {
+    "BNF.BNF_Code_Information_SCD": {
+      "source_db": "UKHD",
+      "schema": "BNF",
+      "object": "dim_BNF_Code_Information_SCD",
+      "description": "Synthetic table shaped like UKHFD BNF.BNF_Code_Information_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "BNF_Chapter",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Chapter_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Section",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Section_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Paragraph",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Paragraph_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Subparagraph",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Subparagraph_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Chemical_Substance",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Chemical_Substance_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Product",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Product_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Presentation",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Presentation_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "BNF_Version",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.AMPP_Actual_Medicine_Product_Packs_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_AMPP_Actual_Medicine_Product_Packs_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.AMPP_Actual_Medicine_Product_Packs_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "AMPPS_Id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "APPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "INVALID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "ABBREVNM",
+          "type": "TEXT"
+        },
+        {
+          "name": "VPPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "APID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "COMBPACKCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LEGAL_CATCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "SUBP",
+          "type": "TEXT"
+        },
+        {
+          "name": "DISCCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DISCDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.AMP_Actual_Medicinal_Products_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_AMP_Actual_Medicinal_Products_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.AMP_Actual_Medicinal_Products_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "AMPS_Id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "APID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "INVALID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "VPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "ABBREVNM",
+          "type": "TEXT"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "NMDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "NM_PREV",
+          "type": "TEXT"
+        },
+        {
+          "name": "SUPPCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LIC_AUTHCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LIC_AUTH_PREVCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LIC_AUTHCHANGECD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LIC_AUTHCHANGEDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "COMBPRODCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FLAVOURCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CSM",
+          "type": "NUMBER"
+        },
+        {
+          "name": "PARALLEL_IMPORT",
+          "type": "NUMBER"
+        },
+        {
+          "name": "AVAIL_RESTRICTCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.BNF_Actual_Medicine_Products_to_BNF_Map_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_BNF_Actual_Medicine_Products_to_BNF_Map_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.BNF_Actual_Medicine_Products_to_BNF_Map_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "APID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "BNF",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.BNF_Virtual_Medicinal_Products_to_BNF_and_ATC_Map_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_BNF_Virtual_Medicinal_Products_to_BNF_and_ATC_Map_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.BNF_Virtual_Medicinal_Products_to_BNF_and_ATC_Map_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "VMPS_Id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "VPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "BNF",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ATC",
+          "type": "TEXT"
+        },
+        {
+          "name": "DDD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DDD_UOMCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Availability_Restriction_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Availability_Restriction_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Availability_Restriction_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Control_Drug_Category_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Control_Drug_Category_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Control_Drug_Category_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Date_Payment_Category_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Date_Payment_Category_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Date_Payment_Category_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Dose_Form_Indicator_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Dose_Form_Indicator_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Dose_Form_Indicator_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Flavour_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Flavour_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Flavour_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Form_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Form_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Form_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CDDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "CDPREV",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Ontology_Form_Route_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Ontology_Form_Route_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Ontology_Form_Route_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Route_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Route_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Route_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CDDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "CDPREV",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Supplier_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Supplier_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Supplier_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CDDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "CDPREV",
+          "type": "NUMBER"
+        },
+        {
+          "name": "INVALID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Supplier_Unit_Of_Measure_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Supplier_Unit_Of_Measure_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Supplier_Unit_Of_Measure_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CDDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "CDPREV",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.Lookup_Virtual_Product_Prescribing_Status_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_Lookup_Virtual_Product_Prescribing_Status_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.Lookup_Virtual_Product_Prescribing_Status_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "CD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DESC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.VMPP_Drug_Tariff_Info_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_VMPP_Drug_Tariff_Info_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.VMPP_Drug_Tariff_Info_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "VPPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "PAY_CATCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "PRICE",
+          "type": "NUMBER"
+        },
+        {
+          "name": "DT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "PREVPRICE",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.VMPP_Virtual_Medicine_Product_Packs_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_VMPP_Virtual_Medicine_Product_Packs_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.VMPP_Virtual_Medicine_Product_Packs_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "VMPPS_Id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "VPPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "INVALID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "ABBREVNM",
+          "type": "TEXT"
+        },
+        {
+          "name": "VPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "QTYVAL",
+          "type": "FLOAT"
+        },
+        {
+          "name": "QTY_UOMCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "COMBPACKCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.VMP_Control_Drug_Info_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_VMP_Control_Drug_Info_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.VMP_Control_Drug_Info_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "VPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CATCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CATDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "CAT_PREVCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.VMP_Drug_Form_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_VMP_Drug_Form_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.VMP_Drug_Form_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "VPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FORMCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.VMP_Drug_Route_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_VMP_Drug_Route_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.VMP_Drug_Route_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "VPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "ROUTECD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.VMP_Ontology_Drug_Form_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_VMP_Ontology_Drug_Form_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.VMP_Ontology_Drug_Form_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "VPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FORMCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "DMPlusD.VMP_Virtual_Medicinal_Products_SCD": {
+      "source_db": "UKHD",
+      "schema": "DMPlusD",
+      "object": "dim_VMP_Virtual_Medicinal_Products_SCD",
+      "description": "Synthetic table shaped like UKHFD DMPlusD.VMP_Virtual_Medicinal_Products_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "VMPS_Id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "VPID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "VPIDDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "VPIDPREV",
+          "type": "NUMBER"
+        },
+        {
+          "name": "VTMID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "INVALID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "ABBREVNM",
+          "type": "TEXT"
+        },
+        {
+          "name": "BASISCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NMDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "NMPREV",
+          "type": "TEXT"
+        },
+        {
+          "name": "BASIS_PREVCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NMCHANGECD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "COMBPRODCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "PRES_STATCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "SUG_F",
+          "type": "NUMBER"
+        },
+        {
+          "name": "GLU_F",
+          "type": "NUMBER"
+        },
+        {
+          "name": "PRES_F",
+          "type": "NUMBER"
+        },
+        {
+          "name": "CFC_F",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NON_AVAILCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "NON_AVAILDT",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "DF_INDCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "UDFS",
+          "type": "FLOAT"
+        },
+        {
+          "name": "UDFS_UOMCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "UNIT_DOSE_UOMCD",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
     "Data_Dictionary.Example_Ward_Type_SCD": {
       "source_db": "UKHD",
       "schema": "Data_Dictionary",

@@ -1,0 +1,3 @@
+VPID,ROUTECD,Unique_Column,In_Source_Data,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+1001,33,1001_33,1,2026-11-30 00:00:00,2026-11-30 00:00:00,1,2026-01-01 00:00:00,
+1001,32,1001_32,1,2026-11-30 00:00:00,2026-11-30 00:00:00,1,2026-01-01 00:00:00,

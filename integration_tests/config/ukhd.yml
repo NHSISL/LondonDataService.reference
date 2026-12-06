@@ -50,7 +50,7 @@ tables:
   - { schema: ODS_API, table: Succ, source_db: ODS_API, model: false }
   # Shaped as the real tables (columns from ../metadata/ukhd.json): sources only, for the package's
   # own generated models over them or for its hand-written models (e_referral/,
-  # snomed_reporting_model/, ecds_etos/, geography/).
+  # snomed_reporting_model/, ecds_etos/, geography/, dm_plus_d/, bnf/).
   - { schema: EBSX, table: EBSX03_Codified_Fields_SCD, model: false }
   - { schema: EBSX, table: EBSX04_Organisations_SCD, model: false }
   - { schema: EBSX, table: EBSX05_Services_SCD, model: false }
@@ -81,3 +81,27 @@ tables:
   - { schema: Ordnance_Survey, table: OAs_December_2011_Population_Weighted_Centroids, model: false }
   - { schema: Ordnance_Survey, table: OAs_December_2021_Boundaries_EW_BFE, model: false }
   - { schema: Ordnance_Survey, table: OAs_December_2021_Population_Weighted_Centroids, model: false }
+  # DM+D and BNF tables the hand-written dm_plus_d/ and bnf/ models read.
+  - { schema: DMPlusD, table: AMPP_Actual_Medicine_Product_Packs_SCD, model: false }
+  - { schema: DMPlusD, table: AMP_Actual_Medicinal_Products_SCD, model: false }
+  - { schema: DMPlusD, table: BNF_Actual_Medicine_Products_to_BNF_Map_SCD, model: false }
+  - { schema: DMPlusD, table: BNF_Virtual_Medicinal_Products_to_BNF_and_ATC_Map_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Availability_Restriction_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Control_Drug_Category_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Date_Payment_Category_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Dose_Form_Indicator_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Flavour_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Form_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Ontology_Form_Route_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Route_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Supplier_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Supplier_Unit_Of_Measure_SCD, model: false }
+  - { schema: DMPlusD, table: Lookup_Virtual_Product_Prescribing_Status_SCD, model: false }
+  - { schema: DMPlusD, table: VMPP_Drug_Tariff_Info_SCD, model: false }
+  - { schema: DMPlusD, table: VMPP_Virtual_Medicine_Product_Packs_SCD, model: false }
+  - { schema: DMPlusD, table: VMP_Control_Drug_Info_SCD, model: false }
+  - { schema: DMPlusD, table: VMP_Drug_Form_SCD, model: false }
+  - { schema: DMPlusD, table: VMP_Drug_Route_SCD, model: false }
+  - { schema: DMPlusD, table: VMP_Ontology_Drug_Form_SCD, model: false }
+  - { schema: DMPlusD, table: VMP_Virtual_Medicinal_Products_SCD, model: false }
+  - { schema: BNF, table: BNF_Code_Information_SCD, model: false }

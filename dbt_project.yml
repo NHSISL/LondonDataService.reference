@@ -56,6 +56,15 @@ models:
       # Census output areas and their names, over UKHD's Ordnance Survey tables (docs/geography.md).
       +materialized: table
       +schema: geography
+    dm_plus_d:
+      # DM+D products with their codes described and BNF codes, over UKHD's DMPlusD tables
+      # (docs/dm-plus-d.md).
+      +materialized: table
+      +schema: dm_plus_d
+    bnf:
+      # The BNF hierarchy, over UKHD's BNF codes (docs/bnf.md).
+      +materialized: table
+      +schema: bnf
 
 seeds:
   lds_reference:

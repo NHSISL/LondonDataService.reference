@@ -14,7 +14,7 @@ share it is `<Schema>`, and the table is `dim_<Table>`.
 |---|---|---|---|
 | UKHD `_SCD` tables, current | 93 | The generator: listed in `config/ukhd.yml` (92; `ODS.SHAs_ITClusters_GORs_SCD` is not presented: see the Resolved decisions in [open-questions.md](open-questions.md)) | Configured and refreshed |
 | UKHD `_SCD` tables UKHFD marks discontinued | 11 | `SNOMED.Ref_Set_Complex_Map_SCD` kept frozen; the other 10 commented out in `config/ukhd.yml` | Q14 |
-| UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | The 18 Ordnance Survey tables: sources for `geography__output_area` ([geography.md](geography.md)); the rest: pass-through models (to build) | Q4 |
+| UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | The 18 Ordnance Survey tables: sources for `geography__output_area` ([geography.md](geography.md)); `PbR.APC_and_OPROC`, `PbR_v2.APC_and_OPROC` and the two maternity price tables: sources for the HRG trim points ([hrg.md](hrg.md)); the rest: pass-through models (to build) | Q4 |
 | `ODS_API` | 8 (of 11 in the share) | `Concept_SCD` and `Organisation_SCD`: generated models; the rest: sources (`model: false`) for hand-written models | Q15 |
 
 The 31 tables without SCD columns:
@@ -53,6 +53,9 @@ own. Those rebuilt here:
 | `ECDS_ETOS.*`: a table per sheet of the latest ECDS Technical Output Specification | `models/ecds_etos/` ([ecds-etos.md](ecds-etos.md)) |
 | `dbo.OutputArea`: OAs, LSOAs and MSOAs for 2001, 2011 and 2021 | `models/geography/` ([geography.md](geography.md)), without geometry, with MSOA names |
 | `Snomed.Ref_Set_Complex_Map` | `ukhd__snomed.ref_set_complex_map`, generated; kept frozen though discontinued (`is_kept_on_discontinue: true`) |
+| `DM+D.VirtualMedicinalProduct`, `VirtualMedicinalProductPack`, `ActualMedicinalProduct`, `ActualMedicinalProductPack` | `models/dm_plus_d/` ([dm-plus-d.md](dm-plus-d.md)) |
+| `dbo.BNF_Chapter`, `dbo.BNF_Substance_Product_Presentation` | `models/bnf/` ([bnf.md](bnf.md)), without NICE's chapter list |
+| `dbo.HRGTrimPoint` | To build after a refresh: sources configured ([hrg.md](hrg.md)) |
 
 `Snomed.Primary_Care_Domain_Ref_Set` is `ukhd__primary_care_domain.ref_set`. ETL01 also gave each
 row `ActiveFrom` and `FirstCreated` (from its first version) and `ActiveTo`; every version is in

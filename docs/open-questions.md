@@ -21,6 +21,9 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q14 | For each of the 10 discontinued tables ETL01 reads that are still undecided ([migration.md](migration.md)): keep it frozen (`is_kept_on_discontinue: true`), move consumers to UKHFD's suggested replacement, or drop it? | Commented out of `config/ukhd.yml`, so not presented |
 | Q20 | Separate test and UAT Snowflake accounts (being requested), and until then the service users, roles and Azure DevOps names for the interim test and UAT databases in the development account | Interim: test and UAT are `_TEST` and `_UAT` databases in the development account, each with its own warehouse and roles ([environments.md](environments.md#accounts)); pipeline names are `TBC_` placeholders |
 | Q21 | ETL01's SNOMED transitive closure has extra rows: the root (138875005) with super type -1, and each top-level concept with itself ([snomed.md](snomed.md#the-transitive-closure)). Keep them, or present only the closure? | Kept, for parity: var `lds_reference_snomed_closure_etl01_rows` (true) |
+| Q23 | ETL01 gave an AMP its VMP's BNF code (the VMP to BNF and ATC map), not its own (the AMP to BNF map, which ETL01 used for AMPPs). Keep, or use the AMP's own? | Its VMP's, as ETL01 ([dm-plus-d.md](dm-plus-d.md#bnf-codes)) |
+| Q24 | ETL01 took BNF chapter names, web links and `IsOfficialBNF` from a NICE chapter list (`Staged.BNF_NICE_Chapters`, a local file). Still wanted? If so, as a seed | Left out: names from NHSBSA's codes ([bnf.md](bnf.md)) |
+| Q25 | HRG trim points: which of `PbR.APC_and_OPROC` and `PbR_v2.APC_and_OPROC` fed ETL01's `Staged.HRG4_APCandOPROC`? | Both configured as sources; model to build after a refresh ([hrg.md](hrg.md)) |
 
 ## Resolved
 

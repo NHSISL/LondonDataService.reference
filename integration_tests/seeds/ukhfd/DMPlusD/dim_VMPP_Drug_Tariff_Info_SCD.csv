@@ -1,0 +1,2 @@
+VPPID,PAY_CATCD,PRICE,DT,PREVPRICE,Unique_Column,In_Source_Data,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+5001,1,123,2026-11-01 00:00:00,120,5001,1,2026-11-30 00:00:00,2026-11-30 00:00:00,1,2026-01-01 00:00:00,

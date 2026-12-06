@@ -1,0 +1,3 @@
+CD,DESC,Unique_Column,In_Source_Data,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+21,tablet.oral,21,1,2026-11-30 00:00:00,2026-11-30 00:00:00,1,2026-01-01 00:00:00,
+22,capsule.oral,22,1,2026-11-30 00:00:00,2026-11-30 00:00:00,1,2026-01-01 00:00:00,

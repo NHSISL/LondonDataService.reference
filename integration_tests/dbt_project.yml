@@ -44,6 +44,10 @@ seeds:
         +schema: MSOA_Names
       Ordnance_Survey:
         +schema: Ordnance_Survey
+      DMPlusD:
+        +schema: DMPlusD
+      BNF:
+        +schema: BNF
   # The package's real hosted provider list and anchors name real organisations; the synthetic
   # stand-ins in seeds/organisation/ name the synthetic ones.
   lds_reference:
@@ -61,6 +65,10 @@ models:
   # can't build here: these tests build the models generated from the synthetic tables instead.
   # Its hand-written models (organisation/) build here, over those.
   lds_reference:
+    # DuckDB schema names ignore case, so the package's bnf schema would be the synthetic share's
+    # BNF schema here (in Snowflake the share is another database).
+    bnf:
+      +schema: bnf_models
     ukhd:
       +enabled: false
       # The package's own ODS_API models, over the synthetic ODS_API tables (configured here as
@@ -68,8 +76,8 @@ models:
       ods_api:
         +enabled: true
         +materialized: table
-      # Likewise the EBSX, SNOMED and MSOA name models the hand-written e_referral/,
-      # snomed_reporting_model/ and geography/ models read.
+      # Likewise the EBSX, SNOMED, MSOA name, DM+D and BNF models the hand-written e_referral/,
+      # snomed_reporting_model/, geography/, dm_plus_d/ and bnf/ models read.
       ebsx:
         +enabled: true
         +materialized: table
@@ -86,6 +94,18 @@ models:
         +enabled: true
         +materialized: table
       msoa_names:
+        +enabled: true
+        +materialized: table
+      dm_plus_d:
+        +enabled: true
+        +materialized: table
+        dm_plus_d__ampp_combination_pack_content:
+          +enabled: false
+        dm_plus_d__vmpp_combination_pack_content:
+          +enabled: false
+        dm_plus_d__vtm_virtual_therapeutic_moiety:
+          +enabled: false
+      bnf:
         +enabled: true
         +materialized: table
 

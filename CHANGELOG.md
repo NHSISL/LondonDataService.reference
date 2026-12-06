@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Added
+- DM+D product models (`models/dm_plus_d/`, schema `dm_plus_d`): virtual and actual medicinal
+  products and packs with their codes described and their BNF codes, as ETL01's `DM+D.*` product
+  tables, keyed by DM+D identifiers (docs/dm-plus-d.md).
+- BNF hierarchy models (`models/bnf/`, schema `bnf`): chapters to subparagraphs, and chemical
+  substances, products and presentations with paths and generic equivalents, from NHSBSA's BNF
+  codes, as ETL01's `dbo.BNF_Chapter` and `dbo.BNF_Substance_Product_Presentation` (docs/bnf.md).
+- Sources for the HRG trim points (`PbR.APC_and_OPROC`, `PbR_v2.APC_and_OPROC` and the two
+  maternity price tables, `model: false`), to build ETL01's `dbo.HRGTrimPoint` after a refresh
+  (docs/hrg.md). Open questions Q23 to Q25.
 - e-Referral models (`models/e_referral/`, schema `e_referral`): the 24 code lists in UKHD's
   EBSX03 codified fields, one table each (ETL01's 22, and `SEX` and `ADVICEAUTHORISATIONTYPE`,
   which e-RS added since), and organisation roles, service clinic types and
