@@ -13,7 +13,9 @@
 
 {#-
     snomed_is_a(relationships): the active IS-A relationships (`116680003 |Is a|`) in a
-    relationships model (`snomed__relationships`), as (sub_type_id, super_type_id) pairs.
+    relationships model (`snomed__relationships`), as (sub_type_id, super_type_id) pairs. A row
+    no longer in UKHD's latest load is left out even if its last version was active: SNOMED no
+    longer has it. Every relationship is still in `sct_relationship`.
 -#}
 {% macro snomed_is_a(relationships) -%}
 select distinct
@@ -21,6 +23,7 @@ select distinct
         destination_id as super_type_id
     from {{ relationships }}
     where active
+        and is_in_source
         and type_id = 116680003
 {%- endmacro %}
 
@@ -34,9 +37,10 @@ select distinct
 -#}
 {% macro snomed_transitive_closure(is_a) -%}
     {%- set setting = var('lds_reference_snomed_max_depth', 40) -%}
-    {#- `int` makes anything that is not a whole number 0, so it is refused too. -#}
+    {#- `int` makes text that is not a number 0, and cuts 2.5 to 2: comparing with `float` refuses
+        those. -#}
     {%- set depth = setting | int -%}
-    {%- if depth < 1 -%}
+    {%- if depth < 1 or depth != setting | float -%}
         {{ exceptions.raise_compiler_error("var lds_reference_snomed_max_depth must be a whole number of at least 1 (got " ~ setting ~ "); see docs/configuration.md") }}
     {%- endif -%}
 step_1 as (

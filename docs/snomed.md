@@ -31,7 +31,9 @@ if one does.
 
 ## The transitive closure
 
-Every concept with each of its ancestors, through active IS-A (116680003) relationships. ETL01
+Every concept with each of its ancestors, through active IS-A (116680003) relationships still in
+UKHD's latest load (one no longer there is left out even if its last version was active; every
+relationship stays in `sct_relationship`). ETL01
 used a recursive query over every path; this is built a step at a time, each step the distinct
 pairs one relationship further up, to `lds_reference_snomed_max_depth` steps (default 40;
 SNOMED's longest chain is far shorter). The test `snomed_closure_is_complete` fails if a pair is
