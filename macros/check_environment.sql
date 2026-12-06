@@ -48,6 +48,25 @@
             {%- endif -%}
         {%- endif -%}
 
+        {#- dbt replaces a table by recreating it, which needs the schema's owner (and the table's).
+            A cloned database keeps its schemas' owners, so a clone of someone else's can pass the
+            checks above and still fail to build. -#}
+        {%- set build_schemas = [] -%}
+        {%- for node in graph.nodes.values() if node.resource_type in ['model', 'seed'] and node.database | upper == database -%}
+            {%- do build_schemas.append(node.schema | upper) -%}
+        {%- endfor -%}
+        {%- set owned = [] -%}
+        {%- for schema in run_query("show schemas in database " ~ database).rows if schema['name'] | upper in build_schemas -%}
+            {%- if run_query("select is_role_in_session('" ~ schema['owner'] ~ "')").rows[0][0] -%}
+                {%- do owned.append(schema['name']) -%}
+            {%- else -%}
+                {%- do problems.append("schema " ~ database ~ "." ~ schema['name'] ~ " is owned by role " ~ schema['owner'] ~ ", which " ~ session[1] ~ " doesn't have, so dbt can't replace its tables (drop the schema for dbt to make again, or transfer its ownership and its tables': docs/environments.md)") -%}
+            {%- endif -%}
+        {%- endfor -%}
+        {%- if owned -%}
+            {{ log("  ok: the " ~ owned | length ~ " schemas the build uses that exist are owned by roles " ~ session[1] ~ " has", info=True) }}
+        {%- endif -%}
+
         {{ log("  models build in schemas such as " ~ database ~ "." ~ generate_schema_name('ukhd', none) | upper, info=True) }}
     {%- endif -%}
 

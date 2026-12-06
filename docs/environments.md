@@ -36,21 +36,35 @@ and `-` made `_` (set `LDS_REFERENCE_SCHEMA` for another prefix). Deployed targe
 Each engineer builds in a database of their own in the development account, named
 `<database>_<initials>`:
 
-1. Someone who can create databases (`SYSADMIN`) clones an existing one:
+1. Someone who can create databases (`SYSADMIN`) clones a database **in the development
+   account**: another engineer's, or the interim test database. A clone can't be made across
+   accounts, so prod (and test and UAT, once they have accounts of their own) can't be cloned
+   from: they would need replication or a share first. Start from an empty database instead.
    `CREATE DATABASE <database>_<initials> CLONE <database>;`
 2. Set `LDS_REFERENCE_DATABASE` in your `.env` to the clone, and load `.env` again.
 3. Check it: `dbt run-operation check_environment`. A clone keeps the grants on the schemas and
    tables inside it, but not those on the database itself, and its database roles may not be
-   granted to your role. If the check reports a problem, run the setup for the clone, using the
-   dev warehouse:
+   granted to your role. If the check says so, run the setup for the clone, using the dev
+   warehouse:
    `scripts/snowflake-setup.sh --database <database>_<initials> --warehouse <dev warehouse> --writer-role <your role>`.
-4. Build: `dbt build --profiles-dir profiles`.
+4. **Owners.** A clone also keeps its schemas' and tables' owners, and dbt replaces a table by
+   making it again, which needs its owner's role. The setup grants `CREATE SCHEMA` and reading,
+   not ownership. Engineers who all use one role (as now) own each other's objects, so there is
+   nothing to do. Otherwise the check reports each schema owned by a role you don't have: either
+   drop those schemas, and the build makes them again (it takes about a minute), or, as
+   `SECURITYADMIN`, give them and their tables to your role:
+   ```sql
+   GRANT OWNERSHIP ON SCHEMA <clone>.<schema> TO ROLE <your role> COPY CURRENT GRANTS;
+   GRANT OWNERSHIP ON ALL TABLES IN SCHEMA <clone>.<schema> TO ROLE <your role> COPY CURRENT GRANTS;
+   GRANT OWNERSHIP ON ALL VIEWS IN SCHEMA <clone>.<schema> TO ROLE <your role> COPY CURRENT GRANTS;
+   ```
+5. Build: `dbt build --profiles-dir profiles`.
 
 Things to know:
 
 - **What you clone is what you start with.** A colleague's database may hold their unmerged work,
   and tables of models that no longer exist. A full build takes about a minute, so build after
-  cloning (or clone test or prod once they exist, or start from an empty database).
+  cloning, or start from an empty database.
 - **Tables dbt no longer makes stay.** dbt doesn't drop the table of a model that was removed
   (as `ods__sh_as_it_clusters_go_rs` was); drop it yourself, or empty the schemas and build again.
 - **Clean up.** A clone costs nothing at first, but its storage grows as it changes: drop the
@@ -156,6 +170,8 @@ and without changing anything, that:
 
 - the role can use the warehouse and the database;
 - the database has the `READER` and `WRITER` database roles, and the role has `WRITER`;
+- the schemas the build uses that already exist are owned by a role it has (dbt can't replace
+  tables otherwise: a clone keeps its owners). It checks the schemas, not each table;
 - the role can see the UKHFD share (`ukhfd_database`), with its `Release_Details` schema.
 
 It also says which schemas the models build in. It lists every problem it finds, then fails if

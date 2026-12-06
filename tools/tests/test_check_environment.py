@@ -31,6 +31,22 @@ GOOD = {
     "select is_database_role_in_session('DB.WRITER')": [(False,)],
     "show databases like 'UKHFD'": [{"name": "UKHFD"}],
     "show schemas in database UKHFD": [{"name": "Release_Details"}, {"name": "ODS"}],
+    # The build's schemas that already exist, and who owns them (a clone keeps its owners).
+    "show schemas in database DB": [
+        {"name": "UKHD", "owner": "DEPLOYER"},
+        {"name": "ORGANISATION", "owner": "PARENT_ROLE"},
+        {"name": "SOMEONE_ELSES", "owner": "STRANGER"},
+    ],
+    "select is_role_in_session('DEPLOYER')": [(True,)],
+    "select is_role_in_session('PARENT_ROLE')": [(True,)],  # granted to the current role
+}
+
+# The models and seeds dbt builds, as `graph.nodes` gives them (resolved names).
+NODES = {
+    "model.a": {"resource_type": "model", "database": "db", "schema": "ukhd"},
+    "model.b": {"resource_type": "model", "database": "db", "schema": "organisation"},
+    "seed.c": {"resource_type": "seed", "database": "db", "schema": "lookups"},  # not built yet
+    "test.d": {"resource_type": "test", "database": "db", "schema": "someone_elses"},
 }
 
 
@@ -58,6 +74,7 @@ def check(answers: dict, target_name: str = "prod", target_type: str = "snowflak
     }
     names = {
         "target": target,
+        "graph": {"nodes": NODES},
         # As in the root project: no `ukhfd_database` var, and the share's env variable unset.
         "var": lambda name, default=None: {"lds_reference_deployed_targets": deployed}.get(
             name, default
@@ -127,3 +144,20 @@ def test_every_problem_is_listed_and_checks_that_need_the_database_are_skipped()
 def test_only_checks_snowflake():
     with pytest.raises(CompilerError, match="checks a Snowflake target; ci is duckdb"):
         check(GOOD, target_name="ci", target_type="duckdb")
+
+
+def test_schemas_the_build_replaces_must_be_owned_by_a_role_in_session():
+    log, queries = check(GOOD)
+    assert "  ok: the 2 schemas the build uses that exist are owned by roles DEPLOYER has" in log
+    # Only the build's own schemas are checked: not a test's, nor ones that don't exist yet.
+    assert "select is_role_in_session('STRANGER')" not in queries
+
+
+def test_a_cloned_schema_owned_by_another_role_is_a_problem():
+    answers = {**GOOD, "select is_role_in_session('PARENT_ROLE')": [(False,)]}
+    with pytest.raises(CompilerError, match="found 1 problem") as error:
+        check(answers)
+    assert (
+        "schema DB.ORGANISATION is owned by role PARENT_ROLE, which DEPLOYER doesn't have, so dbt "
+        "can't replace its tables" in str(error.value)
+    )
