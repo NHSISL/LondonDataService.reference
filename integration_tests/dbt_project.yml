@@ -46,6 +46,10 @@ seeds:
         +schema: Ordnance_Survey
       DMPlusD:
         +schema: DMPlusD
+      Read_Codes:
+        +schema: Read_Codes
+      ODS:
+        +schema: ODS
       BNF:
         +schema: BNF
   # The package's real hosted provider list and anchors name real organisations; the synthetic
@@ -65,10 +69,15 @@ models:
   # can't build here: these tests build the models generated from the synthetic tables instead.
   # Its hand-written models (organisation/) build here, over those.
   lds_reference:
-    # DuckDB schema names ignore case, so the package's bnf schema would be the synthetic share's
-    # BNF schema here (in Snowflake the share is another database).
+    # DuckDB schema names ignore case, so the package's bnf, read_codes and snomed schemas would be
+    # the synthetic share's BNF, Read_Codes and SNOMED schemas here (in Snowflake the share is
+    # another database).
     bnf:
       +schema: bnf_models
+    read_codes:
+      +schema: read_codes_models
+    snomed:
+      +schema: snomed_models
     ukhd:
       +enabled: false
       # The package's own ODS_API models, over the synthetic ODS_API tables (configured here as
@@ -76,18 +85,14 @@ models:
       ods_api:
         +enabled: true
         +materialized: table
-      # Likewise the EBSX, SNOMED, MSOA name, DM+D and BNF models the hand-written e_referral/,
-      # snomed_reporting_model/, geography/, dm_plus_d/ and bnf/ models read.
+      # Likewise the EBSX, SNOMED, MSOA name, DM+D, BNF, Read code and postcode models the
+      # hand-written models read.
       ebsx:
         +enabled: true
         +materialized: table
       snomed:
         +enabled: true
         +materialized: table
-        snomed__stated_relationship:
-          +enabled: false
-        snomed__text_definition:
-          +enabled: false
         snomed__ref_set_complex_map:
           +enabled: false
       snomed_history_aid:
@@ -108,6 +113,13 @@ models:
       bnf:
         +enabled: true
         +materialized: table
+      read_codes:
+        +enabled: true
+        +materialized: table
+      ods:
+        ods__postcode_grid_refs_eng_wal_sco_and_ni:
+          +enabled: true
+          +materialized: table
 
 sources:
   lds_reference:

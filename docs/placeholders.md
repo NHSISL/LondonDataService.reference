@@ -21,3 +21,8 @@ Values assumed until someone confirms them. Remove a row once it is confirmed.
 | The latest `Created_Date` | `models/ecds_etos/ecds_etos__code_set.sql` | The file UKHD loaded last is the current specification, as ETL01 chose it | LDS (owner) |
 | 8 digits, 7th dropped | `macros/dm_plus_d.sql` (`dm_plus_d_bnf_code`, `bnf_subparagraph_code`) | DM+D's BNF codes are 8 digits whose 7th is a padding zero of the subparagraph, as ETL01 treated them | LDS (owner), after the first Snowflake build |
 | `PbR_v2` (`UKHD`) | `config/ukhd.yml`: the HRG trim point sources | The schema and catalogue ETL01's `UKHD_PbR_v2` names; the refresh reports it if not | refresh |
+| `CV3_Template_SCD`, `CV3_OPCS4_Cross_Mapping_SCD`, `CV3_ICD10_Cross_Mapping_SCD`, `CV3_Description_Change_SCD` | `config/ukhd.yml`: `Read_Codes` | UKHFD's table names, inferred from `ComputedColumnDefinitions` (Q27) | refresh |
+| `CV2_ATC_Map_SCD`, `CV3_ICD9_Cross_Mapping_SCD`, `CV3_OPCS4_Anatomical_Cross_Mapping_SCD`, `KV2_SCD` | `config/ukhd.yml`: `Read_Codes` | UKHFD's table names, from the release exports seen | refresh |
+| `ZZ99 ...` country codes | `models/postcode/postcode__postcode.sql` | ETL01's pseudo postcode for each country is still the right one ([postcode.md](postcode.md#pseudo-postcodes)) | LDS (owner); a test against `ODS.Postcode_Country_Pseudo_Codes_SCD` after a refresh |
+| `ODS.Postcode_Country_Pseudo_Codes_SCD` | `config/ukhd.yml` | The table's name (not in the exports seen) | refresh |
+| `ICD10`, `OPCS4` table names | `config/ukhd.yml` | The names ETL01's sources had in UKHD | refresh |

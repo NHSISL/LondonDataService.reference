@@ -318,3 +318,89 @@ seeds:
         is_generic: boolean
         generic_equivalent_code: varchar
         is_in_source: boolean
+  - name: expected_read_codes__read_code
+    config:
+      column_types:
+        read_code: varchar
+        read_code_alt: varchar
+        term: varchar
+        is_read_v2: boolean
+        is_ctv3: boolean
+        bnf_chapter_code: varchar
+        parent_read_code: varchar
+        is_in_source: boolean
+  - name: expected_snomed__description
+    config:
+      column_types:
+        description_id: bigint
+        module_id: bigint
+        concept_id: bigint
+        term: varchar
+        language_code: varchar
+        type_id: bigint
+        case_significance_id: bigint
+        ref_set_id: bigint
+        acceptability_id: bigint
+        is_active: boolean
+        is_in_source: boolean
+        effective_from: timestamp
+  - name: expected_snomed__concept
+    config:
+      column_types:
+        concept_id: bigint
+        module_id: bigint
+        preferred_term_description_id: bigint
+        preferred_term: varchar
+        definition_status_id: bigint
+        definition_status: varchar
+        is_active: boolean
+        is_in_source: boolean
+        effective_from: timestamp
+  - name: expected_snomed__metadata_concept
+    config:
+      column_types:
+        kind: varchar
+        concept_id: bigint
+        term: varchar
+        short_term: varchar
+  - name: expected_snomed__code
+    config:
+      column_types:
+        snomed_id: bigint
+  - name: expected_postcode__postcode
+    config:
+      column_types:
+        postcode: varchar
+        postcode_single_space: varchar
+        pseudo_postcode: varchar
+        date_of_introduction: varchar
+        date_of_termination: varchar
+        grid_ref_easting: varchar
+        grid_ref_northing: varchar
+        latitude: double
+        longitude: double
+        country: varchar
+        gor_code: varchar
+        local_authority_district_unitary_authority: varchar
+        electoral_ward_or_division: varchar
+        strategic_health_authority: varchar
+        area_team_code: varchar
+        primary_care_organisation: varchar
+        yr1998_ward_code: varchar
+        old_pct: varchar
+        yr2001_lsoa: varchar
+        yr2001_msoa: varchar
+        yr2011_oa: varchar
+        yr2011_lsoa: varchar
+        yr2011_msoa: varchar
+        yr2021_oa: varchar
+        yr2021_lsoa: varchar
+        yr2021_msoa: varchar
+        postcode_usertype: varchar
+        is_in_source: boolean
+        effective_from: timestamp
+  - name: expected_postcode__partial_postcode
+    config:
+      column_types:
+        partial_postcode: varchar
+        is_sector: boolean

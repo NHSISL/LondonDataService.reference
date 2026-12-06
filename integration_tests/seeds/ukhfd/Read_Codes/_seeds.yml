@@ -1,0 +1,75 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_CV2_SCD
+    config:
+      column_types:
+        Read_Code: varchar
+        Pref_Term_30: varchar
+        Pref_Term_60: varchar
+        Pref_Term_198: varchar
+        ICD9_Code: varchar
+        ICD9_Code_Def: varchar
+        ICD9_CM_Code: varchar
+        ICD9_CM_Code_Def: varchar
+        OPCS_4_2_Code: varchar
+        OPCS_4_2_Code_Def: varchar
+        Specialty_Flag: varchar
+        Status_Flag: varchar
+        Language_Code: varchar
+        Source_File_Name: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_CV2_BNF_Map_SCD
+    config:
+      column_types:
+        Read_Code: varchar
+        BNF_Code: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_CV3_Description_SCD
+    config:
+      column_types:
+        Read_Code: varchar
+        Term_ID: varchar
+        Desc_Type: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_CV3_Hierarchy_SCD
+    config:
+      column_types:
+        Read_Code: varchar
+        Parent_Read_Code: varchar
+        List_Order: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_CV3_Terms_SCD
+    config:
+      column_types:
+        Term_ID: varchar
+        Term_Status: varchar
+        Term_30: varchar
+        Term_60: varchar
+        Term_198: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp

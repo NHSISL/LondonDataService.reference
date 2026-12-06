@@ -1,0 +1,92 @@
+# Hand-written models over UKHD's postcode file (ODS gridall). See docs/postcode.md.
+version: 2
+
+models:
+  - name: postcode__postcode
+    description: |
+      Each postcode in the ONS postcode file as ODS publishes it (UKHFD
+      `ODS.Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD`, current version), with its geography and
+      the pseudo postcode of its country (ETL01 `dbo.Postcode`, keyed by postcode).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [postcode]
+    columns:
+      - name: postcode
+        description: The postcode in 8 characters (`AB1  2CD`).
+        data_tests: [not_null]
+      - name: postcode_single_space
+        description: The postcode with one space (`AB1 2CD`).
+      - name: pseudo_postcode
+        description: |
+          The pseudo postcode (`ZZ99 ...`) of its country, by ETL01's rule (docs/postcode.md):
+          by its prefix or region code; else the one pseudo postcode of its district, else of its
+          first two characters, else England's (`ZZ99 3CZ`). A pseudo postcode is its own.
+        data_tests: [not_null]
+      - name: date_of_introduction
+        description: When it was introduced (`YYYYMM`).
+      - name: date_of_termination
+        description: When it was terminated (`YYYYMM`); null if live.
+      - name: grid_ref_easting
+        description: Its Ordnance Survey easting, as the file gives it.
+      - name: grid_ref_northing
+        description: Its Ordnance Survey northing, as the file gives it.
+      - name: latitude
+        description: Its latitude (the file's 1 m resolution value).
+      - name: longitude
+        description: Its longitude (the file's 1 m resolution value).
+      - name: country
+        description: Its country code.
+      - name: gor_code
+        description: Its region (former Government Office Region) code; a `...99999999` code outside England.
+      - name: local_authority_district_unitary_authority
+        description: Its local authority district or unitary authority.
+      - name: electoral_ward_or_division
+        description: Its electoral ward or division.
+      - name: strategic_health_authority
+        description: Its former strategic health authority.
+      - name: area_team_code
+        description: Its former NHS England area team.
+      - name: primary_care_organisation
+        description: Its primary care organisation (as the file gives it).
+      - name: yr1998_ward_code
+        description: Its 1998 ward.
+      - name: old_pct
+        description: Its former primary care trust.
+      - name: yr2001_lsoa
+        description: Its 2001 lower layer super output area.
+      - name: yr2001_msoa
+        description: Its 2001 middle layer super output area.
+      - name: yr2011_oa
+        description: Its 2011 output area.
+      - name: yr2011_lsoa
+        description: Its 2011 lower layer super output area.
+      - name: yr2011_msoa
+        description: Its 2011 middle layer super output area.
+      - name: yr2021_oa
+        description: Its 2021 output area (new; ETL01 stopped at 2011).
+      - name: yr2021_lsoa
+        description: Its 2021 lower layer super output area (new).
+      - name: yr2021_msoa
+        description: Its 2021 middle layer super output area (new).
+      - name: postcode_usertype
+        description: Small (`0`) or large (`1`) user.
+      - name: is_in_source
+        description: Whether its row is still in UKHFD's latest load.
+      - name: effective_from
+        description: When its current version took effect in UKHFD.
+
+  - name: postcode__partial_postcode
+    description: |
+      Each postcode district (`AB1`) and sector (`AB1 2`) of the postcodes in `postcode__postcode`
+      (ETL01 `dbo.PartialPostcode`). Pseudo postcodes give their district only.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [partial_postcode]
+    columns:
+      - name: partial_postcode
+        description: The district or sector.
+        data_tests: [not_null]
+      - name: is_sector
+        description: Whether it is a sector (else a district).

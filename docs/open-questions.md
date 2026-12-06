@@ -24,6 +24,9 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q23 | ETL01 gave an AMP its VMP's BNF code (the VMP to BNF and ATC map), not its own (the AMP to BNF map, which ETL01 used for AMPPs). Keep, or use the AMP's own? | Its VMP's, as ETL01 ([dm-plus-d.md](dm-plus-d.md#bnf-codes)) |
 | Q24 | ETL01 took BNF chapter names, web links and `IsOfficialBNF` from a NICE chapter list (`Staged.BNF_NICE_Chapters`, a local file). Still wanted? If so, as a seed | Left out: names from NHSBSA's codes ([bnf.md](bnf.md)) |
 | Q25 | HRG trim points: which of `PbR.APC_and_OPROC` and `PbR_v2.APC_and_OPROC` fed ETL01's `Staged.HRG4_APCandOPROC`? | Both configured as sources; model to build after a refresh ([hrg.md](hrg.md)) |
+| Q26 | ETL01's `dbo.ElectoralWard` came from `ODS.Ward_Health_Matrix_SCD`, not published since 2017 (UKHFD points to `ONS_Codes`). Still wanted? If so, from which `ONS_Codes` table? | Not rebuilt; each postcode has its current ward ([postcode.md](postcode.md)) |
+| Q27 | Is every `Read_Codes` table configured? The exports seen are cut at 1,000 rows, so the list may miss some, and four names (`CV3_Template_SCD`, `CV3_OPCS4_Cross_Mapping_SCD`, `CV3_ICD10_Cross_Mapping_SCD`, `CV3_Description_Change_SCD`) are inferred. Check with `select Table_Name from Release_Details.All_Available_Tables where Table_Schema = 'Read_Codes'` | 13 configured ([read-codes.md](read-codes.md)); a wrong name stops `refresh` |
+| Q28 | OPCS-4: build `dbo.Procedure` from `Codes_And_Titles`, `Meta_Data` and `OPCS4_Chapter` (as ETL01), or from `OPCS4.Codes_With_Chapters_And_SubChapters_SCD`? | The three ETL01 tables configured ([icd10-opcs4.md](icd10-opcs4.md)) |
 
 ## Resolved
 

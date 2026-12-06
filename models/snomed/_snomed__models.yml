@@ -1,0 +1,111 @@
+# Hand-written models over UKHD's SNOMED tables: ETL01's own SNOMED tables. See
+# docs/snomed.md#etl01s-snomed-tables.
+version: 2
+
+models:
+  - name: snomed__concept
+    description: |
+      Each SNOMED CT concept (current version) with its preferred term and the preferred term of
+      its definition status (ETL01 `Snomed.Concept`).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [concept_id]
+    columns:
+      - name: concept_id
+        description: The concept's id.
+        data_tests: [not_null]
+      - name: module_id
+        description: The module it belongs to.
+      - name: preferred_term_description_id
+        description: |
+          The id of its preferred term: a synonym preferred in a language reference set (an
+          active one first, then by reference set as `snomed__description` orders them, then the
+          lowest id).
+      - name: preferred_term
+        description: Its preferred term.
+      - name: definition_status_id
+        description: Its definition status (primitive or fully defined).
+      - name: definition_status
+        description: The preferred term of its definition status.
+      - name: is_active
+        description: Whether the concept is active.
+      - name: is_in_source
+        description: Whether its row is still in UKHFD's latest load.
+      - name: effective_from
+        description: When its current version took effect in UKHFD.
+
+  - name: snomed__description
+    description: |
+      Each SNOMED CT description (current version) with one language reference set it is in and
+      its acceptability there (ETL01 `Snomed.Description`).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [description_id]
+    columns:
+      - name: description_id
+        description: The description's id.
+        data_tests: [not_null]
+      - name: module_id
+        description: The module it belongs to.
+      - name: concept_id
+        description: The concept it describes.
+      - name: term
+        description: The term.
+      - name: language_code
+        description: Its language (`en`).
+      - name: type_id
+        description: Its type (fully specified name, synonym).
+      - name: case_significance_id
+        description: Its case significance.
+      - name: ref_set_id
+        description: |
+          A language reference set it is in: an active membership first, then DM+D, the UK
+          clinical, the UK pharmacy, British English, American English, then any other by id (as
+          ETL01). Null if it is in none.
+      - name: acceptability_id
+        description: Its acceptability in that reference set (preferred or acceptable).
+      - name: is_active
+        description: Whether the description is active.
+      - name: is_in_source
+        description: Whether its row is still in UKHFD's latest load.
+      - name: effective_from
+        description: When its current version took effect in UKHFD.
+
+  - name: snomed__code
+    description: |
+      Every SNOMED CT id the current SNOMED tables use: concepts, descriptions, relationships,
+      stated relationships and text definitions, and the ids they refer to (modules, types,
+      statuses and so on). ETL01 `Snomed.Code`, its list of SNOMED ids.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [snomed_id]
+    columns:
+      - name: snomed_id
+        description: The id.
+        data_tests: [not_null]
+
+  - name: snomed__metadata_concept
+    description: |
+      The concepts SNOMED CT uses as modules, definition statuses and description types, with
+      their active fully specified names (ETL01 `Meta.SnomedModule`, `Meta.SnomedDefinitionStatus`
+      and `Meta.SnomedConceptType`, one table here).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [kind, concept_id]
+    columns:
+      - name: kind
+        description: "`module`, `definition_status` or `description_type`."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [module, definition_status, description_type]
+      - name: concept_id
+        description: The concept's id.
+      - name: term
+        description: Its active fully specified name (the latest, should there be several).
+      - name: short_term
+        description: The name without `SNOMED CT `, cut to 50 characters (as ETL01).

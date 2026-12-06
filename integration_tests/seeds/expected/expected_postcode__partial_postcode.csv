@@ -1,0 +1,17 @@
+partial_postcode,is_sector
+AB1,false
+AB1 2,true
+BT1,false
+BT1 1,true
+CF10,false
+CF10 1,true
+CF99,false
+CF99 1,true
+GY1,false
+GY1 1,true
+QQ1,false
+QQ1 1,true
+SW1A,false
+SW1A 1,true
+SW1A 2,true
+ZZ99,false

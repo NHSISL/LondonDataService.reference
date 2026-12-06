@@ -1,0 +1,5 @@
+Read_Code,Pref_Term_30,Pref_Term_60,Pref_Term_198,ICD9_Code,ICD9_Code_Def,ICD9_CM_Code,ICD9_CM_Code_Def,OPCS_4_2_Code,OPCS_4_2_Code_Def,Specialty_Flag,Status_Flag,Language_Code,Source_File_Name,In_Source_Data,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+A1...,Synthetic v2 chapter,,,,,,,,,,,,,1,2026-11-30 00:00:00,2026-11-30 00:00:00,1,2026-01-01 00:00:00,
+A11..,v2 child (30),Synthetic v2 child,,,,,,,,,,,,1,2026-11-30 00:00:00,2026-11-30 00:00:00,1,2026-01-01 00:00:00,
+A12..,No longer in the source,,,,,,,,,,,,,0,2026-11-30 00:00:00,2026-11-30 00:00:00,1,2026-01-01 00:00:00,
+X0001,Read v2 term wins,,,,,,,,,,,,,1,2026-11-30 00:00:00,2026-11-30 00:00:00,1,2026-01-01 00:00:00,

@@ -33,6 +33,9 @@ def test_every_hand_written_folder_is_checked():
         "geography",
         "dm_plus_d",
         "bnf",
+        "read_codes",
+        "snomed",
+        "postcode",
     } <= folders
 
 

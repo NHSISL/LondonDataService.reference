@@ -14,7 +14,7 @@ share it is `<Schema>`, and the table is `dim_<Table>`.
 |---|---|---|---|
 | UKHD `_SCD` tables, current | 93 | The generator: listed in `config/ukhd.yml` (92; `ODS.SHAs_ITClusters_GORs_SCD` is not presented: see the Resolved decisions in [open-questions.md](open-questions.md)) | Configured and refreshed |
 | UKHD `_SCD` tables UKHFD marks discontinued | 11 | `SNOMED.Ref_Set_Complex_Map_SCD` kept frozen; the other 10 commented out in `config/ukhd.yml` | Q14 |
-| UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | The 18 Ordnance Survey tables: sources for `geography__output_area` ([geography.md](geography.md)); `PbR.APC_and_OPROC`, `PbR_v2.APC_and_OPROC` and the two maternity price tables: sources for the HRG trim points ([hrg.md](hrg.md)); the rest: pass-through models (to build) | Q4 |
+| UKHD tables without SCD columns (Ordnance Survey output areas, LSOAs and MSOAs; OPCS-4; ICD-10; PbR and HRG; GP membership; CQC specialisms) | 31 | The 18 Ordnance Survey tables: sources for `geography__output_area` ([geography.md](geography.md)); `PbR.APC_and_OPROC`, `PbR_v2.APC_and_OPROC` and the two maternity price tables: sources for the HRG trim points ([hrg.md](hrg.md)); the ICD-10 and OPCS-4 tables: sources for `dbo.Diagnosis` and `dbo.Procedure` ([icd10-opcs4.md](icd10-opcs4.md)); the rest: pass-through models (to build) | Q4 |
 | `ODS_API` | 8 (of 11 in the share) | `Concept_SCD` and `Organisation_SCD`: generated models; the rest: sources (`model: false`) for hand-written models | Q15 |
 
 The 31 tables without SCD columns:
@@ -56,6 +56,12 @@ own. Those rebuilt here:
 | `DM+D.VirtualMedicinalProduct`, `VirtualMedicinalProductPack`, `ActualMedicinalProduct`, `ActualMedicinalProductPack` | `models/dm_plus_d/` ([dm-plus-d.md](dm-plus-d.md)) |
 | `dbo.BNF_Chapter`, `dbo.BNF_Substance_Product_Presentation` | `models/bnf/` ([bnf.md](bnf.md)), without NICE's chapter list |
 | `dbo.HRGTrimPoint` | To build after a refresh: sources configured ([hrg.md](hrg.md)) |
+| `dbo.ReadCodes` (Read v2 and CTV3) | `models/read_codes/` ([read-codes.md](read-codes.md)), with the CTV3 hierarchy from UKHFD rather than ETL01's staged copy |
+| `Snomed.Code`, `Concept`, `Description`; `Meta.SnomedModule`, `SnomedDefinitionStatus`, `SnomedConceptType` | `models/snomed/` ([snomed.md](snomed.md#etl01s-snomed-tables)) |
+| `dbo.Postcode`, `dbo.PartialPostcode` | `models/postcode/` ([postcode.md](postcode.md)), with 2021 census areas |
+| `dbo.ElectoralWard` | Not rebuilt: its source was discontinued in 2017 (Q26) |
+| `dbo.Diagnosis` (ICD-10), `dbo.Procedure` (OPCS-4) | To build after a refresh: sources configured ([icd10-opcs4.md](icd10-opcs4.md)) |
+| `Publish.cqc_Location` | `ukhd__cqc.locations`, generated: the current `CQC.Locations_SCD`, as ETL01's copy (which dropped the JSON columns) |
 
 `Snomed.Primary_Care_Domain_Ref_Set` is `ukhd__primary_care_domain.ref_set`. ETL01 also gave each
 row `ActiveFrom` and `FirstCreated` (from its first version) and `ActiveTo`; every version is in

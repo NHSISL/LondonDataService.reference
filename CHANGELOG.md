@@ -3,6 +3,21 @@
 ## Unreleased
 
 ### Added
+- Read code model (`models/read_codes/`, schema `read_codes`): Read v2 and CTV3 codes with their
+  terms, BNF chapters and parents, as ETL01's `dbo.ReadCodes`, with the CTV3 hierarchy read from
+  UKHFD's `Read_Codes.CV3_Hierarchy_SCD` instead of ETL01's staged copy (docs/read-codes.md). All
+  13 `Read_Codes` tables the exports name are configured (Q27).
+- SNOMED models (`models/snomed/`, schema `snomed`): concepts with preferred terms, descriptions
+  with their language reference set, every SNOMED id, and module, definition status and
+  description type names, as ETL01's `Snomed.*` and `Meta.Snomed*` tables
+  (docs/snomed.md#etl01s-snomed-tables). Sources `SNOMED.Stated_Relationship_SCD` and
+  `Text_Definition_SCD`.
+- Postcode models (`models/postcode/`, schema `postcode`): postcodes with their geography and
+  pseudo postcode, and districts and sectors, as ETL01's `dbo.Postcode` and `dbo.PartialPostcode`
+  (docs/postcode.md). Sources for UKHFD's three pseudo postcode lists.
+- Sources for ICD-10 and OPCS-4 (`model: false`), to build ETL01's `dbo.Diagnosis` and
+  `dbo.Procedure` after a refresh (docs/icd10-opcs4.md). `Publish.cqc_Location` is the generated
+  `ukhd__cqc.locations` (docs/migration.md). Open questions Q26 to Q28.
 - DM+D product models (`models/dm_plus_d/`, schema `dm_plus_d`): virtual and actual medicinal
   products and packs with their codes described and their BNF codes, as ETL01's `DM+D.*` product
   tables, keyed by DM+D identifiers (docs/dm-plus-d.md).
