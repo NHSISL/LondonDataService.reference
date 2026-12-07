@@ -55,6 +55,8 @@
   UKHFD discontinued it (Q14).
 
 ### Changed
+- `docs/open-questions.md` records two decisions: SNOMED models use only rows still in the source
+  where they choose between rows, and a concept's preferred term keeps ETL01's rule.
 - **Every table moves.** Each UKHD schema is built in a schema of its own, `ukhd__<schema>`
   (config/ukhd.yml `output_schema`), not all in `ukhd`, and tables are named without their
   schema: `ukhd.data_dictionary__treatment_function_code` is now

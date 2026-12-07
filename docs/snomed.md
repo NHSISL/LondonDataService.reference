@@ -72,7 +72,9 @@ rebuild them in schema `snomed`, keyed by SNOMED ids instead of surrogate keys.
   id (macro `snomed_language_ref_set_order`).
 - A concept's preferred term is a synonym (900000000000013009) preferred (900000000000548007) in
   its description's reference set: an active description first, then by that order, then the
-  lowest id. `definition_status` is the preferred term of its definition status concept.
+  lowest id. As ETL01, the membership itself need not be active or still loaded (owner's
+  decision, [open-questions.md](open-questions.md#resolved)). `definition_status` is the
+  preferred term of its definition status concept.
 - `snomed__code` is every id in the concepts, descriptions, relationships, stated relationships
   and text definitions, the ids they refer to included.
 - `snomed__metadata_concept` names each module, definition status and description type by its
