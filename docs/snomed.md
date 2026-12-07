@@ -19,11 +19,11 @@ snake_case (`effective_time`, `ref_set_id`); booleans are `is_…`.
 | `snomed_reporting_model__sct_transitive_closure` | `snomed__relationships` | `SCT_Transitive_Closure` |
 
 `effective_time` is the release date at the end of UKHD's `Source_File`
-(`..._20240410.txt`), as ETL01 read it.
+(`..._20240410.txt`), as ETL01 read it; null if the name doesn't end `_YYYYMMDD.txt`.
 
 ## Description types
 
-`sct_description.description_type` comes from the active rows of the UK clinical
+`sct_description.description_type` comes from the active rows still in UKHD's latest load of the UK clinical
 (999001261000000100) and pharmacy (999000691000001104) language reference sets: `F` for a
 preferred fully specified name, `P` for a preferred synonym, `S` for an acceptable synonym, null
 otherwise. A description in both sets would appear twice; the model's unique test on `id` fails

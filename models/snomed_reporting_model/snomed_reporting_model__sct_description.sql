@@ -7,7 +7,10 @@ with language as (
         referenced_component_id,
         acceptability_id
     from {{ ref('snomed__ref_set_language') }}
+    -- Active memberships still in UKHD's latest load: a row it no longer loads keeps its last
+    -- (perhaps active) values.
     where active
+        and is_in_source
         and ref_set_id in (
             999001261000000100,  -- UK clinical language reference set
             999000691000001104   -- UK pharmacy language reference set

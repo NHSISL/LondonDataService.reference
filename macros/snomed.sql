@@ -7,7 +7,10 @@
 -#}
 {% macro snomed_effective_time(column) -%}
     {%- set digits = "right(" ~ column ~ ", 12)" -%}
-    try_cast(substr({{ digits }}, 1, 4) || '-' || substr({{ digits }}, 5, 2) || '-' || substr({{ digits }}, 7, 2) as date)
+    case
+        when right({{ column }}, 4) = '.txt'
+            then try_cast(substr({{ digits }}, 1, 4) || '-' || substr({{ digits }}, 5, 2) || '-' || substr({{ digits }}, 7, 2) as date)
+    end
 {%- endmacro %}
 
 

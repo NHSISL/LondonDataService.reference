@@ -65,6 +65,10 @@
   from databases that have it.
 
 ### Fixed
+- `sct_description.description_type` used language memberships UKHD no longer loads if their last
+  version was active; it now uses only memberships still in the source.
+- `effective_time` (`snomed_effective_time`) read a date from a file name not ending `.txt`; it is
+  now null then, as documented.
 - The SNOMED transitive closure left in an IS-A relationship UKHD no longer loads if its last
   version was active; it now uses only relationships still in the source (`is_in_source`).
 - `lds_reference_snomed_max_depth` below 1 (or not a whole number) now stops the build with an
