@@ -328,6 +328,8 @@ seeds:
         is_ctv3: boolean
         bnf_chapter_code: varchar
         parent_read_code: varchar
+        read_v2_parent_read_code: varchar
+        ctv3_parent_read_code: varchar
         is_in_source: boolean
   - name: expected_snomed__description
     config:

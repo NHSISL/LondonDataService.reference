@@ -95,6 +95,12 @@
   from databases that have it.
 
 ### Fixed
+- `read_codes__read_code` gains ETL01's two other parents: `read_v2_parent_read_code` and
+  `ctv3_parent_read_code` (its `SK_ReadCodeParentID_ReadV2` and `_CTV3`), with synthetic codes
+  whose parents differ in each terminology.
+- `docs/read-codes.md` said ETL01 ranked a code's parents in no order; it used the same order as
+  the model, by `Created_Date`. `docs/postcode.md` now describes
+  `ODS.Postcode_Country_Pseudo_Codes_SCD` from its columns.
 - `snomed__description`, `snomed__concept` and `snomed__metadata_concept` could choose a language
   membership, preferred term or name UKHD no longer loads, if its last version was active; they
   now prefer rows still in the source, as the transitive closure does.

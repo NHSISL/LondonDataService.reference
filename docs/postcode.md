@@ -38,7 +38,7 @@ a model listing pseudo postcodes to build once a refresh brings in their columns
 
 | UKHFD table | Holds |
 |---|---|
-| `ODS.Postcode_Country_Pseudo_Codes_SCD` | The pseudo postcodes of the UK's countries and Crown dependencies |
+| `ODS.Postcode_Country_Pseudo_Codes_SCD` | A pseudo postcode for each country or location (`Psuedo_Postcode`, `Countries_Locations`); UKHFD notes it "could only be pulled in manually", so it may not be updated regularly |
 | `Commissioner_Assignment_Method.EU_Pseudo_Postcode_Lookup_SCD` | EU states and others with similar arrangements (NHS England's Commissioner Assignment Method guidance) |
 | `Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD` | Non-EEA countries with reciprocal arrangements |
 

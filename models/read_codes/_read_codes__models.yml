@@ -41,5 +41,23 @@ models:
               arguments:
                 to: ref('read_codes__read_code')
                 field: read_code
+      - name: read_v2_parent_read_code
+        description: |
+          A Read v2 code's parent in Read v2: the code without its last character, where that is a
+          Read v2 code (ETL01's `SK_ReadCodeParentID_ReadV2`).
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('read_codes__read_code')
+                field: read_code
+      - name: ctv3_parent_read_code
+        description: |
+          A CTV3 code's parent in CTV3: the first, in `parent_read_code`'s order, of its parents in
+          the CTV3 hierarchy that is a CTV3 code (ETL01's `SK_ReadCodeParentID_CTV3`).
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('read_codes__read_code')
+                field: read_code
       - name: is_in_source
         description: Whether it is still in UKHFD's latest load (ETL01 kept Read v2 codes no longer in it, and so does this model).

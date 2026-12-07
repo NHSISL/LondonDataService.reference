@@ -37,12 +37,16 @@ Every table UKHFD's `Read_Codes` schema holds (as far as the exports seen name t
   that is a code here: the latest, then the first in `List_Order`, then the code without its last
   character, then the lowest. For any other code, the code without its last character, where that
   is a code here (ETL01's rule for Read v2).
+- `read_v2_parent_read_code`: for a Read v2 code, the code without its last character, where that
+  is a Read v2 code. `ctv3_parent_read_code`: for a CTV3 code, the first of its hierarchy parents,
+  in the order above, that is a CTV3 code. A code in both terminologies can have different parents
+  in each.
 
 ## Differences from ETL01
 
 - ETL01 read the CTV3 hierarchy from `Staged.ReadCode_CTV3_Hierarchy`, a copy it loaded from
   `UKHD_Read_Codes.CV3_Hierarchy_SCD`. This model reads `CV3_Hierarchy_SCD` itself.
-- ETL01 picked a parent with `top (1)` and no order, so a code with several parents could get any
-  of them; the order above makes it the same each build.
+- ETL01 ranked a code's parents by UKHD's `Created_Date` first; the generated models drop that
+  column, so the latest is by `effective_from` here. The rest of the order is ETL01's.
 - Keyed by code; surrogate keys (`SK_ReadCodeID`, `SK_BNFChapterID`, `SK_ParentID`) and dates
   created and updated are not carried over.

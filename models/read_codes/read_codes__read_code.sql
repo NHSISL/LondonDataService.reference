@@ -87,23 +87,42 @@ hierarchy as (
     from {{ ref('read_codes__cv3_hierarchy') }}
 ),
 
--- A code in the CTV3 hierarchy: its parent there (one in the list), as ETL01 chose it: the
--- latest, then the first in list order, then the code without its last character, then the
--- lowest code. (ETL01 took the latest by its own load date; here by effective_from.)
-hierarchy_parents as (
-    select hierarchy.read_code, hierarchy.parent_read_code
+-- A code's parents in the CTV3 hierarchy (rows still in the source) that are codes here, ranked
+-- as ETL01 ranked them: the latest, then the first in list order, then the code without its last
+-- character, then the lowest code. (ETL01 took the latest by UKHD's Created_Date, which the
+-- generated models drop; here by effective_from.)
+ranked_parents as (
+    select
+        hierarchy.read_code,
+        hierarchy.parent_read_code,
+        parents.is_ctv3 as is_parent_ctv3,
+        row_number() over (
+            partition by hierarchy.read_code
+            order by
+                hierarchy.effective_from desc,
+                hierarchy.list_order,
+                case when hierarchy.parent_read_code = left(hierarchy.read_code, length(hierarchy.read_code) - 1) then 0 else 1 end,
+                hierarchy.parent_read_code
+        ) as parent_rank
     from hierarchy
     inner join codes as parents
         on hierarchy.parent_read_code = parents.read_code
     where hierarchy.is_in_source
-    qualify row_number() over (
-        partition by hierarchy.read_code
-        order by
-            hierarchy.effective_from desc,
-            hierarchy.list_order,
-            case when hierarchy.parent_read_code = left(hierarchy.read_code, length(hierarchy.read_code) - 1) then 0 else 1 end,
-            hierarchy.parent_read_code
-    ) = 1
+),
+
+-- The first of them (ETL01's SK_ReadCodeParentID, for a code in the hierarchy).
+hierarchy_parents as (
+    select read_code, parent_read_code
+    from ranked_parents
+    where parent_rank = 1
+),
+
+-- The first of them that is a CTV3 code (ETL01's SK_ReadCodeParentID_CTV3).
+ctv3_parents as (
+    select read_code, parent_read_code
+    from ranked_parents
+    where is_parent_ctv3
+    qualify row_number() over (partition by read_code order by parent_rank) = 1
 ),
 
 in_hierarchy as (
@@ -122,12 +141,19 @@ select
         when in_hierarchy.read_code is not null then hierarchy_parents.parent_read_code
         else truncated_parents.read_code
     end as parent_read_code,
+    -- A Read v2 code's parent: the code without its last character, where that is a Read v2 code
+    -- (ETL01's SK_ReadCodeParentID_ReadV2).
+    case when codes.is_read_v2 and truncated_parents.is_read_v2 then truncated_parents.read_code end as read_v2_parent_read_code,
+    -- A CTV3 code's parent in the CTV3 hierarchy that is a CTV3 code.
+    case when codes.is_ctv3 then ctv3_parents.parent_read_code end as ctv3_parent_read_code,
     codes.is_in_source
 from codes
 left join in_hierarchy
     on codes.read_code = in_hierarchy.read_code
 left join hierarchy_parents
     on codes.read_code = hierarchy_parents.read_code
+left join ctv3_parents
+    on codes.read_code = ctv3_parents.read_code
 left join codes as truncated_parents
     on length(codes.read_code) > 1
     and truncated_parents.read_code = left(codes.read_code, length(codes.read_code) - 1)
