@@ -1,0 +1,5 @@
+ecds_unique_id,refset_unique_id,snomed_code,snomed_uk_preferred_term,snomed_fully_specified_name,ecds_description,ecds_group1,ecds_group2,ecds_group3,is_allergy,is_notifiable_disease,is_injury,is_male,is_female,is_sdec,is_ads,icd10_mapping,icd10_description,icd11_mapping,icd11_description,sort1,sort2,sort3,sort4,notes,valid_from,valid_to,is_active
+E1001,R1,1001,Example diagnosis,,,Group A,Sub A,,true,,false,true,true,,,A00,,,,1,,,,,2020-01-01,,true
+E1002,R1,1002,Ended diagnosis,,,,,,,,,,,,,,,,,2,,,,,2020-01-01,2021-01-01,false
+E1003,Code deprecated,1003,Deprecated diagnosis,,,,,,,,,,,,,,,,,3,,,,,2020-01-01,,false
+E1004,R1,1004,Future end,,,,,,,,,,,,,,,,,4,,,,,2020-01-01,2999-12-31,true

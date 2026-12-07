@@ -1,0 +1,18 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_House_Of_Commons_Library_MSOA_Names_v3_SCD
+    config:
+      column_types:
+        MSOA_Code: varchar
+        MSOA_Name: varchar
+        MSOA_Name_Welsh: varchar
+        MSOA_HCL_Name: varchar
+        MSOA_HCL_Name_Welsh: varchar
+        MSOA_LA_Name: varchar
+        Type: varchar
+        In_Source_Data: bigint
+        Effective_Snapshot_Date: date
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp

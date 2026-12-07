@@ -1,0 +1,85 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_Concepts_SCD
+    config:
+      column_types:
+        ID: bigint
+        Active: boolean
+        Module_ID: bigint
+        Definition_Status_ID: bigint
+        Source_File: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Descriptions_SCD
+    config:
+      column_types:
+        ID: bigint
+        Active: boolean
+        Module_ID: bigint
+        Concept_ID: bigint
+        Language_Code: varchar
+        Type_ID: bigint
+        Term: varchar
+        Case_Significance_ID: bigint
+        Source_File: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Ref_Set_Language_SCD
+    config:
+      column_types:
+        ID: varchar
+        Active: boolean
+        Module_ID: bigint
+        Ref_Set_ID: bigint
+        Referenced_Component_ID: bigint
+        Acceptability_Id: bigint
+        Source_File: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Ref_Set_Simple_SCD
+    config:
+      column_types:
+        ID: varchar
+        Active: boolean
+        Module_ID: bigint
+        Ref_Set_ID: bigint
+        Referenced_Component_ID: bigint
+        Source_File: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Relationships_SCD
+    config:
+      column_types:
+        ID: bigint
+        Active: boolean
+        Module_ID: bigint
+        Source_ID: bigint
+        Destination_ID: bigint
+        Relationship_Group: bigint
+        Type_ID: bigint
+        Characteristic_Type_ID: bigint
+        Modifier_ID: bigint
+        Source_File: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp

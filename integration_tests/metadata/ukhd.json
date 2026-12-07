@@ -1,5 +1,5 @@
 {
-  "refreshed_on": "2026-12-05",
+  "refreshed_on": "2026-12-06",
   "tables": {
     "Data_Dictionary.Example_Ward_Type_SCD": {
       "source_db": "UKHD",
@@ -88,6 +88,694 @@
         },
         {
           "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "EBSX.EBSX03_Codified_Fields_SCD": {
+      "source_db": "UKHD",
+      "schema": "EBSX",
+      "object": "dim_EBSX03_Codified_Fields_SCD",
+      "description": "Synthetic table shaped like UKHFD EBSX.EBSX03_Codified_Fields_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Meaning",
+          "type": "TEXT"
+        },
+        {
+          "name": "Display",
+          "type": "TEXT"
+        },
+        {
+          "name": "Usage",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "EBSX.EBSX04_Organisations_SCD": {
+      "source_db": "UKHD",
+      "schema": "EBSX",
+      "object": "dim_EBSX04_Organisations_SCD",
+      "description": "Synthetic table shaped like UKHFD EBSX.EBSX04_Organisations_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Org_ID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Org_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Org_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Parent_Org_ID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Org_Role_Cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "Post_code",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "EBSX.EBSX05_Services_SCD": {
+      "source_db": "UKHD",
+      "schema": "EBSX",
+      "object": "dim_EBSX05_Services_SCD",
+      "description": "Synthetic table shaped like UKHFD EBSX.EBSX05_Services_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Service_Id",
+          "type": "TEXT"
+        },
+        {
+          "name": "Service_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Appt_Type_Cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "Location_Org_Id",
+          "type": "TEXT"
+        },
+        {
+          "name": "Provider_Org_Id",
+          "type": "TEXT"
+        },
+        {
+          "name": "Specialty_Cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "Publish_Ind",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Directly_Bookable_Ind",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Beg_Effective_Dt",
+          "type": "DATE"
+        },
+        {
+          "name": "End_Effective_Dt",
+          "type": "DATE"
+        },
+        {
+          "name": "Routine",
+          "type": "TEXT"
+        },
+        {
+          "name": "Urgent",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Two_Week_Wait",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Referrer_Alert_Present",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Gender_Treated",
+          "type": "TEXT"
+        },
+        {
+          "name": "Min_Age_Treated",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Min_Age_Treated_Units",
+          "type": "TEXT"
+        },
+        {
+          "name": "Max_Age_Treated",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Max_Age_Treated_Units",
+          "type": "TEXT"
+        },
+        {
+          "name": "Concept_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Accepts_Advice_Requests",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "On_Secondary_Care_Menu",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Clinic_Type",
+          "type": "TEXT"
+        },
+        {
+          "name": "Slot_Reservation_Period",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Service_Transition_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Service_End_Date_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Last_Modified_Date_Of_Service_End_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Service_Transition_Date_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Last_Modified_Date_Of_Service_Transition_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "IWT_Routine",
+          "type": "TEXT"
+        },
+        {
+          "name": "IWT_Urgent",
+          "type": "TEXT"
+        },
+        {
+          "name": "Advocacy_Ind",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Interpreter_Ind",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Transport_Ind",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Restricted_Ind",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Restricted_Dt_Tm",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Restricted_Reason_Cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "Restriction_Comments",
+          "type": "TEXT"
+        },
+        {
+          "name": "Restricted_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Auth_Referrer_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Auth_Service_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Auth_Org_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unpublished_Dt_Tm",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Unpublished_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Commissioning_Rule_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Endpoint_Id",
+          "type": "TEXT"
+        },
+        {
+          "name": "Polling_Range",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Polling_Freq_Type",
+          "type": "TEXT"
+        },
+        {
+          "name": "Polling_Interval",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Polling_Days_Of_Week",
+          "type": "TEXT"
+        },
+        {
+          "name": "Capacity_Alert_Type",
+          "type": "TEXT"
+        },
+        {
+          "name": "Capacity_Alert_Beg_Dt",
+          "type": "DATE"
+        },
+        {
+          "name": "Capacity_Alert_End_Dt",
+          "type": "DATE"
+        },
+        {
+          "name": "Capacity_Alert_Set_Dt_Tm",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Capacity_Alert_Org_Id",
+          "type": "TEXT"
+        },
+        {
+          "name": "Accepts_Appointment_Requests",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Accepts_Triage_Requests",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Patient_Booking_Window_Start_Routine",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_Start_Unit_Routine",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_End_Routine",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_End_Unit_Routine",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_Start_Urgent",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_Start_Unit_Urgent",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_End_Urgent",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_End_Unit_Urgent",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_Start_2WW",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_Start_Unit_2WW",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_End_2WW",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_End_Unit_2WW",
+          "type": "TEXT"
+        },
+        {
+          "name": "Patient_Booking_Window_Exclude_Saturday",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Patient_Booking_Window_Exclude_Sunday",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "ECDS_TOS.Code_Sets": {
+      "source_db": "UKHD",
+      "schema": "ECDS_TOS",
+      "object": "dim_Code_Sets",
+      "description": "Synthetic table shaped like UKHFD ECDS_TOS.Code_Sets.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Sheet_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_UniqueID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sort1",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sort2",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sort3",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_Group1",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_Group2",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_Group3",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "ECDS_SearchTerms",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_TERM",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Inj",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_AEC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Allergy",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_NotifiableDisease",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Injury",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Male",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Female",
+          "type": "TEXT"
+        },
+        {
+          "name": "Parent_Term",
+          "type": "TEXT"
+        },
+        {
+          "name": "Maps_To_Self",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "ECDS_Notes",
+          "type": "TEXT"
+        },
+        {
+          "name": "Notes",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS10_Mapping_Diagnosis_Condition",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS10_Mapping_Sub_Analysis_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS10_Mapping_Anatomical_Area",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS_Code_Mapping_Used_For_HRG_Grouping",
+          "type": "TEXT"
+        },
+        {
+          "name": "PbR_Category",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS_Investigation_Mapping_That_Is_Used_For_HRG_Grouping",
+          "type": "TEXT"
+        },
+        {
+          "name": "CDS_Treatment_Mapping_That_Is_Used_For_HRG_Grouping",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD10_Mapping",
+          "type": "TEXT"
+        },
+        {
+          "name": "Valid_From",
+          "type": "DATE"
+        },
+        {
+          "name": "Valid_To",
+          "type": "DATE"
+        },
+        {
+          "name": "Notes_For_Completing_The_Observation_Value_Field",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_SDEC",
+          "type": "TEXT"
+        },
+        {
+          "name": "Core_List_Term",
+          "type": "TEXT"
+        },
+        {
+          "name": "Core_List_Term_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Chief_Complaint_Core_List",
+          "type": "TEXT"
+        },
+        {
+          "name": "Chief_Complaint_Max_List",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_UK_Preferred_Term",
+          "type": "TEXT"
+        },
+        {
+          "name": "SNOMED_Fully_Specified_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_ADS",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sort4",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD10_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD11_Mapping",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD11_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "REFSET_UniqueID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Flag_Pain",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD10_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Charlson",
+          "type": "TEXT"
+        },
+        {
+          "name": "Elixhauser",
+          "type": "TEXT"
+        },
+        {
+          "name": "File_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
           "type": "TIMESTAMP_NTZ"
         }
       ]
@@ -221,6 +909,71 @@
         {
           "name": "Created_Date",
           "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "MSOA_Names.House_Of_Commons_Library_MSOA_Names_v3_SCD": {
+      "source_db": "UKHF",
+      "schema": "MSOA_Names",
+      "object": "dim_House_Of_Commons_Library_MSOA_Names_v3_SCD",
+      "description": "Synthetic table shaped like UKHFD MSOA_Names.House_Of_Commons_Library_MSOA_Names_v3_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "MSOA_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_Name_Welsh",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_HCL_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_HCL_Name_Welsh",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA_LA_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Type",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_Snapshot_Date",
+          "type": "DATE"
         },
         {
           "name": "Is_Latest",
@@ -665,6 +1418,1211 @@
         {
           "name": "forwardSuccession",
           "type": "BOOLEAN"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOA_2011": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOA_2011",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.LSOA_2011.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LSOA11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "LSOA11NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOA_DEC_2021_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOA_DEC_2021_EW_BFE",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.LSOA_DEC_2021_EW_BFE.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LSOA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "LSOA21NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOA_FEB_2004": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOA_FEB_2004",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.LSOA_FEB_2004.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "created_date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "import_date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOAs_December_2001_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOAs_December_2001_Population_Weighted_Centroids",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.LSOAs_December_2001_Population_Weighted_Centroids.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "lsoa01cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "lsoa01nm",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOAs_December_2011_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOAs_December_2011_Population_Weighted_Centroids",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.LSOAs_December_2011_Population_Weighted_Centroids.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "lsoa11cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "lsoa11nm",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.LSOAs_December_2021_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_LSOAs_December_2021_Population_Weighted_Centroids",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.LSOAs_December_2021_Population_Weighted_Centroids.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "LSOA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOA_2011": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOA_2011",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.MSOA_2011.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MSOA11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA11NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOA_AUG_2004": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOA_AUG_2004",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.MSOA_AUG_2004.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "created_date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "import_date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOA_DEC_2021_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOA_DEC_2021_EW_BFE",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.MSOA_DEC_2021_EW_BFE.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MSOA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "MSOA21NM",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOAs_December_2001_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOAs_December_2001_Population_Weighted_Centroids",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.MSOAs_December_2001_Population_Weighted_Centroids.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "msoa01cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "msoa01nm",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOAs_December_2011_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOAs_December_2011_Population_Weighted_Centroids",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.MSOAs_December_2011_Population_Weighted_Centroids.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "msoa11cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "msoa11nm",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.MSOAs_December_2021_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_MSOAs_December_2021_Population_Weighted_Centroids",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.MSOAs_December_2021_Population_Weighted_Centroids.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "MSOA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2001_Boundaries_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2001_Boundaries_EW_BFE",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.OAs_December_2001_Boundaries_EW_BFE.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA01CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "OA01CDOLD",
+          "type": "TEXT"
+        },
+        {
+          "name": "Shape__Are",
+          "type": "FLOAT"
+        },
+        {
+          "name": "Shape__Len",
+          "type": "FLOAT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2001_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2001_Population_Weighted_Centroids",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.OAs_December_2001_Population_Weighted_Centroids.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "objectid",
+          "type": "NUMBER"
+        },
+        {
+          "name": "oa01cd",
+          "type": "TEXT"
+        },
+        {
+          "name": "oa01cdold",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2011_Boundaries_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2011_Boundaries_EW_BFE",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.OAs_December_2011_Boundaries_EW_BFE.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "LAD11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "Shape__Are",
+          "type": "FLOAT"
+        },
+        {
+          "name": "Shape__Len",
+          "type": "FLOAT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2011_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2011_Population_Weighted_Centroids",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.OAs_December_2011_Population_Weighted_Centroids.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "FID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA11CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom",
+          "type": "VARIANT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2021_Boundaries_EW_BFE": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2021_Boundaries_EW_BFE",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.OAs_December_2021_Boundaries_EW_BFE.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "Ordnance_Survey.OAs_December_2021_Population_Weighted_Centroids": {
+      "source_db": "UKHD",
+      "schema": "Ordnance_Survey",
+      "object": "dim_OAs_December_2021_Population_Weighted_Centroids",
+      "description": "Synthetic table shaped like UKHFD Ordnance_Survey.OAs_December_2021_Population_Weighted_Centroids.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "OA21CD",
+          "type": "TEXT"
+        },
+        {
+          "name": "GlobalID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Geom_Varbinary",
+          "type": "BINARY"
+        }
+      ]
+    },
+    "SNOMED.Concepts_SCD": {
+      "source_db": "UKHD",
+      "schema": "SNOMED",
+      "object": "dim_Concepts_SCD",
+      "description": "Synthetic table shaped like UKHFD SNOMED.Concepts_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Active",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Module_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Definition_Status_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Source_File",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "SNOMED.Descriptions_SCD": {
+      "source_db": "UKHD",
+      "schema": "SNOMED",
+      "object": "dim_Descriptions_SCD",
+      "description": "Synthetic table shaped like UKHFD SNOMED.Descriptions_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Active",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Module_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Concept_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Language_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Type_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Term",
+          "type": "TEXT"
+        },
+        {
+          "name": "Case_Significance_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Source_File",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "SNOMED.Ref_Set_Language_SCD": {
+      "source_db": "UKHD",
+      "schema": "SNOMED",
+      "object": "dim_Ref_Set_Language_SCD",
+      "description": "Synthetic table shaped like UKHFD SNOMED.Ref_Set_Language_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Active",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Module_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Ref_Set_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Referenced_Component_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Acceptability_Id",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Source_File",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "SNOMED.Ref_Set_Simple_SCD": {
+      "source_db": "UKHD",
+      "schema": "SNOMED",
+      "object": "dim_Ref_Set_Simple_SCD",
+      "description": "Synthetic table shaped like UKHFD SNOMED.Ref_Set_Simple_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Active",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Module_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Ref_Set_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Referenced_Component_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Source_File",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "SNOMED.Relationships_SCD": {
+      "source_db": "UKHD",
+      "schema": "SNOMED",
+      "object": "dim_Relationships_SCD",
+      "description": "Synthetic table shaped like UKHFD SNOMED.Relationships_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Active",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Module_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Source_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Destination_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Relationship_Group",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Type_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Characteristic_Type_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Modifier_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Source_File",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "SNOMED_History_Aid.History_Substitution_Table_Concepts_SCD": {
+      "source_db": "UKHD",
+      "schema": "SNOMED_History_Aid",
+      "object": "dim_History_Substitution_Table_Concepts_SCD",
+      "description": "Synthetic table shaped like UKHFD SNOMED_History_Aid.History_Substitution_Table_Concepts_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Old_Concept_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Old_Concept_Status",
+          "type": "NUMBER"
+        },
+        {
+          "name": "New_Concept_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "New_Concept_Status",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Path",
+          "type": "TEXT"
+        },
+        {
+          "name": "Is_Ambiguous",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Iterations",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Old_Concept_Fully_Specified_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Old_Concept_Fully_Specified_Name_Tag_Count",
+          "type": "NUMBER"
+        },
+        {
+          "name": "New_Concept_Fully_Specified_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "New_Concept_Fully_Specified_Name_Status",
+          "type": "NUMBER"
+        },
+        {
+          "name": "TLH_Identical_Flag",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Fully_Specified_Name_Tagless_Identical_Flag",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Fully_Specified_Name_Tag_Identical_Flag",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "SNOMED_History_Aid.Query_Table_Core_UK_SCD": {
+      "source_db": "UKHD",
+      "schema": "SNOMED_History_Aid",
+      "object": "dim_Query_Table_Core_UK_SCD",
+      "description": "Synthetic table shaped like UKHFD SNOMED_History_Aid.Query_Table_Core_UK_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Super_Type_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Sub_Type_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Provenance",
+          "type": "NUMBER"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
         }
       ]
     }

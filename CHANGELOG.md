@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+### Added
+- e-Referral models (`models/e_referral/`, schema `e_referral`): the 24 code lists in UKHD's
+  EBSX03 codified fields, one table each (ETL01's 22, and `SEX` and `ADVICEAUTHORISATIONTYPE`,
+  which e-RS added since), and organisation roles, service clinic types and
+  polling days split out of their `|`-separated lists, as ETL01's `E-Referral` tables
+  ([docs/e-referral.md](docs/e-referral.md)). A test warns when e-RS adds a code list.
+- NHS Digital's SNOMED CT reporting model (`models/snomed_reporting_model/`, schema
+  `snomed_reporting_model`): concepts, descriptions with their UK description type, history,
+  query table, language and simple reference sets, relationships and the IS-A transitive
+  closure, as ETL01's `NHSD_SnomedReportingModel` ([docs/snomed.md](docs/snomed.md)). Vars
+  `lds_reference_snomed_max_depth` and `lds_reference_snomed_closure_etl01_rows` (Q21).
+- The integration tests build both over synthetic EBSX and SNOMED tables.
+- `primary_care_domain__ref_set__history` (`ukhd__primary_care_domain.ref_set__history`): every
+  version of the primary care domain reference set, for ETL01's first-active dates.
+- ECDS Technical Output Specification models (`models/ecds_etos/`, schema `ecds_etos`): the
+  latest specification's rows, and a table for each of the 28 sheets ETL01 presented
+  ([docs/ecds-etos.md](docs/ecds-etos.md)). A test warns when the specification adds a sheet.
+- `geography__output_area` (`geography.output_area`): census OAs, LSOAs and MSOAs for 2001, 2011
+  and 2021 from 18 `Ordnance_Survey` tables, with the House of Commons Library's MSOA names, as
+  ETL01's `dbo.OutputArea` without geometry ([docs/geography.md](docs/geography.md)).
+- Sources for `ECDS_TOS.Code_Sets` and the `Ordnance_Survey` tables; generated models for the
+  House of Commons Library MSOA names (v3) and `SNOMED.Ref_Set_Complex_Map_SCD`, kept though
+  UKHFD discontinued it (Q14).
+
 ### Changed
 - **Every table moves.** Each UKHD schema is built in a schema of its own, `ukhd__<schema>`
   (config/ukhd.yml `output_schema`), not all in `ukhd`, and tables are named without their
@@ -41,6 +65,18 @@
   from databases that have it.
 
 ### Fixed
+- `sct_description.description_type` used language memberships UKHD no longer loads if their last
+  version was active; it now uses only memberships still in the source.
+- `effective_time` (`snomed_effective_time`) read a date from a file name not ending `.txt`; it is
+  now null then, as documented.
+- The SNOMED transitive closure left in an IS-A relationship UKHD no longer loads if its last
+  version was active; it now uses only relationships still in the source (`is_in_source`).
+- `lds_reference_snomed_max_depth` below 1 (or not a whole number) now stops the build with an
+  error naming the setting, instead of a SQL syntax error from an empty closure. Tested in
+  `tools/tests/test_snomed_macros.py`.
+- `docs/open-questions.md` had lost its "Resolved" decisions in this branch; they are back,
+  with the new decisions added below them. New test `tools/tests/test_docs.py` checks that every
+  Markdown table row has as many cells as its header and that the earlier decisions stay on record.
 - `organisation__edge` failed on Snowflake ("Unsupported subquery type cannot be evaluated"): the
   `keep_relationship_between_roles` rule used a subquery inside a correlated `not exists`, which
   DuckDB runs and Snowflake doesn't. The tree rules, the `ALT` code check in

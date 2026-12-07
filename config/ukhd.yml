@@ -52,6 +52,9 @@ tables:
   - { schema: Data_Dictionary, table: Source_Of_Referral_For_Out_Patients_SCD }
   - { schema: Data_Dictionary, table: Treatment_Function_Code_SCD }
   - { schema: Data_Dictionary, table: Urgent_And_Emergency_Care_Activity_Type_SCD }
+  # ECDS Technical Output Specification code sets: no SCD columns, a source for the hand-written
+  # ETOS models (one per sheet of the latest file), as ETL01's ECDS_ETOS tables (Q22).
+  - { schema: ECDS_TOS, table: Code_Sets, model: false }
   - { schema: DMPlusD, table: AMP_Actual_Medicinal_Products_SCD }
   - { schema: DMPlusD, table: AMPP_Actual_Medicine_Product_Packs_SCD }
   - { schema: DMPlusD, table: AMPP_Combination_Pack_Content_SCD }
@@ -137,9 +140,32 @@ tables:
   - { schema: ODS_API, table: Role, source_db: ODS_API, model: false }
   - { schema: ODS_API, table: Role_Date, source_db: ODS_API, model: false }
   - { schema: ODS_API, table: Succ, source_db: ODS_API, model: false }
+  # House of Commons Library MSOA names (v3, with 2021 codes; v1 and v2 are discontinued). UKHFD
+  # catalogues it as UKHF.
+  - { schema: MSOA_Names, table: House_Of_Commons_Library_MSOA_Names_v3_SCD, source_db: UKHF, business_key: [MSOA_Code] }
+  # Output areas, LSOAs and MSOAs for 2001, 2011 and 2021 (ETL01 dbo.OutputArea): no SCD columns,
+  # sources for a hand-written model. Geometry columns are not presented (owner, Dec 2026).
+  - { schema: Ordnance_Survey, table: LSOA_2011, model: false }
+  - { schema: Ordnance_Survey, table: LSOA_DEC_2021_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: LSOA_FEB_2004, model: false }
+  - { schema: Ordnance_Survey, table: LSOAs_December_2001_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: LSOAs_December_2011_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: LSOAs_December_2021_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: MSOA_2011, model: false }
+  - { schema: Ordnance_Survey, table: MSOA_AUG_2004, model: false }
+  - { schema: Ordnance_Survey, table: MSOA_DEC_2021_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: MSOAs_December_2001_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: MSOAs_December_2011_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: MSOAs_December_2021_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2001_Boundaries_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2001_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2011_Boundaries_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2011_Population_Weighted_Centroids, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2021_Boundaries_EW_BFE, model: false }
+  - { schema: Ordnance_Survey, table: OAs_December_2021_Population_Weighted_Centroids, model: false }
   - { schema: Other, table: CCG_To_STP_Map_SCD }
   - { schema: PbR, table: All_HRGs_SCD }
-  - { schema: Primary_Care_Domain, table: Ref_Set_SCD }
+  - { schema: Primary_Care_Domain, table: Ref_Set_SCD, history: true }
   - { schema: Read_Codes, table: CV2_BNF_Map_SCD }
   - { schema: Read_Codes, table: CV2_SCD }
   - { schema: Read_Codes, table: CV3_Description_SCD }
@@ -147,7 +173,8 @@ tables:
   - { schema: Read_Codes, table: CV3_Terms_SCD }
   - { schema: SNOMED, table: Concepts_SCD }
   - { schema: SNOMED, table: Descriptions_SCD }
-  # - { schema: SNOMED, table: Ref_Set_Complex_Map_SCD }  # discontinued 2017-10-01
+  # Discontinued 2017-10-01; kept frozen, as ETL01 presented it (owner, Dec 2026).
+  - { schema: SNOMED, table: Ref_Set_Complex_Map_SCD, is_kept_on_discontinue: true }
   - { schema: SNOMED, table: Ref_Set_Language_SCD }
   - { schema: SNOMED, table: Ref_Set_Simple_SCD }
   - { schema: SNOMED, table: Relationships_SCD }

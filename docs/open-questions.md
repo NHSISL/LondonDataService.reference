@@ -18,8 +18,9 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q11 | Should the models also rebuild on a schedule, or when UKHFD publishes a release (Snowflake task, scheduled pipeline run, orchestrator)? | Built on change only: Azure Pipelines runs `scripts/deploy.sh` on merge to `main` (test) and on release tags (uat, prod) ([environments.md](environments.md)) |
 | Q12 | Should `DMPlusD` (snake_case `dm_plus_d`) and other schemas get `schema_aliases`? | snake_case of the schema |
 | Q13 | Map each ETL01 Dictionary output table to its new model, for consumers moving over | Not done |
-| Q14 | For each of the 11 discontinued tables ETL01 reads ([migration.md](migration.md)): keep it frozen (`is_kept_on_discontinue: true`), move consumers to UKHFD's suggested replacement, or drop it? | Commented out of `config/ukhd.yml`, so not presented |
+| Q14 | For each of the 10 discontinued tables ETL01 reads that are still undecided ([migration.md](migration.md)): keep it frozen (`is_kept_on_discontinue: true`), move consumers to UKHFD's suggested replacement, or drop it? | Commented out of `config/ukhd.yml`, so not presented |
 | Q20 | Separate test and UAT Snowflake accounts (being requested), and until then the service users, roles and Azure DevOps names for the interim test and UAT databases in the development account | Interim: test and UAT are `_TEST` and `_UAT` databases in the development account, each with its own warehouse and roles ([environments.md](environments.md#accounts)); pipeline names are `TBC_` placeholders |
+| Q21 | ETL01's SNOMED transitive closure has extra rows: the root (138875005) with super type -1, and each top-level concept with itself ([snomed.md](snomed.md#the-transitive-closure)). Keep them, or present only the closure? | Kept, for parity: var `lds_reference_snomed_closure_etl01_rows` (true) |
 
 ## Resolved
 
@@ -46,3 +47,7 @@ configuration where it can be. When an item is decided, move it to "Resolved" wi
 | Q16: the final successor follows the succession chain to its end, recursively (`organisation__successor`), not ETL01's immediate successor (owner). |
 | Q19: parity. On Snowflake, `organisation__dissemination_descendent` has as many rows as ETL01's `OrganisationDisseminationDescendent` view: 46,275 in all, and the same count for each anchor (owner, Dec 2026; counts compared, not row by row). |
 | Each UKHD schema is built in a schema of its own, `ukhd__<schema>`, and tables are named without their schema (`ukhd__data_dictionary.treatment_function_code`, `organisation.edge`, `lookups.hosted_provider`); dbt model names keep the prefix (owner). |
+| Q14, in part: `SNOMED.Ref_Set_Complex_Map_SCD` is kept, frozen (`is_kept_on_discontinue: true`), as ETL01 presented it (owner, Dec 2026). |
+| Q4, in part: geometry columns (boundaries and centroid points) are not presented in Snowflake (owner, Dec 2026). |
+| MSOA names come from UKHFD's `MSOA_Names.House_Of_Commons_Library_MSOA_Names_v3_SCD` (the current version; v1 and v2 are discontinued) (owner, Dec 2026). |
+| Q22: ETL01's ECDS_ETOS tables are rebuilt from `ECDS_TOS.Code_Sets` (a table per sheet of the latest file), and `dbo.OutputArea` from 18 `Ordnance_Survey` tables with the House of Commons Library's MSOA names, without geometry, parent links or Townsend scores, which ETL01's procedure didn't fill (owner, Dec 2026). |

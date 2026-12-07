@@ -1,0 +1,5 @@
+Org_ID,Org_Name,Org_Code,Parent_Org_ID,Org_Role_Cd,Post_code,In_Source_Data,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+9001,Example Trust,XX1,,307|308,AB1 2CD,1,2026-11-01 00:00:00,2020-01-01 00:00:00,1,,
+9002,Example Practice,XX2,9001,309,AB1 2CE,1,2026-11-01 00:00:00,2020-01-01 00:00:00,0,,2024-03-31 23:59:59.997
+9002,Example Practice,XX2,9001,| 310 |310,AB1 2CE,1,2026-11-01 00:00:00,2024-04-01 00:00:00,1,2024-04-01 00:00:00,
+9003,Example Clinic,XX3,,,AB1 2CF,1,2026-11-01 00:00:00,2020-01-01 00:00:00,1,,

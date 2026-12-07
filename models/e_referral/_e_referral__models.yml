@@ -1,0 +1,632 @@
+# Hand-written models over UKHD's e-Referral (EBSX) tables. See docs/e-referral.md.
+version: 2
+
+models:
+  - name: e_referral__action
+    description: |
+      e-Referral Service codes with `Usage` ACTION in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.Action`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: ACTION
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__additional_requirement_status
+    description: |
+      e-Referral Service codes with `Usage` ADDITIONALREQUIREMENTSTATUS in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.AdditionalRequirementStatus`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: ADDITIONALREQUIREMENTSTATUS
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__additional_requirement_type
+    description: |
+      e-Referral Service codes with `Usage` ADDITIONALREQUIREMENTTYPE in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.AdditionalRequirementType`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: ADDITIONALREQUIREMENTTYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__advice_close_reason
+    description: |
+      e-Referral Service codes with `Usage` ADVICECLOSEREASON in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.AdviceCloseReason`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: ADVICECLOSEREASON
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__advice_response_outcome
+    description: |
+      e-Referral Service codes with `Usage` ADVICERESPONSEOUTCOME in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.AdviceResponseOutcome`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: ADVICERESPONSEOUTCOME
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__appointment_type
+    description: |
+      e-Referral Service codes with `Usage` APPTTYPE in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.AppointmentType`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: APPTTYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__assessment_outcome
+    description: |
+      e-Referral Service codes with `Usage` ASSESSOUTCOME in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.AssessmentOutcome`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: ASSESSOUTCOME
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__cancel_reason
+    description: |
+      e-Referral Service codes with `Usage` CANCELREASON in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.CancelReason`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: CANCELREASON
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__clinic_type
+    description: |
+      e-Referral Service codes with `Usage` CLINICTYPE in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.ClinicType`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: CLINICTYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__communication_template_type
+    description: |
+      e-Referral Service codes with `Usage` COMMUNICATIONTEMPLATETYPE in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.CommunicationTemplateType`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: COMMUNICATIONTEMPLATETYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__contact_reason
+    description: |
+      e-Referral Service codes with `Usage` CONTACTREASON in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.ContactReason`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: CONTACTREASON
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__defer_to_provider_reason
+    description: |
+      e-Referral Service codes with `Usage` DEFERTOPROVIDERREASON in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.DeferToProviderReason`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: DEFERTOPROVIDERREASON
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__dna_reason
+    description: |
+      e-Referral Service codes with `Usage` DNAREASON in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.DnaReason`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: DNAREASON
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__gender
+    description: |
+      e-Referral Service codes with `Usage` GENDER in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.Gender`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: GENDER
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__organisation_role
+    description: |
+      e-Referral Service codes with `Usage` ORGROLE in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.OrganisationRole`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: ORGROLE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__position
+    description: |
+      e-Referral Service codes with `Usage` POSITION in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.Position`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: POSITION
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__priority
+    description: |
+      e-Referral Service codes with `Usage` PRIORITY in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.Priority`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: PRIORITY
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__rejection_reason
+    description: |
+      e-Referral Service codes with `Usage` REJECTREASON in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.RejectionReason`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: REJECTREASON
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__restrict_reason
+    description: |
+      e-Referral Service codes with `Usage` RESTRICTREASON in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.RestrictReason`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: RESTRICTREASON
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__specialty
+    description: |
+      e-Referral Service codes with `Usage` SPECIALTY in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.Specialty`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: SPECIALTY
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__triage_outcome_type
+    description: |
+      e-Referral Service codes with `Usage` TRIAGEOUTCOMETYPE in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.TriageOutcomeType`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: TRIAGEOUTCOMETYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__worklist_removal_type
+    description: |
+      e-Referral Service codes with `Usage` WORKLISTREMOVALTYPE in UKHD's EBSX03 codified fields (ETL01
+      `E-Referral.WorklistRemovalType`): one row per code, current version.
+    config:
+      meta:
+        ebsx_usage: WORKLISTREMOVALTYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__advice_authorisation_type
+    description: |
+      e-Referral Service codes with `Usage` ADVICEAUTHORISATIONTYPE in UKHD's EBSX03 codified fields: one row
+      per code, current version. (Not in ETL01, which predates the list.)
+    config:
+      meta:
+        ebsx_usage: ADVICEAUTHORISATIONTYPE
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__sex
+    description: |
+      e-Referral Service codes with `Usage` SEX in UKHD's EBSX03 codified fields: one row
+      per code, current version. (Not in ETL01, which predates the list.)
+    config:
+      meta:
+        ebsx_usage: SEX
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The e-RS code (EBSX03 `Code`).
+        data_tests: [not_null]
+      - name: meaning
+        description: What the code means (EBSX03 `Meaning`).
+      - name: display
+        description: The text e-RS shows for the code (EBSX03 `Display`).
+      - name: is_in_source
+        description: '{{ doc("is_in_source") }}'
+      - name: effective_from
+        description: '{{ doc("effective_from") }}'
+
+  - name: e_referral__organisation_organisation_role
+    description: |
+      The e-RS roles of each e-Referral organisation (ETL01 `E-Referral.OrganisationOrganisationRole`):
+      UKHD's EBSX04 `Org_Role_Cd`, a `|`-separated list, one row per organisation and role.
+      Role codes are listed in `e_referral__organisation_role`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [org_id, role_code]
+    columns:
+      - name: org_id
+        description: The organisation's e-RS identifier (EBSX04 `Org_ID`).
+        data_tests: [not_null]
+      - name: org_code
+        description: The organisation's ODS code (EBSX04 `Org_Code`), in place of ETL01's surrogate key.
+      - name: role_code
+        description: An e-RS organisation role code (`e_referral__organisation_role.code`).
+        data_tests: [not_null]
+
+  - name: e_referral__service_clinic_type
+    description: |
+      The clinic types of each e-Referral service (ETL01 `E-Referral.ServiceClinicType`): UKHD's
+      EBSX05 `Clinic_Type`, a `|`-separated list, one row per service and clinic type. Clinic
+      type codes are listed in `e_referral__clinic_type`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [service_id, clinic_type]
+    columns:
+      - name: service_id
+        description: The service's e-RS identifier (EBSX05 `Service_Id`).
+        data_tests: [not_null]
+      - name: clinic_type
+        description: An e-RS clinic type code (`e_referral__clinic_type.code`).
+        data_tests: [not_null]
+
+  - name: e_referral__service_polling_day_of_week
+    description: |
+      The days of the week each e-Referral service is polled on (ETL01
+      `E-Referral.ServicePollingDayOfWeek`): UKHD's EBSX05 `Polling_Days_Of_Week`, a
+      `|`-separated list, one row per service and day.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [service_id, polling_day_of_week]
+    columns:
+      - name: service_id
+        description: The service's e-RS identifier (EBSX05 `Service_Id`).
+        data_tests: [not_null]
+      - name: polling_day_of_week
+        description: A day of the week, as e-RS codes it in `Polling_Days_Of_Week`.
+        data_tests: [not_null]

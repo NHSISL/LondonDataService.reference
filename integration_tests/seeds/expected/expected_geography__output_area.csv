@@ -1,0 +1,15 @@
+census_year,oa_type,oa_code,oa_name,msoa_hcl_name,msoa_hcl_name_welsh,has_boundary,has_population_weighted_centroid
+2001,O,E00000001,E00000001,,,true,true
+2001,O,E00000002,E00000002,,,true,false
+2001,O,E00000003,E00000003,,,false,true
+2011,O,E00000001,E00000001,,,true,true
+2021,O,E00000001,E00000001,,,true,true
+2001,L,E01000001,City of London 001A,,,true,false
+2001,L,E01000002,City of London 001B,,,false,true
+2011,L,E01000001,City of London 001A,,,true,true
+2021,L,E01000001,City of London 001A,,,true,true
+2021,L,E01000003,,,,false,true
+2001,M,E02000001,City of London 001,City of London,,true,true
+2011,M,E02000001,City of London 001,City of London,,true,true
+2021,M,E02000001,City of London 001,City of London,,true,true
+2021,M,W02000001,Isle of Anglesey 001,Holyhead North,Caergybi Gogledd,true,true

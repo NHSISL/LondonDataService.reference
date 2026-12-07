@@ -45,3 +45,9 @@ UKHD's business key for the table, built by UKHD from other columns: for Data Di
 `Attr_Name`, `Main_Code_Text` and the three sub-codes joined with `_` (the model's YAML lists the
 columns under `config.meta.business_key_built_from`).
 {% enddocs %}
+
+{% docs snomed_effective_time %}
+The SNOMED CT release the row comes from: the date at the end of UKHD's `Source_File` (the
+release file's name, `..._YYYYMMDD.txt`), as ETL01 derived it. Null if the name doesn't end that
+way.
+{% enddocs %}

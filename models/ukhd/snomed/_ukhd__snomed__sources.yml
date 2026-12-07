@@ -15,6 +15,10 @@ sources:
         description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26
       - name: dim_Descriptions_SCD
         description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26
+      - name: dim_Ref_Set_Complex_Map_SCD
+        description: |-
+          NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26
+          TABLE DISCONTINUED NOTES: Initial list of discontinued tables, entered here in Aug 2023
       - name: dim_Ref_Set_Language_SCD
         description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/26
       - name: dim_Ref_Set_Simple_SCD

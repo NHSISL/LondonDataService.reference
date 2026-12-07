@@ -34,6 +34,8 @@ may use doc blocks from `models/docs/`.
 | `lds_reference_open_end` | `9999-12-31` | `effective_to` of the latest version; null leaves it empty |
 | `lds_reference_prefix_schemas` | Not set: env `LDS_REFERENCE_PREFIX_SCHEMAS`, else `false` | Prefix `dev` schemas with the target schema (`dbt_<user>_ukhd__ods`), for engineers sharing one database ([environments.md](environments.md#schema-names)) |
 | `lds_reference_deployed_targets` | `["test", "uat", "prod"]` | Targets never prefixed, whatever `lds_reference_prefix_schemas` says |
+| `lds_reference_snomed_max_depth` | `40` | Steps the SNOMED transitive closure is built to; its test fails if too few, and the build stops with an error on a value below 1 ([snomed.md](snomed.md#the-transitive-closure)) |
+| `lds_reference_snomed_closure_etl01_rows` | `true` | Add ETL01's extra closure rows (open question Q21) |
 
 Models under `models/ukhd/` are tables (open question Q2) in a schema per UKHD schema
 (`output_schema`: `ukhd__ods`, ...) in every target, unless you opt in to prefixed schemas
