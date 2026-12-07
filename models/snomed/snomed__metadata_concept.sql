@@ -5,10 +5,10 @@
     (docs/snomed.md#etl01s-snomed-tables).
 -#}
 with descriptions as (
-    select id, module_id, concept_id, type_id, term, active, effective_from
+    select id, module_id, concept_id, type_id, term, active, is_in_source, effective_from
     from {{ ref('snomed__descriptions') }}
     union all
-    select id, module_id, concept_id, type_id, term, active, effective_from
+    select id, module_id, concept_id, type_id, term, active, is_in_source, effective_from
     from {{ ref('snomed__text_definition') }}
 ),
 
@@ -20,11 +20,12 @@ used as (
     select distinct 'description_type' as kind, type_id as concept_id from descriptions
 ),
 
--- Active fully specified names (900000000000003001); of several, the latest, then the lowest id.
+-- Active fully specified names (900000000000003001) still in UKHD's latest load; of several, the
+-- latest, then the lowest id.
 fully_specified_names as (
     select concept_id, term
     from descriptions
-    where active and type_id = 900000000000003001
+    where active and is_in_source and type_id = 900000000000003001
     qualify row_number() over (partition by concept_id order by effective_from desc, id) = 1
 )
 

@@ -9,13 +9,14 @@ with preferred_terms as (
         description_id,
         term
     from {{ ref('snomed__description') }}
-    -- Preferred (900000000000548007) synonyms (900000000000013009); of several, an active one,
-    -- then by language reference set (as snomed__description), then the lowest id.
+    -- Preferred (900000000000548007) synonyms (900000000000013009); of several, an active one
+    -- still in UKHD's latest load, then by language reference set (as snomed__description), then
+    -- the lowest id.
     where acceptability_id = 900000000000548007
         and type_id = 900000000000013009
     qualify row_number() over (
         partition by concept_id
-        order by is_active desc, {{ lds_reference.snomed_language_ref_set_order('ref_set_id') }}, description_id
+        order by is_active and is_in_source desc, {{ lds_reference.snomed_language_ref_set_order('ref_set_id') }}, description_id
     ) = 1
 )
 

@@ -9,10 +9,10 @@ with language_members as (
         ref_set_id,
         acceptability_id
     from {{ ref('snomed__ref_set_language') }}
-    -- An active membership first, then by reference set (as ETL01).
+    -- An active membership still in UKHD's latest load first, then by reference set (as ETL01).
     qualify row_number() over (
         partition by referenced_component_id
-        order by active desc, {{ lds_reference.snomed_language_ref_set_order('ref_set_id') }}
+        order by active and is_in_source desc, {{ lds_reference.snomed_language_ref_set_order('ref_set_id') }}
     ) = 1
 )
 

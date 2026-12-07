@@ -64,6 +64,8 @@ rebuild them in schema `snomed`, keyed by SNOMED ids instead of surrogate keys.
 | `snomed__code` | `snomed.code` | `Snomed.Code` | SNOMED id used in the current tables |
 | `snomed__metadata_concept` | `snomed.metadata_concept` | `Meta.SnomedModule`, `SnomedDefinitionStatus`, `SnomedConceptType` | Module, definition status or description type |
 
+- Where these models choose between rows, a row counts as active only if its last version was
+  active and it is still in UKHD's latest load.
 - A description's language reference set: an active membership first, then DM+D
   (999000671000001103), UK clinical (999001261000000100), UK pharmacy (999000691000001104),
   British English (900000000000508004), American English (900000000000509007), then any other by

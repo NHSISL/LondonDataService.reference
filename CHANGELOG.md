@@ -14,7 +14,11 @@
   `Text_Definition_SCD`.
 - Postcode models (`models/postcode/`, schema `postcode`): postcodes with their geography and
   pseudo postcode, and districts and sectors, as ETL01's `dbo.Postcode` and `dbo.PartialPostcode`
-  (docs/postcode.md). Sources for UKHFD's three pseudo postcode lists.
+  (docs/postcode.md). Generated models for UKHFD's three pseudo postcode lists (the two
+  Commissioner Assignment Method lists keyed by `Country`: several countries share a pseudo
+  postcode).
+- Metadata refreshed (2026-12-06): the 13 `Read_Codes` tables, the pseudo postcode lists and the
+  ICD-10, OPCS-4 and PbR sources all exist; their placeholder rows are removed.
 - Sources for ICD-10 and OPCS-4 (`model: false`), to build ETL01's `dbo.Diagnosis` and
   `dbo.Procedure` after a refresh (docs/icd10-opcs4.md). `Publish.cqc_Location` is the generated
   `ukhd__cqc.locations` (docs/migration.md). Open questions Q26 to Q28.
@@ -89,6 +93,13 @@
   from databases that have it.
 
 ### Fixed
+- `snomed__description`, `snomed__concept` and `snomed__metadata_concept` could choose a language
+  membership, preferred term or name UKHD no longer loads, if its last version was active; they
+  now prefer rows still in the source, as the transitive closure does.
+- The integration tests enable only the five Read code models `read_codes__read_code` reads, so
+  newly configured `Read_Codes` tables don't need synthetic data.
+- `docs/postcode.md` listed the pseudo postcode rule's `ZZ99` case first; it is last, as in the
+  model and ETL01.
 - The SNOMED transitive closure left in an IS-A relationship UKHD no longer loads if its last
   version was active; it now uses only relationships still in the source (`is_in_source`).
 - `lds_reference_snomed_max_depth` below 1 (or not a whole number) now stops the build with an
@@ -114,6 +125,13 @@
 ## 0.1.0 (unreleased)
 
 ### Fixed
+- `snomed__description`, `snomed__concept` and `snomed__metadata_concept` could choose a language
+  membership, preferred term or name UKHD no longer loads, if its last version was active; they
+  now prefer rows still in the source, as the transitive closure does.
+- The integration tests enable only the five Read code models `read_codes__read_code` reads, so
+  newly configured `Read_Codes` tables don't need synthetic data.
+- `docs/postcode.md` listed the pseudo postcode rule's `ZZ99` case first; it is last, as in the
+  model and ETL01.
 - `check_environment` said a role lacked the `WRITER` database role when it had it: Snowflake's
   `IS_DATABASE_ROLE_IN_SESSION` answers FALSE for a qualified name (`DB.WRITER`) and needs the
   bare name, looked up in the current database.

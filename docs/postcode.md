@@ -19,7 +19,6 @@ was not loaded from a file. In order:
 
 | Postcode or region code (`gor_code`) | Pseudo postcode |
 |---|---|
-| Starts `ZZ99` | Itself |
 | Starts `GY` (Guernsey) | `ZZ99 3EZ` |
 | Starts `JE` (Jersey) | `ZZ99 3FZ` |
 | Region `L99999999` (Channel Islands) | `ZZ99 3HZ` |
@@ -28,6 +27,7 @@ was not loaded from a file. In order:
 | Region `S99999999` (Scotland) | `ZZ99 1WZ` |
 | Region `W99999999` (Wales) | `ZZ99 3GZ` |
 | Region starts `E` (England) | `ZZ99 3CZ` |
+| Starts `ZZ99` (a pseudo postcode outside those regions) | Itself |
 
 A postcode none of these fit takes the pseudo postcode of its district, if the district's
 postcodes have only one, else that of its first two characters, if only one, else England's

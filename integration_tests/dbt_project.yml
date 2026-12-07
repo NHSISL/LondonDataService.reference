@@ -114,8 +114,17 @@ models:
         +enabled: true
         +materialized: table
       read_codes:
-        +enabled: true
         +materialized: table
+        read_codes__cv2:
+          +enabled: true
+        read_codes__cv2_bnf_map:
+          +enabled: true
+        read_codes__cv3_description:
+          +enabled: true
+        read_codes__cv3_hierarchy:
+          +enabled: true
+        read_codes__cv3_terms:
+          +enabled: true
       ods:
         ods__postcode_grid_refs_eng_wal_sco_and_ni:
           +enabled: true

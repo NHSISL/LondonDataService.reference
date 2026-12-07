@@ -13,3 +13,6 @@ logs/
 .env
 # Exports of UKHFD views used with `lds-reference refresh --from-csv`: licensed, keep local.
 exports/
+
+# Local dbt run logs
+dbt_output*.txt
