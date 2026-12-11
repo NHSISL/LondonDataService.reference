@@ -83,6 +83,7 @@ To add a table, see [docs/adding-a-table.md](docs/adding-a-table.md). To contrib
 | [docs/icd10-opcs4.md](docs/icd10-opcs4.md) | ICD-10 and OPCS-4 code lists |
 | [docs/migration.md](docs/migration.md) | Moving from the ETL01 Dictionary service |
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still to make, and those made |
+| [docs/feature-improvements.md](docs/feature-improvements.md) | Functionality to add or improve |
 | [docs/placeholders.md](docs/placeholders.md) | Values assumed until someone confirms them |
 
 ## Licence
