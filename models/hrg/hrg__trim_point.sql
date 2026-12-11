@@ -50,8 +50,6 @@ maternity_levels as (
     select
         mapping."HRG" as hrg_code,
         mapping."File_Name" as file_name,
-        -- ETL01 read the financial year from the 7 characters after the file name's first `_`.
-        substr(mapping."File_Name", position('_' in mapping."File_Name") + 1, 7) as year_text,
         payment_level."Ordinary_Elective_Long_Stay_Trimpoint_Days" as elective_trim_point_days,
         payment_level."Non_Elective_Long_Stay_Trimpoint_Days" as non_elective_trim_point_days
     from {{ source('ukhd__pb_r_v2', 'dim_Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels') }} as mapping
@@ -60,27 +58,110 @@ maternity_levels as (
         and mapping."File_Name" = payment_level."File_Name"
 ),
 
+maternity_files as (
+    select
+        "File_Name" as file_name,
+        max("Created_Date") as created_date
+    from {{ source('ukhd__pb_r_v2', 'dim_Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels') }}
+    group by "File_Name"
+),
+
+-- Positions 1 to 1000 in a file name.
+digits as (
+    select n from (values (0), (1), (2), (3), (4), (5), (6), (7), (8), (9)) as digit (n)
+),
+
+positions as (
+    select hundreds.n * 100 + tens.n * 10 + units.n + 1 as position
+    from digits as hundreds
+    cross join digits as tens
+    cross join digits as units
+),
+
+-- The financial year written in each file's name: the first `2021-22`, else `21-22`, else `2122`
+-- (docs/hrg.md#financial-years-of-maternity-files).
+year_candidates as (
+    select
+        maternity_files.file_name,
+        positions.position,
+        {{ lds_reference.hrg_financial_year_start('maternity_files.file_name', 'positions.position', 'yyyy-yy') }} as long_form_year,
+        {{ lds_reference.hrg_financial_year_start('maternity_files.file_name', 'positions.position', 'yy-yy') }} as short_form_year,
+        {{ lds_reference.hrg_financial_year_start('maternity_files.file_name', 'positions.position', 'yyyy') }} as joined_form_year
+    from maternity_files
+    inner join positions
+        on positions.position <= length(maternity_files.file_name)
+),
+
+named_years as (
+    select
+        file_name,
+        coalesce(long_form_year, short_form_year, joined_form_year) as year_start
+    from year_candidates
+    where coalesce(long_form_year, short_form_year, joined_form_year) is not null
+    qualify row_number() over (
+        partition by file_name
+        order by
+            case
+                when long_form_year is not null then 1
+                when short_form_year is not null then 2
+                else 3
+            end,
+            position
+    ) = 1
+),
+
+-- A name without a year: the first financial year (from 1 April) after the date its timestamp
+-- (`20181228...`) gives, as files are published before the year they are for.
+file_years as (
+    select
+        maternity_files.file_name,
+        maternity_files.created_date,
+        -- The timestamp the name starts with, if it is one (some names start `00000000003737`).
+        case
+            when {{ lds_reference.hrg_is_digits('maternity_files.file_name', 1, 14) }}
+                and try_cast(substr(maternity_files.file_name, 1, 4) as integer) between 2000 and 2099
+                and try_cast(substr(maternity_files.file_name, 5, 2) as integer) between 1 and 12
+                then substr(maternity_files.file_name, 1, 14)
+        end as published_at,
+        coalesce(
+            named_years.year_start,
+            case
+                when {{ lds_reference.hrg_is_digits('maternity_files.file_name', 1, 14) }}
+                    and try_cast(substr(maternity_files.file_name, 1, 4) as integer) between 2000 and 2099
+                    and try_cast(substr(maternity_files.file_name, 5, 2) as integer) between 1 and 12
+                    then try_cast(substr(maternity_files.file_name, 1, 4) as integer)
+                        + case when try_cast(substr(maternity_files.file_name, 5, 2) as integer) >= 4 then 1 else 0 end
+            end
+        ) as year_start
+    from maternity_files
+    left join named_years
+        on maternity_files.file_name = named_years.file_name
+),
+
+-- Several files can be for one financial year (revisions, pay awards): the one published last, by
+-- its name's timestamp; a name without one comes last, then by when UKHD loaded it.
+latest_files as (
+    select
+        file_name,
+        cast(year_start as {{ dbt.type_string() }})
+            || '-' || right(cast(year_start + 1 as {{ dbt.type_string() }}), 2) as financial_year
+    from file_years
+    qualify row_number() over (
+        partition by year_start
+        order by published_at desc nulls last, created_date desc nulls last, file_name desc
+    ) = 1
+),
+
 maternity_trim_points as (
     select distinct
-        hrg_code,
+        maternity_levels.hrg_code,
         '{{ var("lds_reference_hrg_maternity_tariff_type", "PBR") }}' as tariff_type,
-        -- As ETL01: `2019-20` (or `2019_20`), `19-20` or `1920`, each as 2019-20.
-        -- A year that matches none of them is null (its test warns).
-        case
-            when substr(year_text, 5, 1) in ('-', '_')
-                and try_cast(substr(year_text, 1, 4) as integer) is not null
-                and try_cast(substr(year_text, 6, 2) as integer) is not null
-                then substr(year_text, 1, 4) || '-' || substr(year_text, 6, 2)
-            when substr(year_text, 3, 1) in ('-', '_')
-                and try_cast(substr(year_text, 1, 2) as integer) is not null
-                and try_cast(substr(year_text, 4, 2) as integer) is not null
-                then '20' || substr(year_text, 1, 2) || '-' || substr(year_text, 4, 2)
-            when try_cast(substr(year_text, 1, 4) as integer) is not null
-                then '20' || substr(year_text, 1, 2) || '-' || substr(year_text, 3, 2)
-        end as financial_year,
-        elective_trim_point_days,
-        non_elective_trim_point_days
+        latest_files.financial_year,
+        maternity_levels.elective_trim_point_days,
+        maternity_levels.non_elective_trim_point_days
     from maternity_levels
+    inner join latest_files
+        on maternity_levels.file_name = latest_files.file_name
 ),
 
 trim_points as (

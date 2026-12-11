@@ -23,5 +23,7 @@ Values assumed until someone confirms them. Remove a row once it is confirmed.
 | `ZZ99 ...` country codes | `models/postcode/postcode__postcode.sql` | ETL01's pseudo postcode for each country is still the right one ([postcode.md](postcode.md#pseudo-postcodes)); a test warns if UKHFD's lists lack one | LDS (owner) |
 | `PBR` | `dbt_project.yml` `lds_reference_hrg_maternity_tariff_type` | The tariff type of maternity trim points (ETL01's surrogate key 2, [hrg.md](hrg.md#differences-from-etl01)) | LDS (owner) |
 | `UNK` | `models/hrg/hrg__trim_point.sql` | ETL01's tariff type for a 2015-16 row whose `PbR_Type` is neither `Standard` nor `ETO` | LDS (owner) |
+| Year forms `2021-22`, `21-22`, `2122`; else the first year after the name's timestamp | `macros/hrg.sql`, `models/hrg/hrg__trim_point.sql` | How the maternity price files name their financial year (from the 29 names of December 2026, [hrg.md](hrg.md#financial-years-of-maternity-files)) | LDS (owner), when new files arrive |
+| The last published file of each year | `models/hrg/hrg__trim_point.sql` | The maternity trim points of a year are those of its last file (Q32) | LDS (owner) |
 | Latest `Effective_From`, then version | `models/icd10/icd10__diagnosis.sql`, `models/opcs4/opcs4__procedure.sql` | The row ETL01 kept for each code (Q31) | LDS (owner) |
 | `Code` has the dot, `Alt_Code` has not | `models/icd10/icd10__diagnosis.sql` | How UKHFD's ICD-10 table spells its two codes (from its column names; no sample seen) | LDS (owner), after the first Snowflake build |

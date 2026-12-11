@@ -19,6 +19,7 @@ HAND_WRITTEN = sorted(
         "geography.sql",
         "dm_plus_d.sql",
         "bnf.sql",
+        "hrg.sql",
     )
 ]
 

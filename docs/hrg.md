@@ -33,13 +33,39 @@ open question Q25.
   row without a road test is not used (as ETL01's join).
 - The financial year is the year of the row's `Effective_From` (`2015` gives `2015-16`).
 - Maternity trim points come from each file's payment levels: each HRG takes the trim points of
-  its payment level in the same file. The financial year is the 7 characters after the file
-  name's first `_`, read as `2019-20` (or `2019_20`), `19-20` (or `19_20`) or `1920`; a name
-  matching none gives a null year, and its test warns.
+  its payment level in the same file.
+
+## Financial years of maternity files
+
+The maternity tables have no dates: each row has only its file's name, such as
+`20230310131319\20230310131319_23-25NHSPS_Annex-DpA-23-24-prices-workbook.xlsx`, and the names
+follow no one pattern. The financial year is the first of these in the name, tried in this order:
+
+| Written | Read as |
+|---|---|
+| `2021-22` or `2021_22` | 2021-22 |
+| `21-22` or `21_22` | 2021-22 |
+| `2122` (`1920`, `2021`) | 2021-22 (2019-20, 2020-21) |
+
+A match must not be part of a longer run of digits (so timestamps and `PRN02348` never match), and
+its second year must follow its first (so `23-25`, the two-year 2023-25 payment scheme, does not
+match, and the `23-24` later in that name does). A name with no year (`Planning_prices_workbook`)
+takes the first financial year after the date of the timestamp it starts with, since files are
+published before the year they are for (`20181228...` gives 2019-20); a name that starts with no
+real timestamp (`00000000003737`) and has no year gives a null year, and its test warns.
+
+Several files can be for one year (consultations, revisions, pay awards): only the one published
+last is used, by the timestamp its name starts with. A name without a real timestamp comes after
+those with one; ties go to the one UKHFD loaded last (`Created_Date`). Over the 29 files UKHFD held
+in December 2026 this keeps one file for each year from 2019-20 to 2026-27, each the year's last
+revision or pay award (open question Q32).
 
 ## Differences from ETL01
 
-- Maternity financial years are written `2019-20`, as the others; ETL01 wrote `2019/20` for them.
+- Maternity financial years are written `2019-20`, as the others; ETL01 wrote `2019/20` for them,
+  read from the 7 characters after the name's first `_`, which for today's names is the
+  timestamp's (so most rows had no year). Only the last file of each year is used; ETL01 used
+  every file.
   `is_from_maternity_prices` tells them apart, so an HRG with both kinds in one year has two rows.
 - ETL01 gave maternity trim points its tariff type surrogate key 2, from its own list, which is
   not in UKHFD: var `lds_reference_hrg_maternity_tariff_type` (`PBR`,

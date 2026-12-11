@@ -5,7 +5,9 @@
 ### Added
 - HRG trim points (`models/hrg/`, schema `hrg`): `hrg__trim_point`, as ETL01's `dbo.HRGTrimPoint`,
   from `PbR.APC_and_OPROC` (the only one with the columns it needs: Q25) and the maternity prices
-  (docs/hrg.md). Var `lds_reference_hrg_maternity_tariff_type`.
+  (docs/hrg.md). Var `lds_reference_hrg_maternity_tariff_type`. A maternity file's financial year
+  is found anywhere in its name (`2021-22`, `21-22`, `2122`), else from its timestamp, and only the
+  last file of each year is used (Q32).
 - ICD-10 and OPCS-4 code lists (`models/icd10/`, `models/opcs4/`): `icd10__diagnosis` and
   `opcs4__procedure`, as ETL01's `dbo.Diagnosis` and `dbo.Procedure`, one row per code (Q31),
   without ETL01's five OPCS-4 flags (Q30) (docs/icd10-opcs4.md).
