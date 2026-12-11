@@ -14,8 +14,8 @@ sources:
       - name: dim_All_HRGs_SCD
         description: Derived from the other PbR Tables
       - name: dim_APC_and_OPROC
-        description: '201415 data: https://www.gov.uk/government/publications/national-tariff-payment-system-2014-to-2015
-          and https://www.gov.uk/government/publications/national-tariff-information-workbook-201415'
+        description: '201516 eto release from: http://www.england.nhs.uk/resources/pay-syst/tariff-guide/
+          specifically: http://www.england.nhs.uk/wp-content/uploads/2015/03/2015-16-eto-spreadsheet.xlsx'
         config:
           meta:
             is_source_only: true

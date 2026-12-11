@@ -16,3 +16,4 @@ exports/
 
 # Local dbt run logs
 dbt_output*.txt
+dbt_internal_packages/

@@ -1,5 +1,5 @@
 {
-  "refreshed_on": "2026-12-06",
+  "refreshed_on": "2026-12-11",
   "tables": {
     "BNF.BNF_Code_Information_SCD": {
       "source_db": "UKHD",
@@ -11384,8 +11384,8 @@
       "source_db": "UKHD",
       "schema": "Other",
       "object": "dim_CCG_To_STP_Map_SCD",
-      "description": "http://geoportal.statistics.gov.uk/datasets?q=STP&sort_by=relevance",
-      "source_notes": "http://geoportal.statistics.gov.uk/datasets?q=STP&sort_by=relevance Also see Table_Description",
+      "description": "http://opendata.arcgis.com/datasets?q=stp",
+      "source_notes": "http://opendata.arcgis.com/datasets?q=stp Also see Table_Description",
       "licence": "See Licence_Notes column",
       "licence_notes": "See source of data for each table, for link to licence info",
       "is_licence_even_more_care_required": false,
@@ -11451,8 +11451,8 @@
       "source_db": "UKHD",
       "schema": "PbR",
       "object": "dim_APC_and_OPROC",
-      "description": "201415 data: https://www.gov.uk/government/publications/national-tariff-payment-system-2014-to-2015 and https://www.gov.uk/government/publications/national-tariff-information-workbook-201415",
-      "source_notes": "https://www.gov.uk/government/publications/national-tariff-payment-system-2014-to-2015 and https://www.gov.uk/government/publications/national-tariff-information-workbook-201415 Also see Table_Description",
+      "description": "201516 eto release from: http://www.england.nhs.uk/resources/pay-syst/tariff-guide/ specifically: http://www.england.nhs.uk/wp-content/uploads/2015/03/2015-16-eto-spreadsheet.xlsx",
+      "source_notes": "http://www.england.nhs.uk/resources/pay-syst/tariff-guide/ specifically: http://www.england.nhs.uk/wp-content/uploads/2015/03/2015-16-eto-spreadsheet.xlsx Also see Table_Description",
       "licence": "See Licence_Notes column",
       "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/",
       "is_licence_even_more_care_required": false,
