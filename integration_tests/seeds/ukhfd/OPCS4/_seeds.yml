@@ -1,0 +1,58 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_Codes_And_Titles
+    config:
+      column_types:
+        Code_With_Decimal: varchar
+        Code_Without_Decimal: varchar
+        Title: varchar
+        OPCS_Version: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Meta_Data
+    config:
+      column_types:
+        Selection_Indicators: varchar
+        Operation_Prefix: varchar
+        Operation_Code: varchar
+        Unused_Field_4: varchar
+        Operation_Name_3_Char_Category: varchar
+        Unused_Field_6: varchar
+        Operation_Name_4_Char_Subcategory: varchar
+        Unused_Field_8: varchar
+        Sex_Absolute: varchar
+        Unused_Field_10: varchar
+        Sex_Scrutiny: varchar
+        Unused_Field_12: varchar
+        Status_Of_Operation: varchar
+        Unused_Field_14: varchar
+        Method_Of_Delivery_0: varchar
+        Method_Of_Delivery_1: varchar
+        Method_Of_Delivery_2: varchar
+        Method_Of_Delivery_3: varchar
+        Method_Of_Delivery_4: varchar
+        Method_Of_Delivery_5: varchar
+        Method_Of_Delivery_6: varchar
+        Method_Of_Delivery_7: varchar
+        Method_Of_Delivery_8: varchar
+        Method_Of_Delivery_9: varchar
+        Unused_Field_16: varchar
+        Method_Of_Delivery_Code: varchar
+        Operation_Code_With_Decimal: varchar
+        OPCS_Version: varchar
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_OPCS4_Chapter
+    config:
+      column_types:
+        OPCS4_Chapter: varchar
+        OPCS4_Chapter_Description: varchar
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Effective_From: timestamp
+        Effective_To: timestamp

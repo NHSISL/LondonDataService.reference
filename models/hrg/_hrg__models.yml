@@ -1,0 +1,40 @@
+# Hand-written models over UKHD's PbR tariff tables. See docs/hrg.md.
+version: 2
+
+models:
+  - name: hrg__trim_point
+    description: |
+      Each HRG's long-stay trim point in days, for each tariff type, financial year and kind of
+      stay (ETL01 `dbo.HRGTrimPoint`, keyed by HRG code). From UKHFD's `PbR.APC_and_OPROC` and,
+      for maternity HRGs, the delivery phase prices in `PbR_v2`.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [hrg_code, tariff_type, financial_year, is_elective_stay, is_from_maternity_prices]
+    columns:
+      - name: hrg_code
+        description: The HRG.
+        data_tests: [not_null]
+      - name: tariff_type
+        description: |
+          `PBR`; for 2015-16, `DTR` (PbR type `Standard`), `ETO`, or `UNK` for any other PbR type (as
+          ETL01). Maternity trim points have
+          var `lds_reference_hrg_maternity_tariff_type`.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [PBR, DTR, ETO, UNK, "{{ var('lds_reference_hrg_maternity_tariff_type', 'PBR') }}"]
+      - name: financial_year
+        description: |
+          The financial year (`2019-20`): the year the tariff took effect, or, for maternity
+          trim points, read from the file's name.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: is_elective_stay
+        description: Whether the trim point is for elective stays (else non-elective).
+      - name: trim_point_days
+        description: Days in hospital beyond which a stay attracts the long-stay payment.
+      - name: is_from_maternity_prices
+        description: Whether it is a maternity delivery phase trim point (from the HRG's payment level).

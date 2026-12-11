@@ -50,7 +50,8 @@ tables:
   - { schema: ODS_API, table: Succ, source_db: ODS_API, model: false }
   # Shaped as the real tables (columns from ../metadata/ukhd.json): sources only, for the package's
   # own generated models over them or for its hand-written models (e_referral/,
-  # snomed_reporting_model/, ecds_etos/, geography/, dm_plus_d/, bnf/, read_codes/, snomed/, postcode/).
+  # snomed_reporting_model/, ecds_etos/, geography/, dm_plus_d/, bnf/, read_codes/, snomed/, postcode/,
+  # hrg/, icd10/, opcs4/).
   - { schema: EBSX, table: EBSX03_Codified_Fields_SCD, model: false }
   - { schema: EBSX, table: EBSX04_Organisations_SCD, model: false }
   - { schema: EBSX, table: EBSX05_Services_SCD, model: false }
@@ -114,3 +115,14 @@ tables:
   - { schema: Read_Codes, table: CV3_Hierarchy_SCD, model: false }
   - { schema: Read_Codes, table: CV3_Terms_SCD, model: false }
   - { schema: ODS, table: Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD, model: false }
+  - { schema: ODS, table: Postcode_Country_Pseudo_Codes_SCD, model: false }
+  - { schema: Commissioner_Assignment_Method, table: EU_Pseudo_Postcode_Lookup_SCD, source_db: UKHF, model: false }
+  - { schema: Commissioner_Assignment_Method, table: Pseudo_Postcode_Non_EEA_Lookup_SCD, source_db: UKHF, model: false }
+  # HRG, ICD-10 and OPCS-4 tables the hand-written hrg/, icd10/ and opcs4/ models read.
+  - { schema: PbR, table: APC_and_OPROC, model: false }
+  - { schema: PbR_v2, table: Maternity_Prices_Delivery_Phase_6_Level, model: false }
+  - { schema: PbR_v2, table: Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels, model: false }
+  - { schema: ICD10, table: Codes_And_Titles_And_MetaData, model: false }
+  - { schema: OPCS4, table: Codes_And_Titles, model: false }
+  - { schema: OPCS4, table: Meta_Data, model: false }
+  - { schema: OPCS4, table: OPCS4_Chapter, model: false }

@@ -1,0 +1,6 @@
+code,code_with_decimal,description,short_description,modifiers,chapter_number,chapter,subchapter,category,gender_mask,min_age,max_age,icd_version,effective_from,effective_to
+A000,A00.0,Synthetic cholera,Synthetic cholera,,1,Certain infectious and parasitic diseases,Intestinal infectious diseases,Synthetic cholera group,3,0,120,5th Ed,2016-04-01 00:00:00,
+M000,M00.0,Synthetic arthritis (Site of infection),Synthetic arthritis,Site of infection,13,Diseases of the musculoskeletal system,Infectious arthropathies,,3,0,120,5th Ed,2016-04-01 00:00:00,
+X010,X01.0,Synthetic fire (Place AND Activity),Synthetic fire,Place AND Activity,20,External causes,Exposure to fire,,3,0,120,5th Ed,2016-04-01 00:00:00,
+B99,B99,Synthetic infection,Synthetic infection,,1,No Chapter (ICD-10 2000),Intestinal infectious diseases,Synthetic infection,3,0,120,2000,2000-04-01 00:00:00,
+A00,A00,Synthetic cholera group,Synthetic cholera group,,1,Certain infectious and parasitic diseases,Intestinal infectious diseases,Synthetic cholera group,3,0,120,5th Ed,2016-04-01 00:00:00,

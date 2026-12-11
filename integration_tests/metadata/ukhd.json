@@ -1,5 +1,5 @@
 {
-  "refreshed_on": "2026-12-06",
+  "refreshed_on": "2026-12-11",
   "tables": {
     "BNF.BNF_Code_Information_SCD": {
       "source_db": "UKHD",
@@ -87,6 +87,96 @@
         {
           "name": "Created_Date",
           "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Commissioner_Assignment_Method.EU_Pseudo_Postcode_Lookup_SCD": {
+      "source_db": "UKHF",
+      "schema": "Commissioner_Assignment_Method",
+      "object": "dim_EU_Pseudo_Postcode_Lookup_SCD",
+      "description": "Synthetic table shaped like UKHFD Commissioner_Assignment_Method.EU_Pseudo_Postcode_Lookup_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Country",
+          "type": "TEXT"
+        },
+        {
+          "name": "Pseudo_Postcode",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_Snapshot_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD": {
+      "source_db": "UKHF",
+      "schema": "Commissioner_Assignment_Method",
+      "object": "dim_Pseudo_Postcode_Non_EEA_Lookup_SCD",
+      "description": "Synthetic table shaped like UKHFD Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Country",
+          "type": "TEXT"
+        },
+        {
+          "name": "Pseudo_Postcode",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_Snapshot_Date",
+          "type": "DATE"
         },
         {
           "name": "Is_Latest",
@@ -2491,6 +2581,127 @@
         }
       ]
     },
+    "ICD10.Codes_And_Titles_And_MetaData": {
+      "source_db": "UKHD",
+      "schema": "ICD10",
+      "object": "dim_Codes_And_Titles_And_MetaData",
+      "description": "Synthetic table shaped like UKHFD ICD10.Codes_And_Titles_And_MetaData.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Alt_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Usage",
+          "type": "TEXT"
+        },
+        {
+          "name": "Usage_UK",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Modifier_4",
+          "type": "TEXT"
+        },
+        {
+          "name": "Modifier_5",
+          "type": "TEXT"
+        },
+        {
+          "name": "Qualifiers",
+          "type": "TEXT"
+        },
+        {
+          "name": "Gender_Mask",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Min_Age",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Max_Age",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Tree_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Chapter_Number",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Chapter_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Chapter_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_1_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_1_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_2_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_2_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_3_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_3_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD_Version",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
     "MSOA_Names.House_Of_Commons_Library_MSOA_Names_v3_SCD": {
       "source_db": "UKHF",
       "schema": "MSOA_Names",
@@ -2553,6 +2764,59 @@
         {
           "name": "Effective_To",
           "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "ODS.Postcode_Country_Pseudo_Codes_SCD": {
+      "source_db": "UKHD",
+      "schema": "ODS",
+      "object": "dim_Postcode_Country_Pseudo_Codes_SCD",
+      "description": "Synthetic table shaped like UKHFD ODS.Postcode_Country_Pseudo_Codes_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Psuedo_Postcode",
+          "type": "TEXT"
+        },
+        {
+          "name": "Countries_Locations",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Char_8_ASCII_Index",
+          "type": "NUMBER"
         }
       ]
     },
@@ -3257,6 +3521,241 @@
         }
       ]
     },
+    "OPCS4.Codes_And_Titles": {
+      "source_db": "UKHD",
+      "schema": "OPCS4",
+      "object": "dim_Codes_And_Titles",
+      "description": "Synthetic table shaped like UKHFD OPCS4.Codes_And_Titles.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Code_With_Decimal",
+          "type": "TEXT"
+        },
+        {
+          "name": "Code_Without_Decimal",
+          "type": "TEXT"
+        },
+        {
+          "name": "Title",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS_Version",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "OPCS4.Meta_Data": {
+      "source_db": "UKHD",
+      "schema": "OPCS4",
+      "object": "dim_Meta_Data",
+      "description": "Synthetic table shaped like UKHFD OPCS4.Meta_Data.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Selection_Indicators",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Prefix",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_4",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Name_3_Char_Category",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_6",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Name_4_Char_Subcategory",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_8",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sex_Absolute",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_10",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sex_Scrutiny",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_12",
+          "type": "TEXT"
+        },
+        {
+          "name": "Status_Of_Operation",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_14",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_0",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_1",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_2",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_3",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_4",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_5",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_6",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_7",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_8",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_9",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_16",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Code_With_Decimal",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS_Version",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "OPCS4.OPCS4_Chapter": {
+      "source_db": "UKHD",
+      "schema": "OPCS4",
+      "object": "dim_OPCS4_Chapter",
+      "description": "Synthetic table shaped like UKHFD OPCS4.OPCS4_Chapter.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "OPCS4_Chapter",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS4_Chapter_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
     "Ordnance_Survey.LSOA_2011": {
       "source_db": "UKHD",
       "schema": "Ordnance_Survey",
@@ -3956,6 +4455,261 @@
         {
           "name": "Geom_Varbinary",
           "type": "BINARY"
+        }
+      ]
+    },
+    "PbR.APC_and_OPROC": {
+      "source_db": "UKHD",
+      "schema": "PbR",
+      "object": "dim_APC_and_OPROC",
+      "description": "Synthetic table shaped like UKHFD PbR.APC_and_OPROC.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "HRG_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "HRG_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Outpatient_Procedure_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Combined_Daycase_Elective_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Daycase_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Elective_spell_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Elective_long_stay_trimpoint_days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_elective_spell_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_elective_long_stay_trimpoint_days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Per_day_long_stay_payment_for_days_exceeding_trimpoint",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Reduced_short_stay_emergency_tariff_applicable",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Pct_applied_in_calculation_of_Reduced_short_stay_emerg_tariff",
+          "type": "FLOAT"
+        },
+        {
+          "name": "Reduced_short_stay_emergency_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Eligible_for_Specialist_Top_up",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "HRGs_Within_Scope_Of_BPTs",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "BPT_Applies_At_HRG_Level_Sub_HRG_Level_Or_Other",
+          "type": "TEXT"
+        },
+        {
+          "name": "Area_BPT_Name_Applies",
+          "type": "TEXT"
+        },
+        {
+          "name": "Where_BPT_Applies",
+          "type": "TEXT"
+        },
+        {
+          "name": "SUS_Will_Automate_Which_BPT_Price",
+          "type": "TEXT"
+        },
+        {
+          "name": "The_Price_Automated_By_SUS",
+          "type": "TEXT"
+        },
+        {
+          "name": "BPT_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Notes",
+          "type": "TEXT"
+        },
+        {
+          "name": "Filename",
+          "type": "TEXT"
+        },
+        {
+          "name": "PbR_Type",
+          "type": "TEXT"
+        },
+        {
+          "name": "Road_Test",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sign_Off_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "PbR_v2.Maternity_Prices_Delivery_Phase_6_Level": {
+      "source_db": "UKHD",
+      "schema": "PbR_v2",
+      "object": "dim_Maternity_Prices_Delivery_Phase_6_Level",
+      "description": "Synthetic table shaped like UKHFD PbR_v2.Maternity_Prices_Delivery_Phase_6_Level.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Level",
+          "type": "TEXT"
+        },
+        {
+          "name": "Combined_Day_Case_Ordinary_Elective_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Day_Case_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Ordinary_Elective_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Ordinary_Elective_Long_Stay_Trimpoint_Days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_Elective_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_Elective_Long_Stay_Trimpoint_Days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Per_Day_Long_Stay_Payment_For_Days_Exceeding_Trimpoint_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Reduced_Short_Stay_Emergency_Tariff_Applicable",
+          "type": "TEXT"
+        },
+        {
+          "name": "Pct_Applied_In_Calculation_Of_Reduced_Short_Stay_Emerg_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Reduced_Short_Stay_Emergency_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "File_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "PbR_v2.Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels": {
+      "source_db": "UKHD",
+      "schema": "PbR_v2",
+      "object": "dim_Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels",
+      "description": "Synthetic table shaped like UKHFD PbR_v2.Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "HRG",
+          "type": "TEXT"
+        },
+        {
+          "name": "HRG_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Payment_Level",
+          "type": "TEXT"
+        },
+        {
+          "name": "File_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
         }
       ]
     },

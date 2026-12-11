@@ -1,0 +1,4 @@
+code,code_with_decimal,description,chapter_code,chapter,category,status_of_operation,sex_absolute,sex_scrutiny,method_of_delivery_code,selection_indicators,opcs_version,effective_from,effective_to
+A01,A01,Synthetic brain excision,A,Synthetic nervous system,Synthetic brain excision,,,,,,10,2023-04-01 00:00:00,
+A011,A01.1,Synthetic hemispherectomy,A,Synthetic nervous system,Synthetic brain excision,X,1,,A,SI,10,2023-04-01 00:00:00,
+B011,B01.1,Synthetic gland excision,B,Synthetic endocrine system,,,,,,,10,2023-04-01 00:00:00,

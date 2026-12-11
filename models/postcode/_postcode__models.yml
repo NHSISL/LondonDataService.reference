@@ -22,7 +22,15 @@ models:
           The pseudo postcode (`ZZ99 ...`) of its country, by ETL01's rule (docs/postcode.md):
           by its prefix or region code; else the one pseudo postcode of its district, else of its
           first two characters, else England's (`ZZ99 3CZ`). A pseudo postcode is its own.
-        data_tests: [not_null]
+        data_tests:
+          - not_null
+          # Warns if the rule gives a pseudo postcode UKHFD's lists don't have.
+          - relationships:
+              arguments:
+                to: ref('postcode__pseudo_postcode')
+                field: pseudo_postcode
+              config:
+                severity: warn
       - name: date_of_introduction
         description: When it was introduced (`YYYYMM`).
       - name: date_of_termination
@@ -90,3 +98,31 @@ models:
         data_tests: [not_null]
       - name: is_sector
         description: Whether it is a sector (else a district).
+
+  - name: postcode__pseudo_postcode
+    description: |
+      Every pseudo postcode (`ZZ99 ...`) in UKHFD's three lists, with the country or location it
+      stands for and the list it is from. A pseudo postcode can stand for several countries.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [source_table, pseudo_postcode, country_or_location]
+    columns:
+      - name: pseudo_postcode
+        description: The pseudo postcode.
+        data_tests: [not_null]
+      - name: country_or_location
+        description: The country or location it stands for, as the list names it.
+      - name: source_table
+        description: The UKHFD list it is from.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - ODS.Postcode_Country_Pseudo_Codes_SCD
+                  - Commissioner_Assignment_Method.EU_Pseudo_Postcode_Lookup_SCD
+                  - Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD
+      - name: is_in_source
+        description: Whether its row is still in UKHFD's latest load.
+      - name: effective_from
+        description: When its current version took effect in UKHFD.

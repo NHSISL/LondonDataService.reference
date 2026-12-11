@@ -10,6 +10,7 @@ publishes, UKHFD's `ODS.Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD` (generated mo
 |---|---|---|
 | `postcode__postcode` | `postcode.postcode` | Postcode, live or terminated |
 | `postcode__partial_postcode` | `postcode.partial_postcode` | Postcode district (`AB1`) or sector (`AB1 2`) |
+| `postcode__pseudo_postcode` | `postcode.pseudo_postcode` | Pseudo postcode, country or location, and list |
 
 ## Pseudo postcodes
 
@@ -33,17 +34,19 @@ A postcode none of these fit takes the pseudo postcode of its district, if the d
 postcodes have only one, else that of its first two characters, if only one, else England's
 (`ZZ99 3CZ`).
 
-UKHFD has three lists of pseudo postcodes, all configured as sources (none is discontinued), for
-a model listing pseudo postcodes to build once a refresh brings in their columns:
+`postcode__pseudo_postcode` lists every pseudo postcode in UKHFD's three lists, each with the
+country or location it stands for, the list it is from (`source_table`), and whether it is still
+in UKHFD's latest load. A pseudo postcode can stand for several countries in the Commissioner
+Assignment Method lists, and can be in more than one list.
 
-| UKHFD table | Holds |
+| UKHFD table (generated model) | Holds |
 |---|---|
-| `ODS.Postcode_Country_Pseudo_Codes_SCD` | A pseudo postcode for each country or location (`Psuedo_Postcode`, `Countries_Locations`); UKHFD notes it "could only be pulled in manually", so it may not be updated regularly |
-| `Commissioner_Assignment_Method.EU_Pseudo_Postcode_Lookup_SCD` | EU states and others with similar arrangements (NHS England's Commissioner Assignment Method guidance) |
-| `Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD` | Non-EEA countries with reciprocal arrangements |
+| `ODS.Postcode_Country_Pseudo_Codes_SCD` (`ods__postcode_country_pseudo_codes`) | A pseudo postcode for each country or location (`Psuedo_Postcode`, `Countries_Locations`); UKHFD notes it "could only be pulled in manually", so it may not be updated regularly |
+| `Commissioner_Assignment_Method.EU_Pseudo_Postcode_Lookup_SCD` (`commissioner_assignment_method__eu_pseudo_postcode_lookup`) | EU states and others with similar arrangements (NHS England's Commissioner Assignment Method guidance) |
+| `Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD` (`commissioner_assignment_method__pseudo_postcode_non_eea_lookup`) | Non-EEA countries with reciprocal arrangements |
 
-The rule's pseudo postcodes are written into the model ([placeholders](placeholders.md)); once
-the lists are in, a test can check each is in `Postcode_Country_Pseudo_Codes_SCD`.
+The rule's pseudo postcodes are written into the model ([placeholders](placeholders.md)). A test
+warns if `postcode__postcode` gives a pseudo postcode that is not in `postcode__pseudo_postcode`.
 
 ## Partial postcodes
 

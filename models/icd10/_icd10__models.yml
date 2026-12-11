@@ -1,0 +1,46 @@
+# Hand-written models over UKHD's ICD10 table. See docs/icd10-opcs4.md.
+version: 2
+
+models:
+  - name: icd10__diagnosis
+    description: |
+      Each ICD-10 code with its description, modifiers, chapter and subchapter, and the sex and
+      ages it applies to (ETL01 `dbo.Diagnosis`, keyed by code), from UKHFD's
+      `ICD10.Codes_And_Titles_And_MetaData`, the latest version of each code.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code_with_decimal]
+    columns:
+      - name: code
+        description: The code without its dot (`A000`); ETL01's `Code`.
+        data_tests: [not_null]
+      - name: code_with_decimal
+        description: The code with its dot (`A00.0`); ETL01's `AltCode`.
+        data_tests: [not_null]
+      - name: description
+        description: The description, then its modifiers in brackets, as ETL01.
+      - name: short_description
+        description: The description without its modifiers.
+      - name: modifiers
+        description: The 4th and 5th character modifiers, joined by ` AND ` where both are given.
+      - name: chapter_number
+        description: The chapter's number.
+      - name: chapter
+        description: The chapter's description; `No Chapter (ICD-10 2000)` for a code from before 1 April 2012, as ETL01.
+      - name: subchapter
+        description: The code's first category (`Category_1_Description`).
+      - name: category
+        description: The description of the 3-character code it belongs to (its own, for a 3-character code).
+      - name: gender_mask
+        description: The sex the code applies to, as ICD-10's metadata gives it.
+      - name: min_age
+        description: The youngest age it applies to.
+      - name: max_age
+        description: The oldest age it applies to.
+      - name: icd_version
+        description: The ICD-10 version of the row used.
+      - name: effective_from
+        description: When that version took effect in UKHFD.
+      - name: effective_to
+        description: When it stopped, if it has.

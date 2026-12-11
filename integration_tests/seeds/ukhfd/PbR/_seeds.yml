@@ -1,0 +1,37 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_APC_and_OPROC
+    config:
+      column_types:
+        HRG_Code: varchar
+        HRG_Name: varchar
+        Outpatient_Procedure_tariff: bigint
+        Combined_Daycase_Elective_tariff: bigint
+        Daycase_tariff: bigint
+        Elective_spell_tariff: bigint
+        Elective_long_stay_trimpoint_days: bigint
+        Non_elective_spell_tariff: bigint
+        Non_elective_long_stay_trimpoint_days: bigint
+        Per_day_long_stay_payment_for_days_exceeding_trimpoint: bigint
+        Reduced_short_stay_emergency_tariff_applicable: boolean
+        Pct_applied_in_calculation_of_Reduced_short_stay_emerg_tariff: double
+        Reduced_short_stay_emergency_tariff: bigint
+        Eligible_for_Specialist_Top_up: boolean
+        HRGs_Within_Scope_Of_BPTs: boolean
+        BPT_Applies_At_HRG_Level_Sub_HRG_Level_Or_Other: varchar
+        Area_BPT_Name_Applies: varchar
+        Where_BPT_Applies: varchar
+        SUS_Will_Automate_Which_BPT_Price: varchar
+        The_Price_Automated_By_SUS: varchar
+        BPT_Flag: varchar
+        Notes: varchar
+        Filename: varchar
+        PbR_Type: varchar
+        Road_Test: bigint
+        Unique_Column: varchar
+        Sign_Off_Date: timestamp
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Effective_From: timestamp
+        Effective_To: timestamp

@@ -1,0 +1,32 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_Codes_And_Titles_And_MetaData
+    config:
+      column_types:
+        Code: varchar
+        Alt_Code: varchar
+        Usage: varchar
+        Usage_UK: bigint
+        Description: varchar
+        Modifier_4: varchar
+        Modifier_5: varchar
+        Qualifiers: varchar
+        Gender_Mask: bigint
+        Min_Age: bigint
+        Max_Age: bigint
+        Tree_Description: varchar
+        Chapter_Number: bigint
+        Chapter_Code: varchar
+        Chapter_Description: varchar
+        Category_1_Code: varchar
+        Category_1_Description: varchar
+        Category_2_Code: varchar
+        Category_2_Description: varchar
+        Category_3_Code: varchar
+        Category_3_Description: varchar
+        ICD_Version: varchar
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Effective_From: timestamp
+        Effective_To: timestamp

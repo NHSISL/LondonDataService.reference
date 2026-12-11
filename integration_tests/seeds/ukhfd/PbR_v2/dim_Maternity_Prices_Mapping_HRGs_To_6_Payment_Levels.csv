@@ -1,0 +1,5 @@
+HRG,HRG_Description,Payment_Level,File_Name,Import_Date,Created_Date
+NZ11A,Synthetic delivery,Level 1,Maternity_2019-20.csv,2026-11-30 00:00:00,2026-11-30 00:00:00
+NZ11A,Synthetic delivery,Level 1,Maternity_20-21.csv,2026-11-30 00:00:00,2026-11-30 00:00:00
+NZ11A,Synthetic delivery,Level 1,Maternity_2122.csv,2026-11-30 00:00:00,2026-11-30 00:00:00
+NZ12A,Synthetic delivery without a level,Level 9,Maternity_2019-20.csv,2026-11-30 00:00:00,2026-11-30 00:00:00

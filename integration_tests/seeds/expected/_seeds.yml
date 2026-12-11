@@ -406,3 +406,55 @@ seeds:
       column_types:
         partial_postcode: varchar
         is_sector: boolean
+  - name: expected_hrg__trim_point
+    config:
+      column_types:
+        hrg_code: varchar
+        tariff_type: varchar
+        financial_year: varchar
+        is_elective_stay: boolean
+        trim_point_days: bigint
+        is_from_maternity_prices: boolean
+  - name: expected_icd10__diagnosis
+    config:
+      column_types:
+        code: varchar
+        code_with_decimal: varchar
+        description: varchar
+        short_description: varchar
+        modifiers: varchar
+        chapter_number: bigint
+        chapter: varchar
+        subchapter: varchar
+        category: varchar
+        gender_mask: bigint
+        min_age: bigint
+        max_age: bigint
+        icd_version: varchar
+        effective_from: timestamp
+        effective_to: timestamp
+  - name: expected_opcs4__procedure
+    config:
+      column_types:
+        code: varchar
+        code_with_decimal: varchar
+        description: varchar
+        chapter_code: varchar
+        chapter: varchar
+        category: varchar
+        status_of_operation: varchar
+        sex_absolute: varchar
+        sex_scrutiny: varchar
+        method_of_delivery_code: varchar
+        selection_indicators: varchar
+        opcs_version: bigint
+        effective_from: timestamp
+        effective_to: timestamp
+  - name: expected_postcode__pseudo_postcode
+    config:
+      column_types:
+        pseudo_postcode: varchar
+        country_or_location: varchar
+        source_table: varchar
+        is_in_source: boolean
+        effective_from: timestamp

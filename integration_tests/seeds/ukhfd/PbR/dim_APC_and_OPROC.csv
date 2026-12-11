@@ -1,0 +1,8 @@
+HRG_Code,HRG_Name,Outpatient_Procedure_tariff,Combined_Daycase_Elective_tariff,Daycase_tariff,Elective_spell_tariff,Elective_long_stay_trimpoint_days,Non_elective_spell_tariff,Non_elective_long_stay_trimpoint_days,Per_day_long_stay_payment_for_days_exceeding_trimpoint,Reduced_short_stay_emergency_tariff_applicable,Pct_applied_in_calculation_of_Reduced_short_stay_emerg_tariff,Reduced_short_stay_emergency_tariff,Eligible_for_Specialist_Top_up,HRGs_Within_Scope_Of_BPTs,BPT_Applies_At_HRG_Level_Sub_HRG_Level_Or_Other,Area_BPT_Name_Applies,Where_BPT_Applies,SUS_Will_Automate_Which_BPT_Price,The_Price_Automated_By_SUS,BPT_Flag,Notes,Filename,PbR_Type,Road_Test,Unique_Column,Sign_Off_Date,Import_Date,Created_Date,Effective_From,Effective_To
+AA01A,Synthetic HRG AA01A,,,,,5,,10,,,,,,,,,,,,,,synthetic.csv,Standard,1,,,2026-11-30 00:00:00,2026-11-30 00:00:00,2019-04-01 00:00:00,
+AA01A,Synthetic HRG AA01A,,,,,99,,99,,,,,,,,,,,,,,synthetic.csv,Standard,2,,,2026-11-30 00:00:00,2026-11-30 00:00:00,2019-04-01 00:00:00,
+AA02A,Synthetic HRG AA02A,,,,,,,7,,,,,,,,,,,,,,synthetic.csv,Standard,1,,,2026-11-30 00:00:00,2026-11-30 00:00:00,2019-04-01 00:00:00,
+AA01A,Synthetic HRG AA01A,,,,,3,,4,,,,,,,,,,,,,,synthetic.csv,Standard,1,,,2026-11-30 00:00:00,2026-11-30 00:00:00,2015-04-01 00:00:00,
+AA01A,Synthetic HRG AA01A,,,,,6,,8,,,,,,,,,,,,,,synthetic.csv,ETO,1,,,2026-11-30 00:00:00,2026-11-30 00:00:00,2015-04-01 00:00:00,
+AA01A,Synthetic HRG AA01A,,,,,1,,1,,,,,,,,,,,,,,synthetic.csv,Other,1,,,2026-11-30 00:00:00,2026-11-30 00:00:00,2015-04-01 00:00:00,
+AA03A,Synthetic HRG AA03A,,,,,1,,1,,,,,,,,,,,,,,synthetic.csv,Standard,,,,2026-11-30 00:00:00,2026-11-30 00:00:00,2020-04-01 00:00:00,
