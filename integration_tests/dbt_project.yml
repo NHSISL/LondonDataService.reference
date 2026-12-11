@@ -52,6 +52,16 @@ seeds:
         +schema: ODS
       BNF:
         +schema: BNF
+      PbR:
+        +schema: PbR
+      PbR_v2:
+        +schema: PbR_v2
+      ICD10:
+        +schema: ICD10
+      OPCS4:
+        +schema: OPCS4
+      Commissioner_Assignment_Method:
+        +schema: Commissioner_Assignment_Method
   # The package's real hosted provider list and anchors name real organisations; the synthetic
   # stand-ins in seeds/organisation/ name the synthetic ones.
   lds_reference:
@@ -69,15 +79,19 @@ models:
   # can't build here: these tests build the models generated from the synthetic tables instead.
   # Its hand-written models (organisation/) build here, over those.
   lds_reference:
-    # DuckDB schema names ignore case, so the package's bnf, read_codes and snomed schemas would be
-    # the synthetic share's BNF, Read_Codes and SNOMED schemas here (in Snowflake the share is
-    # another database).
+    # DuckDB schema names ignore case, so the package's bnf, read_codes, snomed, icd10 and opcs4
+    # schemas would be the synthetic share's BNF, Read_Codes, SNOMED, ICD10 and OPCS4 schemas here
+    # (in Snowflake the share is another database).
     bnf:
       +schema: bnf_models
     read_codes:
       +schema: read_codes_models
     snomed:
       +schema: snomed_models
+    icd10:
+      +schema: icd10_models
+    opcs4:
+      +schema: opcs4_models
     ukhd:
       +enabled: false
       # The package's own ODS_API models, over the synthetic ODS_API tables (configured here as
@@ -85,8 +99,8 @@ models:
       ods_api:
         +enabled: true
         +materialized: table
-      # Likewise the EBSX, SNOMED, MSOA name, DM+D, BNF, Read code and postcode models the
-      # hand-written models read.
+      # Likewise the EBSX, SNOMED, MSOA name, DM+D, BNF, Read code, postcode and pseudo postcode
+      # models the hand-written models read.
       ebsx:
         +enabled: true
         +materialized: table
@@ -129,6 +143,12 @@ models:
         ods__postcode_grid_refs_eng_wal_sco_and_ni:
           +enabled: true
           +materialized: table
+        ods__postcode_country_pseudo_codes:
+          +enabled: true
+          +materialized: table
+      commissioner_assignment_method:
+        +enabled: true
+        +materialized: table
 
 sources:
   lds_reference:

@@ -1,0 +1,53 @@
+# Hand-written models over UKHD's OPCS4 tables. See docs/icd10-opcs4.md.
+version: 2
+
+models:
+  - name: opcs4__procedure
+    description: |
+      Each OPCS-4 code with its description, chapter, category and the scrutiny fields of OPCS-4's
+      metadata file (ETL01 `dbo.Procedure`, keyed by code), from UKHFD's `OPCS4.Codes_And_Titles`,
+      `Meta_Data`, `OPCS4_Chapter` and `Codes_With_Chapters_And_SubChapters_SCD`, the latest version
+      of each code.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: The code without its dot (`A011`).
+        data_tests: [not_null]
+      - name: code_with_decimal
+        description: The code with its dot (`A01.1`).
+      - name: description
+        description: The code's title.
+      - name: chapter_code
+        description: |
+          The chapter of its 3-character code, from UKHFD's
+          `OPCS4.Codes_With_Chapters_And_SubChapters_SCD` (an overflow code, `O01`, is in another
+          chapter, `L`); else the code's first character.
+      - name: chapter
+        description: The chapter's description.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: subchapter
+        description: The subchapter of its 3-character code, as UKHFD gives it (with its code ranges).
+      - name: category
+        description: The title of the 3-character code it belongs to (its own, for a 3-character code).
+      - name: status_of_operation
+        description: OPCS-4 metadata's status of operation, as UKHFD gives it.
+      - name: sex_absolute
+        description: OPCS-4 metadata's absolute sex restriction, as UKHFD gives it.
+      - name: sex_scrutiny
+        description: OPCS-4 metadata's sex scrutiny, as UKHFD gives it.
+      - name: method_of_delivery_code
+        description: OPCS-4 metadata's method of delivery code.
+      - name: selection_indicators
+        description: OPCS-4 metadata's selection indicators.
+      - name: opcs_version
+        description: The OPCS-4 version of the row used.
+      - name: effective_from
+        description: When that version took effect in UKHFD.
+      - name: effective_to
+        description: When it stopped, if it has.

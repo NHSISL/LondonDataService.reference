@@ -526,9 +526,9 @@ def test_refresh_reports_each_step_as_it_goes(project, capsys):
     ):
         assert f"reading Release_Details.{view} ..." in err
         assert any(line.startswith(f"reading Release_Details.{view}: done (") for line in err)
-    assert "reading INFORMATION_SCHEMA.COLUMNS for 14 schema(s): done (" in "\n".join(err)
-    assert "reading Release_Details.All_Available_Tables: done (74 rows, " in "\n".join(err)
-    assert "checking 73 configured table(s)" in err
+    assert "reading INFORMATION_SCHEMA.COLUMNS for 19 schema(s): done (" in "\n".join(err)
+    assert "reading Release_Details.All_Available_Tables: done (85 rows, " in "\n".join(err)
+    assert "checking 84 configured table(s)" in err
 
 
 def test_the_generated_header_names_files_with_forward_slashes_on_windows():
@@ -589,15 +589,20 @@ def test_a_source_read_from_several_folders_is_declared_in_sources(project):
     assert declared == [
         "_sources/_ukhd__data_dictionary__sources.yml",
         "bnf/_ukhd__bnf__sources.yml",
+        "commissioner_assignment_method/_ukhd__commissioner_assignment_method__sources.yml",
         "dm_plus_d/_ukhd__dm_plus_d__sources.yml",
         "ebsx/_ukhd__ebsx__sources.yml",
         "ecds_tos/_ukhd__ecds_tos__sources.yml",
         "example_api/_ukhd__example_api__sources.yml",
         "example_lookups/_ukhd__example_lookups__sources.yml",
+        "icd10/_ukhd__icd10__sources.yml",
         "msoa_names/_ukhd__msoa_names__sources.yml",
         "ods/_ukhd__ods__sources.yml",
         "ods_api/_ukhd__ods_api__sources.yml",
+        "opcs4/_ukhd__opcs4__sources.yml",
         "ordnance_survey/_ukhd__ordnance_survey__sources.yml",
+        "pb_r/_ukhd__pb_r__sources.yml",
+        "pb_r_v2/_ukhd__pb_r_v2__sources.yml",
         "read_codes/_ukhd__read_codes__sources.yml",
         "snomed/_ukhd__snomed__sources.yml",
         "snomed_history_aid/_ukhd__snomed_history_aid__sources.yml",

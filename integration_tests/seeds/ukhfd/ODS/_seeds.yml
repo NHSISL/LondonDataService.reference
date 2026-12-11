@@ -67,3 +67,15 @@ seeds:
         Effective_From: timestamp
         Effective_To: timestamp
         Char_8_ASCII_Index: bigint
+  - name: dim_Postcode_Country_Pseudo_Codes_SCD
+    config:
+      column_types:
+        Psuedo_Postcode: varchar
+        Countries_Locations: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+        Char_8_ASCII_Index: bigint

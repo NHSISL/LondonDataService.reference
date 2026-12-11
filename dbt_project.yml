@@ -29,6 +29,9 @@ vars:
   # Add ETL01's extra closure rows (the root with super type -1, top-level concepts with
   # themselves): open question Q21.
   lds_reference_snomed_closure_etl01_rows: true
+  # The tariff type of the maternity trim points in hrg__trim_point. ETL01 gave them its surrogate
+  # key 2, from its own list of tariff types, which is not in UKHD (docs/placeholders.md).
+  lds_reference_hrg_maternity_tariff_type: PBR
 
 models:
   lds_reference:
@@ -74,9 +77,22 @@ models:
       +materialized: table
       +schema: snomed
     postcode:
-      # Postcodes with their pseudo postcodes, and postcode districts and sectors (docs/postcode.md).
+      # Postcodes with their pseudo postcodes, postcode districts and sectors, and UKHD's pseudo
+      # postcode lists in one (docs/postcode.md).
       +materialized: table
       +schema: postcode
+    hrg:
+      # HRG long-stay trim points, over UKHD's PbR tariff tables (docs/hrg.md).
+      +materialized: table
+      +schema: hrg
+    icd10:
+      # ICD-10 diagnosis codes, over UKHD's ICD10 table (docs/icd10-opcs4.md).
+      +materialized: table
+      +schema: icd10
+    opcs4:
+      # OPCS-4 procedure codes, over UKHD's OPCS4 tables (docs/icd10-opcs4.md).
+      +materialized: table
+      +schema: opcs4
 
 seeds:
   lds_reference:

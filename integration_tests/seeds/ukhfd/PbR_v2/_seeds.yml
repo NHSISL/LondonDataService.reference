@@ -1,0 +1,29 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_Maternity_Prices_Delivery_Phase_6_Level
+    config:
+      column_types:
+        Level: varchar
+        Combined_Day_Case_Ordinary_Elective_Spell_Tariff: bigint
+        Day_Case_Spell_Tariff: bigint
+        Ordinary_Elective_Spell_Tariff: bigint
+        Ordinary_Elective_Long_Stay_Trimpoint_Days: bigint
+        Non_Elective_Spell_Tariff: bigint
+        Non_Elective_Long_Stay_Trimpoint_Days: bigint
+        Per_Day_Long_Stay_Payment_For_Days_Exceeding_Trimpoint_Tariff: bigint
+        Reduced_Short_Stay_Emergency_Tariff_Applicable: varchar
+        Pct_Applied_In_Calculation_Of_Reduced_Short_Stay_Emerg_Tariff: bigint
+        Reduced_Short_Stay_Emergency_Tariff: bigint
+        File_Name: varchar
+        Import_Date: timestamp
+        Created_Date: timestamp
+  - name: dim_Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels
+    config:
+      column_types:
+        HRG: varchar
+        HRG_Description: varchar
+        Payment_Level: varchar
+        File_Name: varchar
+        Import_Date: timestamp
+        Created_Date: timestamp

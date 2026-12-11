@@ -77,10 +77,10 @@ To add a table, see [docs/adding-a-table.md](docs/adding-a-table.md). To contrib
 | [docs/geography.md](docs/geography.md) | Census output areas, LSOAs and MSOAs, with MSOA names |
 | [docs/dm-plus-d.md](docs/dm-plus-d.md) | DM+D products with their codes described and BNF codes |
 | [docs/bnf.md](docs/bnf.md) | The BNF hierarchy: chapters to presentations |
-| [docs/hrg.md](docs/hrg.md) | HRG trim points: sources and rules (to build after a refresh) |
+| [docs/hrg.md](docs/hrg.md) | HRG trim points |
 | [docs/read-codes.md](docs/read-codes.md) | Read v2 and CTV3 codes with terms, BNF chapters and parents |
-| [docs/postcode.md](docs/postcode.md) | Postcodes with pseudo postcodes, districts and sectors |
-| [docs/icd10-opcs4.md](docs/icd10-opcs4.md) | ICD-10 and OPCS-4 code lists: sources and rules (to build after a refresh) |
+| [docs/postcode.md](docs/postcode.md) | Postcodes with pseudo postcodes, districts and sectors; UKHFD's pseudo postcode lists |
+| [docs/icd10-opcs4.md](docs/icd10-opcs4.md) | ICD-10 and OPCS-4 code lists |
 | [docs/migration.md](docs/migration.md) | Moving from the ETL01 Dictionary service |
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still to make, and those made |
 | [docs/placeholders.md](docs/placeholders.md) | Values assumed until someone confirms them |

@@ -1,0 +1,8 @@
+Code,Alt_Code,Usage,Usage_UK,Description,Modifier_4,Modifier_5,Qualifiers,Gender_Mask,Min_Age,Max_Age,Tree_Description,Chapter_Number,Chapter_Code,Chapter_Description,Category_1_Code,Category_1_Description,Category_2_Code,Category_2_Description,Category_3_Code,Category_3_Description,ICD_Version,Import_Date,Created_Date,Effective_From,Effective_To
+A00.0,A000,,,Synthetic cholera,,,,3,0,120,,1,,Certain infectious and parasitic diseases,,Intestinal infectious diseases,,,,,5th Ed,2026-11-30 00:00:00,2026-11-30 00:00:00,2016-04-01 00:00:00,
+A00.0,A000,,,Synthetic old cholera,,,,3,0,120,,1,,Certain infectious and parasitic diseases,,Intestinal infectious diseases,,,,,4th Ed,2026-11-30 00:00:00,2026-11-30 00:00:00,2012-04-01 00:00:00,
+M00.0,M000,,,Synthetic arthritis,,Site of infection,,3,0,120,,13,,Diseases of the musculoskeletal system,,Infectious arthropathies,,,,,5th Ed,2026-11-30 00:00:00,2026-11-30 00:00:00,2016-04-01 00:00:00,
+X01.0,X010,,,Synthetic fire,Place,Activity,,3,0,120,,20,,External causes,,Exposure to fire,,,,,5th Ed,2026-11-30 00:00:00,2026-11-30 00:00:00,2016-04-01 00:00:00,
+B99,B99,,,Synthetic infection,,,,3,0,120,,1,,Certain infectious and parasitic diseases,,Intestinal infectious diseases,,,,,2000,2026-11-30 00:00:00,2026-11-30 00:00:00,2000-04-01 00:00:00,
+A00,A00,,,Synthetic cholera group,,,,3,0,120,,1,,Certain infectious and parasitic diseases,,Intestinal infectious diseases,,,,,5th Ed,2026-11-30 00:00:00,2026-11-30 00:00:00,2016-04-01 00:00:00,
+N00.0,N000,,,Synthetic nephritis," ",Synthetic site,,3,0,120,,14,,Diseases of the genitourinary system,,Glomerular diseases,,,,,5th Ed,2026-11-30 00:00:00,2026-11-30 00:00:00,2016-04-01 00:00:00,

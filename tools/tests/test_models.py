@@ -19,6 +19,7 @@ HAND_WRITTEN = sorted(
         "geography.sql",
         "dm_plus_d.sql",
         "bnf.sql",
+        "hrg.sql",
     )
 ]
 
@@ -36,6 +37,9 @@ def test_every_hand_written_folder_is_checked():
         "read_codes",
         "snomed",
         "postcode",
+        "hrg",
+        "icd10",
+        "opcs4",
     } <= folders
 
 

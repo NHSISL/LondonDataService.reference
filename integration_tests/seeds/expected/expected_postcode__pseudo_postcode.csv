@@ -1,0 +1,14 @@
+pseudo_postcode,country_or_location,source_table,is_in_source,effective_from
+ZZ99 3CZ,England,ODS.Postcode_Country_Pseudo_Codes_SCD,true,2026-01-01 00:00:00
+ZZ99 3EZ,Guernsey,ODS.Postcode_Country_Pseudo_Codes_SCD,true,2026-01-01 00:00:00
+ZZ99 3FZ,Jersey,ODS.Postcode_Country_Pseudo_Codes_SCD,true,2026-01-01 00:00:00
+ZZ99 3HZ,Channel Islands,ODS.Postcode_Country_Pseudo_Codes_SCD,true,2026-01-01 00:00:00
+ZZ99 3BZ,Isle of Man,ODS.Postcode_Country_Pseudo_Codes_SCD,true,2026-01-01 00:00:00
+ZZ99 2WZ,Northern Ireland,ODS.Postcode_Country_Pseudo_Codes_SCD,true,2026-01-01 00:00:00
+ZZ99 1WZ,Scotland,ODS.Postcode_Country_Pseudo_Codes_SCD,true,2026-01-01 00:00:00
+ZZ99 3GZ,Wales,ODS.Postcode_Country_Pseudo_Codes_SCD,true,2026-01-01 00:00:00
+ZZ99 6AZ,Synthetic Francia,Commissioner_Assignment_Method.EU_Pseudo_Postcode_Lookup_SCD,true,2026-01-01 00:00:00
+ZZ99 6EZ,Synthetic Hibernia,Commissioner_Assignment_Method.EU_Pseudo_Postcode_Lookup_SCD,true,2026-01-01 00:00:00
+ZZ99 9AZ,Synthetic Austral,Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD,true,2026-01-01 00:00:00
+ZZ99 9AZ,Synthetic Zealandia,Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD,true,2026-01-01 00:00:00
+ZZ99 9ZZ,Synthetic Atlantis,Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD,false,2026-01-01 00:00:00

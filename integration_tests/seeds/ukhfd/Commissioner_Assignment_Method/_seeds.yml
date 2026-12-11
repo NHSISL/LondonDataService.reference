@@ -1,0 +1,23 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_EU_Pseudo_Postcode_Lookup_SCD
+    config:
+      column_types:
+        Country: varchar
+        Pseudo_Postcode: varchar
+        In_Source_Data: bigint
+        Effective_Snapshot_Date: date
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Pseudo_Postcode_Non_EEA_Lookup_SCD
+    config:
+      column_types:
+        Country: varchar
+        Pseudo_Postcode: varchar
+        In_Source_Data: bigint
+        Effective_Snapshot_Date: date
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp

@@ -35,6 +35,36 @@ sources:
             data_type: TIMESTAMP_NTZ
           - name: Effective_To
             data_type: TIMESTAMP_NTZ
+      - name: dim_Codes_With_Chapters_And_SubChapters_SCD
+        description: OPCS4 codes, chapters and subheadings
+        config:
+          meta:
+            is_source_only: true
+            licence: NHS England (formerly NHS Digital) - Public Licence
+            is_licence_even_more_care_required: false
+        columns:
+          - name: OPCS4_Chapter_Code
+            data_type: TEXT
+          - name: OPCS4_Chapter_Description
+            data_type: TEXT
+          - name: OPCS4_SubChapter_Description
+            data_type: TEXT
+          - name: OPCS4_Code
+            data_type: TEXT
+          - name: OPCS4_Description
+            data_type: TEXT
+          - name: OPCS4_Version
+            data_type: TEXT
+          - name: In_Source_Data
+            data_type: NUMBER
+          - name: Effective_Snapshot_Date
+            data_type: DATE
+          - name: Is_Latest
+            data_type: NUMBER
+          - name: Effective_From
+            data_type: TIMESTAMP_NTZ
+          - name: Effective_To
+            data_type: TIMESTAMP_NTZ
       - name: dim_Meta_Data
         description: NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/10
         config:
