@@ -19,3 +19,4 @@ super_type_id,sub_type_id,provenance,is_from_query_table
 100,600,0,true
 138875005,600,0,true
 400,700,2,true
+200,600,1,true

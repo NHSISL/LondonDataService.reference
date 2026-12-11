@@ -133,9 +133,9 @@ models:
   - name: snomed_reporting_model__sct_query_closure
     description: |
       Each concept with everything below it, active and inactive: the rows of
-      `snomed_reporting_model__sct_transitive_closure` (active concepts) and of NHS Digital's
-      Query Table still in UKHD's latest load (inactive concepts, each with every active
-      ancestor). To find a concept and its descendants, including inactive ones in older
+      `snomed_reporting_model__sct_transitive_closure` (active concepts) and of
+      `snomed_reporting_model__sct_query`, NHS Digital's Query Table (inactive concepts, each with
+      every active ancestor). To find a concept and its descendants, including inactive ones in older
       records, filter on `super_type_id`, as NHS England advises (docs/snomed.md). A view.
     config:
       materialized: view

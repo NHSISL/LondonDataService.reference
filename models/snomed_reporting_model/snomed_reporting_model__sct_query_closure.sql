@@ -13,11 +13,11 @@ from {{ ref('snomed_reporting_model__sct_transitive_closure') }}
 
 union all
 
--- Only the Query Table's rows still in UKHD's latest load, as the closure's relationships.
+-- Every row, as `sct_query`: UKHD flags few of this table's rows as in its latest load (18,432
+-- of 42,781,136 in December 2026), so the flag doesn't say which pairs NHS Digital still publishes.
 select
     super_type_id,
     sub_type_id,
     provenance,
     true as is_from_query_table
-from {{ ref('snomed_history_aid__query_table_core_uk') }}
-where is_in_source
+from {{ ref('snomed_reporting_model__sct_query') }}

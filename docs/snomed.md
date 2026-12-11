@@ -13,7 +13,7 @@ snake_case (`effective_time`, `ref_set_id`); booleans are `is_…`.
 | `snomed_reporting_model__sct_description` | `snomed__descriptions`, `snomed__ref_set_language` | `SCT_Description` |
 | `snomed_reporting_model__sct_history` | `snomed_history_aid__history_substitution_table_concepts` | `SCT_History` |
 | `snomed_reporting_model__sct_query` | `snomed_history_aid__query_table_core_uk` | `SCT_Query` |
-| `snomed_reporting_model__sct_query_closure` | `sct_transitive_closure`, `snomed_history_aid__query_table_core_uk` | None: added ([below](#finding-inactive-descendants)) |
+| `snomed_reporting_model__sct_query_closure` | `sct_transitive_closure`, `sct_query` | None: added ([below](#finding-inactive-descendants)) |
 | `snomed_reporting_model__sct_refset_lang` | `snomed__ref_set_language` | `SCT_RefSet_Lang` |
 | `snomed_reporting_model__sct_refset_simple` | `snomed__ref_set_simple` | `SCT_RefSet_Simple` |
 | `snomed_reporting_model__sct_relationship` | `snomed__relationships` | `SCT_Relationship` |
@@ -54,8 +54,11 @@ ancestors each). NHS England's *Terminology Database Tables, SNOMED CT in Primar
 advises using the two together: filter each on the concept searched for, and union the results.
 
 `snomed_reporting_model__sct_query_closure` is that union, as a view: the closure's rows
-(`is_from_query_table` false, `provenance` null) and the Query Table's rows still in UKHD's latest
-load (`is_from_query_table` true). A concept's descendants, active and inactive:
+(`is_from_query_table` false, `provenance` null) and every row of the Query Table
+(`is_from_query_table` true). Not only the rows UKHD flags as in its latest load, unlike the
+closure's relationships: it flags few of this table's rows (18,432 of 42,781,136 in December 2026),
+so the flag doesn't say which pairs NHS Digital still publishes. A concept's descendants, active
+and inactive:
 
 ```sql
 select sub_type_id
