@@ -55,6 +55,7 @@
   UKHFD discontinued it (Q14).
 
 ### Changed
+- Open question Q29: a per-column setting to re-case chosen UKHFD columns.
 - `docs/open-questions.md` records two decisions: SNOMED models use only rows still in the source
   where they choose between rows, and a concept's preferred term keeps ETL01's rule.
 - **Every table moves.** Each UKHD schema is built in a schema of its own, `ukhd__<schema>`
