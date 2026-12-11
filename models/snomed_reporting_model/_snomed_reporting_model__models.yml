@@ -133,10 +133,12 @@ models:
   - name: snomed_reporting_model__sct_query_closure
     description: |
       Each concept with everything below it, active and inactive: the rows of
-      `snomed_reporting_model__sct_transitive_closure` (active concepts) and of
-      `snomed_reporting_model__sct_query`, NHS Digital's Query Table (inactive concepts, each with
-      every active ancestor). To find a concept and its descendants, including inactive ones in older
-      records, filter on `super_type_id`, as NHS England advises (docs/snomed.md). A view.
+      `snomed_reporting_model__sct_transitive_closure` (the current hierarchy) and of
+      `snomed_reporting_model__sct_query`, NHS Digital's Query Table (pairs the current hierarchy
+      no longer links: inactive concepts with every active ancestor, and inactive concepts with
+      today's concepts below them). To find a concept's descendants, including inactive ones in
+      older records, or to run a code list written with an inactive concept, select distinct
+      `sub_type_id` filtered on `super_type_id`, as NHS England advises (docs/snomed.md). A view.
     config:
       materialized: view
     data_tests:
@@ -145,7 +147,7 @@ models:
             columns: [super_type_id, sub_type_id, is_from_query_table]
     columns:
       - name: super_type_id
-        description: A concept (an active one, in the Query Table's rows).
+        description: A concept, active or inactive.
         data_tests: [not_null]
       - name: sub_type_id
         description: A concept below it.

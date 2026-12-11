@@ -47,34 +47,42 @@ for parity while `lds_reference_snomed_closure_etl01_rows` is true (open questio
 ## Finding inactive descendants
 
 When a concept is made inactive its IS-A relationships are too, so it drops out of the transitive
-closure, and a search for a concept and its descendants misses records coded with it. NHS
-Digital's Query Table (`SCT_Query`) holds those concepts: it is shaped as the closure, each
-inactive concept with every active ancestor, not just the nearest (in December 2026 a median of 35
-ancestors each). NHS England's *Terminology Database Tables, SNOMED CT in Primary Care* (2022)
+closure. A search for a concept and its descendants then misses records coded with it, and a code
+list written with it finds nothing below it. NHS Digital's Query Table (`SCT_Query`) covers both:
+it is shaped as the closure (super type, sub type), and pairs concepts the current hierarchy no
+longer links. NHS England's *Terminology Database Tables, SNOMED CT in Primary Care* (2022)
 advises using the two together: filter each on the concept searched for, and union the results.
+
+In UKHD's December 2026 data its 42,781,136 rows were:
+
+| Sub type | Super type | Rows | For |
+|---|---|---|---|
+| Inactive | Any (not counted) | 15,150,699 | Finding records coded with an inactive concept: each is paired with every ancestor, not just the nearest (a median of 35 super types) |
+| Active | Inactive | 27,352,210 | Running a code list written with an inactive concept: it is paired with today's concepts below it |
+| Active | Active | 277,382 | Pairs not in the current closure but for 8,448 |
+| Not in UKHD's concept table | | 845 | |
 
 `snomed_reporting_model__sct_query_closure` is that union, as a view: the closure's rows
 (`is_from_query_table` false, `provenance` null) and every row of the Query Table
 (`is_from_query_table` true). Not only the rows UKHD flags as in its latest load, unlike the
-closure's relationships: it flags few of this table's rows (18,432 of 42,781,136 in December 2026),
-so the flag doesn't say which pairs NHS Digital still publishes. A concept's descendants, active
-and inactive:
+closure's relationships: it flags few of this table's rows (18,432 in December 2026), so the flag
+doesn't say which pairs NHS Digital still publishes. Everything below a concept, active and
+inactive, whether the concept is current or from an older code list:
 
 ```sql
-select sub_type_id
+select distinct sub_type_id
 from snomed_reporting_model.sct_query_closure
 where super_type_id = 195967001  -- |Asthma (disorder)|
 ```
+
+`distinct`, because a few pairs are in both parts. For Asthma, in December 2026, this gives 129
+active descendants from the closure and 54 inactive ones from the Query Table, among them the
+three NHS England's guidance names (389146007, 689431000000102, 644281000000107).
 
 Every `provenance` is kept: 0 means the pair is always true, 1 usually true, 2 only approximately
 known, 3 that the inactive concept had several meanings. Add `and coalesce(provenance, 0) <= 1`
 (say) to leave out the less certain pairs. The closure does not pair a concept with itself (but
 for ETL01's extra rows): add the concept searched for if it is wanted too.
-
-UKHD's Query Table appears to be from an older SNOMED release than its concept table (not yet
-checked against their release dates): in December 2026, 118,787 of its 215,237 super types were
-concepts the current release has made inactive, so they are not in the closure. Its rows are kept as NHS Digital published them; an inactive concept is
-not also linked to the ancestors its super types have in the current hierarchy.
 
 ## Differences from ETL01
 
