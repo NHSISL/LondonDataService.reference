@@ -38,8 +38,9 @@ open question Q25.
 ## Financial years of maternity files
 
 The maternity tables have no dates: each row has only its file's name, such as
-`20230310131319\20230310131319_23-25NHSPS_Annex-DpA-23-24-prices-workbook.xlsx`, and the names
-follow no one pattern. The financial year is the first of these in the name, tried in this order:
+`20230320100000\20230320100000_23-25SYN_Annex-23-24-prices.xlsx` (made up, in the form of the real
+ones), and the names follow no one pattern. The financial year is the first of these in the name,
+tried in this order:
 
 | Written | Read as |
 |---|---|
@@ -47,12 +48,13 @@ follow no one pattern. The financial year is the first of these in the name, tri
 | `21-22` or `21_22` | 2021-22 |
 | `2122` (`1920`, `2021`) | 2021-22 (2019-20, 2020-21) |
 
-A match must not be part of a longer run of digits (so timestamps and `PRN02348` never match), and
-its second year must follow its first (so `23-25`, the two-year 2023-25 payment scheme, does not
-match, and the `23-24` later in that name does). A name with no year (`Planning_prices_workbook`)
-takes the first financial year after the date of the timestamp it starts with, since files are
-published before the year they are for (`20181228...` gives 2019-20); a name that starts with no
-real timestamp (`00000000003737`) and has no year gives a null year, and its test warns.
+A match must not be part of a longer run of digits (so timestamps and reference numbers such as
+`PRN01234` never match), and its second year must follow its first (so `23-25`, the two-year 2023-25
+payment scheme, does not match, and the `23-24` later in that name does). A name with no year
+(`Planning_workbook`) takes the first financial year after the date of the timestamp it starts with,
+since files are published before the year they are for (`20181211...` gives 2019-20); a name that
+starts with no real timestamp (`00000000001234`) and has no year gives a null year, and its test
+warns.
 
 Several files can be for one year (consultations, revisions, pay awards): only the one published
 last is used, by the timestamp its name starts with. A name without a real timestamp comes after

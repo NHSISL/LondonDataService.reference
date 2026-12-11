@@ -13,16 +13,25 @@ with codes as (
     ) = 1
 ),
 
+-- A blank modifier is none.
+modifier_parts as (
+    select
+        *,
+        nullif(trim("Modifier_4"), '') as fourth_modifier,
+        nullif(trim("Modifier_5"), '') as fifth_modifier
+    from codes
+),
+
 described as (
     select
         *,
         case
-            when "Modifier_4" is not null and "Modifier_5" is null then "Modifier_4"
-            when "Modifier_4" is null and "Modifier_5" is not null then "Modifier_5"
-            when "Modifier_4" is not null and "Modifier_5" is not null
-                then "Modifier_4" || ' AND ' || "Modifier_5"
+            when fourth_modifier is not null and fifth_modifier is null then fourth_modifier
+            when fourth_modifier is null and fifth_modifier is not null then fifth_modifier
+            when fourth_modifier is not null and fifth_modifier is not null
+                then fourth_modifier || ' AND ' || fifth_modifier
         end as modifiers
-    from codes
+    from modifier_parts
 )
 
 select

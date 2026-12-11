@@ -30,7 +30,11 @@ metadata as (
     from {{ source('ukhd__opcs4', 'dim_Meta_Data') }}
     qualify row_number() over (
         partition by "Operation_Code_With_Decimal"
-        order by "Effective_From" desc nulls last, "OPCS_Version" desc nulls last
+        -- Versions are text (`4.9`, `4.10`): the longer is the later.
+        order by
+            "Effective_From" desc nulls last,
+            length("OPCS_Version") desc nulls last,
+            "OPCS_Version" desc
     ) = 1
 ),
 
@@ -44,7 +48,12 @@ code_chapters as (
     from {{ source('ukhd__opcs4', 'dim_Codes_With_Chapters_And_SubChapters_SCD') }}
     qualify row_number() over (
         partition by "OPCS4_Code"
-        order by "Is_Latest" desc nulls last, "Effective_Snapshot_Date" desc nulls last, "OPCS4_Version" desc nulls last
+        -- Versions are text (`4.9`, `4.10`): the longer is the later.
+        order by
+            "Is_Latest" desc nulls last,
+            "Effective_Snapshot_Date" desc nulls last,
+            length("OPCS4_Version") desc nulls last,
+            "OPCS4_Version" desc
     ) = 1
 ),
 

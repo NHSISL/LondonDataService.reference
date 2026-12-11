@@ -24,7 +24,7 @@
     The year a financial year starts in, if `text` holds one at `position`, by `form`:
     `yyyy-yy` (`2021-22` or `2021_22`), `yy-yy` (`21-22`, `21_22`) or `yyyy` (`2122`: 2021-22).
     Not inside a longer run of digits, and the second year must follow the first, so timestamps,
-    `PRN02348` and `23-25` (a two-year scheme) give none.
+    reference numbers (`PRN01234`) and `23-25` (a two-year scheme) give none.
 -#}
 {% macro hrg_financial_year_start(text, position, form) -%}
     {%- set p = position -%}

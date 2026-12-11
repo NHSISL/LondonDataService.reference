@@ -111,12 +111,12 @@ named_years as (
 ),
 
 -- A name without a year: the first financial year (from 1 April) after the date its timestamp
--- (`20181228...`) gives, as files are published before the year they are for.
+-- (`20181211...`) gives, as files are published before the year they are for.
 file_years as (
     select
         maternity_files.file_name,
         maternity_files.created_date,
-        -- The timestamp the name starts with, if it is one (some names start `00000000003737`).
+        -- The timestamp the name starts with, if it is one (some names start `00000000001234`).
         case
             when {{ lds_reference.hrg_is_digits('maternity_files.file_name', 1, 14) }}
                 and try_cast(substr(maternity_files.file_name, 1, 4) as integer) between 2000 and 2099
