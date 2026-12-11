@@ -59,8 +59,18 @@ In UKHD's December 2026 data its 42,781,136 rows were:
 |---|---|---|---|
 | Inactive | Any (not counted) | 15,150,699 | Finding records coded with an inactive concept: each is paired with every ancestor, not just the nearest (a median of 35 super types) |
 | Active | Inactive | 27,352,210 | Running a code list written with an inactive concept: it is paired with today's concepts below it |
-| Active | Active | 277,382 | Pairs not in the current closure but for 8,448 |
+| Active | Active | 277,382 | Pairs not in the current closure but for 8,448: see below |
 | Not in UKHD's concept table | | 845 | |
+
+The 268,934 pairs of two active concepts that the closure doesn't hold are almost all
+approximate: 183,185 have provenance 2 and 82,912 provenance 3, leaving 1,762 with provenance 0
+and 1,075 with 1. They aren't from relationships the closure drops: UKHD flags every active IS-A
+relationship as in its latest load (1,621,067 in December 2026). Nor are they old: UKHD's rows for
+them took effect from 2020 to 2026. Samples look like links made through an inactive concept with
+an uncertain history, such as *Laboratory procedure* above *Flurazepam measurement*, or a UK drug
+extension product below an unrelated substance. NHS Digital doesn't publish how it builds the
+table beyond a transitive closure "taking into account the History Substitutions Table and other
+data", so the provenance filter below is the way to leave them out.
 
 `snomed_reporting_model__sct_query_closure` is that union, as a view: the closure's rows
 (`is_from_query_table` false, `provenance` null) and every row of the Query Table

@@ -6,7 +6,8 @@
 - `snomed_reporting_model__sct_query_closure`, a view: the SNOMED transitive closure and NHS
   Digital's Query Table together, so a filter on one concept finds its active and inactive
   descendants, or runs a code list written with an inactive concept, with every Query Table row
-  and provenance kept (docs/snomed.md#finding-inactive-descendants).
+  and provenance kept (docs/snomed.md#finding-inactive-descendants). The docs explain the
+  Query Table's pairs of active concepts that the closure doesn't hold: almost all provenance 2 or 3.
 - HRG trim points (`models/hrg/`, schema `hrg`): `hrg__trim_point`, as ETL01's `dbo.HRGTrimPoint`,
   from `PbR.APC_and_OPROC` (the only one with the columns it needs: Q25) and the maternity prices
   (docs/hrg.md). Var `lds_reference_hrg_maternity_tariff_type`. A maternity file's financial year
