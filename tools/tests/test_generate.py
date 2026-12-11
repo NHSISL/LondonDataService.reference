@@ -527,8 +527,8 @@ def test_refresh_reports_each_step_as_it_goes(project, capsys):
         assert f"reading Release_Details.{view} ..." in err
         assert any(line.startswith(f"reading Release_Details.{view}: done (") for line in err)
     assert "reading INFORMATION_SCHEMA.COLUMNS for 19 schema(s): done (" in "\n".join(err)
-    assert "reading Release_Details.All_Available_Tables: done (84 rows, " in "\n".join(err)
-    assert "checking 83 configured table(s)" in err
+    assert "reading Release_Details.All_Available_Tables: done (85 rows, " in "\n".join(err)
+    assert "checking 84 configured table(s)" in err
 
 
 def test_the_generated_header_names_files_with_forward_slashes_on_windows():

@@ -56,3 +56,17 @@ seeds:
         Created_Date: timestamp
         Effective_From: timestamp
         Effective_To: timestamp
+  - name: dim_Codes_With_Chapters_And_SubChapters_SCD
+    config:
+      column_types:
+        OPCS4_Chapter_Code: varchar
+        OPCS4_Chapter_Description: varchar
+        OPCS4_SubChapter_Description: varchar
+        OPCS4_Code: varchar
+        OPCS4_Description: varchar
+        OPCS4_Version: varchar
+        In_Source_Data: bigint
+        Effective_Snapshot_Date: date
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp

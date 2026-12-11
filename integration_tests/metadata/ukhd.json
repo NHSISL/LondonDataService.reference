@@ -3570,6 +3570,67 @@
         }
       ]
     },
+    "OPCS4.Codes_With_Chapters_And_SubChapters_SCD": {
+      "source_db": "UKHF",
+      "schema": "OPCS4",
+      "object": "dim_Codes_With_Chapters_And_SubChapters_SCD",
+      "description": "Synthetic table shaped like UKHFD OPCS4.Codes_With_Chapters_And_SubChapters_SCD.",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "OPCS4_Chapter_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS4_Chapter_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS4_SubChapter_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS4_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS4_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS4_Version",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_Snapshot_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
     "OPCS4.Meta_Data": {
       "source_db": "UKHD",
       "schema": "OPCS4",

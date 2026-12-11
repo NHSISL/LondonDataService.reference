@@ -126,3 +126,4 @@ tables:
   - { schema: OPCS4, table: Codes_And_Titles, model: false }
   - { schema: OPCS4, table: Meta_Data, model: false }
   - { schema: OPCS4, table: OPCS4_Chapter, model: false }
+  - { schema: OPCS4, table: Codes_With_Chapters_And_SubChapters_SCD, source_db: UKHF, model: false }

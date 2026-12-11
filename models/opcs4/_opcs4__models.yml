@@ -6,7 +6,8 @@ models:
     description: |
       Each OPCS-4 code with its description, chapter, category and the scrutiny fields of OPCS-4's
       metadata file (ETL01 `dbo.Procedure`, keyed by code), from UKHFD's `OPCS4.Codes_And_Titles`,
-      `Meta_Data` and `OPCS4_Chapter`, the latest version of each code.
+      `Meta_Data`, `OPCS4_Chapter` and `Codes_With_Chapters_And_SubChapters_SCD`, the latest version
+      of each code.
     data_tests:
       - lds_reference.unique_key:
           arguments:
@@ -20,13 +21,18 @@ models:
       - name: description
         description: The code's title.
       - name: chapter_code
-        description: The chapter, the code's first character.
+        description: |
+          The chapter of its 3-character code, from UKHFD's
+          `OPCS4.Codes_With_Chapters_And_SubChapters_SCD` (an overflow code, `O01`, is in another
+          chapter, `L`); else the code's first character.
       - name: chapter
         description: The chapter's description.
         data_tests:
           - not_null:
               config:
                 severity: warn
+      - name: subchapter
+        description: The subchapter of its 3-character code, as UKHFD gives it (with its code ranges).
       - name: category
         description: The title of the 3-character code it belongs to (its own, for a 3-character code).
       - name: status_of_operation

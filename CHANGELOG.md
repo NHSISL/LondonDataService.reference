@@ -10,7 +10,9 @@
   last file of each year is used (Q32).
 - ICD-10 and OPCS-4 code lists (`models/icd10/`, `models/opcs4/`): `icd10__diagnosis` and
   `opcs4__procedure`, as ETL01's `dbo.Diagnosis` and `dbo.Procedure`, one row per code (Q31),
-  without ETL01's five OPCS-4 flags (Q30) (docs/icd10-opcs4.md).
+  without ETL01's five OPCS-4 flags (Q30) (docs/icd10-opcs4.md). OPCS-4 chapters and subchapters
+  come from source `OPCS4.Codes_With_Chapters_And_SubChapters_SCD`, so overflow codes (`O01`) are
+  in their real chapters.
 - `postcode__pseudo_postcode`: every pseudo postcode in UKHFD's three lists, and a test that warns
   if the postcode rule gives one they lack (docs/postcode.md#pseudo-postcodes).
 - Read code model (`models/read_codes/`, schema `read_codes`): Read v2 and CTV3 codes with their

@@ -10,9 +10,7 @@ The hand-written models `icd10__diagnosis` (table `icd10.diagnosis`) and `opcs4_
 | `OPCS4.Codes_And_Titles` | `opcs4__procedure`: codes and titles |
 | `OPCS4.Meta_Data` | `opcs4__procedure`: sex, method of delivery and status fields |
 | `OPCS4.OPCS4_Chapter` | `opcs4__procedure`: chapter names |
-
-UKHFD also has `OPCS4.Codes_With_Chapters_And_SubChapters_SCD`, which may hold the same in one
-table (open question Q28).
+| `OPCS4.Codes_With_Chapters_And_SubChapters_SCD` | `opcs4__procedure`: each 3-character code's chapter and subchapter |
 
 ## One row per code
 
@@ -40,10 +38,21 @@ so how it chose one row per code is not known. The models take each code's row w
 | Column | From |
 |---|---|
 | `code`, `code_with_decimal`, `description` | `Code_Without_Decimal`, `Code_With_Decimal`, `Title` |
-| `chapter_code`, `chapter` | The code's first character; its `OPCS4_Chapter_Description` |
+| `chapter_code`, `chapter` | The chapter of its 3-character code ([chapters](#chapters)); that chapter's `OPCS4_Chapter_Description` |
+| `subchapter` | Its 3-character code's `OPCS4_SubChapter_Description`, as UKHFD gives it (with its code ranges) |
 | `category` | The title of the 3-character code it belongs to (ETL01 filled a missing category from it) |
 | `status_of_operation`, `sex_absolute`, `sex_scrutiny`, `method_of_delivery_code`, `selection_indicators` | `Meta_Data`, matched on the code with its dot, as UKHFD gives them |
 | `opcs_version`, `effective_from`, `effective_to` | The row used |
+
+### Chapters
+
+A code's chapter is usually its first letter, but not for OPCS-4's overflow codes (`O01` to
+`O56`): chapters that ran out of 3-character codes continue in `O`, so `O01` is in chapter `L`
+(arteries and veins). There is no chapter `O`. Each code takes the chapter and subchapter of its
+3-character code in `OPCS4.Codes_With_Chapters_And_SubChapters_SCD`, its latest version
+(`Is_Latest`, then the latest snapshot), and its first letter where that table has no row for it.
+The chapter's name is from `OPCS4.OPCS4_Chapter`, in title case as ETL01 showed it (the other
+table spells chapters in capitals).
 
 ## Differences from ETL01
 

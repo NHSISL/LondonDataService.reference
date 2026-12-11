@@ -441,6 +441,7 @@ seeds:
         description: varchar
         chapter_code: varchar
         chapter: varchar
+        subchapter: varchar
         category: varchar
         status_of_operation: varchar
         sex_absolute: varchar

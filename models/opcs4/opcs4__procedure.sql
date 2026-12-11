@@ -34,6 +34,20 @@ metadata as (
     ) = 1
 ),
 
+-- Each 3-character code's chapter and subchapter, from its latest version. Overflow codes (`O01`
+-- to `O56`) belong to other chapters (`O01` to `L`): docs/icd10-opcs4.md#chapters.
+code_chapters as (
+    select
+        "OPCS4_Code" as category_code,
+        "OPCS4_Chapter_Code" as chapter_code,
+        "OPCS4_SubChapter_Description" as subchapter
+    from {{ source('ukhd__opcs4', 'dim_Codes_With_Chapters_And_SubChapters_SCD') }}
+    qualify row_number() over (
+        partition by "OPCS4_Code"
+        order by "Is_Latest" desc nulls last, "Effective_Snapshot_Date" desc nulls last, "OPCS4_Version" desc nulls last
+    ) = 1
+),
+
 chapters as (
     select
         "OPCS4_Chapter" as chapter_code,
@@ -49,9 +63,10 @@ select
     titles.code,
     titles.code_with_decimal,
     titles.description,
-    -- The chapter is the code's first character.
-    left(titles.code, 1) as chapter_code,
+    -- The chapter of its 3-character code, else the code's first character.
+    coalesce(code_chapters.chapter_code, left(titles.code, 1)) as chapter_code,
     chapters.chapter,
+    code_chapters.subchapter,
     -- The category is the 3-character code's title (ETL01 filled a missing category from it).
     category.description as category,
     metadata.status_of_operation,
@@ -63,8 +78,10 @@ select
     titles.effective_from,
     titles.effective_to
 from titles
+left join code_chapters
+    on left(titles.code, 3) = code_chapters.category_code
 left join chapters
-    on left(titles.code, 1) = chapters.chapter_code
+    on coalesce(code_chapters.chapter_code, left(titles.code, 1)) = chapters.chapter_code
 left join titles as category
     on left(titles.code, 3) = category.code
 left join metadata

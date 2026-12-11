@@ -1,0 +1,4 @@
+OPCS4_Chapter_Code,OPCS4_Chapter_Description,OPCS4_SubChapter_Description,OPCS4_Code,OPCS4_Description,OPCS4_Version,In_Source_Data,Effective_Snapshot_Date,Is_Latest,Effective_From,Effective_To
+A,SYNTHETIC NERVOUS SYSTEM,Synthetic tissue of brain (A01-A11),A01, Synthetic brain excision,4.11,1,2025-04-01,1,2025-04-01 00:00:00,
+A,SYNTHETIC NERVOUS SYSTEM,Synthetic old tissue of brain (A01-A10),A01, Synthetic brain excision,4.10,1,2023-04-01,0,2023-04-01 00:00:00,2025-03-31 00:00:00
+L,SYNTHETIC ARTERIES AND VEINS,Synthetic overflow arteries and veins (O01-O05),O01, Synthetic overflow embolisation,4.11,1,2025-04-01,1,2025-04-01 00:00:00,
