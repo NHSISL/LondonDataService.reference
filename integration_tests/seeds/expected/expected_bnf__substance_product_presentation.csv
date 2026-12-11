@@ -1,0 +1,14 @@
+code,level,level_number,name,path,path_depth,parent_code,chapter_code,is_generic,generic_equivalent_code,is_in_source
+0407010H0,Chemical substance,1,Paracetamol,Paracetamol,1,,040701,false,,true
+0407010H0AA,Product,2,Paracetamol,Paracetamol > Paracetamol,2,0407010H0,040701,false,,true
+0407010H0AAAAAA,Presentation,3,Paracetamol 500mg tablets,Paracetamol > Paracetamol > Paracetamol 500mg tablets,3,0407010H0AA,040701,true,,true
+0407010H0AAABAB,Presentation,3,Paracetamol 1g tablets,Paracetamol > Paracetamol > Paracetamol 1g tablets,3,0407010H0AA,040701,true,,true
+0407010H0BB,Product,2,Panadol,Paracetamol > Panadol,2,0407010H0,040701,false,,true
+0407010H0BBAAAA,Presentation,3,Panadol 500mg tablets,Paracetamol > Panadol > Panadol 500mg tablets,3,0407010H0BB,040701,false,0407010H0AAAAAA,true
+0407010Z0AAAAAA,Presentation,3,Example without a product,Example without a product,1,,040701,true,,true
+0407011X0,Chemical substance,1,Examplamol,Examplamol,1,,0407011,false,,true
+0407011X0AA,Product,2,Examplamol,Examplamol > Examplamol,2,0407011X0,0407011,false,,true
+0407011X0AAABAB,Presentation,3,Examplamol 10mg tablets,Examplamol > Examplamol > Examplamol 10mg tablets,3,0407011X0AA,0407011,true,,true
+0501011P0,Chemical substance,1,Phenoxymethylpenicillin,Phenoxymethylpenicillin,1,,0501011,false,,false
+0501011P0AA,Product,2,Phenoxymethylpenicillin,Phenoxymethylpenicillin > Phenoxymethylpenicillin,2,0501011P0,0501011,false,,false
+0501011P0AAAAAA,Presentation,3,Phenoxymethylpenicillin 250mg tablets,Phenoxymethylpenicillin > Phenoxymethylpenicillin > Phenoxymethylpenicillin 250mg tablets,3,0501011P0AA,0501011,true,,false

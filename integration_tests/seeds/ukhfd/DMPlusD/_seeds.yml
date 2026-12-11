@@ -1,0 +1,342 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_VMP_Virtual_Medicinal_Products_SCD
+    config:
+      column_types:
+        VMPS_Id: bigint
+        VPID: bigint
+        VPIDDT: timestamp
+        VPIDPREV: bigint
+        VTMID: bigint
+        INVALID: bigint
+        NM: varchar
+        ABBREVNM: varchar
+        BASISCD: bigint
+        NMDT: timestamp
+        NMPREV: varchar
+        BASIS_PREVCD: bigint
+        NMCHANGECD: bigint
+        COMBPRODCD: bigint
+        PRES_STATCD: bigint
+        SUG_F: bigint
+        GLU_F: bigint
+        PRES_F: bigint
+        CFC_F: bigint
+        NON_AVAILCD: bigint
+        NON_AVAILDT: timestamp
+        DF_INDCD: bigint
+        UDFS: double
+        UDFS_UOMCD: bigint
+        UNIT_DOSE_UOMCD: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_AMP_Actual_Medicinal_Products_SCD
+    config:
+      column_types:
+        AMPS_Id: bigint
+        APID: bigint
+        INVALID: bigint
+        VPID: bigint
+        NM: varchar
+        ABBREVNM: varchar
+        DESC: varchar
+        NMDT: timestamp
+        NM_PREV: varchar
+        SUPPCD: bigint
+        LIC_AUTHCD: bigint
+        LIC_AUTH_PREVCD: bigint
+        LIC_AUTHCHANGECD: bigint
+        LIC_AUTHCHANGEDT: timestamp
+        COMBPRODCD: bigint
+        FLAVOURCD: bigint
+        CSM: bigint
+        PARALLEL_IMPORT: bigint
+        AVAIL_RESTRICTCD: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_AMPP_Actual_Medicine_Product_Packs_SCD
+    config:
+      column_types:
+        AMPPS_Id: bigint
+        APPID: bigint
+        INVALID: bigint
+        NM: varchar
+        ABBREVNM: varchar
+        VPPID: bigint
+        APID: bigint
+        COMBPACKCD: bigint
+        LEGAL_CATCD: bigint
+        SUBP: varchar
+        DISCCD: bigint
+        DISCDT: timestamp
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_VMPP_Virtual_Medicine_Product_Packs_SCD
+    config:
+      column_types:
+        VMPPS_Id: bigint
+        VPPID: bigint
+        INVALID: bigint
+        NM: varchar
+        ABBREVNM: varchar
+        VPID: bigint
+        QTYVAL: double
+        QTY_UOMCD: bigint
+        COMBPACKCD: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_BNF_Virtual_Medicinal_Products_to_BNF_and_ATC_Map_SCD
+    config:
+      column_types:
+        VMPS_Id: bigint
+        VPID: bigint
+        BNF: bigint
+        ATC: varchar
+        DDD: bigint
+        DDD_UOMCD: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_BNF_Actual_Medicine_Products_to_BNF_Map_SCD
+    config:
+      column_types:
+        APID: bigint
+        BNF: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Supplier_Unit_Of_Measure_SCD
+    config:
+      column_types:
+        CD: bigint
+        CDDT: timestamp
+        CDPREV: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Virtual_Product_Prescribing_Status_SCD
+    config:
+      column_types:
+        CD: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Dose_Form_Indicator_SCD
+    config:
+      column_types:
+        CD: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Ontology_Form_Route_SCD
+    config:
+      column_types:
+        CD: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Form_SCD
+    config:
+      column_types:
+        CD: bigint
+        CDDT: timestamp
+        CDPREV: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Route_SCD
+    config:
+      column_types:
+        CD: bigint
+        CDDT: timestamp
+        CDPREV: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Control_Drug_Category_SCD
+    config:
+      column_types:
+        CD: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Supplier_SCD
+    config:
+      column_types:
+        CD: bigint
+        CDDT: timestamp
+        CDPREV: bigint
+        INVALID: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Flavour_SCD
+    config:
+      column_types:
+        CD: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Availability_Restriction_SCD
+    config:
+      column_types:
+        CD: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Lookup_Date_Payment_Category_SCD
+    config:
+      column_types:
+        CD: bigint
+        DESC: varchar
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_VMP_Ontology_Drug_Form_SCD
+    config:
+      column_types:
+        VPID: bigint
+        FORMCD: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_VMP_Drug_Form_SCD
+    config:
+      column_types:
+        VPID: bigint
+        FORMCD: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_VMP_Drug_Route_SCD
+    config:
+      column_types:
+        VPID: bigint
+        ROUTECD: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_VMP_Control_Drug_Info_SCD
+    config:
+      column_types:
+        VPID: bigint
+        CATCD: bigint
+        CATDT: timestamp
+        CAT_PREVCD: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_VMPP_Drug_Tariff_Info_SCD
+    config:
+      column_types:
+        VPPID: bigint
+        PAY_CATCD: bigint
+        PRICE: bigint
+        DT: timestamp
+        PREVPRICE: bigint
+        Unique_Column: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp

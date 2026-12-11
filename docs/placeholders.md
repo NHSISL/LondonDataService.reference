@@ -19,3 +19,5 @@ Values assumed until someone confirms them. Remove a row once it is confirmed.
 | Descriptions | `config/column_descriptions.yml` | Written from UKHD samples, not from a published definition | LDS (owner) |
 | 40 | `dbt_project.yml` `lds_reference_snomed_max_depth` | Enough steps for SNOMED's deepest IS-A chain (its test fails if not) | LDS (owner), after the first Snowflake build |
 | The latest `Created_Date` | `models/ecds_etos/ecds_etos__code_set.sql` | The file UKHD loaded last is the current specification, as ETL01 chose it | LDS (owner) |
+| 8 digits, 7th dropped | `macros/dm_plus_d.sql` (`dm_plus_d_bnf_code`, `bnf_subparagraph_code`) | DM+D's BNF codes are 8 digits whose 7th is a padding zero of the subparagraph, as ETL01 treated them | LDS (owner), after the first Snowflake build |
+| `ZZ99 ...` country codes | `models/postcode/postcode__postcode.sql` | ETL01's pseudo postcode for each country is still the right one ([postcode.md](postcode.md#pseudo-postcodes)) | LDS (owner); a test against `ODS.Postcode_Country_Pseudo_Codes_SCD` after a refresh |

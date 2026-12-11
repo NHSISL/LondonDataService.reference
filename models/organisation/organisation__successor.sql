@@ -12,7 +12,13 @@ successor as (
     select
         organisation.organisation_code,
         succession."TargetExtension" as organisation_code_successor,
-        succession."Type" as successor_type,
+        -- ODS spells the type in either case (`predecessor` as well as `Predecessor`); ETL01's SQL
+        -- Server compared without case, Snowflake and DuckDB compare exactly.
+        case lower(succession."Type")
+            when 'successor' then 'Successor'
+            when 'predecessor' then 'Predecessor'
+            else succession."Type"
+        end as successor_type,
         succession."TargetprimaryRoleId" as successor_primary_role_id,
         succession."TargetAssigningAuthorityName" as successor_assigned_by,
         succession."DateStart" as succession_effective_date,

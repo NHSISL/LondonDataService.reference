@@ -1,0 +1,69 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD
+    config:
+      column_types:
+        Postcode_8_chars: varchar
+        Postcode_single_space_e_Gif: varchar
+        Date_of_Introduction: varchar
+        Date_of_Termination: varchar
+        Grid_Ref_Easting: varchar
+        Grid_Ref_Northing: varchar
+        County: varchar
+        Local_Authority_Organisation: varchar
+        Local_Authority_District_Unitary_Authority: varchar
+        Electoral_Ward_or_Division: varchar
+        Postcode_Usertype: varchar
+        Grid_Ref_Positional_Quality_Indicator: varchar
+        Country: varchar
+        Strategic_Health_Authority: varchar
+        GOR_Code: varchar
+        Health_Authority_Old_Style: varchar
+        Commissioning_Region: varchar
+        Primary_Care_Organisation: varchar
+        yr1991_Census_ED_OGSS_Code: varchar
+        yr1991_Census_ED_Census_Code: varchar
+        ED_Positional_Quality_Indicator: varchar
+        yr1998_Ward_Code: varchar
+        yr2001_Census_Output_Area: varchar
+        Area_Team: varchar
+        PAN_SHA_Country: varchar
+        LSOA: varchar
+        yr2001_Census_Urban_Rural_Indicator: varchar
+        MSOA: varchar
+        Cancer_Network: varchar
+        Strategic_Clinical_Network: varchar
+        Pre_July_2006_SHA: varchar
+        Old_PCT: varchar
+        Old_IT_Cluster_Country: varchar
+        Parliamentary_Constituency: varchar
+        Cancer_Registry: varchar
+        Second_Wave: varchar
+        Grid_Ref_Easting_1m: varchar
+        Grid_Ref_Northing_1m: varchar
+        yr2011_OA: varchar
+        yr2011_LSOA: varchar
+        yr2011_MSOA: varchar
+        Cancer_Alliance_Nat_Cancer_Vanguard: varchar
+        Sustainability_And_Transformation_Partnership: varchar
+        SMHPC_Adult_Eating_Disorder_Services: varchar
+        SMHPC_Adult_Low_And_Medium_Secure_Services: varchar
+        SMHPC_Children_And_Young_People_Mental_Health_Services: varchar
+        yr2021_OA: varchar
+        yr2021_LSOA: varchar
+        yr2021_MSOA: varchar
+        PO_Box_NonGeographic_Indicator: varchar
+        yr2001_Census_Output_Area_Ind: varchar
+        Scottish_Datazone: varchar
+        Urban_Rural_Indicator_EandW: varchar
+        Urban_Rural_Indicator_Scot: varchar
+        Latitude_1m: double
+        Longitude_1m: double
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+        Char_8_ASCII_Index: bigint

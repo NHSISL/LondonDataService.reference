@@ -1,0 +1,63 @@
+# Hand-written models over UKHD's Read_Codes tables. See docs/read-codes.md.
+version: 2
+
+models:
+  - name: read_codes__read_code
+    description: |
+      Read codes version 2 and CTV3 (Read version 3) in one list, with each code's term, the BNF
+      chapter Read v2 maps it to and its parent (ETL01 `dbo.ReadCodes`, keyed by code instead of
+      surrogate keys). The CTV3 hierarchy comes from UKHFD's `Read_Codes.CV3_Hierarchy_SCD`, not
+      from ETL01's staged copy of it.
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [read_code]
+    columns:
+      - name: read_code
+        description: The code without its trailing dots (`A1` for `A1...`), as ETL01.
+        data_tests: [not_null]
+      - name: read_code_alt
+        description: The code padded to 5 characters with dots (`A1...`), as the source tables give it.
+      - name: term
+        description: |
+          Its term: Read v2's preferred term, else CTV3's preferred term (`Desc_Type` `P`), each
+          the 198-character term, else the 60-, else the 30-character one.
+      - name: is_read_v2
+        description: Whether it is a Read v2 code (in `CV2_SCD`).
+      - name: is_ctv3
+        description: Whether it is a CTV3 code with a preferred term still in the source.
+      - name: bnf_chapter_code
+        description: |
+          The `bnf__chapter` level Read v2's BNF map gives it (`04.07.01.01` is subparagraph
+          `0407011`, `04.07.00.00` section `0407`). ETL01's `SK_BNFChapterID`.
+      - name: parent_read_code
+        description: |
+          Its parent: in the CTV3 hierarchy, one of its parents that is a code here (the latest,
+          then the first in list order, then the code without its last character, then the
+          lowest); for a code not in the hierarchy, the code without its last character, where
+          that is a code here.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('read_codes__read_code')
+                field: read_code
+      - name: read_v2_parent_read_code
+        description: |
+          A Read v2 code's parent in Read v2: the code without its last character, where that is a
+          Read v2 code (ETL01's `SK_ReadCodeParentID_ReadV2`).
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('read_codes__read_code')
+                field: read_code
+      - name: ctv3_parent_read_code
+        description: |
+          A CTV3 code's parent in CTV3: the first, in `parent_read_code`'s order, of its parents in
+          the CTV3 hierarchy that is a CTV3 code (ETL01's `SK_ReadCodeParentID_CTV3`).
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('read_codes__read_code')
+                field: read_code
+      - name: is_in_source
+        description: Whether it is still in UKHFD's latest load (ETL01 kept Read v2 codes no longer in it, and so does this model).

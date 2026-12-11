@@ -50,3 +50,35 @@ for parity while `lds_reference_snomed_closure_etl01_rows` is true (open questio
   version of each row, so they have every change.
 - `SCT_History` and `SCT_Query` were merged on a key that left rows of the same pair unchanged;
   here they are as UKHD has them.
+
+## ETL01's SNOMED tables
+
+ETL01 also built its own SNOMED tables (`Snomed.Code`, `Concept`, `Description` and the `Meta`
+tables its `_Custom_Snomed` procedures filled). The hand-written models in `models/snomed/`
+rebuild them in schema `snomed`, keyed by SNOMED ids instead of surrogate keys.
+
+| Model | Table | ETL01 | One row per |
+|---|---|---|---|
+| `snomed__concept` | `snomed.concept` | `Snomed.Concept` | Concept, with its preferred term |
+| `snomed__description` | `snomed.description` | `Snomed.Description` | Description, with one language reference set |
+| `snomed__code` | `snomed.code` | `Snomed.Code` | SNOMED id used in the current tables |
+| `snomed__metadata_concept` | `snomed.metadata_concept` | `Meta.SnomedModule`, `SnomedDefinitionStatus`, `SnomedConceptType` | Module, definition status or description type |
+
+- Where these models choose between rows, a row counts as active only if its last version was
+  active and it is still in UKHD's latest load.
+- A description's language reference set: an active membership first, then DM+D
+  (999000671000001103), UK clinical (999001261000000100), UK pharmacy (999000691000001104),
+  British English (900000000000508004), American English (900000000000509007), then any other by
+  id (macro `snomed_language_ref_set_order`).
+- A concept's preferred term is a synonym (900000000000013009) preferred (900000000000548007) in
+  its description's reference set: an active description first, then by that order, then the
+  lowest id. As ETL01, the membership itself need not be active or still loaded (owner's
+  decision, [open-questions.md](open-questions.md#resolved)). `definition_status` is the
+  preferred term of its definition status concept.
+- `snomed__code` is every id in the concepts, descriptions, relationships, stated relationships
+  and text definitions, the ids they refer to included.
+- `snomed__metadata_concept` names each module, definition status and description type by its
+  active fully specified name (from descriptions and text definitions); `short_term` drops
+  `SNOMED CT ` and is cut to 50 characters, as ETL01's `Meta` tables.
+
+`SNOMED.Stated_Relationship_SCD` and `Text_Definition_SCD` are configured as sources for these.

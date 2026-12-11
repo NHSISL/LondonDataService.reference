@@ -1,0 +1,3 @@
+vppid,vpid,name,bnf_code,bnf_subparagraph_code,pack_quantity,pack_quantity_unit,payment_category,price,price_applies_from,is_invalid,combination_pack_code,is_combination_pack,is_component_only_pack,is_in_source,effective_from
+5001,1001,Examplamol 500mg tablets 28 tablet,04070101,0407011,28.0,tablet,Part VIIIA Category A,123,2026-11-01,false,,false,false,true,2026-01-01 00:00:00
+5002,1002,Examplamol and caffeine pack component 1 pack,,,1.5,,,,,false,1,true,false,true,2026-01-01 00:00:00

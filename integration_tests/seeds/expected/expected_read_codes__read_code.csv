@@ -1,0 +1,9 @@
+read_code,read_code_alt,term,is_read_v2,is_ctv3,bnf_chapter_code,parent_read_code,read_v2_parent_read_code,ctv3_parent_read_code,is_in_source
+A1,A1...,Synthetic v2 chapter,true,false,0407,,,,true
+A11,A11..,Synthetic v2 child,true,false,0407011,A1,A1,,true
+A12,A12..,No longer in the source,true,false,,A1,A1,,false
+X000,X000.,Synthetic v2 parent of X0001,true,false,,,,,true
+X0001,X0001,Read v2 term wins,true,true,,,X000,,true
+X000a,X000a,Synthetic CTV3 child,false,true,,X0001,,X0001,true
+X000b,X000b,Grandchild,false,true,,X000a,,X000a,true
+XaBcD,XaBcD,Term from the 60-character column,false,true,,A1,,,true

@@ -17,6 +17,8 @@ HAND_WRITTEN = sorted(
         "snomed.sql",
         "ecds_etos.sql",
         "geography.sql",
+        "dm_plus_d.sql",
+        "bnf.sql",
     )
 ]
 
@@ -29,6 +31,11 @@ def test_every_hand_written_folder_is_checked():
         "snomed_reporting_model",
         "ecds_etos",
         "geography",
+        "dm_plus_d",
+        "bnf",
+        "read_codes",
+        "snomed",
+        "postcode",
     } <= folders
 
 

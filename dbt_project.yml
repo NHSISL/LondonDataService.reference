@@ -56,6 +56,27 @@ models:
       # Census output areas and their names, over UKHD's Ordnance Survey tables (docs/geography.md).
       +materialized: table
       +schema: geography
+    dm_plus_d:
+      # DM+D products with their codes described and BNF codes, over UKHD's DMPlusD tables
+      # (docs/dm-plus-d.md).
+      +materialized: table
+      +schema: dm_plus_d
+    bnf:
+      # The BNF hierarchy, over UKHD's BNF codes (docs/bnf.md).
+      +materialized: table
+      +schema: bnf
+    read_codes:
+      # Read v2 and CTV3 codes in one list, over UKHD's Read_Codes tables (docs/read-codes.md).
+      +materialized: table
+      +schema: read_codes
+    snomed:
+      # ETL01's SNOMED CT concepts, descriptions and ids, over UKHD's SNOMED tables (docs/snomed.md).
+      +materialized: table
+      +schema: snomed
+    postcode:
+      # Postcodes with their pseudo postcodes, and postcode districts and sectors (docs/postcode.md).
+      +materialized: table
+      +schema: postcode
 
 seeds:
   lds_reference:

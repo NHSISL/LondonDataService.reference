@@ -39,6 +39,9 @@ output_schema: "ukhd__{schema}"
 # reads are commented out below until each is decided (docs/open-questions.md Q14).
 tables:
   - { schema: BNF, table: BNF_Code_Information_SCD }
+  # Pseudo postcodes for countries outside the UK (ZZ99 ...), for postcode/ (docs/postcode.md).
+  - { schema: Commissioner_Assignment_Method, table: EU_Pseudo_Postcode_Lookup_SCD, source_db: UKHF, business_key: [Country] }
+  - { schema: Commissioner_Assignment_Method, table: Pseudo_Postcode_Non_EEA_Lookup_SCD, source_db: UKHF, business_key: [Country] }
   - { schema: CQC, table: CQC_Directory_SCD }
   - { schema: CQC, table: Locations_SCD }
   - { schema: Data_Dictionary, table: Accident_And_Emergency_Department_Type_SCD }
@@ -117,6 +120,7 @@ tables:
   - { schema: ODS, table: Other_National_Orgs_SCD }
   - { schema: ODS, table: Pathology_Labs_SCD }
   - { schema: ODS, table: Pharmacy_HQs_SCD }
+  - { schema: ODS, table: Postcode_Country_Pseudo_Codes_SCD }
   - { schema: ODS, table: Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD }
   # - { schema: ODS, table: Primary_Care_Trust_Sites_SCD }  # discontinued 2015-03-13; UKHFD: use the ODS_API schema
   # - { schema: ODS, table: Prisons_Eng_And_Wal_SCD }  # discontinued 2026-02-17; UKHFD: see the ODS_API schema
@@ -163,14 +167,36 @@ tables:
   - { schema: Ordnance_Survey, table: OAs_December_2011_Population_Weighted_Centroids, model: false }
   - { schema: Ordnance_Survey, table: OAs_December_2021_Boundaries_EW_BFE, model: false }
   - { schema: Ordnance_Survey, table: OAs_December_2021_Population_Weighted_Centroids, model: false }
+  # ICD-10 and OPCS-4 (ETL01 dbo.Diagnosis and dbo.Procedure): no SCD columns, sources for
+  # hand-written models (docs/icd10-opcs4.md).
+  - { schema: ICD10, table: Codes_And_Titles_And_MetaData, model: false }
+  - { schema: OPCS4, table: Codes_And_Titles, model: false }
+  - { schema: OPCS4, table: Meta_Data, model: false }
+  - { schema: OPCS4, table: OPCS4_Chapter, model: false }
   - { schema: Other, table: CCG_To_STP_Map_SCD }
   - { schema: PbR, table: All_HRGs_SCD }
+  # HRG trim points (ETL01 dbo.HRGTrimPoint): no SCD columns, sources for a hand-written model.
+  # ETL01 reads both APC_and_OPROC tables; which fed its trim points is to confirm (docs/hrg.md).
+  - { schema: PbR, table: APC_and_OPROC, model: false }
+  - { schema: PbR_v2, table: APC_and_OPROC, model: false }
+  - { schema: PbR_v2, table: Maternity_Prices_Delivery_Phase_6_Level, model: false }
+  - { schema: PbR_v2, table: Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels, model: false }
   - { schema: Primary_Care_Domain, table: Ref_Set_SCD, history: true }
+  # Every Read_Codes table (owner, Dec 2026) that the Release_Details exports seen name; names
+  # not yet confirmed by a refresh are in docs/placeholders.md.
+  - { schema: Read_Codes, table: CV2_ATC_Map_SCD }
   - { schema: Read_Codes, table: CV2_BNF_Map_SCD }
   - { schema: Read_Codes, table: CV2_SCD }
+  - { schema: Read_Codes, table: CV3_Description_Change_SCD }
   - { schema: Read_Codes, table: CV3_Description_SCD }
   - { schema: Read_Codes, table: CV3_Hierarchy_SCD }
+  - { schema: Read_Codes, table: CV3_ICD10_Cross_Mapping_SCD }
+  - { schema: Read_Codes, table: CV3_ICD9_Cross_Mapping_SCD }
+  - { schema: Read_Codes, table: CV3_OPCS4_Anatomical_Cross_Mapping_SCD }
+  - { schema: Read_Codes, table: CV3_OPCS4_Cross_Mapping_SCD }
+  - { schema: Read_Codes, table: CV3_Template_SCD }
   - { schema: Read_Codes, table: CV3_Terms_SCD }
+  - { schema: Read_Codes, table: KV2_SCD }
   - { schema: SNOMED, table: Concepts_SCD }
   - { schema: SNOMED, table: Descriptions_SCD }
   # Discontinued 2017-10-01; kept frozen, as ETL01 presented it (owner, Dec 2026).

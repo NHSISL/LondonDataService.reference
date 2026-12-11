@@ -83,3 +83,40 @@ seeds:
         Is_Latest: bigint
         Effective_From: timestamp
         Effective_To: timestamp
+  - name: dim_Stated_Relationship_SCD
+    config:
+      column_types:
+        ID: bigint
+        Active: boolean
+        Module_ID: bigint
+        Source_ID: bigint
+        Destination_ID: bigint
+        Relationship_Group: bigint
+        Type_ID: bigint
+        Characteristic_Type_ID: bigint
+        Modifier_ID: bigint
+        Source_File: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp
+  - name: dim_Text_Definition_SCD
+    config:
+      column_types:
+        ID: bigint
+        Active: boolean
+        Module_ID: bigint
+        Concept_ID: bigint
+        Language_Code: varchar
+        Type_ID: bigint
+        Term: varchar
+        Case_Significance_ID: bigint
+        Source_File: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp

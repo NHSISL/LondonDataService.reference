@@ -1,0 +1,10 @@
+postcode,postcode_single_space,pseudo_postcode,date_of_introduction,date_of_termination,grid_ref_easting,grid_ref_northing,latitude,longitude,country,gor_code,local_authority_district_unitary_authority,electoral_ward_or_division,strategic_health_authority,area_team_code,primary_care_organisation,yr1998_ward_code,old_pct,yr2001_lsoa,yr2001_msoa,yr2011_oa,yr2011_lsoa,yr2011_msoa,yr2021_oa,yr2021_lsoa,yr2021_msoa,postcode_usertype,is_in_source,effective_from
+AB1  2CD,AB1 2CD,ZZ99 1WZ,198001,,12345,654321,51.5,-0.1,,S99999999,,,,,,,,E01000001,,,,,,E01000001,,0,true,2026-01-01 00:00:00
+BT1  1AA,BT1 1AA,ZZ99 2WZ,198001,,12345,654321,51.5,-0.1,,N99999999,,,,,,,,E01000001,,,,,,E01000001,,0,true,2026-01-01 00:00:00
+CF10 1AA,CF10 1AA,ZZ99 3GZ,198001,,12345,654321,51.5,-0.1,,W99999999,,,,,,,,E01000001,,,,,,E01000001,,0,true,2026-01-01 00:00:00
+CF99 1ZZ,CF99 1ZZ,ZZ99 3GZ,198001,,12345,654321,51.5,-0.1,,,,,,,,,,E01000001,,,,,,E01000001,,0,true,2026-01-01 00:00:00
+GY1  1AA,GY1 1AA,ZZ99 3EZ,198001,,12345,654321,51.5,-0.1,,,,,,,,,,E01000001,,,,,,E01000001,,0,true,2026-01-01 00:00:00
+QQ1  1QQ,QQ1 1QQ,ZZ99 3CZ,198001,,12345,654321,51.5,-0.1,,,,,,,,,,E01000001,,,,,,E01000001,,0,true,2026-01-01 00:00:00
+SW1A 1AA,SW1A 1AA,ZZ99 3CZ,198001,,12345,654321,51.5,-0.1,,E12000007,,,,,,,,E01000001,,,,,,E01000001,,0,true,2026-01-01 00:00:00
+SW1A 2AA,SW1A 2AA,ZZ99 3CZ,198001,,12345,654321,51.5,-0.1,,,,,,,,,,E01000001,,,,,,E01000001,,0,true,2026-01-01 00:00:00
+ZZ99 3CZ,ZZ99 3CZ,ZZ99 3CZ,198001,,12345,654321,51.5,-0.1,,,,,,,,,,E01000001,,,,,,E01000001,,0,true,2026-01-01 00:00:00

@@ -1,5 +1,5 @@
 {
-  "refreshed_on": "2026-12-06",
+  "refreshed_on": "2026-12-11",
   "tables": {
     "BNF.BNF_Code_Information_SCD": {
       "source_db": "UKHD",
@@ -448,6 +448,100 @@
         {
           "name": "Char_8_ASCII_Index",
           "type": "NUMBER"
+        }
+      ]
+    },
+    "Commissioner_Assignment_Method.EU_Pseudo_Postcode_Lookup_SCD": {
+      "source_db": "UKHF",
+      "schema": "Commissioner_Assignment_Method",
+      "object": "dim_EU_Pseudo_Postcode_Lookup_SCD",
+      "description": "The following pseudo postcodes are for EU member states and other states with similar arrangements.",
+      "source_notes": "https://www.england.nhs.uk/long-read/cam-flow-chart-2025-26-accompanying-guidance/#appendix-h-pseudo-postcodes-for-eu-member-states-and-other-states-with-similar-arrangements-starred",
+      "licence": "NHS England OGL Public Licence",
+      "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Country"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Country",
+          "type": "TEXT"
+        },
+        {
+          "name": "Pseudo_Postcode",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_Snapshot_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Commissioner_Assignment_Method.Pseudo_Postcode_Non_EEA_Lookup_SCD": {
+      "source_db": "UKHF",
+      "schema": "Commissioner_Assignment_Method",
+      "object": "dim_Pseudo_Postcode_Non_EEA_Lookup_SCD",
+      "description": "Non-EEA reciprocal arrangement countries as listed in DHSC/NHS guidance and pseudo postcodes from ONS",
+      "source_notes": "https://www.england.nhs.uk/long-read/cam-flow-chart-2025-26-accompanying-guidance/#appendix-h-pseudo-postcodes-for-eu-member-states-and-other-states-with-similar-arrangements-starred",
+      "licence": "NHS England OGL Public Licence",
+      "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Country"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Country",
+          "type": "TEXT"
+        },
+        {
+          "name": "Pseudo_Postcode",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_Snapshot_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
         }
       ]
     },
@@ -4106,6 +4200,127 @@
         },
         {
           "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "ICD10.Codes_And_Titles_And_MetaData": {
+      "source_db": "UKHD",
+      "schema": "ICD10",
+      "object": "dim_Codes_And_Titles_And_MetaData",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/28",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/28 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud/users/authenticated/filters/0/categories/28",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Alt_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Usage",
+          "type": "TEXT"
+        },
+        {
+          "name": "Usage_UK",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Modifier_4",
+          "type": "TEXT"
+        },
+        {
+          "name": "Modifier_5",
+          "type": "TEXT"
+        },
+        {
+          "name": "Qualifiers",
+          "type": "TEXT"
+        },
+        {
+          "name": "Gender_Mask",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Min_Age",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Max_Age",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Tree_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Chapter_Number",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Chapter_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Chapter_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_1_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_1_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_2_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_2_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_3_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category_3_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "ICD_Version",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
           "type": "TIMESTAMP_NTZ"
         }
       ]
@@ -8698,6 +8913,61 @@
         }
       ]
     },
+    "ODS.Postcode_Country_Pseudo_Codes_SCD": {
+      "source_db": "UKHD",
+      "schema": "ODS",
+      "object": "dim_Postcode_Country_Pseudo_Codes_SCD",
+      "description": "Could only be pulled in manually",
+      "source_notes": "Could only be pulled in manually Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://digital.nhs.uk/about-nhs-digital/terms-and-conditions",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Psuedo_Postcode"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Psuedo_Postcode",
+          "type": "TEXT"
+        },
+        {
+          "name": "Countries_Locations",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Char_8_ASCII_Index",
+          "type": "NUMBER"
+        }
+      ]
+    },
     "ODS.Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD": {
       "source_db": "UKHD",
       "schema": "ODS",
@@ -10173,6 +10443,241 @@
         }
       ]
     },
+    "OPCS4.Codes_And_Titles": {
+      "source_db": "UKHD",
+      "schema": "OPCS4",
+      "object": "dim_Codes_And_Titles",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/10",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/10 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/10",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Code_With_Decimal",
+          "type": "TEXT"
+        },
+        {
+          "name": "Code_Without_Decimal",
+          "type": "TEXT"
+        },
+        {
+          "name": "Title",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS_Version",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "OPCS4.Meta_Data": {
+      "source_db": "UKHD",
+      "schema": "OPCS4",
+      "object": "dim_Meta_Data",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/10",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/10 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/10",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Selection_Indicators",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Prefix",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_4",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Name_3_Char_Category",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_6",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Name_4_Char_Subcategory",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_8",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sex_Absolute",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_10",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sex_Scrutiny",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_12",
+          "type": "TEXT"
+        },
+        {
+          "name": "Status_Of_Operation",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_14",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_0",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_1",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_2",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_3",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_4",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_5",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_6",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_7",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_8",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_9",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_16",
+          "type": "TEXT"
+        },
+        {
+          "name": "Method_Of_Delivery_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Operation_Code_With_Decimal",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS_Version",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "OPCS4.OPCS4_Chapter": {
+      "source_db": "UKHD",
+      "schema": "OPCS4",
+      "object": "dim_OPCS4_Chapter",
+      "description": "https://www.ihpa.gov.au/sites/g/files/net636/f/publications/non-admitted-classification-literature-review.pdf",
+      "source_notes": "https://www.ihpa.gov.au/sites/g/files/net636/f/publications/non-admitted-classification-literature-review.pdf Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/10",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "OPCS4_Chapter",
+          "type": "TEXT"
+        },
+        {
+          "name": "OPCS4_Chapter_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
     "Ordnance_Survey.LSOA_2011": {
       "source_db": "UKHD",
       "schema": "Ordnance_Survey",
@@ -10879,8 +11384,8 @@
       "source_db": "UKHD",
       "schema": "Other",
       "object": "dim_CCG_To_STP_Map_SCD",
-      "description": "http://geoportal.statistics.gov.uk/datasets?q=STP&sort_by=relevance",
-      "source_notes": "http://geoportal.statistics.gov.uk/datasets?q=STP&sort_by=relevance Also see Table_Description",
+      "description": "http://opendata.arcgis.com/datasets?q=stp",
+      "source_notes": "http://opendata.arcgis.com/datasets?q=stp Also see Table_Description",
       "licence": "See Licence_Notes column",
       "licence_notes": "See source of data for each table, for link to licence info",
       "is_licence_even_more_care_required": false,
@@ -10931,6 +11436,153 @@
         {
           "name": "Is_Latest",
           "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "PbR.APC_and_OPROC": {
+      "source_db": "UKHD",
+      "schema": "PbR",
+      "object": "dim_APC_and_OPROC",
+      "description": "201516 eto release from: http://www.england.nhs.uk/resources/pay-syst/tariff-guide/ specifically: http://www.england.nhs.uk/wp-content/uploads/2015/03/2015-16-eto-spreadsheet.xlsx",
+      "source_notes": "http://www.england.nhs.uk/resources/pay-syst/tariff-guide/ specifically: http://www.england.nhs.uk/wp-content/uploads/2015/03/2015-16-eto-spreadsheet.xlsx Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {
+        "Unique_Column": [
+          "HRG_Code",
+          "Road_Test",
+          "PbR_Type"
+        ]
+      },
+      "columns": [
+        {
+          "name": "HRG_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "HRG_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Outpatient_Procedure_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Combined_Daycase_Elective_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Daycase_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Elective_spell_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Elective_long_stay_trimpoint_days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_elective_spell_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_elective_long_stay_trimpoint_days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Per_day_long_stay_payment_for_days_exceeding_trimpoint",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Reduced_short_stay_emergency_tariff_applicable",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "Pct_applied_in_calculation_of_Reduced_short_stay_emerg_tariff",
+          "type": "FLOAT"
+        },
+        {
+          "name": "Reduced_short_stay_emergency_tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Eligible_for_Specialist_Top_up",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "HRGs_Within_Scope_Of_BPTs",
+          "type": "BOOLEAN"
+        },
+        {
+          "name": "BPT_Applies_At_HRG_Level_Sub_HRG_Level_Or_Other",
+          "type": "TEXT"
+        },
+        {
+          "name": "Area_BPT_Name_Applies",
+          "type": "TEXT"
+        },
+        {
+          "name": "Where_BPT_Applies",
+          "type": "TEXT"
+        },
+        {
+          "name": "SUS_Will_Automate_Which_BPT_Price",
+          "type": "TEXT"
+        },
+        {
+          "name": "The_Price_Automated_By_SUS",
+          "type": "TEXT"
+        },
+        {
+          "name": "BPT_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Notes",
+          "type": "TEXT"
+        },
+        {
+          "name": "Filename",
+          "type": "TEXT"
+        },
+        {
+          "name": "PbR_Type",
+          "type": "TEXT"
+        },
+        {
+          "name": "Road_Test",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sign_Off_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
         },
         {
           "name": "Effective_From",
@@ -10997,6 +11649,229 @@
         }
       ]
     },
+    "PbR_v2.APC_and_OPROC": {
+      "source_db": "UKHD",
+      "schema": "PbR_v2",
+      "object": "dim_APC_and_OPROC",
+      "description": "Source: https://www.england.nhs.uk/pay-syst/national-tariff/national-tariff-payment-system/. Notes: Payment By Results Tariff - APC and Outpatient Procedures\r\n\r\nPlease note, PbR is an extremely complex dataset. We at FAD have done our best to organise this data and load sensibly into the database. Nonetheless you MUST refer to the NHS PbR documentation for proper understanding.",
+      "source_notes": "https://www.england.nhs.uk/pay-syst/national-tariff/national-tariff-payment-system/. Notes: Payment By Results Tariff - APC and Outpatient Procedures\r\n\r\nPlease note, PbR is an extremely complex dataset. We at FAD have done our best to organise this data and load sensibly into the database. Nonetheless you MUST refer to the NHS PbR documentation for proper understanding. Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "HRG_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "HRG_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Outpatient_Procedure_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Combined_Day_Case_Ordinary_Elective_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Day_Case_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Ordinary_Elective_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Ordinary_Elective_Long_Stay_Trimpoint_Days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_Elective_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_Elective_Long_Stay_Trimpoint_Days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Per_Day_Long_Stay_Payment_For_Days_Exceeding_Trim_Point",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Reduced_Short_Stay_Emergency_Tariff_Applicable",
+          "type": "TEXT"
+        },
+        {
+          "name": "Pct_Applied_In_Calculation_Of_Reduced_Short_Stay_Emerg_Tariff",
+          "type": "FLOAT"
+        },
+        {
+          "name": "Reduced_Short_Stay_Emergency_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "BPT_Applies_To_HRG_or_Sub_HRG_Level",
+          "type": "TEXT"
+        },
+        {
+          "name": "Area_BPT_Name_Applies",
+          "type": "TEXT"
+        },
+        {
+          "name": "Where_BPT_Applies",
+          "type": "TEXT"
+        },
+        {
+          "name": "SUS_Will_Automate_Which_BPT_Price",
+          "type": "TEXT"
+        },
+        {
+          "name": "The_Price_Automated_By_SUS",
+          "type": "TEXT"
+        },
+        {
+          "name": "BPT_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Notes",
+          "type": "TEXT"
+        },
+        {
+          "name": "File_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "PbR_v2.Maternity_Prices_Delivery_Phase_6_Level": {
+      "source_db": "UKHD",
+      "schema": "PbR_v2",
+      "object": "dim_Maternity_Prices_Delivery_Phase_6_Level",
+      "description": "Source: https://www.england.nhs.uk/pay-syst/national-tariff/national-tariff-payment-system/. Notes: Payment By Results Tariff - Mayernity Prices - Delivery Phase - 6 Level\r\n\r\nPlease note, PbR is an extremely complex dataset. We at FAD have done our best to organise this data and load sensibly into the database. Nonetheless you MUST refer to the NHS PbR documentation for proper understanding.",
+      "source_notes": "https://www.england.nhs.uk/pay-syst/national-tariff/national-tariff-payment-system/. Notes: Payment By Results Tariff - Mayernity Prices - Delivery Phase - 6 Level\r\n\r\nPlease note, PbR is an extremely complex dataset. We at FAD have done our best to organise this data and load sensibly into the database. Nonetheless you MUST refer to the NHS PbR documentation for proper understanding. Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Level",
+          "type": "TEXT"
+        },
+        {
+          "name": "Combined_Day_Case_Ordinary_Elective_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Day_Case_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Ordinary_Elective_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Ordinary_Elective_Long_Stay_Trimpoint_Days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_Elective_Spell_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Non_Elective_Long_Stay_Trimpoint_Days",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Per_Day_Long_Stay_Payment_For_Days_Exceeding_Trimpoint_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Reduced_Short_Stay_Emergency_Tariff_Applicable",
+          "type": "TEXT"
+        },
+        {
+          "name": "Pct_Applied_In_Calculation_Of_Reduced_Short_Stay_Emerg_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Reduced_Short_Stay_Emergency_Tariff",
+          "type": "NUMBER"
+        },
+        {
+          "name": "File_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "PbR_v2.Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels": {
+      "source_db": "UKHD",
+      "schema": "PbR_v2",
+      "object": "dim_Maternity_Prices_Mapping_HRGs_To_6_Payment_Levels",
+      "description": "Source: https://www.england.nhs.uk/pay-syst/national-tariff/national-tariff-payment-system/. Notes: Payment By Results Tariff - Maternity Prices - HRG to 6 Payment Levels\r\n\r\nPlease note, PbR is an extremely complex dataset. We at FAD have done our best to organise this data and load sensibly into the database. Nonetheless you MUST refer to the NHS PbR documentation for proper understanding.",
+      "source_notes": "https://www.england.nhs.uk/pay-syst/national-tariff/national-tariff-payment-system/. Notes: Payment By Results Tariff - Maternity Prices - HRG to 6 Payment Levels\r\n\r\nPlease note, PbR is an extremely complex dataset. We at FAD have done our best to organise this data and load sensibly into the database. Nonetheless you MUST refer to the NHS PbR documentation for proper understanding. Also see Table_Description",
+      "licence": "See Licence_Notes column",
+      "licence_notes": "https://www.england.nhs.uk/terms-and-conditions/ - Detailed Notes: Visit URL for T&Cs",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "HRG",
+          "type": "TEXT"
+        },
+        {
+          "name": "HRG_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Payment_Level",
+          "type": "TEXT"
+        },
+        {
+          "name": "File_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
     "Primary_Care_Domain.Ref_Set_SCD": {
       "source_db": "UKHD",
       "schema": "Primary_Care_Domain",
@@ -11040,6 +11915,57 @@
         },
         {
           "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Read_Codes.CV2_ATC_Map_SCD": {
+      "source_db": "UKHD",
+      "schema": "Read_Codes",
+      "object": "dim_CV2_ATC_Map_SCD",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Read_Code"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Read_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "ATC_Code",
           "type": "TEXT"
         },
         {
@@ -11218,6 +12144,73 @@
         }
       ]
     },
+    "Read_Codes.CV3_Description_Change_SCD": {
+      "source_db": "UKHD",
+      "schema": "Read_Codes",
+      "object": "dim_CV3_Description_Change_SCD",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Unique_Column"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "V3_Term_ID",
+          "type": "TEXT"
+        },
+        {
+          "name": "Read_Code_Prev",
+          "type": "TEXT"
+        },
+        {
+          "name": "Read_Code_Now",
+          "type": "TEXT"
+        },
+        {
+          "name": "Map_Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "Release",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
     "Read_Codes.CV3_Description_SCD": {
       "source_db": "UKHD",
       "schema": "Read_Codes",
@@ -11330,6 +12323,397 @@
         }
       ]
     },
+    "Read_Codes.CV3_ICD10_Cross_Mapping_SCD": {
+      "source_db": "UKHD",
+      "schema": "Read_Codes",
+      "object": "dim_CV3_ICD10_Cross_Mapping_SCD",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Unique_Column"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Read_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Target_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Mapping_Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "Refine_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Additional_Code_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Element_Number",
+          "type": "TEXT"
+        },
+        {
+          "name": "Block_Number",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Read_Codes.CV3_ICD9_Cross_Mapping_SCD": {
+      "source_db": "UKHD",
+      "schema": "Read_Codes",
+      "object": "dim_CV3_ICD9_Cross_Mapping_SCD",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Unique_Column"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Read_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Target_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Mapping_Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "Refine_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Additional_Code_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Element_Number",
+          "type": "TEXT"
+        },
+        {
+          "name": "Block_Number",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Read_Codes.CV3_OPCS4_Anatomical_Cross_Mapping_SCD": {
+      "source_db": "UKHD",
+      "schema": "Read_Codes",
+      "object": "dim_CV3_OPCS4_Anatomical_Cross_Mapping_SCD",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Unique_Column"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Read_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Target_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Mapping_Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "Refine_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Additional_Code_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Element_Number",
+          "type": "TEXT"
+        },
+        {
+          "name": "Block_Number",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Read_Codes.CV3_OPCS4_Cross_Mapping_SCD": {
+      "source_db": "UKHD",
+      "schema": "Read_Codes",
+      "object": "dim_CV3_OPCS4_Cross_Mapping_SCD",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Unique_Column"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Read_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Target_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Mapping_Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "Refine_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Additional_Code_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Element_Number",
+          "type": "TEXT"
+        },
+        {
+          "name": "Block_Number",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Read_Codes.CV3_Template_SCD": {
+      "source_db": "UKHD",
+      "schema": "Read_Codes",
+      "object": "dim_CV3_Template_SCD",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Unique_Column"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Object",
+          "type": "TEXT"
+        },
+        {
+          "name": "Applicable_Attribute",
+          "type": "TEXT"
+        },
+        {
+          "name": "Applicable_Value",
+          "type": "TEXT"
+        },
+        {
+          "name": "Value_Type",
+          "type": "TEXT"
+        },
+        {
+          "name": "Cardinality",
+          "type": "TEXT"
+        },
+        {
+          "name": "Semantic_Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "Browse_Attribute_Order",
+          "type": "TEXT"
+        },
+        {
+          "name": "Browse_Value_Order",
+          "type": "TEXT"
+        },
+        {
+          "name": "Notes_Screen_Order",
+          "type": "TEXT"
+        },
+        {
+          "name": "Attribute_Display_Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "Characteristic_Status",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
     "Read_Codes.CV3_Terms_SCD": {
       "source_db": "UKHD",
       "schema": "Read_Codes",
@@ -11365,6 +12749,93 @@
         },
         {
           "name": "Term_198",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        }
+      ]
+    },
+    "Read_Codes.KV2_SCD": {
+      "source_db": "UKHD",
+      "schema": "Read_Codes",
+      "object": "dim_KV2_SCD",
+      "description": "NHS Digital TRUD Website.  https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "source_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9 Also see Table_Description",
+      "licence": "See TRUD website and Licence_Notes column",
+      "licence_notes": "https://isd.digital.nhs.uk/trud3/user/guest/group/0/pack/9",
+      "is_licence_even_more_care_required": true,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Unique_Column"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Term_Key",
+          "type": "TEXT"
+        },
+        {
+          "name": "Uniquifier",
+          "type": "TEXT"
+        },
+        {
+          "name": "Term_30",
+          "type": "TEXT"
+        },
+        {
+          "name": "Term_60",
+          "type": "TEXT"
+        },
+        {
+          "name": "Term_198",
+          "type": "TEXT"
+        },
+        {
+          "name": "Term_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Language_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Read_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Status_Flag",
+          "type": "TEXT"
+        },
+        {
+          "name": "Source_File_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unique_Column",
           "type": "TEXT"
         },
         {

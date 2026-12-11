@@ -1,0 +1,27 @@
+# Column types, as the share holds them (from ../../../../metadata/ukhd.json).
+version: 2
+seeds:
+  - name: dim_BNF_Code_Information_SCD
+    config:
+      column_types:
+        BNF_Chapter: varchar
+        BNF_Chapter_Code: varchar
+        BNF_Section: varchar
+        BNF_Section_Code: varchar
+        BNF_Paragraph: varchar
+        BNF_Paragraph_Code: varchar
+        BNF_Subparagraph: varchar
+        BNF_Subparagraph_Code: varchar
+        BNF_Chemical_Substance: varchar
+        BNF_Chemical_Substance_Code: varchar
+        BNF_Product: varchar
+        BNF_Product_Code: varchar
+        BNF_Presentation: varchar
+        BNF_Presentation_Code: varchar
+        BNF_Version: varchar
+        In_Source_Data: bigint
+        Import_Date: timestamp
+        Created_Date: timestamp
+        Is_Latest: bigint
+        Effective_From: timestamp
+        Effective_To: timestamp

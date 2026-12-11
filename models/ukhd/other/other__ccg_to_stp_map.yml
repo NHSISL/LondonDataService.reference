@@ -5,7 +5,7 @@ models:
     description: |
       The current version of each record of UKHFD `Other.dim_CCG_To_STP_Map_SCD`: one row per business key.
 
-      UKHFD's description: http://geoportal.statistics.gov.uk/datasets?q=STP&sort_by=relevance
+      UKHFD's description: http://opendata.arcgis.com/datasets?q=stp
     config:
       schema: ukhd__other
       alias: ccg_to_stp_map

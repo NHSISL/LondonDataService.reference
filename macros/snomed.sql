@@ -71,3 +71,21 @@ closure as (
 {%- endfor %}
 )
 {%- endmacro %}
+
+
+{#-
+    The order ETL01 (Publish.Snomed_Description) chose a description's language reference set
+    in: DM+D, the UK clinical and pharmacy sets, then British and American English, then any
+    other by its id.
+-#}
+{% macro snomed_language_ref_set_order(ref_set_id) -%}
+case {{ ref_set_id }}
+        when 999000671000001103 then 1
+        when 999001261000000100 then 2
+        when 999000691000001104 then 3
+        when 900000000000508004 then 10
+        when 900000000000509007 then 20
+        else 100
+    end,
+    {{ ref_set_id }}
+{%- endmacro %}

@@ -1,0 +1,83 @@
+# Hand-written models over UKHD's BNF codes (NHSBSA): the BNF hierarchy. See docs/bnf.md.
+version: 2
+
+models:
+  - name: bnf__chapter
+    description: |
+      The BNF's chapters, sections, paragraphs and subparagraphs, from NHSBSA's BNF codes in UKHFD
+      (ETL01 `dbo.BNF_Chapter`, keyed by code instead of surrogate keys). ETL01 also took names
+      and web links from NICE's BNF pages, which are not in UKHFD (open question Q24).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [chapter_code]
+    columns:
+      - name: chapter_code
+        description: |
+          The code: 2 characters for a chapter, 4 a section, 6 a paragraph, 7 a subparagraph
+          (ETL01's `Chapter_Code_Alt`). A section or paragraph code ending `00` or a subparagraph
+          code ending `0` stands for no such level and is left out (as ETL01).
+        data_tests: [not_null]
+      - name: chapter_number
+        description: The BNF's number for it, each part without leading zeros (`4.7.1.1` for `0407011`).
+      - name: chapter_name
+        description: '{{ doc("bnf_name") }}'
+      - name: chapter_path
+        description: The names of its chapter, section, paragraph and itself, joined by ` > `.
+      - name: chapter_depth
+        description: 1 chapter, 2 section, 3 paragraph, 4 subparagraph.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+                quote: false
+      - name: parent_chapter_code
+        description: The code of the level above (null for a chapter, or where it is left out).
+      - name: is_in_source
+        description: '{{ doc("bnf_is_in_source") }}'
+
+  - name: bnf__substance_product_presentation
+    description: |
+      The BNF's chemical substances, products and presentations, from NHSBSA's BNF codes in UKHFD
+      (ETL01 `dbo.BNF_Substance_Product_Presentation`, keyed by code instead of surrogate keys).
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [code]
+    columns:
+      - name: code
+        description: |
+          The code: 9 characters for a chemical substance, 11 a product, 15 a presentation. A
+          substance or product code ending `00` is left out, as are codes named `DUMMY ...` (as ETL01).
+        data_tests: [not_null]
+      - name: level
+        description: "`Chemical substance`, `Product` or `Presentation`."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Chemical substance, Product, Presentation]
+      - name: level_number
+        description: 1 chemical substance, 2 product, 3 presentation (ETL01's `TypeNum`).
+      - name: name
+        description: '{{ doc("bnf_name") }}'
+      - name: path
+        description: |
+          The names of its substance, product and itself, joined by ` > `. A product whose
+          substance is left out, or a presentation whose product is, starts its own path (as ETL01).
+      - name: path_depth
+        description: The number of names in its path.
+      - name: parent_code
+        description: The code of its product (a presentation) or substance (a product), where its path includes it.
+      - name: chapter_code
+        description: |
+          The code of the most detailed level of `bnf__chapter` its code starts with
+          (subparagraph, else paragraph, section, chapter).
+      - name: is_generic
+        description: Whether it is a generic presentation (`AA` as characters 10 and 11 of its code).
+      - name: generic_equivalent_code
+        description: |
+          For a branded presentation, the code of its generic equivalent: the same substance,
+          `AA`, and its own last two characters as the strength and formulation. Where several
+          match, the first code (as ETL01).
+      - name: is_in_source
+        description: '{{ doc("bnf_is_in_source") }}'

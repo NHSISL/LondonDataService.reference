@@ -1,0 +1,2 @@
+ID,Active,Module_ID,Source_ID,Destination_ID,Relationship_Group,Type_ID,Characteristic_Type_ID,Modifier_ID,Source_File,In_Source_Data,Import_Date,Created_Date,Is_Latest,Effective_From,Effective_To
+11,true,999000011000000103,300,100,0,116680003,900000000000010007,900000000000451002,sct2_StatedRelationship_UKCLFull_GB1000000_20240410.txt,1,2026-11-01 00:00:00,2024-04-10 00:00:00,1,2024-04-10 00:00:00,

@@ -3,6 +3,34 @@
 ## Unreleased
 
 ### Added
+- Read code model (`models/read_codes/`, schema `read_codes`): Read v2 and CTV3 codes with their
+  terms, BNF chapters and parents, as ETL01's `dbo.ReadCodes`, with the CTV3 hierarchy read from
+  UKHFD's `Read_Codes.CV3_Hierarchy_SCD` instead of ETL01's staged copy (docs/read-codes.md). All
+  13 `Read_Codes` tables the exports name are configured (Q27).
+- SNOMED models (`models/snomed/`, schema `snomed`): concepts with preferred terms, descriptions
+  with their language reference set, every SNOMED id, and module, definition status and
+  description type names, as ETL01's `Snomed.*` and `Meta.Snomed*` tables
+  (docs/snomed.md#etl01s-snomed-tables). Sources `SNOMED.Stated_Relationship_SCD` and
+  `Text_Definition_SCD`.
+- Postcode models (`models/postcode/`, schema `postcode`): postcodes with their geography and
+  pseudo postcode, and districts and sectors, as ETL01's `dbo.Postcode` and `dbo.PartialPostcode`
+  (docs/postcode.md). Generated models for UKHFD's three pseudo postcode lists (the two
+  Commissioner Assignment Method lists keyed by `Country`: several countries share a pseudo
+  postcode).
+- Metadata refreshed (2026-12-06): the 13 `Read_Codes` tables, the pseudo postcode lists and the
+  ICD-10, OPCS-4 and PbR sources all exist; their placeholder rows are removed.
+- Sources for ICD-10 and OPCS-4 (`model: false`), to build ETL01's `dbo.Diagnosis` and
+  `dbo.Procedure` after a refresh (docs/icd10-opcs4.md). `Publish.cqc_Location` is the generated
+  `ukhd__cqc.locations` (docs/migration.md). Open questions Q26 to Q28.
+- DM+D product models (`models/dm_plus_d/`, schema `dm_plus_d`): virtual and actual medicinal
+  products and packs with their codes described and their BNF codes, as ETL01's `DM+D.*` product
+  tables, keyed by DM+D identifiers (docs/dm-plus-d.md).
+- BNF hierarchy models (`models/bnf/`, schema `bnf`): chapters to subparagraphs, and chemical
+  substances, products and presentations with paths and generic equivalents, from NHSBSA's BNF
+  codes, as ETL01's `dbo.BNF_Chapter` and `dbo.BNF_Substance_Product_Presentation` (docs/bnf.md).
+- Sources for the HRG trim points (`PbR.APC_and_OPROC`, `PbR_v2.APC_and_OPROC` and the two
+  maternity price tables, `model: false`), to build ETL01's `dbo.HRGTrimPoint` after a refresh
+  (docs/hrg.md). Open questions Q23 to Q25.
 - e-Referral models (`models/e_referral/`, schema `e_referral`): the 24 code lists in UKHD's
   EBSX03 codified fields, one table each (ETL01's 22, and `SEX` and `ADVICEAUTHORISATIONTYPE`,
   which e-RS added since), and organisation roles, service clinic types and
@@ -27,6 +55,9 @@
   UKHFD discontinued it (Q14).
 
 ### Changed
+- Open question Q29: a per-column setting to re-case chosen UKHFD columns.
+- `docs/open-questions.md` records two decisions: SNOMED models use only rows still in the source
+  where they choose between rows, and a concept's preferred term keeps ETL01's rule.
 - **Every table moves.** Each UKHD schema is built in a schema of its own, `ukhd__<schema>`
   (config/ukhd.yml `output_schema`), not all in `ukhd`, and tables are named without their
   schema: `ukhd.data_dictionary__treatment_function_code` is now
@@ -65,6 +96,24 @@
   from databases that have it.
 
 ### Fixed
+- `organisation__successor.successor_type` kept ODS's spelling, and one ODS row has
+  `predecessor` in lower case: the build failed its accepted values test, and a `successor` link
+  in lower case would have been left out of the final-successor chain and the tree. The type is
+  now always `Successor` or `Predecessor` (Snowflake compares text with case; ETL01's SQL Server
+  did not).
+- `read_codes__read_code` gains ETL01's two other parents: `read_v2_parent_read_code` and
+  `ctv3_parent_read_code` (its `SK_ReadCodeParentID_ReadV2` and `_CTV3`), with synthetic codes
+  whose parents differ in each terminology.
+- `docs/read-codes.md` said ETL01 ranked a code's parents in no order; it used the same order as
+  the model, by `Created_Date`. `docs/postcode.md` now describes
+  `ODS.Postcode_Country_Pseudo_Codes_SCD` from its columns.
+- `snomed__description`, `snomed__concept` and `snomed__metadata_concept` could choose a language
+  membership, preferred term or name UKHD no longer loads, if its last version was active; they
+  now prefer rows still in the source, as the transitive closure does.
+- The integration tests enable only the five Read code models `read_codes__read_code` reads, so
+  newly configured `Read_Codes` tables don't need synthetic data.
+- `docs/postcode.md` listed the pseudo postcode rule's `ZZ99` case first; it is last, as in the
+  model and ETL01.
 - `sct_description.description_type` used language memberships UKHD no longer loads if their last
   version was active; it now uses only memberships still in the source.
 - `effective_time` (`snomed_effective_time`) read a date from a file name not ending `.txt`; it is
@@ -94,6 +143,13 @@
 ## 0.1.0 (unreleased)
 
 ### Fixed
+- `snomed__description`, `snomed__concept` and `snomed__metadata_concept` could choose a language
+  membership, preferred term or name UKHD no longer loads, if its last version was active; they
+  now prefer rows still in the source, as the transitive closure does.
+- The integration tests enable only the five Read code models `read_codes__read_code` reads, so
+  newly configured `Read_Codes` tables don't need synthetic data.
+- `docs/postcode.md` listed the pseudo postcode rule's `ZZ99` case first; it is last, as in the
+  model and ETL01.
 - `check_environment` said a role lacked the `WRITER` database role when it had it: Snowflake's
   `IS_DATABASE_ROLE_IN_SESSION` answers FALSE for a qualified name (`DB.WRITER`) and needs the
   bare name, looked up in the current database.

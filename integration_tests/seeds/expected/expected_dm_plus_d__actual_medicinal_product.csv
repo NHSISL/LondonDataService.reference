@@ -1,0 +1,3 @@
+apid,vpid,name,bnf_code,bnf_subparagraph_code,supplier_code,supplier,flavour_code,flavour,availability_restriction_code,availability_restriction,is_invalid,combination_product_code,is_combination_product,is_component_only_product,is_in_source,effective_from
+2001,1001,Examplamol 500mg tablets (Example Pharma Ltd),04070101,0407011,3001,Example Pharma Ltd,,,1,No restriction,false,1,true,false,true,2026-01-01 00:00:00
+2002,1002,Examplamol mint component,,,3001,Example Pharma Ltd,5,Mint,,,true,,false,false,true,2026-01-01 00:00:00

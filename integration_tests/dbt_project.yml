@@ -44,6 +44,14 @@ seeds:
         +schema: MSOA_Names
       Ordnance_Survey:
         +schema: Ordnance_Survey
+      DMPlusD:
+        +schema: DMPlusD
+      Read_Codes:
+        +schema: Read_Codes
+      ODS:
+        +schema: ODS
+      BNF:
+        +schema: BNF
   # The package's real hosted provider list and anchors name real organisations; the synthetic
   # stand-ins in seeds/organisation/ name the synthetic ones.
   lds_reference:
@@ -61,6 +69,15 @@ models:
   # can't build here: these tests build the models generated from the synthetic tables instead.
   # Its hand-written models (organisation/) build here, over those.
   lds_reference:
+    # DuckDB schema names ignore case, so the package's bnf, read_codes and snomed schemas would be
+    # the synthetic share's BNF, Read_Codes and SNOMED schemas here (in Snowflake the share is
+    # another database).
+    bnf:
+      +schema: bnf_models
+    read_codes:
+      +schema: read_codes_models
+    snomed:
+      +schema: snomed_models
     ukhd:
       +enabled: false
       # The package's own ODS_API models, over the synthetic ODS_API tables (configured here as
@@ -68,18 +85,14 @@ models:
       ods_api:
         +enabled: true
         +materialized: table
-      # Likewise the EBSX, SNOMED and MSOA name models the hand-written e_referral/,
-      # snomed_reporting_model/ and geography/ models read.
+      # Likewise the EBSX, SNOMED, MSOA name, DM+D, BNF, Read code and postcode models the
+      # hand-written models read.
       ebsx:
         +enabled: true
         +materialized: table
       snomed:
         +enabled: true
         +materialized: table
-        snomed__stated_relationship:
-          +enabled: false
-        snomed__text_definition:
-          +enabled: false
         snomed__ref_set_complex_map:
           +enabled: false
       snomed_history_aid:
@@ -88,6 +101,34 @@ models:
       msoa_names:
         +enabled: true
         +materialized: table
+      dm_plus_d:
+        +enabled: true
+        +materialized: table
+        dm_plus_d__ampp_combination_pack_content:
+          +enabled: false
+        dm_plus_d__vmpp_combination_pack_content:
+          +enabled: false
+        dm_plus_d__vtm_virtual_therapeutic_moiety:
+          +enabled: false
+      bnf:
+        +enabled: true
+        +materialized: table
+      read_codes:
+        +materialized: table
+        read_codes__cv2:
+          +enabled: true
+        read_codes__cv2_bnf_map:
+          +enabled: true
+        read_codes__cv3_description:
+          +enabled: true
+        read_codes__cv3_hierarchy:
+          +enabled: true
+        read_codes__cv3_terms:
+          +enabled: true
+      ods:
+        ods__postcode_grid_refs_eng_wal_sco_and_ni:
+          +enabled: true
+          +materialized: table
 
 sources:
   lds_reference:

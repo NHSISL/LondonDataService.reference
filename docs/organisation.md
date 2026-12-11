@@ -42,7 +42,9 @@ Each link places a child organisation under a parent for a period:
   so on), over the earliest start and latest end of the relationship's legal and operational
   periods; open where ODS gives no date.
 - **Successions** (`SU1`): an organisation under its final successor, for all time, so the
-  successor inherits its history.
+  successor inherits its history. ODS spells a succession's type in either case (`predecessor`
+  as well as `Predecessor`); `successor_type` is always `Successor` or `Predecessor`, so a link
+  in lower case is followed too (ETL01's SQL Server compared without case).
 - **Hosting** (`HO1`): a hosted provider under its host commissioner, for the hosting period.
 
 Links are merged per child, parent and type (earliest start, latest end). Rules in
