@@ -130,6 +130,36 @@ models:
       - name: provenance
         description: How the pair was derived (NHS Digital's provenance code).
 
+  - name: snomed_reporting_model__sct_query_closure
+    description: |
+      Each concept with everything below it, active and inactive: the rows of
+      `snomed_reporting_model__sct_transitive_closure` (the current hierarchy) and of
+      `snomed_reporting_model__sct_query`, NHS Digital's Query Table (pairs the current hierarchy
+      no longer links: inactive concepts with every active ancestor, and inactive concepts with
+      today's concepts below them). To find a concept's descendants, including inactive ones in
+      older records, or to run a code list written with an inactive concept, select distinct
+      `sub_type_id` filtered on `super_type_id`, as NHS England advises (docs/snomed.md). A view.
+    config:
+      materialized: view
+    data_tests:
+      - lds_reference.unique_key:
+          arguments:
+            columns: [super_type_id, sub_type_id, is_from_query_table]
+    columns:
+      - name: super_type_id
+        description: A concept, active or inactive.
+        data_tests: [not_null]
+      - name: sub_type_id
+        description: A concept below it.
+        data_tests: [not_null]
+      - name: provenance
+        description: |
+          For a Query Table row, how sure the pair is: 0 always true, 1 usually true, 2 only
+          approximately known, 3 the inactive concept had several meanings (all returned). Null
+          for a closure row. Every value is kept; filter on it to leave out the less certain.
+      - name: is_from_query_table
+        description: Whether the row is from the Query Table (an inactive concept), else the closure.
+
   - name: snomed_reporting_model__sct_refset_lang
     description: |
       SNOMED CT language reference set members in NHS Digital's reporting model shape (ETL01

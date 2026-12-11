@@ -13,6 +13,7 @@ snake_case (`effective_time`, `ref_set_id`); booleans are `is_…`.
 | `snomed_reporting_model__sct_description` | `snomed__descriptions`, `snomed__ref_set_language` | `SCT_Description` |
 | `snomed_reporting_model__sct_history` | `snomed_history_aid__history_substitution_table_concepts` | `SCT_History` |
 | `snomed_reporting_model__sct_query` | `snomed_history_aid__query_table_core_uk` | `SCT_Query` |
+| `snomed_reporting_model__sct_query_closure` | `sct_transitive_closure`, `sct_query` | None: added ([below](#finding-inactive-descendants)) |
 | `snomed_reporting_model__sct_refset_lang` | `snomed__ref_set_language` | `SCT_RefSet_Lang` |
 | `snomed_reporting_model__sct_refset_simple` | `snomed__ref_set_simple` | `SCT_RefSet_Simple` |
 | `snomed_reporting_model__sct_relationship` | `snomed__relationships` | `SCT_Relationship` |
@@ -42,6 +43,56 @@ missing, which would mean more steps are needed.
 ETL01's query also left two kinds of extra row: the root concept (138875005) with super type
 `-1`, and each top-level concept (a child of the root) with itself as super type. They are kept
 for parity while `lds_reference_snomed_closure_etl01_rows` is true (open question Q21).
+
+## Finding inactive descendants
+
+When a concept is made inactive its IS-A relationships are too, so it drops out of the transitive
+closure. A search for a concept and its descendants then misses records coded with it, and a code
+list written with it finds nothing below it. NHS Digital's Query Table (`SCT_Query`) covers both:
+it is shaped as the closure (super type, sub type), and pairs concepts the current hierarchy no
+longer links. NHS England's *Terminology Database Tables, SNOMED CT in Primary Care* (2022)
+advises using the two together: filter each on the concept searched for, and union the results.
+
+In UKHD's December 2026 data its 42,781,136 rows were:
+
+| Sub type | Super type | Rows | For |
+|---|---|---|---|
+| Inactive | Any (not counted) | 15,150,699 | Finding records coded with an inactive concept: each is paired with every ancestor, not just the nearest (a median of 35 super types) |
+| Active | Inactive | 27,352,210 | Running a code list written with an inactive concept: it is paired with today's concepts below it |
+| Active | Active | 277,382 | Pairs not in the current closure but for 8,448: see below |
+| Not in UKHD's concept table | | 845 | |
+
+The 268,934 pairs of two active concepts that the closure doesn't hold are almost all
+approximate: 183,185 have provenance 2 and 82,912 provenance 3, leaving 1,762 with provenance 0
+and 1,075 with 1. They aren't from relationships the closure drops: UKHD flags every active IS-A
+relationship as in its latest load (1,621,067 in December 2026). Nor are they old: UKHD's rows for
+them took effect from 2020 to 2026. Samples look like links made through an inactive concept with
+an uncertain history, such as *Laboratory procedure* above *Flurazepam measurement*, or a UK drug
+extension product below an unrelated substance. NHS Digital doesn't publish how it builds the
+table beyond a transitive closure "taking into account the History Substitutions Table and other
+data", so the provenance filter below is the way to leave them out.
+
+`snomed_reporting_model__sct_query_closure` is that union, as a view: the closure's rows
+(`is_from_query_table` false, `provenance` null) and every row of the Query Table
+(`is_from_query_table` true). Not only the rows UKHD flags as in its latest load, unlike the
+closure's relationships: it flags few of this table's rows (18,432 in December 2026), so the flag
+doesn't say which pairs NHS Digital still publishes. Everything below a concept, active and
+inactive, whether the concept is current or from an older code list:
+
+```sql
+select distinct sub_type_id
+from snomed_reporting_model.sct_query_closure
+where super_type_id = 195967001  -- |Asthma (disorder)|
+```
+
+`distinct`, because a few pairs are in both parts. For Asthma, in December 2026, this gives 129
+active descendants from the closure and 54 inactive ones from the Query Table, among them the
+three NHS England's guidance names (389146007, 689431000000102, 644281000000107).
+
+Every `provenance` is kept: 0 means the pair is always true, 1 usually true, 2 only approximately
+known, 3 that the inactive concept had several meanings. Add `and coalesce(provenance, 0) <= 1`
+(say) to leave out the less certain pairs. The closure does not pair a concept with itself (but
+for ETL01's extra rows): add the concept searched for if it is wanted too.
 
 ## Differences from ETL01
 

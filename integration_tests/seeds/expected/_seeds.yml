@@ -459,3 +459,10 @@ seeds:
         source_table: varchar
         is_in_source: boolean
         effective_from: timestamp
+  - name: expected_snomed_reporting_model__sct_query_closure
+    config:
+      column_types:
+        super_type_id: bigint
+        sub_type_id: bigint
+        provenance: bigint
+        is_from_query_table: boolean
