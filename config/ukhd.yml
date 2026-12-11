@@ -174,7 +174,7 @@ tables:
   - { schema: OPCS4, table: Meta_Data, model: false }
   - { schema: OPCS4, table: OPCS4_Chapter, model: false }
   # Each 3-character code's chapter and subchapter (overflow codes: docs/icd10-opcs4.md).
-  - { schema: OPCS4, table: Codes_With_Chapters_And_SubChapters_SCD, model: false }
+  - { schema: OPCS4, table: Codes_With_Chapters_And_SubChapters_SCD, source_db: UKHF, model: false }
   - { schema: Other, table: CCG_To_STP_Map_SCD }
   - { schema: PbR, table: All_HRGs_SCD }
   # HRG trim points (ETL01 dbo.HRGTrimPoint): no SCD columns, sources for a hand-written model.
