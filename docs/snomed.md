@@ -13,6 +13,7 @@ snake_case (`effective_time`, `ref_set_id`); booleans are `is_…`.
 | `snomed_reporting_model__sct_description` | `snomed__descriptions`, `snomed__ref_set_language` | `SCT_Description` |
 | `snomed_reporting_model__sct_history` | `snomed_history_aid__history_substitution_table_concepts` | `SCT_History` |
 | `snomed_reporting_model__sct_query` | `snomed_history_aid__query_table_core_uk` | `SCT_Query` |
+| `snomed_reporting_model__sct_query_closure` | `sct_transitive_closure`, `snomed_history_aid__query_table_core_uk` | None: added ([below](#finding-inactive-descendants)) |
 | `snomed_reporting_model__sct_refset_lang` | `snomed__ref_set_language` | `SCT_RefSet_Lang` |
 | `snomed_reporting_model__sct_refset_simple` | `snomed__ref_set_simple` | `SCT_RefSet_Simple` |
 | `snomed_reporting_model__sct_relationship` | `snomed__relationships` | `SCT_Relationship` |
@@ -42,6 +43,35 @@ missing, which would mean more steps are needed.
 ETL01's query also left two kinds of extra row: the root concept (138875005) with super type
 `-1`, and each top-level concept (a child of the root) with itself as super type. They are kept
 for parity while `lds_reference_snomed_closure_etl01_rows` is true (open question Q21).
+
+## Finding inactive descendants
+
+When a concept is made inactive its IS-A relationships are too, so it drops out of the transitive
+closure, and a search for a concept and its descendants misses records coded with it. NHS
+Digital's Query Table (`SCT_Query`) holds those concepts: it is shaped as the closure, each
+inactive concept with every active ancestor, not just the nearest (in December 2026 a median of 35
+ancestors each). NHS England's *Terminology Database Tables, SNOMED CT in Primary Care* (2022)
+advises using the two together: filter each on the concept searched for, and union the results.
+
+`snomed_reporting_model__sct_query_closure` is that union, as a view: the closure's rows
+(`is_from_query_table` false, `provenance` null) and the Query Table's rows still in UKHD's latest
+load (`is_from_query_table` true). A concept's descendants, active and inactive:
+
+```sql
+select sub_type_id
+from snomed_reporting_model.sct_query_closure
+where super_type_id = 195967001  -- |Asthma (disorder)|
+```
+
+Every `provenance` is kept: 0 means the pair is always true, 1 usually true, 2 only approximately
+known, 3 that the inactive concept had several meanings. Add `and coalesce(provenance, 0) <= 1`
+(say) to leave out the less certain pairs. The closure does not pair a concept with itself (but
+for ETL01's extra rows): add the concept searched for if it is wanted too.
+
+UKHD's Query Table appears to be from an older SNOMED release than its concept table (not yet
+checked against their release dates): in December 2026, 118,787 of its 215,237 super types were
+concepts the current release has made inactive, so they are not in the closure. Its rows are kept as NHS Digital published them; an inactive concept is
+not also linked to the ancestors its super types have in the current hierarchy.
 
 ## Differences from ETL01
 
