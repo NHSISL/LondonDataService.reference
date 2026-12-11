@@ -95,6 +95,11 @@
   from databases that have it.
 
 ### Fixed
+- `organisation__successor.successor_type` kept ODS's spelling, and one ODS row has
+  `predecessor` in lower case: the build failed its accepted values test, and a `successor` link
+  in lower case would have been left out of the final-successor chain and the tree. The type is
+  now always `Successor` or `Predecessor` (Snowflake compares text with case; ETL01's SQL Server
+  did not).
 - `read_codes__read_code` gains ETL01's two other parents: `read_v2_parent_read_code` and
   `ctv3_parent_read_code` (its `SK_ReadCodeParentID_ReadV2` and `_CTV3`), with synthetic codes
   whose parents differ in each terminology.

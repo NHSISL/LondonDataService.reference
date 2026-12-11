@@ -2,3 +2,6 @@ organisation_code,organisation_code_successor,successor_type,successor_primary_r
 99A,99B,Predecessor,RO98,HSCIC,2020-04-01,99B,3002
 99B,99A,Successor,RO98,HSCIC,2020-04-01,99A,3001
 99C,99B,Successor,RO98,HSCIC,2018-04-01,99A,3003
+99D,99E,Successor,RO98,HSCIC,2021-04-01,99E,3004
+99E,99D,Predecessor,RO98,HSCIC,2021-04-01,99D,3005
+99F,99D,Successor,RO98,HSCIC,2019-04-01,99E,3006
