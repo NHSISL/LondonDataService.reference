@@ -1,7 +1,8 @@
 # Open questions
 
-Decisions still to make. Until one is made, the current behaviour stands and is put behind
-configuration where it can be. When an item is decided, move it to "Resolved" with the outcome.
+Decisions still to make about existing features. Until one is made, the current behaviour stands
+and is put behind configuration where it can be. When an item is decided, move it to "Resolved"
+with the outcome. New or better functionality is in [feature-improvements.md](feature-improvements.md).
 
 | ID | Question | Current behaviour |
 |---|---|---|

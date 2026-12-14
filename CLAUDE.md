@@ -11,7 +11,8 @@ ETL01 "Dictionary" service. Read `README.md`, then `docs/design.md`.
   generator, run `lds-reference generate` (and in `integration_tests/` too), commit both.
 - Only tables listed in `config/ukhd.yml` get models; never add tables nobody asked for.
 - Undecided items are in `docs/open-questions.md`: put them behind configuration, never invent
-  values. List assumed values in `docs/placeholders.md`.
+  values. List assumed values in `docs/placeholders.md`. Ideas for new or better functionality go
+  in `docs/feature-improvements.md`, not open questions.
 - Never run anything against a Snowflake account (`lds-reference refresh` without `--from-csv`,
   `dbt` with `profiles/`) unless told which account and role to use.
 - Account-specific names (accounts, databases, roles, warehouses) come from environment variables;

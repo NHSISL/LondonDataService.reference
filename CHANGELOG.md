@@ -3,6 +3,9 @@
 ## Unreleased
 
 ### Added
+- `docs/feature-improvements.md`: functionality to add or improve, kept apart from open questions
+  about existing features. F1, cover every ETL01 Dictionary product; F2, reference products next to
+  the datasets that use them (secure views made by the engine over a published catalogue).
 - `snomed_reporting_model__sct_query_closure`, a view: the SNOMED transitive closure and NHS
   Digital's Query Table together, so a filter on one concept finds its active and inactive
   descendants, or runs a code list written with an inactive concept, with every Query Table row
