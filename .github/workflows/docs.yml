@@ -1,6 +1,7 @@
 # Publishes the dbt docs site for main to GitHub Pages (docs/dbt-docs.md).
 # Runs only on pushes to main, never on pull requests. It holds no secrets and never reaches
-# Snowflake: scripts/build-docs.sh parses the project with placeholder connection values.
+# Snowflake: scripts/build-docs.sh parses the project with placeholder connection values, and
+# column types come from the integration tests' DuckDB build.
 name: docs
 
 on:
@@ -26,9 +27,19 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-dev.txt
       - name: Install
-        run: pip install -r requirements-dev.txt
+        run: pip install -r requirements-dev.txt && pip install -e .
+      # Column types for the site: the integration tests' DuckDB build, from synthetic data.
+      - name: Build the integration tests on DuckDB
+        working-directory: integration_tests
+        env:
+          DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+        run: |
+          dbt deps
+          dbt seed --profiles-dir .
+          dbt run --profiles-dir .
+          dbt docs generate --profiles-dir .
       - name: Build the dbt docs site
-        run: scripts/build-docs.sh site
+        run: scripts/build-docs.sh --types-from integration_tests/target/catalog.json site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
