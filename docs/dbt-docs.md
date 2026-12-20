@@ -50,3 +50,27 @@ releases, it could be built from the latest release tag instead.
 
 Once per repository, an admin sets Settings, Pages, Source to **GitHub Actions**. Until then the
 workflow's deploy job fails.
+
+## Trying dbt v2
+
+dbt v2 (the Fusion engine) builds a newer docs site. The `docs-v2-trial` workflow
+([`.github/workflows/docs-v2-trial.yml`](../.github/workflows/docs-v2-trial.yml)) builds it with the
+latest v2 release, without a warehouse, and uploads it as the run's `dbt-v2-docs-site` artifact; it
+never deploys. Run it by hand (Actions, docs-v2-trial, Run workflow). Development and the published
+site stay on dbt Core (issue [#17](https://github.com/NHSISL/LondonDataService.reference/issues/17);
+the whole project on v2 is [#16](https://github.com/NHSISL/LondonDataService.reference/issues/16)).
+
+What the trial found (dbt 2.0.20, December 2026):
+
+- `dbt compile --static-analysis off` compiles all 555 nodes with placeholder connection values,
+  and `dbt docs generate --no-compile --output-dir site` writes the site.
+- `--static-analysis strict`, which gives column types and column-level lineage, signs in to the
+  warehouse to read source schemas, so the trial doesn't use it. The v2 site has no column types
+  until they are declared in the YAML ([#18](https://github.com/NHSISL/LondonDataService.reference/issues/18)):
+  it doesn't read the DuckDB catalog.
+- The site's `dbt_rt` tables hold the run's own details (arguments, target, git commit, query log);
+  the workflow empties them, keeping their columns so the site loads. Its other tables hold only
+  environment variable names, the project's `vars`, and the git commit and branch.
+
+To look at it, download the artifact, unzip it, run `python -m http.server` in its folder and open
+<http://localhost:8000>: the site loads its data over HTTP.

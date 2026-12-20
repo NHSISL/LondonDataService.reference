@@ -1,11 +1,13 @@
-# Trial: build the dbt docs site with dbt v2 (Fusion) instead of dbt Core, without a warehouse.
-# Build only: it uploads the site as a run artifact and never deploys to Pages. Holds no secrets;
-# the connection values are placeholders, as in scripts/build-docs.sh.
+# Trial: build the dbt docs site with dbt v2 (Fusion) instead of dbt Core, without a warehouse
+# (docs/dbt-docs.md#trying-dbt-v2, issue #17). Build only: it uploads the site as a run artifact
+# and never deploys to Pages. Holds no secrets; the connection values are placeholders, as in
+# scripts/build-docs.sh. Run it by hand (Actions, docs-v2-trial, Run workflow); it also runs on a
+# pull request that changes it.
 name: docs-v2-trial
 
 on:
-  push:
-    branches: [claude/dbt-v2-docs]
+  pull_request:
+    paths: [.github/workflows/docs-v2-trial.yml]
   workflow_dispatch:
 
 permissions:
