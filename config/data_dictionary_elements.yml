@@ -1,0 +1,87 @@
+# The coded data elements of CDS v6-3 (outpatients, type 020; admitted patient care, types 120 to
+# 200), from the NHS Data Dictionary (Dec 2026), and the UKHFD table that holds each one's codes.
+# Every element is presented (owner, Dec 2026): an element whose `ukhd_table` is null has no table
+# found yet. `is_new: true` marks the 44 that ETL01 had no table for. Codes, formats and the
+# messages that carry each element: docs/cds-v6-3.md. Not read by the generator;
+# tools/tests/test_etl01_dictionary.py checks that each `ukhd_table` is configured in ukhd.yml.
+# Elements without a code list of their own (UCUM units, FHIR data absent reason, the scheme in use
+# fields, ETHNIC CATEGORY 2021, ORGAN SUPPORT MAXIMUM) are not listed.
+
+elements:
+  - { element: "ACTIVITY LOCATION TYPE CODE", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: "Data_Dictionary.Activity_Location_Type_Code_SCD" }
+  - { element: "ACTIVITY TREATMENT FUNCTION CODE", attribute: "TREATMENT FUNCTION CODE", cds_types: ["020", "120", "130", "140", "180", "190", "200"], ukhd_table: "Data_Dictionary.Treatment_Function_Code_SCD" }
+  - { element: "ADMINISTRATIVE CATEGORY CODE", cds_types: ["020"], ukhd_table: null }
+  - { element: "ADMINISTRATIVE CATEGORY CODE (ON ADMISSION)", attribute: "ADMINISTRATIVE CATEGORY CODE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "ADMISSION SOURCE (HOSPITAL PROVIDER SPELL)", attribute: "ADMISSION SOURCE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "ANAESTHETIC GIVEN DURING LABOUR OR DELIVERY CODE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "ANAESTHETIC GIVEN POST LABOUR OR DELIVERY CODE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "APPOINTMENT BOOKED REASON", cds_types: ["020"], ukhd_table: null, is_new: true }
+  - { element: "ATTENDANCE STATUS", cds_types: ["020"], ukhd_table: null }
+  - { element: "CARE PROFESSIONAL MAIN SPECIALTY CODE", attribute: "MAIN SPECIALTY CODE", cds_types: ["020", "120", "130", "140", "180", "190", "200"], ukhd_table: "Data_Dictionary.Main_Specialty_Code_SCD" }
+  - { element: "CARER SUPPORT INDICATOR", cds_types: ["020", "130", "140", "160", "190", "200"], ukhd_table: null }
+  - { element: "CONSULTATION MECHANISM", cds_types: ["020"], ukhd_table: null, is_new: true }
+  - { element: "CONSULTATION TYPE", cds_types: ["020"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE ACTIVITY CODE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE ADMISSION SOURCE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE ADMISSION TYPE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE DISCHARGE DESTINATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE DISCHARGE LOCATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE DISCHARGE STATUS", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE LEVEL", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE SOURCE LOCATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE UNIT BED CONFIGURATION", attribute: "UNIT BED CONFIGURATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "CRITICAL CARE UNIT FUNCTION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "DELIVERY METHOD CODE", attribute: "DELIVERY METHOD", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "DELIVERY PLACE CHANGE REASON CODE", attribute: "DELIVERY PLACE CHANGE REASON", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "DELIVERY PLACE TYPE CODE (ACTUAL)", attribute: "ACTUAL DELIVERY PLACE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "DELIVERY PLACE TYPE CODE (INTENDED)", attribute: "INTENDED DELIVERY PLACE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "DESTINATION OF DISCHARGE (HOSPITAL PROVIDER SPELL)", attribute: "DESTINATION OF DISCHARGE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "DIRECT ACCESS REFERRAL INDICATOR", cds_types: ["020", "130", "190"], ukhd_table: null, is_new: true }
+  - { element: "DISCHARGED TO NHS AT HOME SERVICE INDICATOR", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "EMED3 FIT NOTE FOLLOW UP ASSESSMENT REQUIRED INDICATOR", cds_types: ["020", "130", "190"], ukhd_table: null, is_new: true }
+  - { element: "EMED3 FIT NOTE ISSUER", cds_types: ["020", "130", "190"], ukhd_table: null, is_new: true }
+  - { element: "ETHNIC CATEGORY", attribute: "ETHNIC CATEGORY CODE 2001", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: null }
+  - { element: "FIRST ATTENDANCE CODE", attribute: "FIRST ATTENDANCE", cds_types: ["020"], ukhd_table: null }
+  - { element: "FIRST REGULAR DAY OR NIGHT ADMISSION CODE", attribute: "FIRST REGULAR DAY OR NIGHT ADMISSION", cds_types: ["130", "190"], ukhd_table: null }
+  - { element: "INTENDED MANAGEMENT CODE", attribute: "INTENDED MANAGEMENT", cds_types: ["130", "190"], ukhd_table: "Data_Dictionary.Intended_Management_SCD" }
+  - { element: "LABOUR OR DELIVERY ONSET METHOD CODE", attribute: "LABOUR OR DELIVERY ONSET METHOD", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "LAST EPISODE IN SPELL INDICATOR CODE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "LIVE OR STILL BIRTH CODE", attribute: "LIVE OR STILL BIRTH", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "MENTAL HEALTH ACT LEGAL STATUS CLASSIFICATION CODE (ON ADMISSION)", cds_types: ["130", "140", "190", "200"], ukhd_table: "Data_Dictionary.Mental_Health_Act_Legal_Status_Classification_Code_SCD" }
+  - { element: "METHOD OF ADMISSION (HOSPITAL PROVIDER SPELL)", attribute: "METHOD OF ADMISSION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "METHOD OF DISCHARGE (HOSPITAL PROVIDER SPELL)", attribute: "METHOD OF DISCHARGE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "MULTI-PROFESSIONAL OR MULTI-DISCIPLINARY INDICATION CODE (NATIONAL TARIFF PAYMENT SYSTEM)", attribute: "MULTI-PROFESSIONAL OR MULTI-DISCIPLINARY INDICATION CODE", cds_types: ["020"], ukhd_table: null, is_new: true }
+  - { element: "NEONATAL LEVEL OF CARE CODE", attribute: "NEONATAL LEVEL OF CARE", cds_types: ["120", "130", "180", "190"], ukhd_table: null }
+  - { element: "NHS NUMBER STATUS INDICATOR CODE", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "NHS NUMBER STATUS INDICATOR CODE (BABY)", attribute: "NHS NUMBER STATUS INDICATOR CODE", cds_types: ["140", "160", "200"], ukhd_table: null, is_new: true }
+  - { element: "NHS NUMBER STATUS INDICATOR CODE (MOTHER)", attribute: "NHS NUMBER STATUS INDICATOR CODE", cds_types: ["120", "150", "180"], ukhd_table: null, is_new: true }
+  - { element: "NUMBER OF BABIES INDICATION CODE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "ORGAN SYSTEM SUPPORTED", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "OUT-PATIENT ATTENDANCE OUTCOME", cds_types: ["020"], ukhd_table: null }
+  - { element: "OVERSEAS VISITOR CHARGING CATEGORY", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "OVERSEAS VISITOR CHARGING CATEGORY AT CDS ACTIVITY DATE", cds_types: ["020", "120", "140", "150", "160", "180", "200"], ukhd_table: null }
+  - { element: "PATIENT CLASSIFICATION CODE", attribute: "PATIENT CLASSIFICATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "PATIENT ON PATIENT INITIATED OUT-PATIENT FOLLOW UP PATHWAY INDICATOR AT CDS ACTIVITY DATE", attribute: "PATIENT ON PATIENT INITIATED OUT-PATIENT FOLLOW UP PATHWAY INDICATOR", cds_types: ["020"], ukhd_table: null, is_new: true }
+  - { element: "PATIENT SUBJECT TO REMOTE MONITORING INDICATOR AT CDS ACTIVITY DATE", attribute: "PATIENT SUBJECT TO REMOTE MONITORING INDICATOR", cds_types: ["020"], ukhd_table: null, is_new: true }
+  - { element: "PERSON MARITAL STATUS", cds_types: ["130", "140", "160", "190", "200"], ukhd_table: null }
+  - { element: "PERSON PHENOTYPIC SEX", attribute: "PERSON PHENOTYPIC SEX CLASSIFICATION", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null }
+  - { element: "PERSON STATED GENDER CODE", cds_types: ["020", "130", "140", "160", "190", "200"], ukhd_table: null }
+  - { element: "PRESENT ON ADMISSION INDICATOR", cds_types: ["130", "190"], ukhd_table: null, is_new: true }
+  - { element: "PRIORITY TYPE CODE", attribute: "PRIORITY TYPE", cds_types: ["020"], ukhd_table: null }
+  - { element: "PROFESSIONAL REGISTRATION ISSUER CODE", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: null }
+  - { element: "PSYCHIATRIC PATIENT STATUS CODE", attribute: "PSYCHIATRIC PATIENT STATUS", cds_types: ["130", "140", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "REFERRAL TO TREATMENT PERIOD STATUS", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: "Data_Dictionary.Referral_To_Treatment_Period_Status_SCD" }
+  - { element: "REFERRED BY FIRST CONTACT PRACTITIONER INDICATOR", cds_types: ["020"], ukhd_table: null, is_new: true }
+  - { element: "REHABILITATION ASSESSMENT TEAM TYPE", cds_types: ["020", "130", "140", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "RESPONSIBLE CARE PROFESSIONAL INDICATOR", cds_types: ["020", "120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "RESUSCITATION METHOD CODE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "SERVICE TYPE REQUESTED CODE", attribute: "SERVICE TYPE REQUESTED", cds_types: ["020"], ukhd_table: "Data_Dictionary.Service_Type_Requested_SCD" }
+  - { element: "SOURCE OF REFERRAL FOR OUT-PATIENTS", cds_types: ["020"], ukhd_table: "Data_Dictionary.Source_Of_Referral_For_Out_Patients_SCD" }
+  - { element: "STATUS OF PERSON CONDUCTING DELIVERY CODE", attribute: "STATUS OF PERSON CONDUCTING DELIVERY", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
+  - { element: "WARD INTENDED AGE GROUP", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "WARD INTENDED CLINICAL CARE INTENSITY", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "WARD INTENDED DAY PERIOD AVAILABILITY", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "WARD INTENDED NIGHT PERIOD AVAILABILITY", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "WARD INTENDED SEX OF PATIENTS", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "WARD SECURITY LEVEL", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
+  - { element: "WITHHELD IDENTITY REASON", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: null, is_new: true }

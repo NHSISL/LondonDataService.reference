@@ -42,6 +42,20 @@ read by the generator or dbt; `tools/tests/test_etl01_dictionary.py` checks it.
 | `tables[].note` | Optional: what to check or how to rebuild it |
 | `tables[].data_elements` | Optional: the NHS Data Dictionary elements that carry the table's codes (CDS v6-3 for SUS) |
 
+## `config/data_dictionary_elements.yml`
+
+The coded CDS v6-3 data elements and the UKHFD table that holds each one's codes
+([cds-v6-3.md](cds-v6-3.md)). Not read by the generator; a test checks each table is configured in
+`config/ukhd.yml`.
+
+| Setting | Meaning |
+|---|---|
+| `elements[].element` | The data element, as the NHS Data Dictionary names it |
+| `elements[].attribute` | The attribute it is the same as, where its name differs |
+| `elements[].cds_types` | The CDS v6-3 message types that carry it |
+| `elements[].ukhd_table` | `Schema.Table` in UKHFD; null until found (Q40) |
+| `elements[].is_new` | True for an element ETL01 had no table for |
+
 ## dbt variables (`dbt_project.yml`)
 
 | Variable | Default | Meaning |

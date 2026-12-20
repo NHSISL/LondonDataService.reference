@@ -38,11 +38,12 @@ with the outcome. New or better functionality is in [feature-improvements.md](fe
 | Q36 | Units: UCUM is required. Are ETL01's own unit tables (`dbo.Unit`, `UnitAlternativeSymbol`, `UnitConversion`, `UnitMapping`, which map local labels and conversions to units) also wanted, or does UCUM replace them? Where does UCUM come from (UKHFD doesn't list it in the tables configured so far)? | Not built; all seven are required in the map |
 | Q37 | MHSDS is active. Are the mental health care cluster tables (`MH.PbrCareCluster`, `EndReason`, `Review`, `ReviewPeriod`, `SuperClass`) still wanted? Clusters were withdrawn nationally, but older MHSDS data carries them | Required in the map, as `mhsds` |
 | Q38 | ETL01 tables `sus` uses that no CDS v6-3 APC or OP message carries: `dbo.OperationStatus`, `OP.MedicalStaffTypeSeeingPatient`, `dbo.Language`, `dbo.Consultant`, `dbo.ConsultantProvider`, and SUS's or ETL01's derivations `dbo.SUSTariffTypes`, `IP.AdmissionType`. Does the SUS data held (its output, or older CDS versions) still carry them? | `dbo.Language` moved to `primary_care` only; the others stay required in the map |
-| Q39 | The 44 coded CDS v6-3 elements ETL01 had no table for (critical care, maternity, outpatient consultation, ward and status codes; [cds-v6-3.md](cds-v6-3.md)). Present them too, from UKHFD's `Data_Dictionary` schema where it has them? | Not presented; the map covers ETL01's tables only |
+| Q40 | UKHFD's tables for the 69 coded CDS v6-3 elements with none found yet (`ukhd_table: null` in `config/data_dictionary_elements.yml`). Needs the `Data_Dictionary` tables in `Release_Details.All_Available_Tables`. Any element UKHFD lacks: a seed from the NHS Data Dictionary page instead, or leave it out? | Not presented until a table is found |
 ## Resolved
 
 | Decision |
 |---|
+| Coded CDS v6-3 elements (Dec 2026): all are presented, including the 44 ETL01 had no table for (was Q39); tracked in `config/data_dictionary_elements.yml` ([cds-v6-3.md](cds-v6-3.md)) |
 | ETL01 Dictionary tables (Dec 2026): no surrogate keys in the new build; a table is rebuilt only if an active dataset relies on it. Active: SUS (APC and OP), MHSDS, UCUM. Not active: MHLDDS; commissioner attribution (it was for the 2020/21 CCG to ICB merges); F&A and SLAM. Local groupings are reviewed table by table (Q35). Recorded in `config/etl01_dictionary.yml` |
 | The service and repository are the reference service, `lds.reference` (formerly "Dictionary"); source-agnostic, as it may hold reference data from other sources. |
 | Only configured tables get models; the starting list is the SCD tables ETL01 reads. |

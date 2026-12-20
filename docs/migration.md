@@ -139,7 +139,7 @@ the elements that carry its codes. From them:
   `dbo.Language`; `dbo.SUSTariffTypes` and `IP.AdmissionType` are SUS's or ETL01's derivations;
   `dbo.Consultant` and `ConsultantProvider` (CDS identifies care professionals by registration
   entry identifier).
-- 44 coded elements have no ETL01 table (Q39), each listed with its format and number of codes
+- 44 coded elements have no ETL01 table; all are to be presented (owner, Dec 2026; Q40), each listed with its format and number of codes
   in [cds-v6-3.md](cds-v6-3.md): critical care (level, unit function and bed configuration,
   admission source and type, source location, discharge status, destination and location,
   activity, organ systems supported), maternity (delivery method and place, onset, anaesthetic,
