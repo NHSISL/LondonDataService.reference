@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the dbt docs site (docs/dbt-docs.md) as one self-contained page.
 #
-#   scripts/build-docs.sh [output-dir]      (default: site)
+#   scripts/build-docs.sh [output-dir]      (default: site/ in the repository)
 #
 # Needs no Snowflake connection: it parses the project with placeholder connection values, as CI's
 # parse step does, and writes an empty catalog, so the site has descriptions, columns, tests, SQL
@@ -9,8 +9,10 @@
 # are shown in the placeholder database REFERENCE_DB, sources in UKHFD.
 set -euo pipefail
 
-out="${1:-site}"
 root="$(cd "$(dirname "$0")/.." && pwd)"
+# A relative output folder is from where the script is run; the default is the repository's site/.
+out="${1:-$root/site}"
+[[ "$out" = /* ]] || out="$PWD/$out"
 target="$(mktemp -d)"
 trap 'rm -rf "$target"' EXIT
 
