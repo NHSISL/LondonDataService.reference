@@ -40,6 +40,53 @@ ETL01's `Staged.NELCSU_HostedProvider2` and `Meta.OrganisationRelationshipMappin
 `seeds/lookups/` ([design.md](design.md#lookups-seeds)); the hosted provider list is keyed by
 organisation code instead of ETL01's surrogate keys.
 
+## ETL01's Dictionary tables
+
+[`config/etl01_dictionary.yml`](../config/etl01_dictionary.yml) lists every base table of ETL01's
+Dictionary database (288, from its `INFORMATION_SCHEMA.COLUMNS`, Dec 2026; names only), and what
+replaces each. Two rules decide it (owner, Dec 2026):
+
+- **No surrogate keys.** ETL01's `SK_` columns don't exist in the new build: models are keyed by
+  codes (ODS codes, SNOMED ids, Data Dictionary codes). A test fails if any model has an `sk_`
+  column.
+- **Required only if an active dataset relies on it.** A table is not rebuilt just because ETL01
+  has it. Each table names the dataset families that use it (`used_by`); it is required if any of
+  them is active. Which families are active is still to confirm (Q33).
+
+`tools/tests/test_etl01_dictionary.py` checks that every table is listed once, as either
+`not_required` (with the reason) or `used_by`, and that each model it names exists.
+
+| | Tables |
+|---|---|
+| Built: a model replaces it | 113 |
+| Not required: replication and system tables, backups, ETL01's own catalogue and surrogate-key registers, NEL CSU business configuration, geometry | 28 |
+| No model yet: required if a family in `used_by` is active | 147 |
+
+The tables with no model yet, by dataset family (a table can serve several):
+
+| Family | Built | No model yet |
+|---|---|---|
+| `platform` (active) | 10 | 9: the practice to PCN, commissioner and ICB maps (`dbo.PracticeMatrix`, `OrganisationMatrixPractice`, `NELCSU.Attribution_Commissioner_Practice`), LSOA to commissioner (`NELCSU.Attribution_Commissioner_LSOA`), `dbo.STP`, `OrganisationType`, `OrganisationStatus`, `OrganisationFormerName`, `OrganisationHierarchyPractice` |
+| `sus` | 11 | 26: `IP.*`, `OP.*`, admin category, patient classification, tariff types, consultants, ethnicity, gender, language |
+| `ae_cds` | 2 | 9: `AE.*` |
+| `ecds` | 30 | 0 |
+| `mhsds` | 2 | 42: `MH.*`, ethnicity, gender |
+| `mhldds` | 0 | 14: `MHLDDS.*` |
+| `ers` | 27 | 0 |
+| `primary_care` | 16 | 9: ethnicity, gender, language, residential institutes, `DQS.*` replacement maps |
+| `prescribing` | 13 | 1: `dbo.PrescribingSetting` |
+| `pathology` | 0 | 7: `UCUM.*`, `dbo.Unit*` |
+| `pds` | 0 | 2: `Exeter.*` deduction reasons |
+| `cqc` | 1 | 2: rating scores, regulated activities |
+| `geography` | 4 | 5: electoral wards (Q26), wards, ONS code equivalents and area collections, organisation ONS codes |
+| `commissioning` | 0 | 14: commissioner and provider groupings, attribution by postcode and before 2020/21 |
+| `finance_activity` | 0 | 9: points of delivery, F&A mappings, SLAM, costing |
+| `calendar` | 0 | 3: dates, times, bank holidays |
+| `local_groupings` | 0 | 6: age bands, cost bands, staff |
+
+The `used_by` families are a first reading from table names and columns: correct them where a
+table serves another dataset.
+
 ## ETL01's own models
 
 Beyond the current versions of UKHD tables, ETL01's `Publish` procedures build models of their
@@ -92,6 +139,7 @@ with `is_kept_on_discontinue: true`.
 
 - Generate and build the models for the 92 current tables presented (`docs/adding-a-table.md`, steps 4 to 7).
 - Decide, for each discontinued table, whether to keep it, replace it, or drop it (Q14).
-- Map each ETL01 output table to its new model, so consumers can move (Q13).
+- Confirm which dataset families are active (Q33), then build the required tables with no model
+  yet, starting with the `platform` ones ([ETL01's Dictionary tables](#etl01s-dictionary-tables)).
 - Rebuild ETL01's cleaning, union and fan-out steps as models on top of the generated ones, starting
   with the organisation tree the engine needs.

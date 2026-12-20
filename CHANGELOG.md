@@ -13,6 +13,10 @@
   written into the build's copy of the YAML by the new `lds-reference docs-types`.
 
 ### Added
+- `config/etl01_dictionary.yml`: each of the 288 base tables of ETL01's Dictionary database, with
+  the model that replaces it, why it is not required, or the dataset families that would require it
+  (113 built, 28 not required, 147 with no model; Q33 asks which families are active). A test checks
+  the map and that no model has a surrogate key (`sk_`) column (docs/migration.md, F1).
 - Column types in the dbt docs site, from the integration tests' DuckDB build (DuckDB's names for
   them): `lds-reference docs-catalog` and `scripts/build-docs.sh --types-from` (docs/dbt-docs.md).
 - The `docs-v2-trial` workflow: builds the docs site with dbt v2 (Fusion), without a warehouse, as

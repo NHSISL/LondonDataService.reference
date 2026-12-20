@@ -6,7 +6,7 @@ When an improvement is built, move it to "Done" with where it is documented.
 
 | ID | Improvement | Status |
 |---|---|---|
-| F1 | [Cover every ETL01 Dictionary product](#f1-cover-every-etl01-dictionary-product) | Waiting for the list of ETL01's products |
+| F1 | [Cover every ETL01 Dictionary product](#f1-cover-every-etl01-dictionary-product) | Tables mapped; waiting for which datasets are active (Q33) |
 | F2 | [Reference products next to the datasets that use them](#f2-reference-products-next-to-the-datasets-that-use-them) | Approach agreed; not started |
 
 ## F1: Cover every ETL01 Dictionary product
@@ -14,17 +14,21 @@ When an improvement is built, move it to "Done" with where it is documented.
 Confirm that every product the ETL01 Dictionary service publishes has a model here, or a recorded
 reason why not, and add the missing ones from UKHFD sources.
 
-[migration.md](migration.md) maps the ETL01 models rebuilt so far and lists the UKHFD tables ETL01
-*reads* (its dependency map). There is no list of the products ETL01 *publishes*, so coverage
-can't be checked yet.
+Rules (owner, Dec 2026): surrogate keys don't exist in the new build, and a table is required
+only if an active dataset relies on it, not because ETL01 has it.
+
+Done: ETL01's inventory of its 288 base tables is mapped in `config/etl01_dictionary.yml`
+([migration.md](migration.md#etl01s-dictionary-tables)): 113 built, 28 not required, 147 with no
+model, each naming the dataset families that use it. Next: confirm the active families (Q33), then
+build their tables, starting with the `platform` ones; list ETL01's views too.
 
 Plan:
 
-1. Get the names of ETL01's published objects: `INFORMATION_SCHEMA.TABLES` and `VIEWS` from each
-   Dictionary database (names only, no rows, so they can be committed).
-2. A machine-readable map (say `config/etl01_map.yml`) gives each object its model, "not rebuilt"
-   with the question that decides it, or "to build"; a test fails when an object is unmapped.
-   This answers Q13.
+1. Get the names of ETL01's published objects. Done for base tables (from
+   `INFORMATION_SCHEMA.COLUMNS`); views still to list.
+2. A machine-readable map, `config/etl01_dictionary.yml`, gives each object its model, or why it
+   is not required, or the dataset families that would require it; a test fails when it names a
+   model that doesn't exist. Done for base tables (Q13).
 3. Add the missing products: entries in `config/ukhd.yml` for plain tables, hand-written models
    where ETL01 cleaned or combined data.
 

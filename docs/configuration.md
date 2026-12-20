@@ -25,6 +25,22 @@ may use doc blocks from `models/docs/`.
 `integration_tests/config/` must match these files apart from `tables` (checked by
 `test_integration_config_matches_root_config_apart_from_tables`).
 
+## `config/etl01_dictionary.yml`
+
+The map of ETL01's Dictionary tables ([migration.md](migration.md#etl01s-dictionary-tables)). Not
+read by the generator or dbt; `tools/tests/test_etl01_dictionary.py` checks it.
+
+| Setting | Meaning |
+|---|---|
+| `datasets.<id>.name` | A family of datasets that uses reference data |
+| `datasets.<id>.is_active` | `true` or `false` once confirmed; `null` until then (Q33) |
+| `datasets.<id>.evidence` | Optional: where the family is seen in the LDS repositories |
+| `tables[].table` | ETL01's table, `Schema.Table` |
+| `tables[].not_required` | Why the table is not rebuilt. Not with `used_by` |
+| `tables[].used_by` | The dataset families that use it; it is required if any is active |
+| `tables[].models` | The models that replace it, if built (each must exist) |
+| `tables[].note` | Optional: what to check or how to rebuild it |
+
 ## dbt variables (`dbt_project.yml`)
 
 | Variable | Default | Meaning |
