@@ -66,6 +66,7 @@ To add a table, see [docs/adding-a-table.md](docs/adding-a-table.md). To contrib
 
 | Page | What it covers |
 |---|---|
+| [docs/dbt-docs.md](docs/dbt-docs.md) | The dbt docs site on GitHub Pages: <https://nhsisl.github.io/LondonDataService.reference/> |
 | [docs/design.md](docs/design.md) | What the models hold and why: keys, periods, retired codes |
 | [docs/configuration.md](docs/configuration.md) | `config/ukhd.yml`, dbt variables, environment variables |
 | [docs/environments.md](docs/environments.md) | Dev, test, UAT and prod: accounts, schemas, Snowflake setup, deployment |

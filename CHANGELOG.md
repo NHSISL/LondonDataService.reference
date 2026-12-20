@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- The dbt docs site, published to GitHub Pages from `main` by the `docs` workflow and built by
+  `scripts/build-docs.sh` without a Snowflake connection (docs/dbt-docs.md).
 - `docs/feature-improvements.md`: functionality to add or improve, kept apart from open questions
   about existing features. F1, cover every ETL01 Dictionary product; F2, reference products next to
   the datasets that use them (secure views made by the engine over a published catalogue).
