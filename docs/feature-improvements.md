@@ -6,7 +6,7 @@ When an improvement is built, move it to "Done" with where it is documented.
 
 | ID | Improvement | Status |
 |---|---|---|
-| F1 | [Cover every ETL01 Dictionary product](#f1-cover-every-etl01-dictionary-product) | Tables mapped; waiting for which datasets are active (Q33) |
+| F1 | [Cover every ETL01 Dictionary product](#f1-cover-every-etl01-dictionary-product) | Tables mapped; 77 required tables to build; some datasets to confirm (Q33) |
 | F2 | [Reference products next to the datasets that use them](#f2-reference-products-next-to-the-datasets-that-use-them) | Approach agreed; not started |
 
 ## F1: Cover every ETL01 Dictionary product
@@ -18,9 +18,9 @@ Rules (owner, Dec 2026): surrogate keys don't exist in the new build, and a tabl
 only if an active dataset relies on it, not because ETL01 has it.
 
 Done: ETL01's inventory of its 288 base tables is mapped in `config/etl01_dictionary.yml`
-([migration.md](migration.md#etl01s-dictionary-tables)): 113 built, 28 not required, 147 with no
-model, each naming the dataset families that use it. Next: confirm the active families (Q33), then
-build their tables, starting with the `platform` ones; list ETL01's views too.
+([migration.md](migration.md#etl01s-dictionary-tables)): 113 built, 77 required with no model yet
+(SUS, MHSDS, UCUM and the platform), 31 undecided, 67 not required. Next: build the 77, starting
+with the `platform` ones (Q34); confirm the other families (Q33); list ETL01's views too.
 
 Plan:
 

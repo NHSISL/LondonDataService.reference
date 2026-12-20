@@ -51,41 +51,71 @@ replaces each. Two rules decide it (owner, Dec 2026):
   column.
 - **Required only if an active dataset relies on it.** A table is not rebuilt just because ETL01
   has it. Each table names the dataset families that use it (`used_by`); it is required if any of
-  them is active. Which families are active is still to confirm (Q33).
+  them is active.
 
-`tools/tests/test_etl01_dictionary.py` checks that every table is listed once, as either
-`not_required` (with the reason) or `used_by`, and that each model it names exists.
+Dataset families (`datasets` in the file):
 
-| | Tables |
+| Active | Not active | Not yet confirmed (Q33) |
+|---|---|---|
+| `platform` (the engine's organisation tree, lds.datapoints), `sus` (APC and OP), `mhsds`, `units` (UCUM) | `mhldds`, `commissioning` (attribution was for the 2020/21 CCG to ICB merges), `finance_activity` (F&A, SLAM) | `ae_cds`, `ecds`, `ers`, `primary_care`, `prescribing`, `pds`, `cqc`, `geography`, `calendar`, `local_groupings` (each table reviewed on its own, Q35) |
+
+| Status | Tables |
 |---|---|
 | Built: a model replaces it | 113 |
+| Required, no model yet: a family in `used_by` is active | 77 |
+| Undecided, no model: its families are not yet confirmed | 31 |
+| Not required: every family in `used_by` is inactive | 39 |
 | Not required: replication and system tables, backups, ETL01's own catalogue and surrogate-key registers, NEL CSU business configuration, geometry | 28 |
-| No model yet: required if a family in `used_by` is active | 147 |
 
-The tables with no model yet, by dataset family (a table can serve several):
+`tools/tests/test_etl01_dictionary.py` checks that every table is listed once, that each model it
+names exists, that no model replaces a table only inactive families use, and that the lists below
+match the file. The `used_by` families are a first reading from table names and columns: correct
+them where a table serves another dataset.
 
-| Family | Built | No model yet |
-|---|---|---|
-| `platform` (active) | 10 | 9: the practice to PCN, commissioner and ICB maps (`dbo.PracticeMatrix`, `OrganisationMatrixPractice`, `NELCSU.Attribution_Commissioner_Practice`), LSOA to commissioner (`NELCSU.Attribution_Commissioner_LSOA`), `dbo.STP`, `OrganisationType`, `OrganisationStatus`, `OrganisationFormerName`, `OrganisationHierarchyPractice` |
-| `sus` | 11 | 26: `IP.*`, `OP.*`, admin category, patient classification, tariff types, consultants, ethnicity, gender, language |
-| `ae_cds` | 2 | 9: `AE.*` |
-| `ecds` | 30 | 0 |
-| `mhsds` | 2 | 42: `MH.*`, ethnicity, gender |
-| `mhldds` | 0 | 14: `MHLDDS.*` |
-| `ers` | 27 | 0 |
-| `primary_care` | 16 | 9: ethnicity, gender, language, residential institutes, `DQS.*` replacement maps |
-| `prescribing` | 13 | 1: `dbo.PrescribingSetting` |
-| `pathology` | 0 | 7: `UCUM.*`, `dbo.Unit*` |
-| `pds` | 0 | 2: `Exeter.*` deduction reasons |
-| `cqc` | 1 | 2: rating scores, regulated activities |
-| `geography` | 4 | 5: electoral wards (Q26), wards, ONS code equivalents and area collections, organisation ONS codes |
-| `commissioning` | 0 | 14: commissioner and provider groupings, attribution by postcode and before 2020/21 |
-| `finance_activity` | 0 | 9: points of delivery, F&A mappings, SLAM, costing |
-| `calendar` | 0 | 3: dates, times, bank holidays |
-| `local_groupings` | 0 | 6: age bands, cost bands, staff |
+### Required, no model yet
 
-The `used_by` families are a first reading from table names and columns: correct them where a
-table serves another dataset.
+To build, keyed by codes, from UKHFD where it has the code list:
+
+- `platform`: `dbo.OrganisationFormerName`, `dbo.OrganisationHierarchyPractice`,
+  `dbo.OrganisationMatrixPractice`, `dbo.OrganisationStatus`, `dbo.OrganisationType`,
+  `dbo.PracticeMatrix`, `dbo.STP` (practice and LSOA to ICB: Q34)
+- `sus`: `dbo.AdminCategories`, `dbo.Consultant`, `dbo.ConsultantProvider` (both from a
+  discontinued ODS table, Q14), `dbo.OperationStatus`, `dbo.OverseasVisitorStatusClassification`,
+  `dbo.PatientClassification`, `dbo.SUSTariffTypes`, `IP.AdmissionMethods`, `IP.AdmissionType`,
+  `IP.DischargeDestination`, `IP.DischargeMethod`, `IP.FirstRegularDayOrNightAdmission`,
+  `IP.LastEpisodeInSpellIndicator`, `IP.NeoNatalCareLevel`, `IP.SourceOfAdmissions`,
+  `OP.AttendanceOutcomes`, `OP.AttendanceTypes`, `OP.DNAIndicators`,
+  `OP.MedicalStaffTypeSeeingPatient`, `OP.PriorityType`
+- `sus` and `mhsds` (and `primary_care`): `dbo.Ethnicity`, `dbo.Ethnicity2`, `dbo.EthnicityCode`,
+  `dbo.Gender`, `dbo.Language`, `DQS.EthnicityReplaced`
+- `mhsds`: `dbo.CarerSupportIndicator`, `dbo.ProfessionalRegistrationBody`,
+  `MH.AccommodationStatus`, `MH.AssessmentType`, `MH.AttendedIndicator`,
+  `MH.DelayedDischargeReason`, `MH.EmploymentStatus`, `MH.EpisodeType`, `MH.EventType`,
+  `MH.HCPConsultationMedium`, `MH.HCPContactSubject`, `MH.HoursWorked`, `MH.MaritalStatus`,
+  `MH.MentalCategory`, `MH.MHClinicalTeam`, `MH.MHCTAssessmentReason`, `MH.PbrCareCluster`,
+  `MH.PbrCareClusterEndReason`, `MH.PbrCareClusterReview`, `MH.PbrCareClusterReviewPeriod`,
+  `MH.PbrCareClusterSuperClass` (the five care cluster tables: Q37), `MH.Rating`, `MH.RatingGroup`,
+  `MH.RatingValue`, `MH.ReferralEndReason`, `MH.ReferralRequestStatus`, `MH.ReferralSource`,
+  `MH.ReviewAbuseQuestion`, `MH.SettledAccommodation`, `MH.SpellEndReason`, `MH.SSAssessmentType`,
+  `MH.StaffJobRole`, `MH.StaffMainSpecialty`, `MH.StaffOccupation`, `MH.WardStayIntAgeGroup`,
+  `MH.WardStayIntClinicalCare`, `MH.WardStaySecurity`
+- `units`: `UCUM.BaseUnit`, `UCUM.Prefix`, `UCUM.Unit`, and ETL01's own `dbo.Unit`,
+  `dbo.UnitAlternativeSymbol`, `dbo.UnitConversion`, `dbo.UnitMapping` (Q36)
+
+### Undecided, no model
+
+- `ae_cds`: `AE.ArrivalModes`, `AE.AttendanceCategories`, `AE.AttendanceDisposals`,
+  `AE.DepartmentNames`, `AE.Diagnosis`, `AE.HRGBand`, `AE.IncidentLocations`, `AE.Investigations`,
+  `AE.Treatments`
+- `cqc`: `CQC.RatingScore`, `CQC.RegulatedActivity`
+- `local_groupings` (Q35): `dbo.Age`, `dbo.AgeBand`, `dbo.AgeBand_GP`,
+  `dbo.AgeBand_StandardPopulation`, `dbo.CostBand`, `dbo.Staff`
+- `calendar`: `dbo.DateBankHoliday`, `dbo.Dates`, `dbo.Times`
+- `geography`: `dbo.ElectoralWard` (Q26), `dbo.ONSAreaCollections`, `dbo.ONSCodeEquivalent`,
+  `dbo.OrganisationONSCode`, `dbo.Wards`
+- `prescribing`: `dbo.PrescribingSetting`
+- `primary_care`: `dbo.ResidentialInstitute`, `DQS.ConsultationLocation`, `DQS.ReadCodesReplaced`
+- `pds`: `Exeter.Deducted_Reason`, `Exeter.DeductedReason_AreaCodes`
 
 ## ETL01's own models
 
@@ -139,7 +169,7 @@ with `is_kept_on_discontinue: true`.
 
 - Generate and build the models for the 92 current tables presented (`docs/adding-a-table.md`, steps 4 to 7).
 - Decide, for each discontinued table, whether to keep it, replace it, or drop it (Q14).
-- Confirm which dataset families are active (Q33), then build the required tables with no model
-  yet, starting with the `platform` ones ([ETL01's Dictionary tables](#etl01s-dictionary-tables)).
+- Build the 77 required tables with no model yet, starting with the `platform` ones, and confirm
+  the remaining dataset families (Q33) ([ETL01's Dictionary tables](#etl01s-dictionary-tables)).
 - Rebuild ETL01's cleaning, union and fan-out steps as models on top of the generated ones, starting
   with the organisation tree the engine needs.

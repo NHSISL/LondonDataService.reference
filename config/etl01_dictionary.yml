@@ -7,7 +7,7 @@
 #
 # Each table is either `not_required` (with the reason), or `used_by` the dataset families
 # below, with the `models` that replace it if built. A table is required if any family in its
-# `used_by` is active. `is_active: null` is not yet confirmed (open-questions.md Q33).
+# `used_by` is active; `is_active: null` is not yet confirmed (open-questions.md Q33).
 # tools/tests/test_etl01_dictionary.py checks this file.
 
 datasets:
@@ -17,7 +17,8 @@ datasets:
     evidence: lds.core.engine allocation-spec D11; lds.datapoints sources reference.practice_icb and reference.lsoa_icb
   sus:
     name: SUS admitted patient care and outpatients
-    is_active: null
+    is_active: true
+    decided: "SUS APC and OP are active (owner, Dec 2026)"
     evidence: lds.core.engine plans unified SUS APC (net_change)
   ae_cds:
     name: A&E CDS (type 010), replaced by ECDS from 2019
@@ -28,11 +29,13 @@ datasets:
     evidence: lds.datapoints names ecds.attendances
   mhsds:
     name: Mental Health Services Data Set (and MHMDS before it)
-    is_active: null
+    is_active: true
+    decided: "Active (owner, Dec 2026)"
     evidence: lds.core.engine example manifest mhsds.yml
   mhldds:
     name: MHLDDS (2014 to 2016), replaced by MHSDS
-    is_active: null
+    is_active: false
+    decided: "Not active (owner, Dec 2026)"
   ers:
     name: e-Referral Service
     is_active: null
@@ -43,9 +46,10 @@ datasets:
   prescribing:
     name: Prescribing and medicines (dm+d, BNF)
     is_active: null
-  pathology:
-    name: Results with units of measure (UCUM and ETL01's unit tables)
-    is_active: null
+  units:
+    name: Units of measure (UCUM and ETL01's unit tables)
+    is_active: true
+    decided: "UCUM is required (owner, Dec 2026)"
   pds:
     name: PDS and Exeter registrations
     is_active: null
@@ -58,16 +62,19 @@ datasets:
     is_active: null
   commissioning:
     name: Commissioner attribution and provider groupings for contract and activity reporting
-    is_active: null
+    is_active: false
+    decided: "Not applicable: attribution was for the 2020/21 CCG to ICB merges (owner, Dec 2026)"
   finance_activity:
     name: Finance and activity reporting (points of delivery, SLAM, costing)
-    is_active: null
+    is_active: false
+    decided: "F&A and SLAM are no longer active (owner, Dec 2026)"
   calendar:
     name: Calendar tables (dates, times, bank holidays)
     is_active: null
   local_groupings:
     name: Local groupings (age bands, cost bands, staff)
     is_active: null
+    decided: "Each table is reviewed on its own (owner, Dec 2026; Q35)"
 
 tables:
   - { table: "AE.ArrivalModes", used_by: [ae_cds] }
@@ -179,10 +186,10 @@ tables:
   - { table: "dbo.syssubscriptions", not_required: "SQL Server replication metadata, not reference data" }
   - { table: "dbo.systranschemas", not_required: "SQL Server replication metadata, not reference data" }
   - { table: "dbo.Times", used_by: [calendar] }
-  - { table: "dbo.Unit", used_by: [pathology] }
-  - { table: "dbo.UnitAlternativeSymbol", used_by: [pathology] }
-  - { table: "dbo.UnitConversion", used_by: [pathology] }
-  - { table: "dbo.UnitMapping", used_by: [pathology] }
+  - { table: "dbo.Unit", used_by: [units], note: "ETL01's own unit list: check whether UCUM replaces it (Q36)" }
+  - { table: "dbo.UnitAlternativeSymbol", used_by: [units], note: "ETL01's own unit list: check whether UCUM replaces it (Q36)" }
+  - { table: "dbo.UnitConversion", used_by: [units], note: "ETL01's own unit list: check whether UCUM replaces it (Q36)" }
+  - { table: "dbo.UnitMapping", used_by: [units], note: "ETL01's own unit list: check whether UCUM replaces it (Q36)" }
   - { table: "dbo.Urgent_Emergency_Care_Activity_Type", used_by: [ecds], models: [data_dictionary__urgent_and_emergency_care_activity_type] }
   - { table: "dbo.Wards", used_by: [geography], note: "Ward codes, names and shapes; geometry is not presented" }
   - { table: "DM+D.ActualMedicinalProduct", used_by: [prescribing], models: [dm_plus_d__actual_medicinal_product] }
@@ -320,9 +327,9 @@ tables:
   - { table: "MHLDDS.Intervention", used_by: [mhldds] }
   - { table: "MHLDDS.SmokingStatus", used_by: [mhldds] }
   - { table: "NELCSU.Attribution_Commissioner_HostedProvider", used_by: [commissioning], note: "The hosted provider seed (seeds/lookups/) is keyed by organisation code" }
-  - { table: "NELCSU.Attribution_Commissioner_LSOA", used_by: [platform], note: "LSOA to commissioner: the base of reference.lsoa_icb (lds.datapoints)" }
+  - { table: "NELCSU.Attribution_Commissioner_LSOA", used_by: [commissioning], note: "Built for the 2020/21 merges; reference.lsoa_icb (lds.datapoints) is to come from current ONS and ODS data (Q34)" }
   - { table: "NELCSU.Attribution_Commissioner_Postcode", used_by: [commissioning] }
-  - { table: "NELCSU.Attribution_Commissioner_Practice", used_by: [platform], note: "Practice to commissioner: the base of reference.practice_icb (lds.datapoints)" }
+  - { table: "NELCSU.Attribution_Commissioner_Practice", used_by: [commissioning], note: "Built for the 2020/21 merges; reference.practice_icb (lds.datapoints) is to come from ODS relationships (Q34)" }
   - { table: "NELCSU.CCAMRules", used_by: [finance_activity] }
   - { table: "NELCSU.CostingAlgorithm", used_by: [finance_activity] }
   - { table: "NELCSU.Customer", not_required: "NEL CSU's customer list and service flags: business configuration, not reference data" }
@@ -355,6 +362,6 @@ tables:
   - { table: "Snomed.Namespace", used_by: [primary_care], models: [snomed_extra__intl_namespace_id_list] }
   - { table: "Snomed.Primary_Care_Domain_Ref_Set", used_by: [primary_care], models: [primary_care_domain__ref_set] }
   - { table: "Snomed.Ref_Set_Complex_Map", used_by: [primary_care], models: [snomed__ref_set_complex_map] }
-  - { table: "UCUM.BaseUnit", used_by: [pathology] }
-  - { table: "UCUM.Prefix", used_by: [pathology] }
-  - { table: "UCUM.Unit", used_by: [pathology] }
+  - { table: "UCUM.BaseUnit", used_by: [units] }
+  - { table: "UCUM.Prefix", used_by: [units] }
+  - { table: "UCUM.Unit", used_by: [units] }

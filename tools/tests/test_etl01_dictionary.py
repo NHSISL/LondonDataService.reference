@@ -1,5 +1,6 @@
 """config/etl01_dictionary.yml: every ETL01 Dictionary table mapped, and no surrogate keys."""
 
+import re
 from pathlib import Path
 
 import pytest
@@ -11,6 +12,25 @@ MODELS = {path.stem for path in (REPO / "models").rglob("*.sql")}
 
 # The inventory (INFORMATION_SCHEMA.COLUMNS, base tables, Dec 2026) has 288 tables.
 INVENTORY_TABLES = 288
+ACTIVE = {family_id: family["is_active"] for family_id, family in MAP["datasets"].items()}
+
+
+def status(entry):
+    """built, required (no model yet), undecided, inactive or not_required."""
+    if "not_required" in entry:
+        return "not_required"
+    if entry.get("models"):
+        return "built"
+    active = [ACTIVE[family] for family in entry["used_by"]]
+    if True in active:
+        return "required"
+    return "undecided" if None in active else "inactive"
+
+
+def tables_in_doc_section(heading):
+    text = (REPO / "docs" / "migration.md").read_text(encoding="utf-8")
+    section = text.split(f"### {heading}\n", 1)[1].split("\n#", 1)[0]
+    return set(re.findall(r"`([A-Za-z_+&-]+\.[A-Za-z0-9_/&]+)`", section))
 
 
 def test_every_inventory_table_is_listed_once():
@@ -41,6 +61,7 @@ def test_dataset_families():
     for family_id, family in MAP["datasets"].items():
         assert family["name"].strip()
         assert family["is_active"] in (True, False, None), family_id
+        assert set(family) <= {"name", "is_active", "evidence", "decided"}, family_id
         assert family_id in used, f"{family_id} is used by no table"
 
 
@@ -53,3 +74,21 @@ def test_no_model_has_a_surrogate_key():
     assert columns
     surrogate = [(m, c) for m, c in columns if c.lower().startswith("sk_") or c.lower() == "sk"]
     assert not surrogate
+
+
+def test_no_model_replaces_a_table_only_inactive_datasets_use():
+    unused = [
+        entry["table"]
+        for entry in MAP["tables"]
+        if entry.get("models") and all(ACTIVE[family] is False for family in entry["used_by"])
+    ]
+    assert not unused
+
+
+@pytest.mark.parametrize(
+    ("heading", "wanted"),
+    [("Required, no model yet", "required"), ("Undecided, no model", "undecided")],
+)
+def test_migration_doc_lists_match_the_map(heading, wanted):
+    in_map = {entry["table"] for entry in MAP["tables"] if status(entry) == wanted}
+    assert tables_in_doc_section(heading) == in_map
