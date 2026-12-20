@@ -32,10 +32,12 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/dbt" --version
       # Each step goes on after a failure, so one run shows how far v2 gets.
-      - name: Parse
-        id: parse
+      # Strict static analysis gives column types and column lineage, but may need the warehouse
+      # for source schemas: tried first, for the record.
+      - name: Compile (static analysis strict)
+        id: strict
         continue-on-error: true
-        run: dbt parse --profiles-dir profiles --static-analysis off
+        run: dbt compile --profiles-dir profiles --write-index --static-analysis strict
       - name: Compile (static analysis off)
         id: compile
         continue-on-error: true
@@ -44,6 +46,25 @@ jobs:
         id: docs
         continue-on-error: true
         run: dbt docs generate --no-compile --profiles-dir profiles --output-dir site
+      - name: Inspect what the site holds about the run and environment
+        if: always()
+        run: |
+          python -m pip install -q duckdb==1.4.3
+          python - <<'PY'
+          import duckdb, glob
+          for f in sorted(glob.glob("site/info_schema/v1/dbt_rt.*.parquet")) + [
+              "site/info_schema/v1/dbt.project_env_vars.parquet",
+              "site/info_schema/v1/dbt.project_vars.parquet",
+              "site/info_schema/v1/dbt.project.parquet",
+          ]:
+              print("==", f)
+              rel = duckdb.sql(f"select * from read_parquet('{f}')")
+              print(rel.columns)
+              for row in rel.limit(5).fetchall():
+                  print([str(v)[:120] for v in row])
+          PY
+          echo "== files mentioning the runner, home folder or placeholder account"
+          grep -rlE "/home/runner|runner|docs-only" site --include='*.parquet' --include='*.html' --include='*.sql' || echo none
       - name: List the site
         if: always()
         run: find site -maxdepth 3 -type f -printf '%s\t%p\n' 2>/dev/null | sort -k2 || echo "no site"
