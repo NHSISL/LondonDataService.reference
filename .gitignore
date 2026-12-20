@@ -17,3 +17,6 @@ exports/
 # Local dbt run logs
 dbt_output*.txt
 dbt_internal_packages/
+
+# The dbt docs site built by scripts/build-docs.sh
+site/
