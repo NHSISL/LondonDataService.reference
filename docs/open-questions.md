@@ -38,7 +38,7 @@ with the outcome. New or better functionality is in [feature-improvements.md](fe
 | Q36 | Units: UCUM is required. Are ETL01's own unit tables (`dbo.Unit`, `UnitAlternativeSymbol`, `UnitConversion`, `UnitMapping`, which map local labels and conversions to units) also wanted, or does UCUM replace them? Where does UCUM come from (UKHFD doesn't list it in the tables configured so far)? | Not built; all seven are required in the map |
 | Q37 | MHSDS is active. Are the mental health care cluster tables (`MH.PbrCareCluster`, `EndReason`, `Review`, `ReviewPeriod`, `SuperClass`) still wanted? Clusters were withdrawn nationally, but older MHSDS data carries them | Required in the map, as `mhsds` |
 | Q38 | ETL01 tables `sus` uses that no CDS v6-3 APC or OP message carries: `dbo.OperationStatus`, `OP.MedicalStaffTypeSeeingPatient`, `dbo.Language`, `dbo.Consultant`, `dbo.ConsultantProvider`, and SUS's or ETL01's derivations `dbo.SUSTariffTypes`, `IP.AdmissionType`. Does the SUS data held (its output, or older CDS versions) still carry them? | `dbo.Language` moved to `primary_care` only; the others stay required in the map |
-| Q39 | Coded CDS v6-3 elements ETL01 had no table for (critical care, maternity, outpatient consultation, ward and status codes; [migration.md](migration.md#cds-v6-3-data-elements)). Present them too, from UKHFD's `Data_Dictionary` schema where it has them? | Not presented; the map covers ETL01's tables only |
+| Q39 | The 44 coded CDS v6-3 elements ETL01 had no table for (critical care, maternity, outpatient consultation, ward and status codes; [cds-v6-3.md](cds-v6-3.md)). Present them too, from UKHFD's `Data_Dictionary` schema where it has them? | Not presented; the map covers ETL01's tables only |
 ## Resolved
 
 | Decision |

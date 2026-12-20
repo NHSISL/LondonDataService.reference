@@ -16,7 +16,8 @@
 - `config/etl01_dictionary.yml`: each of the 288 base tables of ETL01's Dictionary database, with
   the model that replaces it, why it is not required, or the dataset families that would require it
   (113 built, 76 required with no model yet, 32 undecided, 67 not required), with the CDS v6-3
-  data elements behind the SUS tables (`data_elements`). SUS, MHSDS and UCUM
+  data elements behind the SUS tables (`data_elements`); `docs/cds-v6-3.md` lists the 83 coded
+  CDS v6-3 elements, their formats and code counts, and the tables that decode them. SUS, MHSDS and UCUM
   are active; MHLDDS, commissioner attribution, F&A and SLAM are not. A test checks the map, the
   lists in docs/migration.md, and that no model has a surrogate key (`sk_`) column (F1).
 - Column types in the dbt docs site, from the integration tests' DuckDB build (DuckDB's names for

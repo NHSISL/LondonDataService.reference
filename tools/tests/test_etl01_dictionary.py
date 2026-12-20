@@ -94,3 +94,16 @@ def test_no_model_replaces_a_table_only_inactive_datasets_use():
 def test_migration_doc_lists_match_the_map(heading, wanted):
     in_map = {entry["table"] for entry in MAP["tables"] if status(entry) == wanted}
     assert tables_in_doc_section(heading) == in_map
+
+
+def test_cds_doc_names_the_tables_that_decode_each_element():
+    text = (REPO / "docs" / "cds-v6-3.md").read_text(encoding="utf-8")
+    rows = [
+        line.split(" | ") for line in text.splitlines() if line.startswith("| ") and "`" in line
+    ]
+    assert rows
+    for row in rows:
+        element = row[0].removeprefix("| ")
+        in_doc = set(re.findall(r"`([A-Za-z_+&-]+\.[A-Za-z0-9_/&]+)`", row[-1]))
+        in_map = {e["table"] for e in MAP["tables"] if element in e.get("data_elements", [])}
+        assert in_doc == in_map, element

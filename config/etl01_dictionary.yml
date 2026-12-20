@@ -114,9 +114,9 @@ tables:
   - { table: "dbo.Dates", used_by: [calendar] }
   - { table: "dbo.Diagnosis", used_by: [sus, mhsds], models: [icd10__diagnosis], data_elements: ["PRIMARY DIAGNOSIS (ICD)", "SECONDARY DIAGNOSIS (ICD)"] }
   - { table: "dbo.ElectoralWard", used_by: [geography], note: "Not rebuilt: source discontinued in 2017 (Q26)" }
-  - { table: "dbo.Ethnicity", used_by: [sus, mhsds, primary_care], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY 2021"] }
-  - { table: "dbo.Ethnicity2", used_by: [sus, mhsds, primary_care], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY 2021"] }
-  - { table: "dbo.EthnicityCode", used_by: [sus, mhsds, primary_care], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY 2021"] }
+  - { table: "dbo.Ethnicity", used_by: [sus, mhsds, primary_care], data_elements: ["ETHNIC CATEGORY"] }
+  - { table: "dbo.Ethnicity2", used_by: [sus, mhsds, primary_care], data_elements: ["ETHNIC CATEGORY"] }
+  - { table: "dbo.EthnicityCode", used_by: [sus, mhsds, primary_care], data_elements: ["ETHNIC CATEGORY"] }
   - { table: "dbo.F&ALevel", used_by: [finance_activity] }
   - { table: "dbo.F&AMapping", used_by: [finance_activity] }
   - { table: "dbo.F&AParentChild", used_by: [finance_activity] }
