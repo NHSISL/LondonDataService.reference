@@ -1,4 +1,4 @@
-"""`lds-reference refresh`, `generate` and `docs-catalog`."""
+"""`lds-reference refresh`, `generate`, `docs-catalog` and `docs-types`."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import generate as gen
 from .config import METADATA_PATH, ConfigError, load_config
-from .docs_catalog import catalog_from_test_build
+from .docs_catalog import add_types_to_yaml, catalog_from_test_build
 from .metadata import (
     CsvReader,
     MetadataError,
@@ -80,6 +80,13 @@ def _docs_catalog(args) -> int:
     return 0
 
 
+def _docs_types(args) -> int:
+    test_catalog = json.loads(args.test_catalog.read_text(encoding="utf-8"))
+    changed = add_types_to_yaml(args.project_dir, test_catalog)
+    print(f"added column types to {len(changed)} YAML file(s)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="lds-reference")
     parser.add_argument("--project-dir", type=Path, default=Path("."))
@@ -108,6 +115,13 @@ def main(argv: list[str] | None = None) -> int:
     docs_catalog.add_argument("--manifest", type=Path, required=True)
     docs_catalog.add_argument("--output", type=Path, required=True)
     docs_catalog.set_defaults(run=_docs_catalog)
+
+    docs_types = commands.add_parser(
+        "docs-types",
+        help="add the integration tests' DuckDB column types to the YAML (docs builds only)",
+    )
+    docs_types.add_argument("--test-catalog", type=Path, required=True)
+    docs_types.set_defaults(run=_docs_types)
 
     args = parser.parse_args(argv)
     try:
