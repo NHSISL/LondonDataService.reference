@@ -100,6 +100,10 @@ jobs:
           if grep -oE '(src|href)="/[^/"][^"]*"' site/index.html; then
             echo "index.html links its files from the site root; they won't load on Pages" >&2; exit 1
           fi
+      - name: Diagnose which type field the app shows (temporary)
+        run: |
+          grep -n -i "data_type" site/info_schema/v1/views.sql || true
+          grep -ohE ".{0,120}data_type_(declared|inferred|actual).{0,120}" site/assets/*.js | head -20 || true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
