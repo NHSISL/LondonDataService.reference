@@ -32,12 +32,8 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
           "$HOME/.local/bin/dbt" --version
       # Each step goes on after a failure, so one run shows how far v2 gets.
-      # Strict static analysis gives column types and column lineage, but may need the warehouse
-      # for source schemas: tried first, for the record.
-      - name: Compile (static analysis strict)
-        id: strict
-        continue-on-error: true
-        run: dbt compile --profiles-dir profiles --write-index --static-analysis strict
+      # Strict static analysis (column types and column lineage) is left out: it signs in to the
+      # warehouse to read source schemas, and this workflow must not reach Snowflake.
       - name: Compile (static analysis off)
         id: compile
         continue-on-error: true
@@ -46,25 +42,27 @@ jobs:
         id: docs
         continue-on-error: true
         run: dbt docs generate --no-compile --profiles-dir profiles --output-dir site
-      - name: Inspect what the site holds about the run and environment
+      # The dbt_rt tables hold this run's metadata (arguments, target, git commit, query log), not
+      # documentation: keep their columns so the site loads, but no rows.
+      - name: Empty the run-time tables, and show what the site holds about the environment
         if: always()
         run: |
-          python -m pip install -q duckdb==1.4.3
+          python -m pip install -q duckdb==1.4.3 pytz
           python - <<'PY'
-          import duckdb, glob
-          for f in sorted(glob.glob("site/info_schema/v1/dbt_rt.*.parquet")) + [
-              "site/info_schema/v1/dbt.project_env_vars.parquet",
-              "site/info_schema/v1/dbt.project_vars.parquet",
-              "site/info_schema/v1/dbt.project.parquet",
-          ]:
-              print("==", f)
-              rel = duckdb.sql(f"select * from read_parquet('{f}')")
-              print(rel.columns)
-              for row in rel.limit(5).fetchall():
-                  print([str(v)[:120] for v in row])
+          import duckdb, glob, os
+          for f in sorted(glob.glob("site/info_schema/v1/dbt_rt.*.parquet")):
+              duckdb.sql(f"copy (select * from read_parquet('{f}') limit 0) to '{f}.tmp' (format parquet)")
+              os.replace(f + ".tmp", f)
+              print("emptied", f)
+          for f in ["dbt.project_env_vars", "dbt.project_vars", "dbt.project", "dbt.packages"]:
+              path = f"site/info_schema/v1/{f}.parquet"
+              rel = duckdb.sql(f"select * from read_parquet('{path}')")
+              print("==", f, rel.columns)
+              for row in rel.limit(10).fetchall():
+                  print([str(v)[:150] for v in row])
           PY
-          echo "== files mentioning the runner, home folder or placeholder account"
-          grep -rlE "/home/runner|runner|docs-only" site --include='*.parquet' --include='*.html' --include='*.sql' || echo none
+          echo "== files mentioning the runner's home folder or the placeholder account"
+          grep -rlaE "/home/runner|docs-only" site || echo none
       - name: List the site
         if: always()
         run: find site -maxdepth 3 -type f -printf '%s\t%p\n' 2>/dev/null | sort -k2 || echo "no site"
