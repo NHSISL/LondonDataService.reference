@@ -1,14 +1,16 @@
-"""`lds-reference refresh` and `lds-reference generate`."""
+"""`lds-reference refresh`, `generate` and `docs-catalog`."""
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
 
 from . import generate as gen
 from .config import METADATA_PATH, ConfigError, load_config
+from .docs_catalog import catalog_from_test_build
 from .metadata import (
     CsvReader,
     MetadataError,
@@ -68,6 +70,16 @@ def _generate(args) -> int:
     return 0
 
 
+def _docs_catalog(args) -> int:
+    test_catalog = json.loads(args.test_catalog.read_text(encoding="utf-8"))
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
+    catalog = catalog_from_test_build(test_catalog, manifest)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(catalog), encoding="utf-8")
+    print(f"wrote {args.output}: column types for {len(catalog['nodes'])} model(s) and seed(s)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="lds-reference")
     parser.add_argument("--project-dir", type=Path, default=Path("."))
@@ -87,6 +99,15 @@ def main(argv: list[str] | None = None) -> int:
         "--check", action="store_true", help="change nothing; fail if files are out of date"
     )
     generate.set_defaults(run=_generate)
+
+    docs_catalog = commands.add_parser(
+        "docs-catalog",
+        help="column types for the docs site, from the integration tests' DuckDB catalog",
+    )
+    docs_catalog.add_argument("--test-catalog", type=Path, required=True)
+    docs_catalog.add_argument("--manifest", type=Path, required=True)
+    docs_catalog.add_argument("--output", type=Path, required=True)
+    docs_catalog.set_defaults(run=_docs_catalog)
 
     args = parser.parse_args(argv)
     try:

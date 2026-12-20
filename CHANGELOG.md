@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- Column types in the dbt docs site, from the integration tests' DuckDB build (DuckDB's names for
+  them): `lds-reference docs-catalog` and `scripts/build-docs.sh --types-from` (docs/dbt-docs.md).
 - The dbt docs site, published to GitHub Pages from `main` by the `docs` workflow and built by
   `scripts/build-docs.sh` without a Snowflake connection (docs/dbt-docs.md).
 - `docs/feature-improvements.md`: functionality to add or improve, kept apart from open questions
