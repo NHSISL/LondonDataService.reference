@@ -1,50 +1,79 @@
-# Publishes the dbt docs site for main to GitHub Pages (docs/dbt-docs.md).
-# Runs only on pushes to main, never on pull requests. It holds no secrets and never reaches
-# Snowflake: scripts/build-docs.sh parses the project with placeholder connection values, and
-# column types come from the integration tests' DuckDB build.
+# Publishes the dbt docs site for main to GitHub Pages, built with dbt v2 (docs/dbt-docs.md).
+# Development stays on dbt Core; only this workflow uses v2. It holds no secrets and never reaches
+# Snowflake: the connection values are placeholders, and v2's strict static analysis (which signs
+# in to read source schemas) is not used. On a pull request that changes it, it builds without
+# deploying. If the v2 site fails, run docs-v1 to publish the classic site instead.
 name: docs
 
 on:
   push:
     branches: [main]
+  pull_request:
+    paths: [.github/workflows/docs.yml]
   workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && format('docs-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
+
+env:
+  # The dbt v2 release the site is built with: change it deliberately, in its own change.
+  DBT_V2_VERSION: "2.0.20"
+  SNOWFLAKE_ACCOUNT: docs-only
+  SNOWFLAKE_USER: docs
+  SNOWFLAKE_ROLE: docs
+  SNOWFLAKE_WAREHOUSE: docs
+  LDS_REFERENCE_DATABASE: REFERENCE_DB
+  LDS_REFERENCE_TARGET: dev
+  DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
-          cache: pip
-          cache-dependency-path: requirements-dev.txt
-      - name: Install
-        run: pip install -r requirements-dev.txt && pip install -e .
-      # Column types for the site: the integration tests' DuckDB build, from synthetic data.
-      - name: Build the integration tests on DuckDB
-        working-directory: integration_tests
-        env:
-          DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+      - name: Install dbt v2
         run: |
-          dbt deps
-          dbt seed --profiles-dir .
-          dbt run --profiles-dir .
-          dbt docs generate --profiles-dir .
-      - name: Build the dbt docs site
-        run: scripts/build-docs.sh --types-from integration_tests/target/catalog.json site
+          curl -fsSL https://public.cdn.getdbt.com/fs/install/install.sh \
+            | sh -s -- --target x86_64-unknown-linux-gnu --version "$DBT_V2_VERSION"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/dbt" --version | tee /dev/stderr | grep -q "$DBT_V2_VERSION"
+      - name: Compile
+        run: dbt compile --profiles-dir profiles --write-index --static-analysis off
+      - name: Generate the docs site
+        run: dbt docs generate --no-compile --profiles-dir profiles --output-dir site
+      # The dbt_rt tables hold this run's own details (arguments, target, git commit, query log),
+      # not documentation: keep their columns so the site loads, but no rows.
+      - name: Empty the run-time tables
+        run: |
+          python -m pip install -q duckdb==2.0.1
+          python - <<'PY'
+          import duckdb, glob, os
+          for f in sorted(glob.glob("site/info_schema/v1/dbt_rt.*.parquet")):
+              duckdb.sql(f"copy (select * from read_parquet('{f}') limit 0) to '{f}.tmp' (format parquet)")
+              os.replace(f + ".tmp", f)
+              print("emptied", f)
+          PY
+      - name: Check the site
+        run: |
+          test -s site/index.html
+          if grep -rlaE "/home/runner|docs-only" site; then
+            echo "the site mentions the runner or the placeholder account" >&2; exit 1
+          fi
+          # GitHub Pages serves the site under /LondonDataService.reference/, so its own files
+          # must be linked relatively.
+          if grep -oE '(src|href)="/[^/"][^"]*"' site/index.html; then
+            echo "index.html links its files from the site root; they won't load on Pages" >&2; exit 1
+          fi
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:

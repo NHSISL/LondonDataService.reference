@@ -6,8 +6,50 @@ test with its description, columns, SQL and lineage graph.
 
 ## How it is built
 
-[`scripts/build-docs.sh`](../scripts/build-docs.sh) builds the site (`index.html`, `manifest.json`
-and `catalog.json`) without a Snowflake connection. It parses the project with placeholder
+The `docs` workflow ([`.github/workflows/docs.yml`](../.github/workflows/docs.yml)) builds the
+site with dbt v2 (the Fusion engine), a pinned release (`DBT_V2_VERSION`), and publishes it on
+every push to `main`. Development and CI stay on dbt Core; only this workflow uses v2 (the whole
+project on v2 is issue [#16](https://github.com/NHSISL/LondonDataService.reference/issues/16)).
+It runs without a warehouse and holds no secrets:
+
+1. `dbt compile --write-index --static-analysis off`, with placeholder connection values.
+2. `dbt docs generate --no-compile --output-dir site`: an `index.html`, the app's files, and the
+   project as parquet files (`info_schema/v1/`).
+3. The `dbt_rt` tables, which hold the run's own details (arguments, target, git commit, query
+   log), are emptied, keeping their columns so the site loads. The other tables hold only
+   environment variable names, the project's `vars`, and the git commit and branch.
+4. A check fails the build if the site mentions the runner or the placeholder account, or links
+   its own files from the site root (Pages serves it under `/LondonDataService.reference/`).
+
+On a pull request that changes the workflow, it builds without deploying.
+
+What the v2 site lacks:
+
+- **Column types and column-level lineage:** they need `--static-analysis strict`, which signs in
+  to the warehouse to read source schemas. Unlike the classic site, the v2 site can't take types
+  from the integration tests' DuckDB build. Declaring each column's type in the YAML
+  ([#18](https://github.com/NHSISL/LondonDataService.reference/issues/18)) gives both sites real
+  types.
+- **Row counts** and **account-specific names**, as the classic site: models are shown in the
+  placeholder database `REFERENCE_DB`, sources in `UKHFD`. No data is in it.
+
+To look at a v2 build without publishing it, download the `github-pages` artifact from a pull
+request's `docs` run, unzip it, run `python -m http.server` in its folder and open
+<http://localhost:8000>. Opened from disk, `index.html` is a blank page: it loads its data over
+HTTP.
+
+## Going back to the classic site
+
+If the v2 site fails, run `docs-v1` from `main` (Actions, docs-v1, Run workflow): it publishes the
+classic site in its place, until the next push to `main` publishes v2 again. To go back for good,
+give `docs-v1.yml` the `push` trigger and remove `docs.yml`.
+
+## The classic site (fallback)
+
+The `docs-v1` workflow ([`.github/workflows/docs-v1.yml`](../.github/workflows/docs-v1.yml))
+builds the classic dbt docs site with dbt Core, using
+[`scripts/build-docs.sh`](../scripts/build-docs.sh). The script builds the site (`index.html`,
+`manifest.json` and `catalog.json`) without a Snowflake connection. It parses the project with placeholder
 connection values, as CI's parse step does, then runs
 `dbt docs generate --no-compile --empty-catalog`.
 
@@ -43,34 +85,8 @@ Without `--types-from`, the site has no column types. Open it through a web serv
 
 ## Publishing
 
-The `docs` workflow ([`.github/workflows/docs.yml`](../.github/workflows/docs.yml)) builds and
-publishes the site on every push to `main`, and can be run by hand (Actions, docs, Run workflow).
-It never runs on pull requests and holds no secrets. The site always shows `main`; once there are
-releases, it could be built from the latest release tag instead.
+The site always shows `main`; once there are releases, it could be built from the latest release
+tag instead. The `docs` workflow can also be run by hand (Actions, docs, Run workflow).
 
 Once per repository, an admin sets Settings, Pages, Source to **GitHub Actions**. Until then the
 workflow's deploy job fails.
-
-## Trying dbt v2
-
-dbt v2 (the Fusion engine) builds a newer docs site. The `docs-v2-trial` workflow
-([`.github/workflows/docs-v2-trial.yml`](../.github/workflows/docs-v2-trial.yml)) builds it with the
-latest v2 release, without a warehouse, and uploads it as the run's `dbt-v2-docs-site` artifact; it
-never deploys. Run it by hand (Actions, docs-v2-trial, Run workflow). Development and the published
-site stay on dbt Core (issue [#17](https://github.com/NHSISL/LondonDataService.reference/issues/17);
-the whole project on v2 is [#16](https://github.com/NHSISL/LondonDataService.reference/issues/16)).
-
-What the trial found (dbt 2.0.20, December 2026):
-
-- `dbt compile --static-analysis off` compiles all 555 nodes with placeholder connection values,
-  and `dbt docs generate --no-compile --output-dir site` writes the site.
-- `--static-analysis strict`, which gives column types and column-level lineage, signs in to the
-  warehouse to read source schemas, so the trial doesn't use it. The v2 site has no column types
-  until they are declared in the YAML ([#18](https://github.com/NHSISL/LondonDataService.reference/issues/18)):
-  it doesn't read the DuckDB catalog.
-- The site's `dbt_rt` tables hold the run's own details (arguments, target, git commit, query log);
-  the workflow empties them, keeping their columns so the site loads. Its other tables hold only
-  environment variable names, the project's `vars`, and the git commit and branch.
-
-To look at it, download the artifact, unzip it, run `python -m http.server` in its folder and open
-<http://localhost:8000>: the site loads its data over HTTP.

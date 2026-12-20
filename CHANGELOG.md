@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+- The dbt docs site is built with dbt v2 (a pinned release), without a warehouse; the classic
+  dbt Core site is the `docs-v1` workflow, run by hand to go back (docs/dbt-docs.md). The
+  `docs-v2-trial` workflow is removed. The v2 site has no column types until they are declared
+  (#18).
+
 ### Added
 - Column types in the dbt docs site, from the integration tests' DuckDB build (DuckDB's names for
   them): `lds-reference docs-catalog` and `scripts/build-docs.sh --types-from` (docs/dbt-docs.md).
