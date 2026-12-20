@@ -62,8 +62,8 @@ Dataset families (`datasets` in the file):
 | Status | Tables |
 |---|---|
 | Built: a model replaces it | 113 |
-| Required, no model yet: a family in `used_by` is active | 77 |
-| Undecided, no model: its families are not yet confirmed | 31 |
+| Required, no model yet: a family in `used_by` is active | 76 |
+| Undecided, no model: its families are not yet confirmed | 32 |
 | Not required: every family in `used_by` is inactive | 39 |
 | Not required: replication and system tables, backups, ETL01's own catalogue and surrogate-key registers, NEL CSU business configuration, geometry | 28 |
 
@@ -81,14 +81,15 @@ To build, keyed by codes, from UKHFD where it has the code list:
   `dbo.PracticeMatrix`, `dbo.STP` (practice and LSOA to ICB: Q34)
 - `sus`: `dbo.AdminCategories`, `dbo.Consultant`, `dbo.ConsultantProvider` (both from a
   discontinued ODS table, Q14), `dbo.OperationStatus`, `dbo.OverseasVisitorStatusClassification`,
-  `dbo.PatientClassification`, `dbo.SUSTariffTypes`, `IP.AdmissionMethods`, `IP.AdmissionType`,
+  `dbo.PatientClassification`, `dbo.SUSTariffTypes` (Q38), `IP.AdmissionMethods`, `IP.AdmissionType`,
   `IP.DischargeDestination`, `IP.DischargeMethod`, `IP.FirstRegularDayOrNightAdmission`,
   `IP.LastEpisodeInSpellIndicator`, `IP.NeoNatalCareLevel`, `IP.SourceOfAdmissions`,
   `OP.AttendanceOutcomes`, `OP.AttendanceTypes`, `OP.DNAIndicators`,
   `OP.MedicalStaffTypeSeeingPatient`, `OP.PriorityType`
 - `sus` and `mhsds` (and `primary_care`): `dbo.Ethnicity`, `dbo.Ethnicity2`, `dbo.EthnicityCode`,
-  `dbo.Gender`, `dbo.Language`, `DQS.EthnicityReplaced`
-- `mhsds`: `dbo.CarerSupportIndicator`, `dbo.ProfessionalRegistrationBody`,
+  `dbo.Gender`, `DQS.EthnicityReplaced`
+- `mhsds` (those also in CDS v6-3 are `sus` too): `dbo.CarerSupportIndicator`,
+  `dbo.ProfessionalRegistrationBody`,
   `MH.AccommodationStatus`, `MH.AssessmentType`, `MH.AttendedIndicator`,
   `MH.DelayedDischargeReason`, `MH.EmploymentStatus`, `MH.EpisodeType`, `MH.EventType`,
   `MH.HCPConsultationMedium`, `MH.HCPContactSubject`, `MH.HoursWorked`, `MH.MaritalStatus`,
@@ -114,8 +115,51 @@ To build, keyed by codes, from UKHFD where it has the code list:
 - `geography`: `dbo.ElectoralWard` (Q26), `dbo.ONSAreaCollections`, `dbo.ONSCodeEquivalent`,
   `dbo.OrganisationONSCode`, `dbo.Wards`
 - `prescribing`: `dbo.PrescribingSetting`
-- `primary_care`: `dbo.ResidentialInstitute`, `DQS.ConsultationLocation`, `DQS.ReadCodesReplaced`
+- `primary_care`: `dbo.Language` (in no CDS v6-3 APC or OP message), `dbo.ResidentialInstitute`,
+  `DQS.ConsultationLocation`, `DQS.ReadCodesReplaced`
 - `pds`: `Exeter.Deducted_Reason`, `Exeter.DeductedReason_AreaCodes`
+
+### CDS v6-3 data elements
+
+Which SUS tables are needed comes from the elements the CDS v6-3 messages carry: the submission
+schema in the NHS Data Dictionary, not SUS's output (Dec 2026: type 020, outpatients, and types 120
+to 200, admitted patient care; 236 data elements). Each table's `data_elements` in the map names
+the elements that carry its codes. From them:
+
+- Used by CDS v6-3, so required by `sus`: admin category, patient classification, overseas
+  visitor charging category, admission method and source, discharge method and destination, first
+  regular day or night admission, last episode in spell, neonatal level of care, outpatient
+  attendance outcome, first attendance, attendance status, priority type, ethnic category (and
+  2021), stated gender and phenotypic sex, carer support indicator, professional registration
+  issuer, marital status, the ward stay's intended age group, clinical care intensity and security
+  level, UCUM units. Already built: activity location type, treatment function and main specialty,
+  RTT period status, intended management, service type requested, source of referral, Mental
+  Health Act legal status, ICD-10, OPCS-4.
+- In no CDS v6-3 message (Q38): `dbo.OperationStatus`, `OP.MedicalStaffTypeSeeingPatient`,
+  `dbo.Language`; `dbo.SUSTariffTypes` and `IP.AdmissionType` are SUS's or ETL01's derivations;
+  `dbo.Consultant` and `ConsultantProvider` (CDS identifies care professionals by registration
+  entry identifier).
+- Elements that look coded, by name, with no ETL01 table (Q39; to confirm on each element's page):
+  - Critical care: `CRITICAL CARE LEVEL`, `UNIT FUNCTION`, `UNIT BED CONFIGURATION`,
+    `ADMISSION SOURCE`, `ADMISSION TYPE`, `SOURCE LOCATION`, `DISCHARGE STATUS`,
+    `DISCHARGE DESTINATION`, `DISCHARGE LOCATION`, `ACTIVITY CODE`; `ORGAN SYSTEM SUPPORTED`,
+    `ORGAN SUPPORT MAXIMUM`
+  - Maternity: `DELIVERY METHOD CODE`, `DELIVERY PLACE TYPE CODE (ACTUAL)` and `(INTENDED)`,
+    `DELIVERY PLACE CHANGE REASON CODE`, `LABOUR OR DELIVERY ONSET METHOD CODE`,
+    `ANAESTHETIC GIVEN DURING` and `POST LABOUR OR DELIVERY CODE`, `LIVE OR STILL BIRTH CODE`,
+    `NUMBER OF BABIES INDICATION CODE`, `RESUSCITATION METHOD CODE`,
+    `STATUS OF PERSON CONDUCTING DELIVERY CODE`
+  - Outpatients: `CONSULTATION MECHANISM`, `CONSULTATION TYPE`, `APPOINTMENT BOOKED REASON`,
+    `MULTI-PROFESSIONAL OR MULTI-DISCIPLINARY INDICATION CODE`, and the indicators for first
+    contact practitioner referral, patient-initiated follow-up and remote monitoring
+  - Admitted care: `PSYCHIATRIC PATIENT STATUS CODE`, `PRESENT ON ADMISSION INDICATOR`,
+    `DISCHARGED TO NHS AT HOME SERVICE INDICATOR`, `WARD INTENDED SEX OF PATIENTS`,
+    `WARD INTENDED DAY` and `NIGHT PERIOD AVAILABILITY`
+  - All messages: `WITHHELD IDENTITY REASON`, `NHS NUMBER STATUS INDICATOR CODE`,
+    `WAITING TIME MEASUREMENT TYPE`, `DIAGNOSIS` and `PROCEDURE SCHEME IN USE`,
+    `DATA ABSENT REASON (FHIR R4)`, `RESPONSIBLE CARE PROFESSIONAL INDICATOR`,
+    `REHABILITATION ASSESSMENT TEAM TYPE`, `DIRECT ACCESS REFERRAL INDICATOR`,
+    `EMED3 FIT NOTE ISSUER`
 
 ## ETL01's own models
 
@@ -169,7 +213,7 @@ with `is_kept_on_discontinue: true`.
 
 - Generate and build the models for the 92 current tables presented (`docs/adding-a-table.md`, steps 4 to 7).
 - Decide, for each discontinued table, whether to keep it, replace it, or drop it (Q14).
-- Build the 77 required tables with no model yet, starting with the `platform` ones, and confirm
+- Build the 76 required tables with no model yet, starting with the `platform` ones, and confirm
   the remaining dataset families (Q33) ([ETL01's Dictionary tables](#etl01s-dictionary-tables)).
 - Rebuild ETL01's cleaning, union and fan-out steps as models on top of the generated ones, starting
   with the organisation tree the engine needs.

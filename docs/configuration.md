@@ -40,6 +40,7 @@ read by the generator or dbt; `tools/tests/test_etl01_dictionary.py` checks it.
 | `tables[].used_by` | The dataset families that use it; it is required if any is active |
 | `tables[].models` | The models that replace it, if built (each must exist) |
 | `tables[].note` | Optional: what to check or how to rebuild it |
+| `tables[].data_elements` | Optional: the NHS Data Dictionary elements that carry the table's codes (CDS v6-3 for SUS) |
 
 ## dbt variables (`dbt_project.yml`)
 

@@ -41,7 +41,7 @@ def test_every_inventory_table_is_listed_once():
 
 @pytest.mark.parametrize("entry", MAP["tables"], ids=lambda entry: entry["table"])
 def test_entry_is_not_required_or_used_by_datasets(entry):
-    assert set(entry) <= {"table", "not_required", "used_by", "models", "note"}
+    assert set(entry) <= {"table", "not_required", "used_by", "models", "note", "data_elements"}
     assert ("not_required" in entry) != ("used_by" in entry), (
         "give either not_required (with the reason) or used_by"
     )
@@ -54,6 +54,8 @@ def test_entry_is_not_required_or_used_by_datasets(entry):
         assert not unknown, f"unknown dataset families {unknown}"
         missing = set(entry.get("models", [])) - MODELS
         assert not missing, f"no such models {missing}"
+    for element in entry.get("data_elements", []):
+        assert element.strip() and element == element.upper(), element
 
 
 def test_dataset_families():
