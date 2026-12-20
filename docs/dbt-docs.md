@@ -12,24 +12,33 @@ every push to `main`. Development and CI stay on dbt Core; only this workflow us
 project on v2 is issue [#16](https://github.com/NHSISL/LondonDataService.reference/issues/16)).
 It runs without a warehouse and holds no secrets:
 
-1. `dbt compile --write-index --static-analysis off`, with placeholder connection values.
-2. `dbt docs generate --no-compile --output-dir site`: an `index.html`, the app's files, and the
+1. **Column types:** the integration tests are built on DuckDB from synthetic data (`dbt seed`,
+   `dbt run`, `dbt docs generate` in `integration_tests/`, with dbt Core), and
+   `lds-reference docs-types` writes each described column's type from their catalog into the
+   run's copy of the model and seed YAML, as `data_type`. Nothing is committed, and a column
+   that already declares a type keeps it.
+2. `dbt compile --write-index --static-analysis off`, with placeholder connection values.
+3. `dbt docs generate --no-compile --output-dir site`: an `index.html`, the app's files, and the
    project as parquet files (`info_schema/v1/`).
-3. The `dbt_rt` tables, which hold the run's own details (arguments, target, git commit, query
+4. The `dbt_rt` tables, which hold the run's own details (arguments, target, git commit, query
    log), are emptied, keeping their columns so the site loads. The other tables hold only
    environment variable names, the project's `vars`, and the git commit and branch.
-4. A check fails the build if the site mentions the runner or the placeholder account, or links
-   its own files from the site root (Pages serves it under `/LondonDataService.reference/`).
+5. A check fails the build if the site has no column types, mentions the runner or the
+   placeholder account, or links its own files from the site root (Pages serves it under
+   `/LondonDataService.reference/`).
 
 On a pull request that changes the workflow, it builds without deploying.
 
 What the v2 site lacks:
 
-- **Column types and column-level lineage:** they need `--static-analysis strict`, which signs in
-  to the warehouse to read source schemas. Unlike the classic site, the v2 site can't take types
-  from the integration tests' DuckDB build. Declaring each column's type in the YAML
-  ([#18](https://github.com/NHSISL/LondonDataService.reference/issues/18)) gives both sites real
-  types.
+- **Snowflake's column types:** the types are DuckDB's names for them (`VARCHAR`, `BIGINT`,
+  `DOUBLE`), not Snowflake's (`VARCHAR(16777216)`, `NUMBER(38,0)`, `FLOAT`). Models the
+  integration tests don't build (generated models without synthetic data) and sources have no
+  types, except source columns whose types the generator declares from UKHFD's metadata. Declaring
+  each column's Snowflake type in the YAML
+  ([#18](https://github.com/NHSISL/LondonDataService.reference/issues/18)) gives real types.
+- **Column-level lineage:** it needs `--static-analysis strict`, which signs in to the warehouse
+  to read source schemas.
 - **Row counts** and **account-specific names**, as the classic site: models are shown in the
   placeholder database `REFERENCE_DB`, sources in `UKHFD`. No data is in it.
 
