@@ -3,6 +3,10 @@
 ## Unreleased
 
 ### Changed
+- GitHub Actions moved off the deprecated Node.js 20 runtime, each pinned to a commit with its
+  version in a comment: checkout v7.0.1, setup-python v7.1.0, upload-pages-artifact v5.0.1,
+  deploy-pages v5.0.1 (#20). Dependabot offers updates to them weekly (`.github/dependabot.yml`),
+  and checkout no longer keeps the job's token in `.git/config`.
 - The dbt docs site is built with dbt v2 (a pinned release), without a warehouse; the classic
   dbt Core site is the `docs-v1` workflow, run by hand to go back (docs/dbt-docs.md). The
   `docs-v2-trial` workflow is removed. Column types come from the integration tests' DuckDB build,

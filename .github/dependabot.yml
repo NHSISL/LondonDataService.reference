@@ -1,0 +1,11 @@
+# Offers a pull request when a GitHub Action the workflows use has a new release, updating the
+# pinned commit and its version comment. Python packages are pinned in requirements-dev.txt and
+# updated deliberately, so they are left out.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: "Actions:"
