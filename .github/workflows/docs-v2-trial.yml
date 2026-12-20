@@ -1,0 +1,65 @@
+# Trial: build the dbt docs site with dbt v2 (Fusion) instead of dbt Core, without a warehouse.
+# Build only: it uploads the site as a run artifact and never deploys to Pages. Holds no secrets;
+# the connection values are placeholders, as in scripts/build-docs.sh.
+name: docs-v2-trial
+
+on:
+  push:
+    branches: [claude/dbt-v2-docs]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SNOWFLAKE_ACCOUNT: docs-only
+  SNOWFLAKE_USER: docs
+  SNOWFLAKE_ROLE: docs
+  SNOWFLAKE_WAREHOUSE: docs
+  LDS_REFERENCE_DATABASE: REFERENCE_DB
+  LDS_REFERENCE_TARGET: dev
+  DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dbt v2 (Fusion)
+        run: |
+          curl -fsSL https://public.cdn.getdbt.com/fs/install/install.sh \
+            | sh -s -- --target x86_64-unknown-linux-gnu --update
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/dbt" --version
+      # Each step goes on after a failure, so one run shows how far v2 gets.
+      - name: Parse
+        id: parse
+        continue-on-error: true
+        run: dbt parse --profiles-dir profiles --static-analysis off
+      - name: Compile (static analysis off)
+        id: compile
+        continue-on-error: true
+        run: dbt compile --profiles-dir profiles --write-index --static-analysis off
+      - name: Docs generate
+        id: docs
+        continue-on-error: true
+        run: dbt docs generate --no-compile --profiles-dir profiles --output-dir site
+      - name: List the site
+        if: always()
+        run: find site -maxdepth 3 -type f -printf '%s\t%p\n' 2>/dev/null | sort -k2 || echo "no site"
+      - name: Upload the site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-v2-docs-site
+          path: site
+          if-no-files-found: warn
+      - name: Upload dbt logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-v2-logs
+          path: |
+            logs/
+            target/*.json
+          if-no-files-found: warn
