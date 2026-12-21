@@ -1,87 +1,88 @@
-# The coded data elements of CDS v6-3 (outpatients, type 020; admitted patient care, types 120 to
-# 200), from the NHS Data Dictionary (Dec 2026), and the UKHFD table that holds each one's codes.
-# Every element is presented (owner, Dec 2026): an element whose `ukhd_table` is null has no table
-# found yet. `is_new: true` marks the 44 that ETL01 had no table for. Codes, formats and the
-# messages that carry each element: docs/cds-v6-3.md. Not read by the generator;
-# tools/tests/test_etl01_dictionary.py checks that each `ukhd_table` is configured in ukhd.yml.
+# The coded NHS Data Dictionary elements of the data sets the service supports, and the UKHFD
+# table that holds each one's codes (matched by the Data Dictionary page in UKHFD's Source_Notes,
+# or by the attribute the element is the same as). So far CDS v6-3 (outpatients, type 020; admitted
+# patient care, types 120 to 200; Dec 2026: docs/cds-v6-3.md). Every element is presented (owner,
+# Dec 2026); `ukhd_table: null` means UKHFD has no table of its codes (Q40). `is_new: true` marks
+# the 44 that ETL01 had no table for. A table is presented once it is configured in ukhd.yml.
+# Not read by the generator; tools/tests/test_etl01_dictionary.py checks it.
 # Elements without a code list of their own (UCUM units, FHIR data absent reason, the scheme in use
 # fields, ETHNIC CATEGORY 2021, ORGAN SUPPORT MAXIMUM) are not listed.
 
 elements:
-  - { element: "ACTIVITY LOCATION TYPE CODE", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: "Data_Dictionary.Activity_Location_Type_Code_SCD" }
-  - { element: "ACTIVITY TREATMENT FUNCTION CODE", attribute: "TREATMENT FUNCTION CODE", cds_types: ["020", "120", "130", "140", "180", "190", "200"], ukhd_table: "Data_Dictionary.Treatment_Function_Code_SCD" }
-  - { element: "ADMINISTRATIVE CATEGORY CODE", cds_types: ["020"], ukhd_table: null }
-  - { element: "ADMINISTRATIVE CATEGORY CODE (ON ADMISSION)", attribute: "ADMINISTRATIVE CATEGORY CODE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "ADMISSION SOURCE (HOSPITAL PROVIDER SPELL)", attribute: "ADMISSION SOURCE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "ANAESTHETIC GIVEN DURING LABOUR OR DELIVERY CODE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "ANAESTHETIC GIVEN POST LABOUR OR DELIVERY CODE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "APPOINTMENT BOOKED REASON", cds_types: ["020"], ukhd_table: null, is_new: true }
-  - { element: "ATTENDANCE STATUS", cds_types: ["020"], ukhd_table: null }
-  - { element: "CARE PROFESSIONAL MAIN SPECIALTY CODE", attribute: "MAIN SPECIALTY CODE", cds_types: ["020", "120", "130", "140", "180", "190", "200"], ukhd_table: "Data_Dictionary.Main_Specialty_Code_SCD" }
-  - { element: "CARER SUPPORT INDICATOR", cds_types: ["020", "130", "140", "160", "190", "200"], ukhd_table: null }
-  - { element: "CONSULTATION MECHANISM", cds_types: ["020"], ukhd_table: null, is_new: true }
-  - { element: "CONSULTATION TYPE", cds_types: ["020"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE ACTIVITY CODE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE ADMISSION SOURCE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE ADMISSION TYPE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE DISCHARGE DESTINATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE DISCHARGE LOCATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE DISCHARGE STATUS", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE LEVEL", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE SOURCE LOCATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE UNIT BED CONFIGURATION", attribute: "UNIT BED CONFIGURATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "CRITICAL CARE UNIT FUNCTION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "DELIVERY METHOD CODE", attribute: "DELIVERY METHOD", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "DELIVERY PLACE CHANGE REASON CODE", attribute: "DELIVERY PLACE CHANGE REASON", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "DELIVERY PLACE TYPE CODE (ACTUAL)", attribute: "ACTUAL DELIVERY PLACE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "DELIVERY PLACE TYPE CODE (INTENDED)", attribute: "INTENDED DELIVERY PLACE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "DESTINATION OF DISCHARGE (HOSPITAL PROVIDER SPELL)", attribute: "DESTINATION OF DISCHARGE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "DIRECT ACCESS REFERRAL INDICATOR", cds_types: ["020", "130", "190"], ukhd_table: null, is_new: true }
-  - { element: "DISCHARGED TO NHS AT HOME SERVICE INDICATOR", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "EMED3 FIT NOTE FOLLOW UP ASSESSMENT REQUIRED INDICATOR", cds_types: ["020", "130", "190"], ukhd_table: null, is_new: true }
-  - { element: "EMED3 FIT NOTE ISSUER", cds_types: ["020", "130", "190"], ukhd_table: null, is_new: true }
-  - { element: "ETHNIC CATEGORY", attribute: "ETHNIC CATEGORY CODE 2001", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: null }
-  - { element: "FIRST ATTENDANCE CODE", attribute: "FIRST ATTENDANCE", cds_types: ["020"], ukhd_table: null }
-  - { element: "FIRST REGULAR DAY OR NIGHT ADMISSION CODE", attribute: "FIRST REGULAR DAY OR NIGHT ADMISSION", cds_types: ["130", "190"], ukhd_table: null }
-  - { element: "INTENDED MANAGEMENT CODE", attribute: "INTENDED MANAGEMENT", cds_types: ["130", "190"], ukhd_table: "Data_Dictionary.Intended_Management_SCD" }
-  - { element: "LABOUR OR DELIVERY ONSET METHOD CODE", attribute: "LABOUR OR DELIVERY ONSET METHOD", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "LAST EPISODE IN SPELL INDICATOR CODE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "LIVE OR STILL BIRTH CODE", attribute: "LIVE OR STILL BIRTH", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "MENTAL HEALTH ACT LEGAL STATUS CLASSIFICATION CODE (ON ADMISSION)", cds_types: ["130", "140", "190", "200"], ukhd_table: "Data_Dictionary.Mental_Health_Act_Legal_Status_Classification_Code_SCD" }
-  - { element: "METHOD OF ADMISSION (HOSPITAL PROVIDER SPELL)", attribute: "METHOD OF ADMISSION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "METHOD OF DISCHARGE (HOSPITAL PROVIDER SPELL)", attribute: "METHOD OF DISCHARGE", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "MULTI-PROFESSIONAL OR MULTI-DISCIPLINARY INDICATION CODE (NATIONAL TARIFF PAYMENT SYSTEM)", attribute: "MULTI-PROFESSIONAL OR MULTI-DISCIPLINARY INDICATION CODE", cds_types: ["020"], ukhd_table: null, is_new: true }
-  - { element: "NEONATAL LEVEL OF CARE CODE", attribute: "NEONATAL LEVEL OF CARE", cds_types: ["120", "130", "180", "190"], ukhd_table: null }
-  - { element: "NHS NUMBER STATUS INDICATOR CODE", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "NHS NUMBER STATUS INDICATOR CODE (BABY)", attribute: "NHS NUMBER STATUS INDICATOR CODE", cds_types: ["140", "160", "200"], ukhd_table: null, is_new: true }
-  - { element: "NHS NUMBER STATUS INDICATOR CODE (MOTHER)", attribute: "NHS NUMBER STATUS INDICATOR CODE", cds_types: ["120", "150", "180"], ukhd_table: null, is_new: true }
-  - { element: "NUMBER OF BABIES INDICATION CODE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "ORGAN SYSTEM SUPPORTED", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "OUT-PATIENT ATTENDANCE OUTCOME", cds_types: ["020"], ukhd_table: null }
-  - { element: "OVERSEAS VISITOR CHARGING CATEGORY", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "OVERSEAS VISITOR CHARGING CATEGORY AT CDS ACTIVITY DATE", cds_types: ["020", "120", "140", "150", "160", "180", "200"], ukhd_table: null }
-  - { element: "PATIENT CLASSIFICATION CODE", attribute: "PATIENT CLASSIFICATION", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "PATIENT ON PATIENT INITIATED OUT-PATIENT FOLLOW UP PATHWAY INDICATOR AT CDS ACTIVITY DATE", attribute: "PATIENT ON PATIENT INITIATED OUT-PATIENT FOLLOW UP PATHWAY INDICATOR", cds_types: ["020"], ukhd_table: null, is_new: true }
-  - { element: "PATIENT SUBJECT TO REMOTE MONITORING INDICATOR AT CDS ACTIVITY DATE", attribute: "PATIENT SUBJECT TO REMOTE MONITORING INDICATOR", cds_types: ["020"], ukhd_table: null, is_new: true }
-  - { element: "PERSON MARITAL STATUS", cds_types: ["130", "140", "160", "190", "200"], ukhd_table: null }
-  - { element: "PERSON PHENOTYPIC SEX", attribute: "PERSON PHENOTYPIC SEX CLASSIFICATION", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null }
-  - { element: "PERSON STATED GENDER CODE", cds_types: ["020", "130", "140", "160", "190", "200"], ukhd_table: null }
-  - { element: "PRESENT ON ADMISSION INDICATOR", cds_types: ["130", "190"], ukhd_table: null, is_new: true }
-  - { element: "PRIORITY TYPE CODE", attribute: "PRIORITY TYPE", cds_types: ["020"], ukhd_table: null }
-  - { element: "PROFESSIONAL REGISTRATION ISSUER CODE", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: null }
-  - { element: "PSYCHIATRIC PATIENT STATUS CODE", attribute: "PSYCHIATRIC PATIENT STATUS", cds_types: ["130", "140", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "REFERRAL TO TREATMENT PERIOD STATUS", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: "Data_Dictionary.Referral_To_Treatment_Period_Status_SCD" }
-  - { element: "REFERRED BY FIRST CONTACT PRACTITIONER INDICATOR", cds_types: ["020"], ukhd_table: null, is_new: true }
-  - { element: "REHABILITATION ASSESSMENT TEAM TYPE", cds_types: ["020", "130", "140", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "RESPONSIBLE CARE PROFESSIONAL INDICATOR", cds_types: ["020", "120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "RESUSCITATION METHOD CODE", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "SERVICE TYPE REQUESTED CODE", attribute: "SERVICE TYPE REQUESTED", cds_types: ["020"], ukhd_table: "Data_Dictionary.Service_Type_Requested_SCD" }
-  - { element: "SOURCE OF REFERRAL FOR OUT-PATIENTS", cds_types: ["020"], ukhd_table: "Data_Dictionary.Source_Of_Referral_For_Out_Patients_SCD" }
-  - { element: "STATUS OF PERSON CONDUCTING DELIVERY CODE", attribute: "STATUS OF PERSON CONDUCTING DELIVERY", cds_types: ["120", "140", "150", "160", "180", "200"], ukhd_table: null, is_new: true }
-  - { element: "WARD INTENDED AGE GROUP", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "WARD INTENDED CLINICAL CARE INTENSITY", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "WARD INTENDED DAY PERIOD AVAILABILITY", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "WARD INTENDED NIGHT PERIOD AVAILABILITY", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "WARD INTENDED SEX OF PATIENTS", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null, is_new: true }
-  - { element: "WARD SECURITY LEVEL", cds_types: ["120", "130", "140", "180", "190", "200"], ukhd_table: null }
-  - { element: "WITHHELD IDENTITY REASON", cds_types: ["020", "120", "130", "140", "150", "160", "180", "190", "200"], ukhd_table: null, is_new: true }
+  - { element: "ACTIVITY LOCATION TYPE CODE", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Activity_Location_Type_Code_SCD" }
+  - { element: "ACTIVITY TREATMENT FUNCTION CODE", attribute: "TREATMENT FUNCTION CODE", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Treatment_Function_Code_SCD" }
+  - { element: "ADMINISTRATIVE CATEGORY CODE", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Administrative_Category_Code_SCD" }
+  - { element: "ADMINISTRATIVE CATEGORY CODE (ON ADMISSION)", attribute: "ADMINISTRATIVE CATEGORY CODE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Administrative_Category_Code_SCD" }
+  - { element: "ADMISSION SOURCE (HOSPITAL PROVIDER SPELL)", attribute: "ADMISSION SOURCE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Admission_Source_SCD" }
+  - { element: "ANAESTHETIC GIVEN DURING LABOUR OR DELIVERY CODE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: null, is_new: true }
+  - { element: "ANAESTHETIC GIVEN POST LABOUR OR DELIVERY CODE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: null, is_new: true }
+  - { element: "APPOINTMENT BOOKED REASON", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Appointment_Booked_Reason_SCD", is_new: true }
+  - { element: "ATTENDANCE STATUS", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Attendance_Status_SCD" }
+  - { element: "CARE PROFESSIONAL MAIN SPECIALTY CODE", attribute: "MAIN SPECIALTY CODE", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Main_Specialty_Code_SCD" }
+  - { element: "CARER SUPPORT INDICATOR", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 160", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Carer_Support_Indicator_SCD" }
+  - { element: "CONSULTATION MECHANISM", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Consultation_Mechanism_SCD", is_new: true }
+  - { element: "CONSULTATION TYPE", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Consultation_Type_SCD", is_new: true }
+  - { element: "CRITICAL CARE ACTIVITY CODE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Critical_Care_Activity_Code_SCD", is_new: true }
+  - { element: "CRITICAL CARE ADMISSION SOURCE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Critical_Care_Admission_Source_SCD", is_new: true }
+  - { element: "CRITICAL CARE ADMISSION TYPE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Critical_Care_Admission_Type_SCD", is_new: true }
+  - { element: "CRITICAL CARE DISCHARGE DESTINATION", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Critical_Care_Discharge_Destination_SCD", is_new: true }
+  - { element: "CRITICAL CARE DISCHARGE LOCATION", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Critical_Care_Discharge_Location_SCD", is_new: true }
+  - { element: "CRITICAL CARE DISCHARGE STATUS", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Critical_Care_Discharge_Status_SCD", is_new: true }
+  - { element: "CRITICAL CARE LEVEL", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Critical_Care_Level_SCD", is_new: true }
+  - { element: "CRITICAL CARE SOURCE LOCATION", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Critical_Care_Source_Location_SCD", is_new: true }
+  - { element: "CRITICAL CARE UNIT BED CONFIGURATION", attribute: "UNIT BED CONFIGURATION", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Unit_Bed_Configuration_SCD", is_new: true }
+  - { element: "CRITICAL CARE UNIT FUNCTION", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Critical_Care_Unit_Function_SCD", is_new: true }
+  - { element: "DELIVERY METHOD CODE", attribute: "DELIVERY METHOD", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Delivery_Method_Code_SCD", is_new: true }
+  - { element: "DELIVERY PLACE CHANGE REASON CODE", attribute: "DELIVERY PLACE CHANGE REASON", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Delivery_Place_Change_Reason_SCD", is_new: true }
+  - { element: "DELIVERY PLACE TYPE CODE (ACTUAL)", attribute: "ACTUAL DELIVERY PLACE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Actual_Delivery_Place_SCD", is_new: true }
+  - { element: "DELIVERY PLACE TYPE CODE (INTENDED)", attribute: "INTENDED DELIVERY PLACE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Intended_Delivery_Place_SCD", is_new: true }
+  - { element: "DESTINATION OF DISCHARGE (HOSPITAL PROVIDER SPELL)", attribute: "DESTINATION OF DISCHARGE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Destination_Of_Discharge_SCD" }
+  - { element: "DIRECT ACCESS REFERRAL INDICATOR", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 130", "CDS v6-3 type 190"], ukhd_table: "Data_Dictionary.Direct_Access_Referral_Indicator_SCD", is_new: true }
+  - { element: "DISCHARGED TO NHS AT HOME SERVICE INDICATOR", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Discharged_To_NHS_At_Home_Service_Indicator_SCD", is_new: true }
+  - { element: "EMED3 FIT NOTE FOLLOW UP ASSESSMENT REQUIRED INDICATOR", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 130", "CDS v6-3 type 190"], ukhd_table: "Data_Dictionary.Emed3_Fit_Note_Follow_Up_Assessment_Required_Indicator_SCD", is_new: true }
+  - { element: "EMED3 FIT NOTE ISSUER", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 130", "CDS v6-3 type 190"], ukhd_table: "Data_Dictionary.Emed3_Fit_Note_Issuer_SCD", is_new: true }
+  - { element: "ETHNIC CATEGORY", attribute: "ETHNIC CATEGORY CODE 2001", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Ethnic_Category_Code_2001_SCD" }
+  - { element: "FIRST ATTENDANCE CODE", attribute: "FIRST ATTENDANCE", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.First_Attendance_SCD" }
+  - { element: "FIRST REGULAR DAY OR NIGHT ADMISSION CODE", attribute: "FIRST REGULAR DAY OR NIGHT ADMISSION", data_sets: ["CDS v6-3 type 130", "CDS v6-3 type 190"], ukhd_table: "Data_Dictionary.First_Regular_Day_Or_Night_Admission_SCD" }
+  - { element: "INTENDED MANAGEMENT CODE", attribute: "INTENDED MANAGEMENT", data_sets: ["CDS v6-3 type 130", "CDS v6-3 type 190"], ukhd_table: "Data_Dictionary.Intended_Management_SCD" }
+  - { element: "LABOUR OR DELIVERY ONSET METHOD CODE", attribute: "LABOUR OR DELIVERY ONSET METHOD", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Labour_Or_Delivery_Onset_Method_SCD", is_new: true }
+  - { element: "LAST EPISODE IN SPELL INDICATOR CODE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Last_Episode_In_Spell_Indicator_Code_SCD" }
+  - { element: "LIVE OR STILL BIRTH CODE", attribute: "LIVE OR STILL BIRTH", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Live_Or_Still_Birth_SCD", is_new: true }
+  - { element: "MENTAL HEALTH ACT LEGAL STATUS CLASSIFICATION CODE (ON ADMISSION)", data_sets: ["CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Mental_Health_Act_Legal_Status_Classification_Code_SCD" }
+  - { element: "METHOD OF ADMISSION (HOSPITAL PROVIDER SPELL)", attribute: "METHOD OF ADMISSION", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Method_Of_Admission_SCD" }
+  - { element: "METHOD OF DISCHARGE (HOSPITAL PROVIDER SPELL)", attribute: "METHOD OF DISCHARGE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Method_Of_Discharge_SCD" }
+  - { element: "MULTI-PROFESSIONAL OR MULTI-DISCIPLINARY INDICATION CODE (NATIONAL TARIFF PAYMENT SYSTEM)", attribute: "MULTI-PROFESSIONAL OR MULTI-DISCIPLINARY INDICATION CODE", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Multi_Professional_Or_Multi_Disciplinary_Indication_Code_SCD", is_new: true }
+  - { element: "NEONATAL LEVEL OF CARE CODE", attribute: "NEONATAL LEVEL OF CARE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 180", "CDS v6-3 type 190"], ukhd_table: "Data_Dictionary.Neonatal_Level_Of_Care_SCD" }
+  - { element: "NHS NUMBER STATUS INDICATOR CODE", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.NHS_Number_Status_Indicator_Code_SCD", is_new: true }
+  - { element: "NHS NUMBER STATUS INDICATOR CODE (BABY)", attribute: "NHS NUMBER STATUS INDICATOR CODE", data_sets: ["CDS v6-3 type 140", "CDS v6-3 type 160", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.NHS_Number_Status_Indicator_Code_SCD", is_new: true }
+  - { element: "NHS NUMBER STATUS INDICATOR CODE (MOTHER)", attribute: "NHS NUMBER STATUS INDICATOR CODE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 150", "CDS v6-3 type 180"], ukhd_table: "Data_Dictionary.NHS_Number_Status_Indicator_Code_SCD", is_new: true }
+  - { element: "NUMBER OF BABIES INDICATION CODE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Number_Of_Babies_Indication_Code_SCD", is_new: true }
+  - { element: "ORGAN SYSTEM SUPPORTED", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Organ_System_Supported_SCD", is_new: true }
+  - { element: "OUT-PATIENT ATTENDANCE OUTCOME", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Out_Patient_Attendance_Outcome_SCD" }
+  - { element: "OVERSEAS VISITOR CHARGING CATEGORY", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Overseas_Visitor_Charging_Category_SCD" }
+  - { element: "OVERSEAS VISITOR CHARGING CATEGORY AT CDS ACTIVITY DATE", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Overseas_Visitor_Charging_Category_SCD" }
+  - { element: "PATIENT CLASSIFICATION CODE", attribute: "PATIENT CLASSIFICATION", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Patient_Classification_SCD" }
+  - { element: "PATIENT ON PATIENT INITIATED OUT-PATIENT FOLLOW UP PATHWAY INDICATOR AT CDS ACTIVITY DATE", attribute: "PATIENT ON PATIENT INITIATED OUT-PATIENT FOLLOW UP PATHWAY INDICATOR", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Patient_On_Patient_Initiated_Out_Patient_Follow_Up_Pathway_Indicator_SCD", is_new: true }
+  - { element: "PATIENT SUBJECT TO REMOTE MONITORING INDICATOR AT CDS ACTIVITY DATE", attribute: "PATIENT SUBJECT TO REMOTE MONITORING INDICATOR", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Patient_Subject_To_Remote_Monitoring_Indicator_SCD", is_new: true }
+  - { element: "PERSON MARITAL STATUS", data_sets: ["CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 160", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Person_Marital_Status_SCD" }
+  - { element: "PERSON PHENOTYPIC SEX", attribute: "PERSON PHENOTYPIC SEX CLASSIFICATION", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Person_Phenotypic_Sex_Classification_SCD" }
+  - { element: "PERSON STATED GENDER CODE", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 160", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Person_Stated_Gender_Code_SCD" }
+  - { element: "PRESENT ON ADMISSION INDICATOR", data_sets: ["CDS v6-3 type 130", "CDS v6-3 type 190"], ukhd_table: "Data_Dictionary.Present_On_Admission_Indicator_SCD", is_new: true }
+  - { element: "PRIORITY TYPE CODE", attribute: "PRIORITY TYPE", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Priority_Type_SCD" }
+  - { element: "PROFESSIONAL REGISTRATION ISSUER CODE", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Professional_Registration_Body_Code_SCD" }
+  - { element: "PSYCHIATRIC PATIENT STATUS CODE", attribute: "PSYCHIATRIC PATIENT STATUS", data_sets: ["CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Psychiatric_Patient_Status_Code_SCD", is_new: true }
+  - { element: "REFERRAL TO TREATMENT PERIOD STATUS", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Referral_To_Treatment_Period_Status_SCD" }
+  - { element: "REFERRED BY FIRST CONTACT PRACTITIONER INDICATOR", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Referred_By_First_Contact_Practitioner_Indicator_SCD", is_new: true }
+  - { element: "REHABILITATION ASSESSMENT TEAM TYPE", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Rehabilitation_Assessment_Team_Type_SCD", is_new: true }
+  - { element: "RESPONSIBLE CARE PROFESSIONAL INDICATOR", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Responsible_Care_Professional_Indicator_SCD", is_new: true }
+  - { element: "RESUSCITATION METHOD CODE", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Resuscitation_Method_Code_SCD", is_new: true }
+  - { element: "SERVICE TYPE REQUESTED CODE", attribute: "SERVICE TYPE REQUESTED", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Service_Type_Requested_SCD" }
+  - { element: "SOURCE OF REFERRAL FOR OUT-PATIENTS", data_sets: ["CDS v6-3 type 020"], ukhd_table: "Data_Dictionary.Source_Of_Referral_For_Out_Patients_SCD" }
+  - { element: "STATUS OF PERSON CONDUCTING DELIVERY CODE", attribute: "STATUS OF PERSON CONDUCTING DELIVERY", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Status_Of_Person_Conducting_Delivery_SCD", is_new: true }
+  - { element: "WARD INTENDED AGE GROUP", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Ward_Intended_Age_Group_SCD" }
+  - { element: "WARD INTENDED CLINICAL CARE INTENSITY", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Ward_Intended_Clinical_Care_Intensity_SCD" }
+  - { element: "WARD INTENDED DAY PERIOD AVAILABILITY", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Ward_Intended_Day_Period_Availability_SCD", is_new: true }
+  - { element: "WARD INTENDED NIGHT PERIOD AVAILABILITY", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Ward_Intended_Night_Period_Availability_SCD", is_new: true }
+  - { element: "WARD INTENDED SEX OF PATIENTS", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Ward_Intended_Sex_Of_Patients_SCD", is_new: true }
+  - { element: "WARD SECURITY LEVEL", data_sets: ["CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Ward_Security_Level_SCD" }
+  - { element: "WITHHELD IDENTITY REASON", data_sets: ["CDS v6-3 type 020", "CDS v6-3 type 120", "CDS v6-3 type 130", "CDS v6-3 type 140", "CDS v6-3 type 150", "CDS v6-3 type 160", "CDS v6-3 type 180", "CDS v6-3 type 190", "CDS v6-3 type 200"], ukhd_table: "Data_Dictionary.Withheld_Identity_Reason_SCD", is_new: true }

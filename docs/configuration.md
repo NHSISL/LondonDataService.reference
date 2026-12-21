@@ -44,16 +44,16 @@ read by the generator or dbt; `tools/tests/test_etl01_dictionary.py` checks it.
 
 ## `config/data_dictionary_elements.yml`
 
-The coded CDS v6-3 data elements and the UKHFD table that holds each one's codes
-([cds-v6-3.md](cds-v6-3.md)). Not read by the generator; a test checks each table is configured in
-`config/ukhd.yml`.
+The coded NHS Data Dictionary elements of the data sets the service supports (so far CDS v6-3,
+[cds-v6-3.md](cds-v6-3.md)), and the UKHFD table that holds each one's codes. Not read by the
+generator; a test checks it.
 
 | Setting | Meaning |
 |---|---|
 | `elements[].element` | The data element, as the NHS Data Dictionary names it |
 | `elements[].attribute` | The attribute it is the same as, where its name differs |
-| `elements[].cds_types` | The CDS v6-3 message types that carry it |
-| `elements[].ukhd_table` | `Schema.Table` in UKHFD; null until found (Q40) |
+| `elements[].data_sets` | The data sets (and message types) that carry it |
+| `elements[].ukhd_table` | `Data_Dictionary.<Table>` in UKHFD; null if UKHFD has no table of its codes (Q40). Presented once configured in `config/ukhd.yml` |
 | `elements[].is_new` | True for an element ETL01 had no table for |
 
 ## dbt variables (`dbt_project.yml`)

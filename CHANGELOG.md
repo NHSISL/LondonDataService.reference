@@ -14,7 +14,8 @@
 
 ### Added
 - `config/data_dictionary_elements.yml`: the 77 coded CDS v6-3 data elements, each to be presented
-  from the UKHFD table that holds its codes (8 found so far; Q40), 44 of them new to the service.
+  from the UKHFD `Data_Dictionary` table that holds its codes, matched by its Data Dictionary page:
+  75 have one (71 tables, 8 configured so far); 44 are new to the service.
 - `config/etl01_dictionary.yml`: each of the 288 base tables of ETL01's Dictionary database, with
   the model that replaces it, why it is not required, or the dataset families that would require it
   (113 built, 76 required with no model yet, 32 undecided, 67 not required), with the CDS v6-3

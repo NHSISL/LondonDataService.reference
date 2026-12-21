@@ -154,7 +154,7 @@ tables:
   - { table: "dbo.OrganisationSuccessor", used_by: [platform], models: [organisation__successor] }
   - { table: "dbo.OrganisationType", used_by: [platform] }
   - { table: "dbo.OutputArea", used_by: [geography], models: [geography__output_area] }
-  - { table: "dbo.OverseasVisitorStatusClassification", used_by: [sus], data_elements: ["OVERSEAS VISITOR CHARGING CATEGORY", "OVERSEAS VISITOR CHARGING CATEGORY AT CDS ACTIVITY DATE"] }
+  - { table: "dbo.OverseasVisitorStatusClassification", used_by: [sus], note: "Decodes OVERSEAS VISITOR STATUS CLASSIFICATION, which CDS v6-3 no longer carries: it carries OVERSEAS VISITOR CHARGING CATEGORY (Q38)" }
   - { table: "dbo.PartialPostcode", used_by: [geography], models: [postcode__partial_postcode] }
   - { table: "dbo.PatientClassification", used_by: [sus], data_elements: ["PATIENT CLASSIFICATION CODE"] }
   - { table: "dbo.PODCommissioners", used_by: [finance_activity] }

@@ -126,8 +126,7 @@ schema in the NHS Data Dictionary, not SUS's output (Dec 2026: type 020, outpati
 to 200, admitted patient care; 236 data elements). Each table's `data_elements` in the map names
 the elements that carry its codes. From them:
 
-- Used by CDS v6-3, so required by `sus`: admin category, patient classification, overseas
-  visitor charging category, admission method and source, discharge method and destination, first
+- Used by CDS v6-3, so required by `sus`: admin category, patient classification, admission method and source, discharge method and destination, first
   regular day or night admission, last episode in spell, neonatal level of care, outpatient
   attendance outcome, first attendance, attendance status, priority type, ethnic category,
   stated gender and phenotypic sex, carer support indicator, professional registration
@@ -135,18 +134,21 @@ the elements that carry its codes. From them:
   level, UCUM units. Already built: activity location type, treatment function and main specialty,
   RTT period status, intended management, service type requested, source of referral, Mental
   Health Act legal status, ICD-10, OPCS-4.
-- In no CDS v6-3 message (Q38): `dbo.OperationStatus`, `OP.MedicalStaffTypeSeeingPatient`,
+- In no CDS v6-3 message (Q38): `dbo.OverseasVisitorStatusClassification` (CDS v6-3 carries the
+  charging category instead), `dbo.OperationStatus`, `OP.MedicalStaffTypeSeeingPatient`,
   `dbo.Language`; `dbo.SUSTariffTypes` and `IP.AdmissionType` are SUS's or ETL01's derivations;
   `dbo.Consultant` and `ConsultantProvider` (CDS identifies care professionals by registration
   entry identifier).
-- 44 coded elements have no ETL01 table; all are to be presented (owner, Dec 2026; Q40), each listed with its format and number of codes
-  in [cds-v6-3.md](cds-v6-3.md): critical care (level, unit function and bed configuration,
+- 44 coded elements have no ETL01 table; all are to be presented (owner, Dec 2026), each listed
+  with its format, number of codes and UKHFD table in [cds-v6-3.md](cds-v6-3.md): critical care (level, unit function and bed configuration,
   admission source and type, source location, discharge status, destination and location,
   activity, organ systems supported), maternity (delivery method and place, onset, anaesthetic,
   live or still birth, number of babies, resuscitation, person conducting delivery), outpatient
   consultation mechanism and type, booking reason, the NHS number status indicator, withheld
   identity reason, present on admission, psychiatric patient status, ward availability and sex,
   and yes/no indicators.
+- UKHFD's `Data_Dictionary` schema has a table for 75 of the 77 coded elements (71 tables, 8 of
+  them configured); the two anaesthetic codes, derived from two attributes, have none (Q40).
 - `ETHNIC CATEGORY 2021` is not yet approved and not to be submitted; UCUM units and
   `DATA ABSENT REASON` (FHIR) use external code systems.
 

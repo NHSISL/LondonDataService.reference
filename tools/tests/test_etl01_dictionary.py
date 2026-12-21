@@ -109,15 +109,15 @@ def test_cds_doc_names_the_tables_that_decode_each_element():
         assert in_doc == in_map, element
 
 
-def test_each_cds_element_table_is_configured():
+def test_data_dictionary_elements():
     elements = yaml.safe_load(
         (REPO / "config" / "data_dictionary_elements.yml").read_text(encoding="utf-8")
     )["elements"]
     names = [element["element"] for element in elements]
     assert len(set(names)) == len(names)
-    ukhd = yaml.safe_load((REPO / "config" / "ukhd.yml").read_text(encoding="utf-8"))["tables"]
-    configured = {f"{table['schema']}.{table['table']}" for table in ukhd}
     for element in elements:
-        assert set(element) <= {"element", "attribute", "cds_types", "ukhd_table", "is_new"}
-        assert element["ukhd_table"] is None or element["ukhd_table"] in configured, element
+        assert set(element) <= {"element", "attribute", "data_sets", "ukhd_table", "is_new"}
+        assert element["data_sets"], element
+        table = element["ukhd_table"]
+        assert table is None or re.fullmatch(r"Data_Dictionary\.[A-Za-z0-9_]+_SCD", table), element
     assert sum(1 for element in elements if element.get("is_new")) == 44

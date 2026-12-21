@@ -21,7 +21,8 @@ Done: ETL01's inventory of its 288 base tables is mapped in `config/etl01_dictio
 ([migration.md](migration.md#etl01s-dictionary-tables)): 113 built, 76 required with no model yet
 (SUS, MHSDS, UCUM and the platform), 32 undecided, 67 not required. SUS tables are checked
 against the CDS v6-3 data elements, and every coded CDS v6-3 element is to be presented, 44
-of them new (`config/data_dictionary_elements.yml`). Next: find their UKHFD tables (Q40); build the 76, starting
+of them new (`config/data_dictionary_elements.yml`). Their UKHFD tables are found for 75 of 77
+(Q40). Next: configure those 63 tables; build the 76, starting
 with the `platform` ones (Q34); confirm the other families (Q33); list ETL01's views too.
 
 Plan:
