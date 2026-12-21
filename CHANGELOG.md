@@ -13,6 +13,11 @@
   written into the build's copy of the YAML by the new `lds-reference docs-types`.
 
 ### Added
+- The coded data elements of MHSDS, MSDS and CSDS (218, from the NHS Data Dictionary, Dec 2026)
+  join `config/data_dictionary_elements.yml` (273 in all, 213 UKHFD tables), listed in
+  `docs/data-dictionary-elements.md`. ETL01's `MH.*` tables name the MHSDS elements they decode;
+  new `msds` and `csds` families (`is_active: null`, Q33). Elements whose UKHFD table is
+  discontinued carry a `note` (Q42); `MH.*` tables with no current element are Q41.
 - `config/data_dictionary_elements.yml`: the 77 coded CDS v6-3 data elements, each to be presented
   from the UKHFD `Data_Dictionary` table that holds its codes, matched by its Data Dictionary page:
   75 have one (71 tables, 8 configured so far); 44 are new to the service.

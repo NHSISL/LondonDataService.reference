@@ -86,6 +86,7 @@ To add a table, see [docs/adding-a-table.md](docs/adding-a-table.md). To contrib
 | [docs/open-questions.md](docs/open-questions.md) | Decisions still to make, and those made |
 | [docs/feature-improvements.md](docs/feature-improvements.md) | Functionality to add or improve |
 | [docs/cds-v6-3.md](docs/cds-v6-3.md) | The coded data elements of CDS v6-3 (SUS), and the tables that decode them |
+| [docs/data-dictionary-elements.md](docs/data-dictionary-elements.md) | The coded data elements of MHSDS, MSDS and CSDS, and the tables that decode them |
 | [docs/placeholders.md](docs/placeholders.md) | Values assumed until someone confirms them |
 
 ## Licence

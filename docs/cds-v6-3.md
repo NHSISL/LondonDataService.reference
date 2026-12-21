@@ -25,7 +25,7 @@ codes, postcodes, ICD-10, OPCS-4 and SNOMED CT codes, counts, measurements) are 
 | ANAESTHETIC GIVEN DURING LABOUR OR DELIVERY CODE | APC 120, 140, 150, 160, 180, 200 | an1 | 9 National Codes | None (Q40) | — |
 | ANAESTHETIC GIVEN POST LABOUR OR DELIVERY CODE | APC 120, 140, 150, 160, 180, 200 | an1 | 9 National Codes | None (Q40) | — |
 | APPOINTMENT BOOKED REASON | OP | an1 | 3 National Codes | `Appointment_Booked_Reason_SCD` (to configure) | — |
-| ATTENDANCE STATUS | OP | an1 | 6 National Codes | `Attendance_Status_SCD` (to configure) | `OP.DNAIndicators` |
+| ATTENDANCE STATUS | OP | an1 | 6 National Codes | `Attendance_Status_SCD` (to configure) | `MH.AttendedIndicator`; `OP.DNAIndicators` |
 | CARE PROFESSIONAL MAIN SPECIALTY CODE | OP; APC 120, 130, 140, 180, 190, 200 | an3 | 97 National Codes | `Main_Specialty_Code_SCD` | `dbo.Specialties` → `data_dictionary__main_specialty_code`, `data_dictionary__treatment_function_code` |
 | CARER SUPPORT INDICATOR | OP; APC 130, 140, 160, 190, 200 | an2 | 2 National Codes | `Carer_Support_Indicator_SCD` (to configure) | `dbo.CarerSupportIndicator` |
 | CONSULTATION MECHANISM | OP | an2 | 11 National Codes | `Consultation_Mechanism_SCD` (to configure) | — |

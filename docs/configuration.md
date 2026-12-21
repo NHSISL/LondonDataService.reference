@@ -40,21 +40,22 @@ read by the generator or dbt; `tools/tests/test_etl01_dictionary.py` checks it.
 | `tables[].used_by` | The dataset families that use it; it is required if any is active |
 | `tables[].models` | The models that replace it, if built (each must exist) |
 | `tables[].note` | Optional: what to check or how to rebuild it |
-| `tables[].data_elements` | Optional: the NHS Data Dictionary elements that carry the table's codes (CDS v6-3 for SUS) |
+| `tables[].data_elements` | Optional: the NHS Data Dictionary elements that carry the table's codes (CDS v6-3, MHSDS, MSDS, CSDS) |
 
 ## `config/data_dictionary_elements.yml`
 
-The coded NHS Data Dictionary elements of the data sets the service supports (so far CDS v6-3,
-[cds-v6-3.md](cds-v6-3.md)), and the UKHFD table that holds each one's codes. Not read by the
+The coded NHS Data Dictionary elements of the data sets the service supports (CDS v6-3,
+[cds-v6-3.md](cds-v6-3.md); MHSDS, MSDS and CSDS, [data-dictionary-elements.md](data-dictionary-elements.md)), and the UKHFD table that holds each one's codes. Not read by the
 generator; a test checks it.
 
 | Setting | Meaning |
 |---|---|
 | `elements[].element` | The data element, as the NHS Data Dictionary names it |
 | `elements[].attribute` | The attribute it is the same as, where its name differs |
-| `elements[].data_sets` | The data sets (and message types) that carry it |
+| `elements[].data_sets` | The data sets that carry it: `CDS v6-3 type <nnn>`, `MHSDS`, `MSDS`, `CSDS` |
 | `elements[].ukhd_table` | `Data_Dictionary.<Table>` in UKHFD; null if UKHFD has no table of its codes (Q40). Presented once configured in `config/ukhd.yml` |
-| `elements[].is_new` | True for an element ETL01 had no table for |
+| `elements[].is_new` | True for an element no ETL01 Dictionary table decodes |
+| `elements[].note` | Why `ukhd_table` is null (Q40, Q42) |
 
 ## dbt variables (`dbt_project.yml`)
 

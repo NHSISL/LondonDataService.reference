@@ -13,6 +13,14 @@ MODELS = {path.stem for path in (REPO / "models").rglob("*.sql")}
 # The inventory (INFORMATION_SCHEMA.COLUMNS, base tables, Dec 2026) has 288 tables.
 INVENTORY_TABLES = 288
 ACTIVE = {family_id: family["is_active"] for family_id, family in MAP["datasets"].items()}
+DATA_SETS = {
+    f"CDS v6-3 type {t}"
+    for t in ("020", "120", "130", "140", "150", "160", "170", "180", "190", "200")
+} | {
+    "MHSDS",
+    "MSDS",
+    "CSDS",
+}
 
 
 def status(entry):
@@ -114,10 +122,19 @@ def test_data_dictionary_elements():
         (REPO / "config" / "data_dictionary_elements.yml").read_text(encoding="utf-8")
     )["elements"]
     names = [element["element"] for element in elements]
+    decoded = {e for entry in MAP["tables"] for e in entry.get("data_elements", [])}
     assert len(set(names)) == len(names)
     for element in elements:
-        assert set(element) <= {"element", "attribute", "data_sets", "ukhd_table", "is_new"}
+        assert set(element) <= {"element", "attribute", "data_sets", "ukhd_table", "is_new", "note"}
         assert element["data_sets"], element
+        assert set(element["data_sets"]) <= DATA_SETS, element
+        if element.get("is_new"):
+            assert element["element"] not in decoded, element
         table = element["ukhd_table"]
         assert table is None or re.fullmatch(r"Data_Dictionary\.[A-Za-z0-9_]+_SCD", table), element
-    assert sum(1 for element in elements if element.get("is_new")) == 44
+    assert sum(1 for element in elements if element.get("is_new")) == 221
+    cds = [e for e in elements if any(s.startswith("CDS") for s in e["data_sets"])]
+    assert sum(1 for element in cds if element.get("is_new")) == 44
+    for element in elements:
+        if element["ukhd_table"] is None and not element["element"].startswith("ANAESTHETIC"):
+            assert element.get("note"), element

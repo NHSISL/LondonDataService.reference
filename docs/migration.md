@@ -152,6 +152,24 @@ the elements that carry its codes. From them:
 - `ETHNIC CATEGORY 2021` is not yet approved and not to be submitted; UCUM units and
   `DATA ABSENT REASON` (FHIR) use external code systems.
 
+### MHSDS, MSDS and CSDS data elements
+
+The same for the Mental Health, Maternity and Community Services Data Sets
+([data-dictionary-elements.md](data-dictionary-elements.md)): 218 coded elements (116 in MHSDS, 64
+in MSDS, 70 in CSDS), from the NHS Data Dictionary's data set pages (Dec 2026). With CDS v6-3,
+`config/data_dictionary_elements.yml` lists 273 coded elements, 221 of them with no ETL01 table;
+213 UKHFD tables hold their codes (8 configured so far, 205 to configure).
+
+- ETL01's `MH.*` tables are linked to the MHSDS elements they decode (`data_elements`); five of
+  them by meaning only, to confirm, and 13 (with the care clusters, Q37) decode no current MHSDS
+  element (Q41).
+- Tables whose elements MSDS or CSDS carry list `msds` or `csds` in `used_by`. Whether those data
+  sets are active is Q33; no table is required by them alone yet.
+- UKHFD's tables for admission method, discharge method and destination, accommodation status
+  code and consultation medium used are discontinued; their replacements are to confirm (Q42).
+- Not listed, as they have no Data Dictionary code list: the GP practice of registration (ODS
+  codes), language, occupation and ward codes, SNOMED CT coded entries, UCUM units.
+
 ## ETL01's own models
 
 Beyond the current versions of UKHD tables, ETL01's `Publish` procedures build models of their
