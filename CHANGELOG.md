@@ -13,6 +13,11 @@
   written into the build's copy of the YAML by the new `lds-reference docs-types`.
 
 ### Added
+- `outputs` in `config/data_dictionary_elements.yml`: the output schemas (SUS APC and OP,
+  MHSDS, MSDS, CSDS, as NECS publishes them) with a column the element describes, from the
+  store's extended properties. 48 coded elements found only in the outputs (older names, retired
+  elements, CDS header fields) are added, 321 in all; ETL01 tables that decode them name them
+  (Q37, Q38, Q41 updated; Q43 new). `docs/data-dictionary-elements.md` lists them.
 - The coded data elements of MHSDS, MSDS and CSDS (218, from the NHS Data Dictionary, Dec 2026)
   join `config/data_dictionary_elements.yml` (273 in all, 213 UKHFD tables), listed in
   `docs/data-dictionary-elements.md`. ETL01's `MH.*` tables name the MHSDS elements they decode;

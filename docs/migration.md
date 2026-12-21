@@ -170,6 +170,29 @@ in MSDS, 70 in CSDS), from the NHS Data Dictionary's data set pages (Dec 2026). 
 - Not listed, as they have no Data Dictionary code list: the GP practice of registration (ODS
   codes), language, occupation and ward codes, SNOMED CT coded entries, UCUM units.
 
+### The output schemas
+
+NECS's store, which the service extracts SUS, MHSDS, MSDS and CSDS from, names the Data
+Dictionary element of most columns in its extended properties (Dec 2026). Matched by name, 286 of
+the listed elements appear in those outputs (`outputs` in `config/data_dictionary_elements.yml`).
+The 35 that do not are newer names whose older names the output still uses (for example
+METHOD OF ADMISSION, still ADMISSION METHOD CODE there).
+
+The output adds 48 coded elements that no current submission schema carries
+([data-dictionary-elements.md](data-dictionary-elements.md#output-only-elements)): older names
+(ETHNIC CATEGORY CODE, PERSON GENDER CODE CURRENT, INTENDED AGE GROUP, OUTCOME OF ATTENDANCE
+CODE), retired elements (care clusters, clustering tool, delayed discharge reason, transforming
+care, smoking status) and CDS header fields. UKHFD has tables for 42 of them; six have none
+(Q43). With them, 321 elements are listed, held in 241 UKHFD tables (8 configured, 233 to
+configure).
+
+This settles which ETL01 tables the outputs still use: the SUS output carries overseas visitor
+status classification, operation status, medical staff type seeing patient and consultant code
+(Q38); the MHSDS output carries the care clusters (Q37), the clustering tool assessment reason, the
+CPA review abuse question and the care professional job role (Q41). Columns NHSD derives (age
+bands, validity flags, pathway levels) and local codes have no Data Dictionary page and are not
+listed.
+
 ## ETL01's own models
 
 Beyond the current versions of UKHD tables, ETL01's `Publish` procedures build models of their

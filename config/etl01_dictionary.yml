@@ -112,21 +112,21 @@ tables:
   - { table: "dbo.Commissioner", used_by: [commissioning], note: "Commissioners by code are in organisation__organisation and organisation__role" }
   - { table: "dbo.CommissionerMatrix", used_by: [commissioning] }
   - { table: "dbo.CommissioningLocation", used_by: [commissioning] }
-  - { table: "dbo.Consultant", used_by: [sus], note: "CDS v6-3 identifies care professionals by PROFESSIONAL REGISTRATION ENTRY IDENTIFIER; from ODS.All_Consultants_SCD, discontinued (Q14, Q38)" }
-  - { table: "dbo.ConsultantProvider", used_by: [sus], note: "CDS v6-3 identifies care professionals by PROFESSIONAL REGISTRATION ENTRY IDENTIFIER; from ODS.All_Consultants_SCD, discontinued (Q14, Q38)" }
+  - { table: "dbo.Consultant", used_by: [sus], note: "The SUS output carries CONSULTANT CODE, an identifier with no Data Dictionary code list; CDS v6-3 identifies care professionals by PROFESSIONAL REGISTRATION ENTRY IDENTIFIER; from ODS.All_Consultants_SCD, discontinued (Q14, Q38)" }
+  - { table: "dbo.ConsultantProvider", used_by: [sus], note: "The SUS output carries CONSULTANT CODE, an identifier with no Data Dictionary code list; CDS v6-3 identifies care professionals by PROFESSIONAL REGISTRATION ENTRY IDENTIFIER; from ODS.All_Consultants_SCD, discontinued (Q14, Q38)" }
   - { table: "dbo.CostBand", used_by: [local_groupings] }
   - { table: "dbo.DateBankHoliday", used_by: [calendar] }
   - { table: "dbo.DateBankHoliday_backup", not_required: "A backup copy of dbo.DateBankHoliday" }
   - { table: "dbo.Dates", used_by: [calendar] }
   - { table: "dbo.Diagnosis", used_by: [sus, mhsds], models: [icd10__diagnosis], data_elements: ["PRIMARY DIAGNOSIS (ICD)", "SECONDARY DIAGNOSIS (ICD)"] }
   - { table: "dbo.ElectoralWard", used_by: [geography], note: "Not rebuilt: source discontinued in 2017 (Q26)" }
-  - { table: "dbo.Ethnicity", used_by: [sus, mhsds, primary_care, msds, csds], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY (MOTHER)", "ETHNIC CATEGORY (BABY)"] }
-  - { table: "dbo.Ethnicity2", used_by: [sus, mhsds, primary_care, msds, csds], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY (MOTHER)", "ETHNIC CATEGORY (BABY)"] }
-  - { table: "dbo.EthnicityCode", used_by: [sus, mhsds, primary_care, msds, csds], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY (MOTHER)", "ETHNIC CATEGORY (BABY)"] }
+  - { table: "dbo.Ethnicity", used_by: [sus, mhsds, primary_care, msds, csds], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY (MOTHER)", "ETHNIC CATEGORY (BABY)", "ETHNIC CATEGORY CODE"] }
+  - { table: "dbo.Ethnicity2", used_by: [sus, mhsds, primary_care, msds, csds], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY (MOTHER)", "ETHNIC CATEGORY (BABY)", "ETHNIC CATEGORY CODE"] }
+  - { table: "dbo.EthnicityCode", used_by: [sus, mhsds, primary_care, msds, csds], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY (MOTHER)", "ETHNIC CATEGORY (BABY)", "ETHNIC CATEGORY CODE"] }
   - { table: "dbo.F&ALevel", used_by: [finance_activity] }
   - { table: "dbo.F&AMapping", used_by: [finance_activity] }
   - { table: "dbo.F&AParentChild", used_by: [finance_activity] }
-  - { table: "dbo.Gender", used_by: [sus, mhsds, primary_care, msds, csds], data_elements: ["PERSON STATED GENDER CODE", "PERSON PHENOTYPIC SEX", "GENDER IDENTITY CODE"] }
+  - { table: "dbo.Gender", used_by: [sus, mhsds, primary_care, msds, csds], data_elements: ["PERSON STATED GENDER CODE", "PERSON PHENOTYPIC SEX", "GENDER IDENTITY CODE", "PERSON GENDER CODE CURRENT", "PERSON GENDER CODE CURRENT (BABY)"] }
   - { table: "dbo.GP", used_by: [primary_care, sus], models: [ods__all_g_ps_and_gd_ps] }
   - { table: "dbo.HRG", used_by: [sus], models: [pb_r__all_hr_gs] }
   - { table: "dbo.HRGTrimPoint", used_by: [sus], models: [hrg__trim_point] }
@@ -143,7 +143,7 @@ tables:
   - { table: "dbo.MSpub_identity_range", not_required: "SQL Server replication metadata, not reference data" }
   - { table: "dbo.ONSAreaCollections", used_by: [geography] }
   - { table: "dbo.ONSCodeEquivalent", used_by: [geography] }
-  - { table: "dbo.OperationStatus", used_by: [sus], note: "No CDS v6-3 APC or OP element: check SUS output and older CDS versions (Q38)" }
+  - { table: "dbo.OperationStatus", used_by: [sus], note: "In the SUS output, not in CDS v6-3", data_elements: ["OPERATION STATUS CODE"] }
   - { table: "dbo.Organisation", used_by: [platform], models: [organisation__organisation] }
   - { table: "dbo.OrganisationDescendent", used_by: [platform], models: [organisation__descendent] }
   - { table: "dbo.OrganisationFormerName", used_by: [platform], note: "Former names are in the history of ods_api__organisation" }
@@ -160,7 +160,7 @@ tables:
   - { table: "dbo.OrganisationSuccessor", used_by: [platform], models: [organisation__successor] }
   - { table: "dbo.OrganisationType", used_by: [platform] }
   - { table: "dbo.OutputArea", used_by: [geography], models: [geography__output_area] }
-  - { table: "dbo.OverseasVisitorStatusClassification", used_by: [sus], note: "Decodes OVERSEAS VISITOR STATUS CLASSIFICATION, which CDS v6-3 no longer carries: it carries OVERSEAS VISITOR CHARGING CATEGORY (Q38)" }
+  - { table: "dbo.OverseasVisitorStatusClassification", used_by: [sus], note: "CDS v6-3 carries OVERSEAS VISITOR CHARGING CATEGORY instead, but the SUS output still carries the status classification", data_elements: ["OVERSEAS VISITOR STATUS CLASSIFICATION", "OVERSEAS VISITOR STATUS CLASSIFICATION AT CDS ACTIVITY DATE"] }
   - { table: "dbo.PartialPostcode", used_by: [geography], models: [postcode__partial_postcode] }
   - { table: "dbo.PatientClassification", used_by: [sus, msds], data_elements: ["PATIENT CLASSIFICATION CODE"] }
   - { table: "dbo.PODCommissioners", used_by: [finance_activity] }
@@ -179,7 +179,7 @@ tables:
   - { table: "dbo.ServiceProviderHierarchy", used_by: [commissioning] }
   - { table: "dbo.ServiceProviderTypes", used_by: [commissioning] }
   - { table: "dbo.SLAM_PODGroup", used_by: [finance_activity] }
-  - { table: "dbo.Specialties", used_by: [sus], models: [data_dictionary__main_specialty_code, data_dictionary__treatment_function_code], data_elements: ["ACTIVITY TREATMENT FUNCTION CODE", "CARE PROFESSIONAL MAIN SPECIALTY CODE"] }
+  - { table: "dbo.Specialties", used_by: [sus], models: [data_dictionary__main_specialty_code, data_dictionary__treatment_function_code], data_elements: ["ACTIVITY TREATMENT FUNCTION CODE", "CARE PROFESSIONAL MAIN SPECIALTY CODE", "MAIN SPECIALTY CODE", "TREATMENT FUNCTION CODE"] }
   - { table: "dbo.Staff", used_by: [local_groupings], note: "Names local staff: personal data, not reference data" }
   - { table: "dbo.STP", used_by: [platform], note: "STPs and ICBs by code are in organisation__organisation" }
   - { table: "dbo.STPCommissioner", used_by: [platform], models: [other__ccg_to_stp_map] }
@@ -287,7 +287,7 @@ tables:
   - { table: "MH.AccommodationStatus", used_by: [mhsds], note: "Matched to MHSDS by meaning, to confirm", data_elements: ["ACCOMMODATION TYPE"] }
   - { table: "MH.AssessmentType", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
   - { table: "MH.AttendedIndicator", used_by: [mhsds, csds], note: "Matched to MHSDS by meaning, to confirm", data_elements: ["ATTENDANCE STATUS"] }
-  - { table: "MH.DelayedDischargeReason", used_by: [mhsds], data_elements: ["MENTAL HEALTH CLINICALLY READY FOR DISCHARGE PERIOD DELAY REASON"] }
+  - { table: "MH.DelayedDischargeReason", used_by: [mhsds], data_elements: ["MENTAL HEALTH CLINICALLY READY FOR DISCHARGE PERIOD DELAY REASON", "MENTAL HEALTH DELAYED DISCHARGE REASON"] }
   - { table: "MH.EmploymentStatus", used_by: [mhsds, csds], data_elements: ["EMPLOYMENT STATUS"] }
   - { table: "MH.EpisodeType", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
   - { table: "MH.EventType", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
@@ -295,30 +295,30 @@ tables:
   - { table: "MH.HCPContactSubject", used_by: [mhsds, msds, csds], data_elements: ["CARE CONTACT SUBJECT"] }
   - { table: "MH.HoursWorked", used_by: [mhsds, csds], data_elements: ["WEEKLY HOURS WORKED"] }
   - { table: "MH.LegalStatus", used_by: [mhsds], models: [data_dictionary__mental_health_act_legal_status_classification_code], data_elements: ["MENTAL HEALTH ACT LEGAL STATUS CLASSIFICATION CODE (ON ADMISSION)", "MENTAL HEALTH ACT LEGAL STATUS CLASSIFICATION CODE"] }
-  - { table: "MH.MaritalStatus", used_by: [mhsds, sus], data_elements: ["PERSON MARITAL STATUS"] }
+  - { table: "MH.MaritalStatus", used_by: [mhsds, sus], data_elements: ["PERSON MARITAL STATUS", "PERSON MARITAL STATUS CODE"] }
   - { table: "MH.MentalCategory", used_by: [mhsds], data_elements: ["MENTAL HEALTH ACT 2007 MENTAL CATEGORY"] }
   - { table: "MH.MHClinicalTeam", used_by: [mhsds], note: "Matched to MHSDS by meaning, to confirm", data_elements: ["SERVICE OR TEAM TYPE (MENTAL HEALTH)"] }
-  - { table: "MH.MHCTAssessmentReason", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
-  - { table: "MH.PbrCareCluster", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; no current MHSDS element (Q41)" }
+  - { table: "MH.MHCTAssessmentReason", used_by: [mhsds], note: "Retired element, still in the MHSDS output", data_elements: ["CLUSTERING TOOL ASSESSMENT REASON"] }
+  - { table: "MH.PbrCareCluster", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; the MHSDS output still carries the cluster codes (Q37)", data_elements: ["ADULT MENTAL HEALTH CARE CLUSTER CODE (FINAL)", "ADULT MENTAL HEALTH CARE CLUSTER CODE (INITIAL)", "FORENSIC MENTAL HEALTH CARE CLUSTER CODE (FINAL)", "LEARNING DISABILITIES CARE CLUSTER CODE (FINAL)", "LEARNING DISABILITIES CARE CLUSTER CODE (INITIAL)", "FORENSIC LEARNING DISABILITIES CARE CLUSTER CODE (FINAL)", "FORENSIC LEARNING DISABILITIES CARE CLUSTER CODE (INITIAL)"] }
   - { table: "MH.PbrCareClusterEndReason", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; no current MHSDS element (Q41)" }
   - { table: "MH.PbrCareClusterReview", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; no current MHSDS element (Q41)" }
   - { table: "MH.PbrCareClusterReviewPeriod", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; no current MHSDS element (Q41)" }
-  - { table: "MH.PbrCareClusterSuperClass", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; no current MHSDS element (Q41)" }
+  - { table: "MH.PbrCareClusterSuperClass", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; the MHSDS output still carries the super class (Q37)", data_elements: ["MENTAL HEALTH CARE CLUSTER SUPER CLASS CODE"] }
   - { table: "MH.Rating", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
   - { table: "MH.RatingGroup", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
   - { table: "MH.RatingValue", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
   - { table: "MH.ReferralEndReason", used_by: [mhsds, csds], note: "Matched to MHSDS by meaning, to confirm", data_elements: ["REFERRAL CLOSURE REASON"] }
   - { table: "MH.ReferralRequestStatus", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
   - { table: "MH.ReferralSource", used_by: [mhsds], data_elements: ["SOURCE OF REFERRAL FOR MENTAL HEALTH SERVICES DATA SET"] }
-  - { table: "MH.ReviewAbuseQuestion", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.ReviewAbuseQuestion", used_by: [mhsds], note: "Retired element, still in the MHSDS output", data_elements: ["CARE PROGRAMME APPROACH REVIEW ABUSE QUESTION ASKED INDICATOR"] }
   - { table: "MH.SettledAccommodation", used_by: [mhsds], data_elements: ["SETTLED ACCOMMODATION INDICATOR"] }
   - { table: "MH.SpellEndReason", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
   - { table: "MH.SSAssessmentType", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
-  - { table: "MH.StaffJobRole", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.StaffJobRole", used_by: [mhsds], data_elements: ["CARE PROFESSIONAL (JOB ROLE CODE)"] }
   - { table: "MH.StaffMainSpecialty", used_by: [mhsds], data_elements: ["MAIN SPECIALTY CODE (MENTAL HEALTH)"] }
-  - { table: "MH.StaffOccupation", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
-  - { table: "MH.WardStayIntAgeGroup", used_by: [mhsds, sus], data_elements: ["WARD INTENDED AGE GROUP", "WARD INTENDED AGE GROUP (MENTAL HEALTH)"] }
-  - { table: "MH.WardStayIntClinicalCare", used_by: [mhsds, sus], data_elements: ["WARD INTENDED CLINICAL CARE INTENSITY", "WARD INTENDED CLINICAL CARE INTENSITY (MENTAL HEALTH)"] }
+  - { table: "MH.StaffOccupation", used_by: [mhsds], note: "The MHSDS output carries OCCUPATION CODE (SOC), which has no Data Dictionary code list (Q41)" }
+  - { table: "MH.WardStayIntAgeGroup", used_by: [mhsds, sus], data_elements: ["WARD INTENDED AGE GROUP", "WARD INTENDED AGE GROUP (MENTAL HEALTH)", "INTENDED AGE GROUP", "INTENDED AGE GROUP (MENTAL HEALTH)"] }
+  - { table: "MH.WardStayIntClinicalCare", used_by: [mhsds, sus], data_elements: ["WARD INTENDED CLINICAL CARE INTENSITY", "WARD INTENDED CLINICAL CARE INTENSITY (MENTAL HEALTH)", "INTENDED CLINICAL CARE INTENSITY CODE", "INTENDED CLINICAL CARE INTENSITY CODE (MENTAL HEALTH)"] }
   - { table: "MH.WardStaySecurity", used_by: [mhsds, sus], data_elements: ["WARD SECURITY LEVEL"] }
   - { table: "MHLDDS.AbsoluteDischargeEndMethod", used_by: [mhldds] }
   - { table: "MHLDDS.Assessment", used_by: [mhldds] }
@@ -359,9 +359,9 @@ tables:
   - { table: "OP.AttendanceOutcomes", used_by: [sus], data_elements: ["OUT-PATIENT ATTENDANCE OUTCOME"] }
   - { table: "OP.AttendanceTypes", used_by: [sus], data_elements: ["FIRST ATTENDANCE CODE"] }
   - { table: "OP.DNAIndicators", used_by: [sus, mhsds, csds], data_elements: ["ATTENDANCE STATUS"] }
-  - { table: "OP.MedicalStaffTypeSeeingPatient", used_by: [sus], note: "No CDS v6-3 OP element: check SUS output and older CDS versions (Q38)" }
+  - { table: "OP.MedicalStaffTypeSeeingPatient", used_by: [sus], note: "In the SUS output, not in CDS v6-3", data_elements: ["MEDICAL STAFF TYPE SEEING PATIENT"] }
   - { table: "OP.PriorityType", used_by: [sus, csds], data_elements: ["PRIORITY TYPE CODE"] }
-  - { table: "OP.ServiceTypeRequested", used_by: [sus], models: [data_dictionary__service_type_requested], data_elements: ["SERVICE TYPE REQUESTED CODE"] }
+  - { table: "OP.ServiceTypeRequested", used_by: [sus], models: [data_dictionary__service_type_requested], data_elements: ["SERVICE TYPE REQUESTED CODE", "SERVICE TYPE REQUESTED"] }
   - { table: "OP.SourceOfReferrals", used_by: [sus], models: [data_dictionary__source_of_referral_for_out_patients], data_elements: ["SOURCE OF REFERRAL FOR OUT-PATIENTS"] }
   - { table: "SK.OutputArea", not_required: "ETL01's surrogate key register for output areas; the new build has no surrogate keys" }
   - { table: "Snomed.Code", used_by: [primary_care], models: [snomed__code] }
