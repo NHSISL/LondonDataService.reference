@@ -56,7 +56,7 @@ generator; a test checks it.
 | `elements[].outputs` | The output schemas with a column it describes: `SUS APC`, `SUS OP`, `MHSDS`, `MSDS`, `CSDS`. An element needs `data_sets`, `outputs` or both |
 | `elements[].ukhd_table` | `Data_Dictionary.<Table>` in UKHFD; null if UKHFD has no table of its codes (Q40). Presented once configured in `config/ukhd.yml` |
 | `elements[].is_new` | True for an element no ETL01 Dictionary table decodes |
-| `elements[].note` | Why `ukhd_table` is null (Q40, Q42, Q43), or that the element is retired or an older name |
+| `elements[].note` | Why `ukhd_table` is null (Q40, Q43); that the element is retired or an older name; or that UKHFD renamed its table |
 
 ## dbt variables (`dbt_project.yml`)
 

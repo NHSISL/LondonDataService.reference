@@ -142,7 +142,7 @@ def test_data_dictionary_elements():
             assert element["element"] not in decoded, element
         table = element["ukhd_table"]
         assert table is None or re.fullmatch(r"Data_Dictionary\.[A-Za-z0-9_]+_SCD", table), element
-    assert sum(1 for element in elements if element.get("is_new")) == 242
+    assert sum(1 for element in elements if element.get("is_new")) == 240
     cds = [e for e in elements if any(s.startswith("CDS") for s in e.get("data_sets", []))]
     assert sum(1 for element in cds if element.get("is_new")) == 44
     for element in elements:

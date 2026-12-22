@@ -13,6 +13,12 @@
   written into the build's copy of the YAML by the new `lds-reference docs-types`.
 
 ### Added
+- Models for the 233 UKHFD `Data_Dictionary` tables that hold the codes of the coded elements in
+  `config/data_dictionary_elements.yml` (`data_dictionary__<table>`, one row per code; 244 such
+  models in all), from refreshed metadata. ETL01 tables that decode those elements now name the
+  models that replace them (157 built, 32 required with no model). MSDS and CSDS are active.
+  UKHFD's table renames settle Q42 (admission and discharge method, discharge destination,
+  accommodation type, consultation mechanism).
 - `outputs` in `config/data_dictionary_elements.yml`: the output schemas (SUS APC and OP,
   MHSDS, MSDS, CSDS, as NECS publishes them) with a column the element describes, from the
   store's extended properties. 48 coded elements found only in the outputs (older names, retired
