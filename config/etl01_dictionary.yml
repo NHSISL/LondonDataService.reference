@@ -1,0 +1,377 @@
+# Every base table of ETL01's Dictionary database (its INFORMATION_SCHEMA.COLUMNS inventory,
+# Dec 2026: 288 tables), and what replaces it here. Names only; see docs/migration.md.
+#
+# Rules (owner, Dec 2026):
+# - Surrogate keys (SK_ columns) do not exist in the new build: models are keyed by codes.
+# - A table is required only if an active dataset relies on it, not because ETL01 has it.
+#
+# Each table is either `not_required` (with the reason), or `used_by` the dataset families
+# (`data_elements`: the NHS Data Dictionary elements that carry its codes, where known;
+# docs/data-dictionary-elements.md; the data sets that carry them add their families to `used_by`)
+# below, with the `models` that replace it if built. A table is required if any family in its
+# `used_by` is active; `is_active: null` is not yet confirmed (open-questions.md Q33).
+# tools/tests/test_etl01_dictionary.py checks this file.
+
+datasets:
+  platform:
+    name: The LDS platform itself (the engine's organisation tree, lds.datapoints' practice and LSOA to ICB maps)
+    is_active: true
+    evidence: lds.core.engine allocation-spec D11; lds.datapoints sources reference.practice_icb and reference.lsoa_icb
+  sus:
+    name: SUS admitted patient care and outpatients
+    is_active: true
+    decided: "SUS APC and OP are active (owner, Dec 2026)"
+    evidence: lds.core.engine plans unified SUS APC (net_change)
+  ae_cds:
+    name: A&E CDS (type 010), replaced by ECDS from 2019
+    is_active: null
+  ecds:
+    name: Emergency Care Data Set
+    is_active: null
+    evidence: lds.datapoints names ecds.attendances
+  mhsds:
+    name: Mental Health Services Data Set (and MHMDS before it)
+    is_active: true
+    decided: "Active (owner, Dec 2026)"
+    evidence: lds.core.engine example manifest mhsds.yml
+  mhldds:
+    name: MHLDDS (2014 to 2016), replaced by MHSDS
+    is_active: false
+    decided: "Not active (owner, Dec 2026)"
+  msds:
+    name: Maternity Services Data Set
+    is_active: true
+    decided: "MSDS is active (owner, Dec 2026)"
+  csds:
+    name: Community Services Data Set
+    is_active: true
+    decided: "CSDS is active (owner, Dec 2026)"
+  ers:
+    name: e-Referral Service
+    is_active: null
+  primary_care:
+    name: GP records (OLIDS, EMIS, TPP) and their coding (SNOMED, Read)
+    is_active: null
+    evidence: lds.datapoints reads olids.observation; lds.core.engine example manifests emis.yml and tpp.yml
+  prescribing:
+    name: Prescribing and medicines (dm+d, BNF)
+    is_active: null
+  units:
+    name: Units of measure (UCUM and ETL01's unit tables)
+    is_active: true
+    decided: "UCUM is required (owner, Dec 2026)"
+  pds:
+    name: PDS and Exeter registrations
+    is_active: null
+    evidence: lds.datapoints reads pds.patient_practice_history and pds.patient_lsoa_history
+  cqc:
+    name: Consumers of CQC locations and ratings
+    is_active: null
+  geography:
+    name: Consumers of postcodes, output areas and other ONS geographies
+    is_active: null
+  commissioning:
+    name: Commissioner attribution and provider groupings for contract and activity reporting
+    is_active: false
+    decided: "Not applicable: attribution was for the 2020/21 CCG to ICB merges (owner, Dec 2026)"
+  finance_activity:
+    name: Finance and activity reporting (points of delivery, SLAM, costing)
+    is_active: false
+    decided: "F&A and SLAM are no longer active (owner, Dec 2026)"
+  calendar:
+    name: Calendar tables (dates, times, bank holidays)
+    is_active: null
+  local_groupings:
+    name: Local groupings (age bands, cost bands, staff)
+    is_active: null
+    decided: "Each table is reviewed on its own (owner, Dec 2026; Q35)"
+
+tables:
+  - { table: "AE.ArrivalModes", used_by: [ae_cds] }
+  - { table: "AE.AttendanceCategories", used_by: [ae_cds] }
+  - { table: "AE.AttendanceDisposals", used_by: [ae_cds] }
+  - { table: "AE.DepartmentNames", used_by: [ae_cds] }
+  - { table: "AE.DepartmentType", used_by: [ae_cds, ecds], models: [data_dictionary__accident_and_emergency_department_type] }
+  - { table: "AE.Diagnosis", used_by: [ae_cds] }
+  - { table: "AE.HRGBand", used_by: [ae_cds] }
+  - { table: "AE.IncidentLocations", used_by: [ae_cds] }
+  - { table: "AE.Investigations", used_by: [ae_cds] }
+  - { table: "AE.SourceOfReferrals", used_by: [ae_cds], models: [data_dictionary__source_of_referral_for_a_and_e] }
+  - { table: "AE.Treatments", used_by: [ae_cds] }
+  - { table: "CQC.Location", used_by: [cqc], models: [cqc__locations] }
+  - { table: "CQC.RatingScore", used_by: [cqc] }
+  - { table: "CQC.RegulatedActivity", used_by: [cqc] }
+  - { table: "dbo.__RefactorLog", not_required: "SSDT deployment log of the SQL Server database" }
+  - { table: "dbo.ActivityLocationType", used_by: [sus, mhsds, msds, csds], models: [data_dictionary__activity_location_type_code], data_elements: ["ACTIVITY LOCATION TYPE CODE"] }
+  - { table: "dbo.AdminCategories", used_by: [sus, mhsds, msds, csds], models: [data_dictionary__administrative_category_code], data_elements: ["ADMINISTRATIVE CATEGORY CODE", "ADMINISTRATIVE CATEGORY CODE (ON ADMISSION)"] }
+  - { table: "dbo.Age", used_by: [local_groupings], note: "Each age's bands, joined by surrogate keys: rebuild keyed by age and band code" }
+  - { table: "dbo.AgeBand", used_by: [local_groupings] }
+  - { table: "dbo.AgeBand_GP", used_by: [local_groupings] }
+  - { table: "dbo.AgeBand_StandardPopulation", used_by: [local_groupings] }
+  - { table: "dbo.BNF_Chapter", used_by: [prescribing], models: [bnf__chapter] }
+  - { table: "dbo.BNF_Substance_Product_Presentation", used_by: [prescribing], models: [bnf__substance_product_presentation] }
+  - { table: "dbo.CarerSupportIndicator", used_by: [mhsds, sus], models: [data_dictionary__carer_support_indicator], data_elements: ["CARER SUPPORT INDICATOR"] }
+  - { table: "dbo.Commissioner", used_by: [commissioning], note: "Commissioners by code are in organisation__organisation and organisation__role" }
+  - { table: "dbo.CommissionerMatrix", used_by: [commissioning] }
+  - { table: "dbo.CommissioningLocation", used_by: [commissioning] }
+  - { table: "dbo.Consultant", used_by: [sus], note: "The SUS output carries CONSULTANT CODE, an identifier with no Data Dictionary code list; CDS v6-3 identifies care professionals by PROFESSIONAL REGISTRATION ENTRY IDENTIFIER; from ODS.All_Consultants_SCD, discontinued (Q14, Q38)" }
+  - { table: "dbo.ConsultantProvider", used_by: [sus], note: "The SUS output carries CONSULTANT CODE, an identifier with no Data Dictionary code list; CDS v6-3 identifies care professionals by PROFESSIONAL REGISTRATION ENTRY IDENTIFIER; from ODS.All_Consultants_SCD, discontinued (Q14, Q38)" }
+  - { table: "dbo.CostBand", used_by: [local_groupings] }
+  - { table: "dbo.DateBankHoliday", used_by: [calendar] }
+  - { table: "dbo.DateBankHoliday_backup", not_required: "A backup copy of dbo.DateBankHoliday" }
+  - { table: "dbo.Dates", used_by: [calendar] }
+  - { table: "dbo.Diagnosis", used_by: [sus, mhsds], models: [icd10__diagnosis], data_elements: ["PRIMARY DIAGNOSIS (ICD)", "SECONDARY DIAGNOSIS (ICD)"] }
+  - { table: "dbo.ElectoralWard", used_by: [geography], note: "Not rebuilt: source discontinued in 2017 (Q26)" }
+  - { table: "dbo.Ethnicity", used_by: [sus, mhsds, primary_care, msds, csds], models: [data_dictionary__ethnic_category_code_2001], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY (MOTHER)", "ETHNIC CATEGORY (BABY)", "ETHNIC CATEGORY CODE"] }
+  - { table: "dbo.Ethnicity2", used_by: [sus, mhsds, primary_care, msds, csds], models: [data_dictionary__ethnic_category_code_2001], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY (MOTHER)", "ETHNIC CATEGORY (BABY)", "ETHNIC CATEGORY CODE"] }
+  - { table: "dbo.EthnicityCode", used_by: [sus, mhsds, primary_care, msds, csds], models: [data_dictionary__ethnic_category_code_2001], data_elements: ["ETHNIC CATEGORY", "ETHNIC CATEGORY (MOTHER)", "ETHNIC CATEGORY (BABY)", "ETHNIC CATEGORY CODE"] }
+  - { table: "dbo.F&ALevel", used_by: [finance_activity] }
+  - { table: "dbo.F&AMapping", used_by: [finance_activity] }
+  - { table: "dbo.F&AParentChild", used_by: [finance_activity] }
+  - { table: "dbo.Gender", used_by: [sus, mhsds, primary_care, msds, csds], models: [data_dictionary__gender_identity_code, data_dictionary__person_gender_code, data_dictionary__person_phenotypic_sex_classification, data_dictionary__person_stated_gender_code], data_elements: ["PERSON STATED GENDER CODE", "PERSON PHENOTYPIC SEX", "GENDER IDENTITY CODE", "PERSON GENDER CODE CURRENT", "PERSON GENDER CODE CURRENT (BABY)"] }
+  - { table: "dbo.GP", used_by: [primary_care, sus], models: [ods__all_g_ps_and_gd_ps] }
+  - { table: "dbo.HRG", used_by: [sus], models: [pb_r__all_hr_gs] }
+  - { table: "dbo.HRGTrimPoint", used_by: [sus], models: [hrg__trim_point] }
+  - { table: "dbo.Language", used_by: [primary_care], note: "No CDS v6-3 APC or OP element" }
+  - { table: "dbo.MainCommissionerProvider", used_by: [commissioning] }
+  - { table: "dbo.MSpeer_conflictdetectionconfigrequest", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.MSpeer_conflictdetectionconfigresponse", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.MSpeer_lsns", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.MSpeer_originatorid_history", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.MSpeer_request", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.MSpeer_response", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.MSpeer_topologyrequest", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.MSpeer_topologyresponse", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.MSpub_identity_range", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.ONSAreaCollections", used_by: [geography] }
+  - { table: "dbo.ONSCodeEquivalent", used_by: [geography] }
+  - { table: "dbo.OperationStatus", used_by: [sus], models: [data_dictionary__operation_status_code], note: "In the SUS output, not in CDS v6-3", data_elements: ["OPERATION STATUS CODE"] }
+  - { table: "dbo.Organisation", used_by: [platform], models: [organisation__organisation] }
+  - { table: "dbo.OrganisationDescendent", used_by: [platform], models: [organisation__descendent] }
+  - { table: "dbo.OrganisationFormerName", used_by: [platform], note: "Former names are in the history of ods_api__organisation" }
+  - { table: "dbo.OrganisationHierarchyPractice", used_by: [platform], note: "Practice hierarchy by surrogate keys; organisation__descendent may cover it" }
+  - { table: "dbo.OrganisationLookup", not_required: "Only surrogate keys: a cross-reference between ETL01's key families, which the new build does not have" }
+  - { table: "dbo.OrganisationMatrixCommissioner", used_by: [platform], models: [other__ccg_to_stp_map], note: "Commissioner to STP/ICB; check that the map covers it" }
+  - { table: "dbo.OrganisationMatrixPractice", used_by: [platform], note: "Practice to PCN, commissioner and STP/ICB: the base of reference.practice_icb (lds.datapoints)" }
+  - { table: "dbo.OrganisationONSCode", used_by: [geography] }
+  - { table: "dbo.OrganisationRelationship", used_by: [platform], models: [organisation__relationship] }
+  - { table: "dbo.OrganisationRelationshipType", used_by: [platform], models: [ods_api__concept] }
+  - { table: "dbo.OrganisationRole", used_by: [platform], models: [organisation__role] }
+  - { table: "dbo.OrganisationRoleType", used_by: [platform], models: [ods_api__concept] }
+  - { table: "dbo.OrganisationStatus", used_by: [platform] }
+  - { table: "dbo.OrganisationSuccessor", used_by: [platform], models: [organisation__successor] }
+  - { table: "dbo.OrganisationType", used_by: [platform] }
+  - { table: "dbo.OutputArea", used_by: [geography], models: [geography__output_area] }
+  - { table: "dbo.OverseasVisitorStatusClassification", used_by: [sus], models: [data_dictionary__overseas_visitor_status_classification], note: "CDS v6-3 carries OVERSEAS VISITOR CHARGING CATEGORY instead, but the SUS output still carries the status classification", data_elements: ["OVERSEAS VISITOR STATUS CLASSIFICATION", "OVERSEAS VISITOR STATUS CLASSIFICATION AT CDS ACTIVITY DATE"] }
+  - { table: "dbo.PartialPostcode", used_by: [geography], models: [postcode__partial_postcode] }
+  - { table: "dbo.PatientClassification", used_by: [sus, msds], models: [data_dictionary__patient_classification], data_elements: ["PATIENT CLASSIFICATION CODE"] }
+  - { table: "dbo.PODCommissioners", used_by: [finance_activity] }
+  - { table: "dbo.PODGroups", used_by: [finance_activity] }
+  - { table: "dbo.PODTeams", used_by: [finance_activity] }
+  - { table: "dbo.Postcode", used_by: [geography], models: [postcode__postcode] }
+  - { table: "dbo.PracticeMatrix", used_by: [platform], note: "Practice to PCN, commissioner and STP/ICB by surrogate keys" }
+  - { table: "dbo.PrescribingSetting", used_by: [prescribing] }
+  - { table: "dbo.Procedure", used_by: [sus], models: [opcs4__procedure], data_elements: ["PRIMARY PROCEDURE (OPCS)", "PROCEDURE (OPCS)"] }
+  - { table: "dbo.ProfessionalRegistrationBody", used_by: [mhsds, sus, msds, csds], models: [data_dictionary__professional_registration_body_code], data_elements: ["PROFESSIONAL REGISTRATION ISSUER CODE", "PROFESSIONAL REGISTRATION BODY CODE"] }
+  - { table: "dbo.ReadCodes", used_by: [primary_care], models: [read_codes__read_code] }
+  - { table: "dbo.ResidentialInstitute", used_by: [primary_care] }
+  - { table: "dbo.RTTPeriodStatus", used_by: [sus, mhsds, csds], models: [data_dictionary__referral_to_treatment_period_status], data_elements: ["REFERRAL TO TREATMENT PERIOD STATUS"] }
+  - { table: "dbo.ServiceProvider", used_by: [commissioning], note: "Providers by code are in organisation__organisation" }
+  - { table: "dbo.ServiceProviderGroup", used_by: [commissioning] }
+  - { table: "dbo.ServiceProviderHierarchy", used_by: [commissioning] }
+  - { table: "dbo.ServiceProviderTypes", used_by: [commissioning] }
+  - { table: "dbo.SLAM_PODGroup", used_by: [finance_activity] }
+  - { table: "dbo.Specialties", used_by: [sus], models: [data_dictionary__main_specialty_code, data_dictionary__treatment_function_code], data_elements: ["ACTIVITY TREATMENT FUNCTION CODE", "CARE PROFESSIONAL MAIN SPECIALTY CODE", "MAIN SPECIALTY CODE", "TREATMENT FUNCTION CODE"] }
+  - { table: "dbo.Staff", used_by: [local_groupings], note: "Names local staff: personal data, not reference data" }
+  - { table: "dbo.STP", used_by: [platform], note: "STPs and ICBs by code are in organisation__organisation" }
+  - { table: "dbo.STPCommissioner", used_by: [platform], models: [other__ccg_to_stp_map] }
+  - { table: "dbo.SUSTariffTypes", used_by: [sus], note: "Not a CDS element: derived by SUS (Q38)" }
+  - { table: "dbo.sysarticlecolumns", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.sysarticles", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.sysarticleupdates", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.sysdiagrams", not_required: "SQL Server database diagrams" }
+  - { table: "dbo.syspublications", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.sysreplservers", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.sysschemaarticles", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.syssubscriptions", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.systranschemas", not_required: "SQL Server replication metadata, not reference data" }
+  - { table: "dbo.Times", used_by: [calendar] }
+  - { table: "dbo.Unit", used_by: [units], note: "ETL01's own unit list: check whether UCUM replaces it (Q36)" }
+  - { table: "dbo.UnitAlternativeSymbol", used_by: [units], note: "ETL01's own unit list: check whether UCUM replaces it (Q36)" }
+  - { table: "dbo.UnitConversion", used_by: [units], note: "ETL01's own unit list: check whether UCUM replaces it (Q36)" }
+  - { table: "dbo.UnitMapping", used_by: [units], note: "ETL01's own unit list: check whether UCUM replaces it (Q36)" }
+  - { table: "dbo.Urgent_Emergency_Care_Activity_Type", used_by: [ecds], models: [data_dictionary__urgent_and_emergency_care_activity_type] }
+  - { table: "dbo.Wards", used_by: [geography], note: "Ward codes, names and shapes; geometry is not presented" }
+  - { table: "DM+D.ActualMedicinalProduct", used_by: [prescribing], models: [dm_plus_d__actual_medicinal_product] }
+  - { table: "DM+D.ActualMedicinalProductCombinationPackContent", used_by: [prescribing], models: [dm_plus_d__ampp_combination_pack_content] }
+  - { table: "DM+D.ActualMedicinalProductPack", used_by: [prescribing], models: [dm_plus_d__actual_medicinal_product_pack] }
+  - { table: "DM+D.AvailabilityRestriction", used_by: [prescribing], models: [dm_plus_d__lookup_availability_restriction] }
+  - { table: "DM+D.DoseForm", used_by: [prescribing], models: [dm_plus_d__lookup_form], note: "Check: ETL01's dose forms may be the dose form indicator (dm_plus_d__lookup_dose_form_indicator)" }
+  - { table: "DM+D.MedicinalProductToBNFPresentation", used_by: [prescribing], models: [dm_plus_d__bnf_virtual_medicinal_products_to_bnf_and_atc_map, dm_plus_d__bnf_actual_medicine_products_to_bnf_map] }
+  - { table: "DM+D.PrescribingStatus", used_by: [prescribing], models: [dm_plus_d__lookup_virtual_product_prescribing_status] }
+  - { table: "DM+D.VirtualMedicinalProduct", used_by: [prescribing], models: [dm_plus_d__virtual_medicinal_product] }
+  - { table: "DM+D.VirtualMedicinalProductCombinationPackContent", used_by: [prescribing], models: [dm_plus_d__vmpp_combination_pack_content] }
+  - { table: "DM+D.VirtualMedicinalProductPack", used_by: [prescribing], models: [dm_plus_d__virtual_medicinal_product_pack] }
+  - { table: "DM+D.VirtualTherapeuticMoiety", used_by: [prescribing], models: [dm_plus_d__vtm_virtual_therapeutic_moiety] }
+  - { table: "DQS.ConsultationLocation", used_by: [primary_care] }
+  - { table: "DQS.EthnicityReplaced", used_by: [sus, mhsds, primary_care], note: "Surrogate keys only: rebuild keyed by ethnicity code, if wanted" }
+  - { table: "DQS.ReadCodesReplaced", used_by: [primary_care], note: "Surrogate keys only: rebuild keyed by Read code, if wanted" }
+  - { table: "ECDS_ETOS.AccessibleInformationProfessionalRequired", used_by: [ecds], models: [ecds_etos__accessible_information_professional_required] }
+  - { table: "ECDS_ETOS.AccomodationStatus", used_by: [ecds], models: [ecds_etos__accommodation_status] }
+  - { table: "ECDS_ETOS.Acuity", used_by: [ecds], models: [ecds_etos__acuity] }
+  - { table: "ECDS_ETOS.ArrivalMode", used_by: [ecds], models: [ecds_etos__arrival_mode] }
+  - { table: "ECDS_ETOS.AttendanceSource", used_by: [ecds], models: [ecds_etos__attendance_source] }
+  - { table: "ECDS_ETOS.ChiefComplaint", used_by: [ecds], models: [ecds_etos__chief_complaint] }
+  - { table: "ECDS_ETOS.CodedAssessmentToolType", used_by: [ecds], models: [ecds_etos__coded_assessment_tool_type] }
+  - { table: "ECDS_ETOS.CodedFinding", used_by: [ecds], models: [ecds_etos__coded_finding] }
+  - { table: "ECDS_ETOS.CodedObservation", used_by: [ecds], models: [ecds_etos__coded_observation] }
+  - { table: "ECDS_ETOS.Comorbidity", used_by: [ecds], models: [ecds_etos__comorbidity] }
+  - { table: "ECDS_ETOS.Diagnosis", used_by: [ecds], models: [ecds_etos__diagnosis] }
+  - { table: "ECDS_ETOS.DiagnosisQualifier", used_by: [ecds], models: [ecds_etos__diagnosis_qualifier] }
+  - { table: "ECDS_ETOS.DischargeDestination", used_by: [ecds], models: [ecds_etos__discharge_destination] }
+  - { table: "ECDS_ETOS.DischargeFollowUp", used_by: [ecds], models: [ecds_etos__discharge_follow_up] }
+  - { table: "ECDS_ETOS.DischargeStatus", used_by: [ecds], models: [ecds_etos__discharge_status] }
+  - { table: "ECDS_ETOS.InjuryActivityStatus", used_by: [ecds], models: [ecds_etos__injury_activity_status] }
+  - { table: "ECDS_ETOS.InjuryActivityType", used_by: [ecds], models: [ecds_etos__injury_activity_type] }
+  - { table: "ECDS_ETOS.InjuryDrugAlcohol", used_by: [ecds], models: [ecds_etos__injury_drug_alcohol] }
+  - { table: "ECDS_ETOS.InjuryIntent", used_by: [ecds], models: [ecds_etos__injury_intent] }
+  - { table: "ECDS_ETOS.InjuryMechanism", used_by: [ecds], models: [ecds_etos__injury_mechanism] }
+  - { table: "ECDS_ETOS.InterpreterLanguage", used_by: [ecds], models: [ecds_etos__interpreter_language] }
+  - { table: "ECDS_ETOS.Investigation", used_by: [ecds], models: [ecds_etos__investigation] }
+  - { table: "ECDS_ETOS.PlaceofInjury", used_by: [ecds], models: [ecds_etos__place_of_injury] }
+  - { table: "ECDS_ETOS.ReferredToService", used_by: [ecds], models: [ecds_etos__referred_to_service] }
+  - { table: "ECDS_ETOS.Safeguarding", used_by: [ecds], models: [ecds_etos__safeguarding] }
+  - { table: "ECDS_ETOS.SicknessAbsenceCategory", used_by: [ecds], models: [ecds_etos__sickness_absence_category] }
+  - { table: "ECDS_ETOS.SpokenLanguage", used_by: [ecds], models: [ecds_etos__spoken_language] }
+  - { table: "ECDS_ETOS.Treatment", used_by: [ecds], models: [ecds_etos__treatment] }
+  - { table: "E-Referral.Action", used_by: [ers], models: [e_referral__action] }
+  - { table: "E-Referral.AdditionalRequirementStatus", used_by: [ers], models: [e_referral__additional_requirement_status] }
+  - { table: "E-Referral.AdditionalRequirementType", used_by: [ers], models: [e_referral__additional_requirement_type] }
+  - { table: "E-Referral.AdviceCloseReason", used_by: [ers], models: [e_referral__advice_close_reason] }
+  - { table: "E-Referral.AdviceResponseOutcome", used_by: [ers], models: [e_referral__advice_response_outcome] }
+  - { table: "E-Referral.AppointmentType", used_by: [ers], models: [e_referral__appointment_type] }
+  - { table: "E-Referral.AssessmentOutcome", used_by: [ers], models: [e_referral__assessment_outcome] }
+  - { table: "E-Referral.CancelReason", used_by: [ers], models: [e_referral__cancel_reason] }
+  - { table: "E-Referral.ClinicType", used_by: [ers], models: [e_referral__clinic_type] }
+  - { table: "E-Referral.CommunicationTemplateType", used_by: [ers], models: [e_referral__communication_template_type] }
+  - { table: "E-Referral.ContactReason", used_by: [ers], models: [e_referral__contact_reason] }
+  - { table: "E-Referral.DeferToProviderReason", used_by: [ers], models: [e_referral__defer_to_provider_reason] }
+  - { table: "E-Referral.DnaReason", used_by: [ers], models: [e_referral__dna_reason] }
+  - { table: "E-Referral.Gender", used_by: [ers], models: [e_referral__gender] }
+  - { table: "E-Referral.Organisation", used_by: [ers], models: [ebsx__ebsx04_organisations] }
+  - { table: "E-Referral.OrganisationOrganisationRole", used_by: [ers], models: [e_referral__organisation_organisation_role] }
+  - { table: "E-Referral.OrganisationRole", used_by: [ers], models: [e_referral__organisation_role] }
+  - { table: "E-Referral.Position", used_by: [ers], models: [e_referral__position] }
+  - { table: "E-Referral.Priority", used_by: [ers], models: [e_referral__priority] }
+  - { table: "E-Referral.RejectionReason", used_by: [ers], models: [e_referral__rejection_reason] }
+  - { table: "E-Referral.RestrictReason", used_by: [ers], models: [e_referral__restrict_reason] }
+  - { table: "E-Referral.Service", used_by: [ers], models: [ebsx__ebsx05_services] }
+  - { table: "E-Referral.ServiceClinicType", used_by: [ers], models: [e_referral__service_clinic_type] }
+  - { table: "E-Referral.ServicePollingDayOfWeek", used_by: [ers], models: [e_referral__service_polling_day_of_week] }
+  - { table: "E-Referral.Specialty", used_by: [ers], models: [e_referral__specialty] }
+  - { table: "E-Referral.TriageOutcomeType", used_by: [ers], models: [e_referral__triage_outcome_type] }
+  - { table: "E-Referral.WorklistRemovalType", used_by: [ers], models: [e_referral__worklist_removal_type] }
+  - { table: "ETL.STP2Commissioner", used_by: [platform], models: [other__ccg_to_stp_map], note: "ETL01's own config, with manual entries (IsManualEntry): check whether any are still needed" }
+  - { table: "Exeter.Deducted_Reason", used_by: [pds] }
+  - { table: "Exeter.DeductedReason_AreaCodes", used_by: [pds] }
+  - { table: "Geo.OS_CCG_Map", not_required: "Boundary geometry by surrogate key; geometry is not presented (owner, Dec 2026)" }
+  - { table: "Geo.OS_Commissioning_Region_Map", not_required: "Boundary geometry by surrogate key; geometry is not presented (owner, Dec 2026)" }
+  - { table: "IP.AdmissionMethods", used_by: [sus], models: [data_dictionary__method_of_admission], data_elements: ["METHOD OF ADMISSION (HOSPITAL PROVIDER SPELL)"] }
+  - { table: "IP.AdmissionType", used_by: [sus], note: "Not a CDS element: a grouping of admission method (Q38)" }
+  - { table: "IP.DischargeDestination", used_by: [sus, mhsds], models: [data_dictionary__destination_of_discharge], data_elements: ["DESTINATION OF DISCHARGE (HOSPITAL PROVIDER SPELL)"] }
+  - { table: "IP.DischargeMethod", used_by: [sus], models: [data_dictionary__method_of_discharge], data_elements: ["METHOD OF DISCHARGE (HOSPITAL PROVIDER SPELL)"] }
+  - { table: "IP.FirstRegularDayOrNightAdmission", used_by: [sus], models: [data_dictionary__first_regular_day_or_night_admission], data_elements: ["FIRST REGULAR DAY OR NIGHT ADMISSION CODE"] }
+  - { table: "IP.IntendedManagement", used_by: [sus], models: [data_dictionary__intended_management], data_elements: ["INTENDED MANAGEMENT CODE"] }
+  - { table: "IP.LastEpisodeInSpellIndicator", used_by: [sus], models: [data_dictionary__last_episode_in_spell_indicator_code], data_elements: ["LAST EPISODE IN SPELL INDICATOR CODE"] }
+  - { table: "IP.NeoNatalCareLevel", used_by: [sus], models: [data_dictionary__neonatal_level_of_care], data_elements: ["NEONATAL LEVEL OF CARE CODE"] }
+  - { table: "IP.SourceOfAdmissions", used_by: [sus], models: [data_dictionary__admission_source], data_elements: ["ADMISSION SOURCE (HOSPITAL PROVIDER SPELL)"] }
+  - { table: "Meta.DictionaryInfo", not_required: "ETL01's catalogue of its own tables: replaced by the dbt docs site and the product catalogue (F2)" }
+  - { table: "MH.AccommodationStatus", used_by: [mhsds], models: [data_dictionary__accommodation_type], note: "ACCOMMODATION STATUS CODE was renamed ACCOMMODATION TYPE (CR1818)", data_elements: ["ACCOMMODATION TYPE", "ACCOMMODATION STATUS CODE"] }
+  - { table: "MH.AssessmentType", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.AttendedIndicator", used_by: [mhsds, csds], models: [data_dictionary__attendance_status], note: "Matched to MHSDS by meaning, to confirm", data_elements: ["ATTENDANCE STATUS"] }
+  - { table: "MH.DelayedDischargeReason", used_by: [mhsds], models: [data_dictionary__mental_health_clinically_ready_for_discharge_period_delay_reason, data_dictionary__mental_health_delayed_discharge_reason], data_elements: ["MENTAL HEALTH CLINICALLY READY FOR DISCHARGE PERIOD DELAY REASON", "MENTAL HEALTH DELAYED DISCHARGE REASON"] }
+  - { table: "MH.EmploymentStatus", used_by: [mhsds, csds], models: [data_dictionary__employment_status], data_elements: ["EMPLOYMENT STATUS"] }
+  - { table: "MH.EpisodeType", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.EventType", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.HCPConsultationMedium", used_by: [mhsds], models: [data_dictionary__consultation_mechanism], note: "CONSULTATION MEDIUM USED was renamed CONSULTATION MECHANISM (CR1764)", data_elements: ["CONSULTATION MECHANISM (MENTAL HEALTH)", "CONSULTATION MEDIUM USED"] }
+  - { table: "MH.HCPContactSubject", used_by: [mhsds, msds, csds], models: [data_dictionary__care_contact_subject], data_elements: ["CARE CONTACT SUBJECT"] }
+  - { table: "MH.HoursWorked", used_by: [mhsds, csds], models: [data_dictionary__weekly_hours_worked], data_elements: ["WEEKLY HOURS WORKED"] }
+  - { table: "MH.LegalStatus", used_by: [mhsds], models: [data_dictionary__mental_health_act_legal_status_classification_code], data_elements: ["MENTAL HEALTH ACT LEGAL STATUS CLASSIFICATION CODE (ON ADMISSION)", "MENTAL HEALTH ACT LEGAL STATUS CLASSIFICATION CODE"] }
+  - { table: "MH.MaritalStatus", used_by: [mhsds, sus], models: [data_dictionary__person_marital_status], data_elements: ["PERSON MARITAL STATUS", "PERSON MARITAL STATUS CODE"] }
+  - { table: "MH.MentalCategory", used_by: [mhsds], models: [data_dictionary__mental_health_act_2007_mental_category], data_elements: ["MENTAL HEALTH ACT 2007 MENTAL CATEGORY"] }
+  - { table: "MH.MHClinicalTeam", used_by: [mhsds], models: [data_dictionary__service_or_team_type_for_mental_health], note: "Matched to MHSDS by meaning, to confirm", data_elements: ["SERVICE OR TEAM TYPE (MENTAL HEALTH)"] }
+  - { table: "MH.MHCTAssessmentReason", used_by: [mhsds], models: [data_dictionary__clustering_tool_assessment_reason], note: "Retired element, still in the MHSDS output", data_elements: ["CLUSTERING TOOL ASSESSMENT REASON"] }
+  - { table: "MH.PbrCareCluster", used_by: [mhsds], models: [data_dictionary__adult_mental_health_care_cluster_code, data_dictionary__forensic_mental_health_care_cluster_code], note: "Mental health care clusters (PbR), withdrawn nationally; the MHSDS output still carries the cluster codes (Q37)", data_elements: ["ADULT MENTAL HEALTH CARE CLUSTER CODE (FINAL)", "ADULT MENTAL HEALTH CARE CLUSTER CODE (INITIAL)", "FORENSIC MENTAL HEALTH CARE CLUSTER CODE (FINAL)", "LEARNING DISABILITIES CARE CLUSTER CODE (FINAL)", "LEARNING DISABILITIES CARE CLUSTER CODE (INITIAL)", "FORENSIC LEARNING DISABILITIES CARE CLUSTER CODE (FINAL)", "FORENSIC LEARNING DISABILITIES CARE CLUSTER CODE (INITIAL)"] }
+  - { table: "MH.PbrCareClusterEndReason", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; no current MHSDS element (Q41)" }
+  - { table: "MH.PbrCareClusterReview", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; no current MHSDS element (Q41)" }
+  - { table: "MH.PbrCareClusterReviewPeriod", used_by: [mhsds], note: "Mental health care clusters (PbR), withdrawn nationally; no current MHSDS element (Q41)" }
+  - { table: "MH.PbrCareClusterSuperClass", used_by: [mhsds], models: [data_dictionary__mental_health_care_cluster_super_class_code], note: "Mental health care clusters (PbR), withdrawn nationally; the MHSDS output still carries the super class (Q37)", data_elements: ["MENTAL HEALTH CARE CLUSTER SUPER CLASS CODE"] }
+  - { table: "MH.Rating", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.RatingGroup", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.RatingValue", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.ReferralEndReason", used_by: [mhsds, csds], models: [data_dictionary__referral_closure_reason], note: "Matched to MHSDS by meaning, to confirm", data_elements: ["REFERRAL CLOSURE REASON"] }
+  - { table: "MH.ReferralRequestStatus", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.ReferralSource", used_by: [mhsds], models: [data_dictionary__source_of_referral_for_mental_health_services_data_set], data_elements: ["SOURCE OF REFERRAL FOR MENTAL HEALTH SERVICES DATA SET"] }
+  - { table: "MH.ReviewAbuseQuestion", used_by: [mhsds], models: [data_dictionary__care_programme_approach_review_abuse_question_asked_indicator], note: "Retired element, still in the MHSDS output", data_elements: ["CARE PROGRAMME APPROACH REVIEW ABUSE QUESTION ASKED INDICATOR"] }
+  - { table: "MH.SettledAccommodation", used_by: [mhsds], models: [data_dictionary__settled_accommodation_indicator], data_elements: ["SETTLED ACCOMMODATION INDICATOR"] }
+  - { table: "MH.SpellEndReason", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.SSAssessmentType", used_by: [mhsds], note: "No current MHSDS element (Q41)" }
+  - { table: "MH.StaffJobRole", used_by: [mhsds], models: [data_dictionary__job_role_code], data_elements: ["CARE PROFESSIONAL (JOB ROLE CODE)"] }
+  - { table: "MH.StaffMainSpecialty", used_by: [mhsds], models: [data_dictionary__main_specialty_code], data_elements: ["MAIN SPECIALTY CODE (MENTAL HEALTH)"] }
+  - { table: "MH.StaffOccupation", used_by: [mhsds], note: "The MHSDS output carries OCCUPATION CODE (SOC), which has no Data Dictionary code list (Q41)" }
+  - { table: "MH.WardStayIntAgeGroup", used_by: [mhsds, sus], models: [data_dictionary__ward_intended_age_group, data_dictionary__ward_intended_age_group_for_mental_health], data_elements: ["WARD INTENDED AGE GROUP", "WARD INTENDED AGE GROUP (MENTAL HEALTH)", "INTENDED AGE GROUP", "INTENDED AGE GROUP (MENTAL HEALTH)"] }
+  - { table: "MH.WardStayIntClinicalCare", used_by: [mhsds, sus], models: [data_dictionary__ward_intended_clinical_care_intensity], data_elements: ["WARD INTENDED CLINICAL CARE INTENSITY", "WARD INTENDED CLINICAL CARE INTENSITY (MENTAL HEALTH)", "INTENDED CLINICAL CARE INTENSITY CODE", "INTENDED CLINICAL CARE INTENSITY CODE (MENTAL HEALTH)"] }
+  - { table: "MH.WardStaySecurity", used_by: [mhsds, sus], models: [data_dictionary__ward_security_level], data_elements: ["WARD SECURITY LEVEL"] }
+  - { table: "MHLDDS.AbsoluteDischargeEndMethod", used_by: [mhldds] }
+  - { table: "MHLDDS.Assessment", used_by: [mhldds] }
+  - { table: "MHLDDS.AssessmentFactor", used_by: [mhldds] }
+  - { table: "MHLDDS.AssessmentFactorLink", used_by: [mhldds] }
+  - { table: "MHLDDS.AssessmentQuestion", used_by: [mhldds] }
+  - { table: "MHLDDS.AssessmentScale", used_by: [mhldds] }
+  - { table: "MHLDDS.AssessmentScore", used_by: [mhldds] }
+  - { table: "MHLDDS.ClinicalTeam", used_by: [mhldds] }
+  - { table: "MHLDDS.ConditionalDischargeEndReason", used_by: [mhldds] }
+  - { table: "MHLDDS.DelayedDischargeAttributable", used_by: [mhldds] }
+  - { table: "MHLDDS.HCPContactLocation", used_by: [mhldds] }
+  - { table: "MHLDDS.HSCIC_Indicator", used_by: [mhldds] }
+  - { table: "MHLDDS.Intervention", used_by: [mhldds] }
+  - { table: "MHLDDS.SmokingStatus", used_by: [mhldds] }
+  - { table: "NELCSU.Attribution_Commissioner_HostedProvider", used_by: [commissioning], note: "The hosted provider seed (seeds/lookups/) is keyed by organisation code" }
+  - { table: "NELCSU.Attribution_Commissioner_LSOA", used_by: [commissioning], note: "Built for the 2020/21 merges; reference.lsoa_icb (lds.datapoints) is to come from current ONS and ODS data (Q34)" }
+  - { table: "NELCSU.Attribution_Commissioner_Postcode", used_by: [commissioning] }
+  - { table: "NELCSU.Attribution_Commissioner_Practice", used_by: [commissioning], note: "Built for the 2020/21 merges; reference.practice_icb (lds.datapoints) is to come from ODS relationships (Q34)" }
+  - { table: "NELCSU.CCAMRules", used_by: [finance_activity] }
+  - { table: "NELCSU.CostingAlgorithm", used_by: [finance_activity] }
+  - { table: "NELCSU.Customer", not_required: "NEL CSU's customer list and service flags: business configuration, not reference data" }
+  - { table: "NELCSU.HostedProvider", used_by: [commissioning], note: "Rebuilt as the hosted provider seed in seeds/lookups/, keyed by organisation code" }
+  - { table: "NELCSU.Pre_2020/21_LSOA_To_Commissioner", used_by: [commissioning], note: "Attribution before 2020/21" }
+  - { table: "NELCSU.Pre_2020/21_Postcode_To_Commissioner", used_by: [commissioning], note: "Attribution before 2020/21" }
+  - { table: "NELCSU.Pre_2020/21_Practice_To_Commissioner", used_by: [commissioning], note: "Attribution before 2020/21" }
+  - { table: "NELCSU.SandpitSpecCommRules", not_required: "NEL CSU sandpit configuration, not reference data" }
+  - { table: "NELCSU.SUSDataMart", not_required: "NEL CSU's list of its SUS data marts: platform configuration of the old service" }
+  - { table: "NHSD_SnomedReportingModel.SCT_Concept", used_by: [primary_care], models: [snomed_reporting_model__sct_concept] }
+  - { table: "NHSD_SnomedReportingModel.SCT_Description", used_by: [primary_care], models: [snomed_reporting_model__sct_description] }
+  - { table: "NHSD_SnomedReportingModel.SCT_History", used_by: [primary_care], models: [snomed_reporting_model__sct_history] }
+  - { table: "NHSD_SnomedReportingModel.SCT_Query", used_by: [primary_care], models: [snomed_reporting_model__sct_query] }
+  - { table: "NHSD_SnomedReportingModel.SCT_RefSet_Lang", used_by: [primary_care], models: [snomed_reporting_model__sct_refset_lang] }
+  - { table: "NHSD_SnomedReportingModel.SCT_RefSet_Simple", used_by: [primary_care], models: [snomed_reporting_model__sct_refset_simple] }
+  - { table: "NHSD_SnomedReportingModel.SCT_Relationship", used_by: [primary_care], models: [snomed_reporting_model__sct_relationship] }
+  - { table: "NHSD_SnomedReportingModel.SCT_Transitive_Closure", used_by: [primary_care], models: [snomed_reporting_model__sct_transitive_closure] }
+  - { table: "OneOff.PostcodePseudoCountry", used_by: [geography], models: [postcode__pseudo_postcode] }
+  - { table: "OP.AttendanceOutcomes", used_by: [sus], models: [data_dictionary__out_patient_attendance_outcome], data_elements: ["OUT-PATIENT ATTENDANCE OUTCOME"] }
+  - { table: "OP.AttendanceTypes", used_by: [sus], models: [data_dictionary__first_attendance], data_elements: ["FIRST ATTENDANCE CODE"] }
+  - { table: "OP.DNAIndicators", used_by: [sus, mhsds, csds], models: [data_dictionary__attendance_status], data_elements: ["ATTENDANCE STATUS"] }
+  - { table: "OP.MedicalStaffTypeSeeingPatient", used_by: [sus], models: [data_dictionary__medical_staff_type_seeing_patient], note: "In the SUS output, not in CDS v6-3", data_elements: ["MEDICAL STAFF TYPE SEEING PATIENT"] }
+  - { table: "OP.PriorityType", used_by: [sus, csds], models: [data_dictionary__priority_type], data_elements: ["PRIORITY TYPE CODE"] }
+  - { table: "OP.ServiceTypeRequested", used_by: [sus], models: [data_dictionary__service_type_requested], data_elements: ["SERVICE TYPE REQUESTED CODE", "SERVICE TYPE REQUESTED"] }
+  - { table: "OP.SourceOfReferrals", used_by: [sus], models: [data_dictionary__source_of_referral_for_out_patients], data_elements: ["SOURCE OF REFERRAL FOR OUT-PATIENTS"] }
+  - { table: "SK.OutputArea", not_required: "ETL01's surrogate key register for output areas; the new build has no surrogate keys" }
+  - { table: "Snomed.Code", used_by: [primary_care], models: [snomed__code] }
+  - { table: "Snomed.Concept", used_by: [primary_care], models: [snomed__concept] }
+  - { table: "Snomed.Description", used_by: [primary_care], models: [snomed__description] }
+  - { table: "Snomed.Namespace", used_by: [primary_care], models: [snomed_extra__intl_namespace_id_list] }
+  - { table: "Snomed.Primary_Care_Domain_Ref_Set", used_by: [primary_care], models: [primary_care_domain__ref_set] }
+  - { table: "Snomed.Ref_Set_Complex_Map", used_by: [primary_care], models: [snomed__ref_set_complex_map] }
+  - { table: "UCUM.BaseUnit", used_by: [units, sus, msds, csds], data_elements: ["UCUM UNIT OF MEASUREMENT"] }
+  - { table: "UCUM.Prefix", used_by: [units, sus, msds, csds], data_elements: ["UCUM UNIT OF MEASUREMENT"] }
+  - { table: "UCUM.Unit", used_by: [units, sus, msds, csds], data_elements: ["UCUM UNIT OF MEASUREMENT"] }

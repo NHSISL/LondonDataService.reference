@@ -11,36 +11,735 @@ sources:
       schema: true
       identifier: true
     tables:
+      - name: dim_Abnormality_Detected_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
       - name: dim_Accident_And_Emergency_Department_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Accommodation_Type_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
       - name: dim_Activity_Location_Type_Code_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
+      - name: dim_Actual_Delivery_Place_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Administrative_Category_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Admission_Source_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Adult_Mental_Health_Care_Cluster_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Anaesthesia_Type_In_Labour_And_Delivery_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Appointment_Booked_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Attendance_Status_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Attended_Or_Did_Not_Attend_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Baby_First_Feed_Breast_Milk_Indication_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Breastfeeding_Status_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Contact_Cancellation_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Contact_Patient_Therapy_Mode_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Contact_Subject_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Plan_Content_Agreed_By_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Plan_Type_For_Community_Care_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Plan_Type_For_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Professional_Staff_Group_For_Community_Care_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Professional_Staff_Group_For_Maternity_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Professional_Staff_Group_For_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Professional_Type_For_Pregnancy_First_Contact_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Care_Programme_Approach_Review_Abuse_Question_Asked_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Carer_Support_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_CDS_Bulk_Replacement_Group_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_CDS_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_CDS_Update_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Child_And_Adolescent_Mental_Health_Needs_Based_Grouping_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Child_Protection_Plan_Indication_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Child_Protection_Plan_Reason_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Childhood_Immunisation_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Clinical_Response_Priority_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Clustering_Tool_Assessment_Category_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Clustering_Tool_Assessment_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Community_Care_Activity_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Community_Perinatal_Mental_Health_Partner_Assessment_Offer_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Community_Treatment_Order_End_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Complex_Social_Factors_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Constant_Supervision_And_Care_Required_Due_To_Disability_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Consultation_Mechanism_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Consultation_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Continuity_Of_Carer_Pathway_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Critical_Care_Activity_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Critical_Care_Admission_Source_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Critical_Care_Admission_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Critical_Care_Discharge_Destination_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Critical_Care_Discharge_Location_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Critical_Care_Discharge_Status_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Critical_Care_Level_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Critical_Care_Source_Location_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Critical_Care_Unit_Function_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Death_Location_Type_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Death_Not_At_Preferred_Location_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Delivered_In_Water_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Delivery_Method_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Delivery_Place_Change_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Destination_Of_Discharge_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Diagnosis_Scheme_In_Use_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Direct_Access_Referral_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Disability_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Disability_Impact_Perception_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Disability_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Discharge_Plan_Content_Agreed_By_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Discharge_Reason_For_Mother_Maternity_Services_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Discharged_To_Hospital_At_Home_Service_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Discharged_To_NHS_At_Home_Service_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Educational_Assessment_Outcome_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Emed3_Fit_Note_Follow_Up_Assessment_Required_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Emed3_Fit_Note_Issuer_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Employment_Status_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Escorted_Mental_Health_Leave_Of_Absence_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ethnic_Category_Code_2001_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ex_British_Armed_Forces_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Family_Involved_In_Care_Plan_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Family_Not_Involved_In_Care_Plan_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Finding_Scheme_In_Use_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_First_Attendance_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_First_Regular_Day_Or_Night_Admission_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Five_Forensic_Pathways_Assessment_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Five_Forensic_Pathways_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Folic_Acid_Supplement_Status_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Forensic_Mental_Health_Care_Cluster_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Gender_Identity_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Gender_Identity_Same_At_Birth_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Group_Session_Type_For_Community_Care_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Group_Session_Type_For_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Group_Therapy_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Independent_Mental_Capacity_Advocate_Assigned_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Independent_Mental_Capacity_Advocate_Required_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Independent_Mental_Health_Advocate_Assigned_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Independent_Mental_Health_Advocate_Required_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Indirect_Activity_Person_Consulted_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Intended_Delivery_Place_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
       - name: dim_Intended_Management_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Interpreter_Present_At_Care_Contact_Indication_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Investigation_Examination_Result_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Job_Role_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Labour_Or_Delivery_Onset_Method_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Last_Episode_In_Spell_Indicator_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Late_Antenatal_Booking_Appointment_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Live_Or_Still_Birth_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Locked_Ward_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Looked_After_Child_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Looked_After_Child_Legal_Status_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
       - name: dim_Main_Specialty_Code_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
+      - name: dim_Maternal_Critical_Incident_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Maternal_Critical_Incident_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Maternity_Care_Plan_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Maternity_Care_Setting_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Maternity_Complicating_Diagnosis_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Maternity_Personalised_Care_Plan_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Medical_Staff_Type_Seeing_Patient_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Absence_Without_Leave_End_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Absolute_Discharge_Responsibility_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Act_2007_Mental_Category_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Act_Legal_Status_Classification_Assignment_Period_End_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Act_Legal_Status_Classification_Assignment_Period_Start_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
       - name: dim_Mental_Health_Act_Legal_Status_Classification_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Admitted_Patient_Classification_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Care_Cluster_Super_Class_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Clinically_Ready_For_Discharge_Period_Attributable_To_Indication_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Clinically_Ready_For_Discharge_Period_Delay_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Conditional_Discharge_End_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Delayed_Discharge_Attributable_To_Indication_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Delayed_Discharge_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Drop_In_Contact_Outcome_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Leave_Of_Absence_End_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Prediction_And_Detection_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Mental_Health_Service_Or_Team_Intended_Patient_Age_Group_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Method_Of_Admission_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Method_Of_Discharge_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Method_Of_Estimated_Date_Of_Delivery_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Multi_Professional_Or_Multi_Disciplinary_Indication_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Neonatal_Critical_Care_Admission_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Neonatal_Critical_Incident_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Neonatal_Level_Of_Care_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Newborn_Blood_Spot_Test_Outcome_Status_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Newborn_Hearing_Audiology_Outcome_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Newborn_Hearing_Screening_Outcome_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_NHS_Number_Status_Indicator_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Number_Of_Babies_Indication_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Observation_Scheme_In_Use_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Offence_History_Indication_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Offer_Status_Dating_Ultrasound_Scan_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Onward_Referral_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Operation_Status_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Organ_System_Supported_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Other_Person_In_Attendance_At_Care_Contact_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Out_Patient_Attendance_Outcome_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Outcome_Of_Attendance_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Overseas_Visitor_Charging_Category_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Overseas_Visitor_Status_Classification_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Parental_Responsibilities_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Patient_Classification_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Patient_Diagnosis_Status_For_Autism_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Patient_Diagnosis_Status_For_Learning_Disability_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Patient_On_Patient_Initiated_Out_Patient_Follow_Up_Pathway_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Patient_Primary_Employment_Contract_Type_For_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Patient_Self_Directed_Digital_Intervention_Mechanism_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Patient_Subject_To_Remote_Monitoring_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Person_At_Risk_Of_Unexpected_Death_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Person_Gender_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Person_Marital_Status_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Person_Phenotypic_Sex_Classification_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Person_Stated_Gender_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Place_Of_Safety_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Planned_Care_Contact_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Planned_Delivery_Setting_Change_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Planned_Destination_Of_Discharge_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Police_Restraint_Or_Force_Used_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Preferred_Death_Location_Discussed_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Pregnancy_Outcome_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Present_On_Admission_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Presentation_Of_Fetus_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Presenting_Complaint_Coding_Significance_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Priority_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Procedure_Scheme_In_Use_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Professional_Registration_Body_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Psychiatric_Patient_Status_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Reason_For_Out_Of_Area_Referral_For_Adult_Acute_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Reason_For_Referral_To_Community_Care_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Reason_For_Referral_To_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Reason_Patient_Does_Not_Have_Independent_Mental_Capacity_Advocate_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Reason_Patient_Does_Not_Have_Independent_Mental_Health_Advocate_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Reasonable_Adjustment_Made_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Reasonable_Adjustment_Required_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Referral_Closure_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Referral_Rejection_Reason_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
       - name: dim_Referral_To_Treatment_Period_Status_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
+      - name: dim_Referred_By_First_Contact_Practitioner_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Referred_Out_Of_Area_Reason_For_Adult_Acute_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Referring_Care_Professional_Staff_Group_For_Community_Care_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Referring_Care_Professional_Type_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Rehabilitation_Assessment_Team_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Relationship_To_Person_For_Community_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Responsible_Care_Professional_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Restrictive_Intervention_Post_Incident_Review_Held_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Restrictive_Intervention_Post_Incident_Review_Not_Held_Reason_For_Patient_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Restrictive_Intervention_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Restrictive_Intervention_Restraint_Injury_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Restrictive_Intervention_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Resuscitation_Method_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Safeguarding_Vulnerability_Factors_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Safeguarding_Vulnerability_Factors_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Secure_Childrens_Home_Placement_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Service_Or_Team_Type_For_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Service_Or_Team_Type_Referred_To_For_Community_Care_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
       - name: dim_Service_Type_Requested_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Settled_Accommodation_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Sex_Of_Patients_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Situation_Scheme_In_Use_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Skin_To_Skin_Contact_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Smoking_Status_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Source_Of_Admission_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
       - name: dim_Source_Of_Referral_For_A_And_E_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
+      - name: dim_Source_Of_Referral_For_Community_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Source_Of_Referral_For_Maternity_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Source_Of_Referral_For_Mental_Health_Services_Data_Set_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
       - name: dim_Source_Of_Referral_For_Out_Patients_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Special_Educational_Need_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Status_Of_Person_Conducting_Delivery_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Support_Status_Indicator_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Transforming_Care_Category_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Transforming_Care_Indicator_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
       - name: dim_Treatment_Function_Code_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.
+      - name: dim_Unit_Bed_Configuration_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
       - name: dim_Urgent_And_Emergency_Care_Activity_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Waiting_Time_Measurement_Type_For_Community_Care_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Waiting_Time_Measurement_Type_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Day_Period_Availability_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Intended_Age_Group_For_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Intended_Age_Group_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Intended_Clinical_Care_Intensity_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Intended_Day_Period_Availability_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Intended_Night_Period_Availability_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Intended_Sex_Of_Patients_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Night_Period_Availability_Code_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Security_Level_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Ward_Setting_Type_For_Mental_Health_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Weekly_Hours_Worked_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Withheld_Identity_Reason_SCD
+        description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
+          are all in this one table.
+      - name: dim_Young_Carer_Indicator_SCD
         description: See table All_Attribute_And_Data_Elements_Data_SCD. The individual attributes/elements
           are all in this one table.

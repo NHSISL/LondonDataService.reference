@@ -13,6 +13,32 @@
   written into the build's copy of the YAML by the new `lds-reference docs-types`.
 
 ### Added
+- Models for the 233 UKHFD `Data_Dictionary` tables that hold the codes of the coded elements in
+  `config/data_dictionary_elements.yml` (`data_dictionary__<table>`, one row per code; 244 such
+  models in all), from refreshed metadata. ETL01 tables that decode those elements now name the
+  models that replace them (157 built, 32 required with no model). MSDS and CSDS are active.
+  UKHFD's table renames settle Q42 (admission and discharge method, discharge destination,
+  accommodation type, consultation mechanism).
+- `outputs` in `config/data_dictionary_elements.yml`: the output schemas (SUS APC and OP,
+  MHSDS, MSDS, CSDS, as NECS publishes them) with a column the element describes, from the
+  store's extended properties. 48 coded elements found only in the outputs (older names, retired
+  elements, CDS header fields) are added, 321 in all; ETL01 tables that decode them name them
+  (Q37, Q38, Q41 updated; Q43 new). `docs/data-dictionary-elements.md` lists them.
+- The coded data elements of MHSDS, MSDS and CSDS (218, from the NHS Data Dictionary, Dec 2026)
+  join `config/data_dictionary_elements.yml` (273 in all, 213 UKHFD tables), listed in
+  `docs/data-dictionary-elements.md`. ETL01's `MH.*` tables name the MHSDS elements they decode;
+  new `msds` and `csds` families (`is_active: null`, Q33). Elements whose UKHFD table is
+  discontinued carry a `note` (Q42); `MH.*` tables with no current element are Q41.
+- `config/data_dictionary_elements.yml`: the 77 coded CDS v6-3 data elements, each to be presented
+  from the UKHFD `Data_Dictionary` table that holds its codes, matched by its Data Dictionary page:
+  75 have one (71 tables, 8 configured so far); 44 are new to the service.
+- `config/etl01_dictionary.yml`: each of the 288 base tables of ETL01's Dictionary database, with
+  the model that replaces it, why it is not required, or the dataset families that would require it
+  (113 built, 76 required with no model yet, 32 undecided, 67 not required), with the CDS v6-3
+  data elements behind the SUS tables (`data_elements`); `docs/cds-v6-3.md` lists the 83 coded
+  CDS v6-3 elements, their formats and code counts, and the tables that decode them. SUS, MHSDS and UCUM
+  are active; MHLDDS, commissioner attribution, F&A and SLAM are not. A test checks the map, the
+  lists in docs/migration.md, and that no model has a surrogate key (`sk_`) column (F1).
 - Column types in the dbt docs site, from the integration tests' DuckDB build (DuckDB's names for
   them): `lds-reference docs-catalog` and `scripts/build-docs.sh --types-from` (docs/dbt-docs.md).
 - The `docs-v2-trial` workflow: builds the docs site with dbt v2 (Fusion), without a warehouse, as

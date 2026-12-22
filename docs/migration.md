@@ -40,6 +40,150 @@ ETL01's `Staged.NELCSU_HostedProvider2` and `Meta.OrganisationRelationshipMappin
 `seeds/lookups/` ([design.md](design.md#lookups-seeds)); the hosted provider list is keyed by
 organisation code instead of ETL01's surrogate keys.
 
+## ETL01's Dictionary tables
+
+[`config/etl01_dictionary.yml`](../config/etl01_dictionary.yml) lists every base table of ETL01's
+Dictionary database (288, from its `INFORMATION_SCHEMA.COLUMNS`, Dec 2026; names only), and what
+replaces each. Two rules decide it (owner, Dec 2026):
+
+- **No surrogate keys.** ETL01's `SK_` columns don't exist in the new build: models are keyed by
+  codes (ODS codes, SNOMED ids, Data Dictionary codes). A test fails if any model has an `sk_`
+  column.
+- **Required only if an active dataset relies on it.** A table is not rebuilt just because ETL01
+  has it. Each table names the dataset families that use it (`used_by`); it is required if any of
+  them is active.
+
+Dataset families (`datasets` in the file):
+
+| Active | Not active | Not yet confirmed (Q33) |
+|---|---|---|
+| `platform` (the engine's organisation tree, lds.datapoints), `sus` (APC and OP), `mhsds`, `units` (UCUM) | `mhldds`, `commissioning` (attribution was for the 2020/21 CCG to ICB merges), `finance_activity` (F&A, SLAM) | `ae_cds`, `ecds`, `ers`, `primary_care`, `prescribing`, `pds`, `cqc`, `geography`, `calendar`, `local_groupings` (each table reviewed on its own, Q35) |
+
+| Status | Tables |
+|---|---|
+| Built: a model replaces it | 157 |
+| Required, no model yet: a family in `used_by` is active | 32 |
+| Undecided, no model: its families are not yet confirmed | 32 |
+| Not required: every family in `used_by` is inactive | 39 |
+| Not required: replication and system tables, backups, ETL01's own catalogue and surrogate-key registers, NEL CSU business configuration, geometry | 28 |
+
+`tools/tests/test_etl01_dictionary.py` checks that every table is listed once, that each model it
+names exists, that no model replaces a table only inactive families use, and that the lists below
+match the file. The `used_by` families are a first reading from table names and columns: correct
+them where a table serves another dataset.
+
+### Required, no model yet
+
+To build, keyed by codes, from UKHFD where it has the code list. The SUS, MHSDS, MSDS and CSDS
+tables whose elements UKHFD's `Data_Dictionary` tables decode now have models (`models` in the
+map); these remain:
+
+- `platform`: `dbo.OrganisationFormerName`, `dbo.OrganisationHierarchyPractice`,
+  `dbo.OrganisationMatrixPractice`, `dbo.OrganisationStatus`, `dbo.OrganisationType`,
+  `dbo.PracticeMatrix`, `dbo.STP` (practice and LSOA to ICB: Q34)
+- `sus`: `dbo.Consultant`, `dbo.ConsultantProvider` (both from a discontinued ODS table, Q14),
+  `dbo.SUSTariffTypes`, `IP.AdmissionType` (SUS's or ETL01's derivations, Q38)
+- `sus` and `mhsds` (and `primary_care`): `DQS.EthnicityReplaced`
+- `mhsds`: `MH.AssessmentType`, `MH.EpisodeType`, `MH.EventType`, `MH.Rating`, `MH.RatingGroup`,
+  `MH.RatingValue`, `MH.ReferralRequestStatus`, `MH.SpellEndReason`, `MH.SSAssessmentType`,
+  `MH.StaffOccupation` (no current MHSDS element: Q41), `MH.PbrCareClusterEndReason`,
+  `MH.PbrCareClusterReview`, `MH.PbrCareClusterReviewPeriod` (Q37)
+- `units`: `UCUM.BaseUnit`, `UCUM.Prefix`, `UCUM.Unit`, and ETL01's own `dbo.Unit`,
+  `dbo.UnitAlternativeSymbol`, `dbo.UnitConversion`, `dbo.UnitMapping` (Q36)
+
+### Undecided, no model
+
+- `ae_cds`: `AE.ArrivalModes`, `AE.AttendanceCategories`, `AE.AttendanceDisposals`,
+  `AE.DepartmentNames`, `AE.Diagnosis`, `AE.HRGBand`, `AE.IncidentLocations`, `AE.Investigations`,
+  `AE.Treatments`
+- `cqc`: `CQC.RatingScore`, `CQC.RegulatedActivity`
+- `local_groupings` (Q35): `dbo.Age`, `dbo.AgeBand`, `dbo.AgeBand_GP`,
+  `dbo.AgeBand_StandardPopulation`, `dbo.CostBand`, `dbo.Staff`
+- `calendar`: `dbo.DateBankHoliday`, `dbo.Dates`, `dbo.Times`
+- `geography`: `dbo.ElectoralWard` (Q26), `dbo.ONSAreaCollections`, `dbo.ONSCodeEquivalent`,
+  `dbo.OrganisationONSCode`, `dbo.Wards`
+- `prescribing`: `dbo.PrescribingSetting`
+- `primary_care`: `dbo.Language` (in no CDS v6-3 APC or OP message), `dbo.ResidentialInstitute`,
+  `DQS.ConsultationLocation`, `DQS.ReadCodesReplaced`
+- `pds`: `Exeter.Deducted_Reason`, `Exeter.DeductedReason_AreaCodes`
+
+### CDS v6-3 data elements
+
+Which SUS tables are needed comes from the elements the CDS v6-3 messages carry ([cds-v6-3.md](cds-v6-3.md)): the submission
+schema in the NHS Data Dictionary, not SUS's output (Dec 2026: type 020, outpatients, and types 120
+to 200, admitted patient care; 236 data elements). Each table's `data_elements` in the map names
+the elements that carry its codes. From them:
+
+- Used by CDS v6-3, so required by `sus`: admin category, patient classification, admission method and source, discharge method and destination, first
+  regular day or night admission, last episode in spell, neonatal level of care, outpatient
+  attendance outcome, first attendance, attendance status, priority type, ethnic category,
+  stated gender and phenotypic sex, carer support indicator, professional registration
+  issuer, marital status, the ward stay's intended age group, clinical care intensity and security
+  level, UCUM units. Already built: activity location type, treatment function and main specialty,
+  RTT period status, intended management, service type requested, source of referral, Mental
+  Health Act legal status, ICD-10, OPCS-4.
+- In no CDS v6-3 message (Q38): `dbo.OverseasVisitorStatusClassification` (CDS v6-3 carries the
+  charging category instead), `dbo.OperationStatus`, `OP.MedicalStaffTypeSeeingPatient`,
+  `dbo.Language`; `dbo.SUSTariffTypes` and `IP.AdmissionType` are SUS's or ETL01's derivations;
+  `dbo.Consultant` and `ConsultantProvider` (CDS identifies care professionals by registration
+  entry identifier).
+- 44 coded elements have no ETL01 table; all are to be presented (owner, Dec 2026), each listed
+  with its format, number of codes and UKHFD table in [cds-v6-3.md](cds-v6-3.md): critical care (level, unit function and bed configuration,
+  admission source and type, source location, discharge status, destination and location,
+  activity, organ systems supported), maternity (delivery method and place, onset, anaesthetic,
+  live or still birth, number of babies, resuscitation, person conducting delivery), outpatient
+  consultation mechanism and type, booking reason, the NHS number status indicator, withheld
+  identity reason, present on admission, psychiatric patient status, ward availability and sex,
+  and yes/no indicators.
+- UKHFD's `Data_Dictionary` schema has a table for 75 of the 77 coded elements (71 tables, 8 of
+  them configured); the two anaesthetic codes, derived from two attributes, have none (Q40).
+- `ETHNIC CATEGORY 2021` is not yet approved and not to be submitted; UCUM units and
+  `DATA ABSENT REASON` (FHIR) use external code systems.
+
+### MHSDS, MSDS and CSDS data elements
+
+The same for the Mental Health, Maternity and Community Services Data Sets
+([data-dictionary-elements.md](data-dictionary-elements.md)): 218 coded elements (116 in MHSDS, 64
+in MSDS, 70 in CSDS), from the NHS Data Dictionary's data set pages (Dec 2026). With CDS v6-3,
+`config/data_dictionary_elements.yml` lists 273 coded elements, 221 of them with no ETL01 table;
+UKHFD tables hold their codes (see below for the count with the output-only elements).
+
+- ETL01's `MH.*` tables are linked to the MHSDS elements they decode (`data_elements`); three of
+  them by meaning only, to confirm, and nine (with three care cluster tables, Q37) decode no
+  current MHSDS element (Q41).
+- MSDS and CSDS are active (owner, Dec 2026). Tables whose elements they carry list `msds` or
+  `csds` in `used_by`.
+- UKHFD renamed its tables for admission method, discharge method and destination, accommodation
+  status code and consultation medium used (`Data_Dictionary_Table_Name_Changes`):
+  `Method_Of_Admission_SCD`, `Method_Of_Discharge_SCD`, `Destination_Of_Discharge_SCD`,
+  `Accommodation_Type_SCD`, `Consultation_Mechanism_SCD`.
+- Not listed, as they have no Data Dictionary code list: the GP practice of registration (ODS
+  codes), language, occupation and ward codes, SNOMED CT coded entries, UCUM units.
+
+### The output schemas
+
+NECS's store, which the service extracts SUS, MHSDS, MSDS and CSDS from, names the Data
+Dictionary element of most columns in its extended properties (Dec 2026). Matched by name, 286 of
+the listed elements appear in those outputs (`outputs` in `config/data_dictionary_elements.yml`).
+The 35 that do not are newer names whose older names the output still uses (for example
+METHOD OF ADMISSION, still ADMISSION METHOD CODE there).
+
+The output adds 48 coded elements that no current submission schema carries
+([data-dictionary-elements.md](data-dictionary-elements.md#output-only-elements)): older names
+(ETHNIC CATEGORY CODE, PERSON GENDER CODE CURRENT, INTENDED AGE GROUP, OUTCOME OF ATTENDANCE
+CODE), retired elements (care clusters, clustering tool, delayed discharge reason, transforming
+care, smoking status) and CDS header fields. UKHFD has tables for 42 of them; six have none
+(Q43). With them, 321 elements are listed, held in 241 UKHFD tables, all configured: each has a
+`data_dictionary__<table>` model (one row per code), and the ETL01 tables that decode those
+elements name them in `models`.
+
+This settles which ETL01 tables the outputs still use: the SUS output carries overseas visitor
+status classification, operation status, medical staff type seeing patient and consultant code
+(Q38); the MHSDS output carries the care clusters (Q37), the clustering tool assessment reason, the
+CPA review abuse question and the care professional job role (Q41). Columns NHSD derives (age
+bands, validity flags, pathway levels) and local codes have no Data Dictionary page and are not
+listed.
+
 ## ETL01's own models
 
 Beyond the current versions of UKHD tables, ETL01's `Publish` procedures build models of their
@@ -92,6 +236,7 @@ with `is_kept_on_discontinue: true`.
 
 - Generate and build the models for the 92 current tables presented (`docs/adding-a-table.md`, steps 4 to 7).
 - Decide, for each discontinued table, whether to keep it, replace it, or drop it (Q14).
-- Map each ETL01 output table to its new model, so consumers can move (Q13).
+- Build the 32 required tables with no model yet, starting with the `platform` ones, and confirm
+  the remaining dataset families (Q33) ([ETL01's Dictionary tables](#etl01s-dictionary-tables)).
 - Rebuild ETL01's cleaning, union and fan-out steps as models on top of the generated ones, starting
   with the organisation tree the engine needs.
