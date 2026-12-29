@@ -133,6 +133,8 @@ models:
         description: The organisation's parent (mapping type P).
       - name: organisation_code_national_grouping
         description: The organisation's region or national grouping (mapping type R).
+      - name: organisation_code_primary_care_network
+        description: The organisation's primary care network (mapping type N).
 
   - name: organisation__organisation
     description: |
@@ -294,3 +296,97 @@ models:
         description: Whether any path from the anchor to the descendent goes through a hosting link.
       - name: depth
         description: The fewest links between the anchor and the descendent.
+
+  - name: organisation__practice
+    description: |
+      One row per practice: each organisation whose ODS primary role is in
+      `lookups__practice_role` (prescribing cost centres in England and Wales, GP practices among
+      them, and GP practices in Scotland and Northern Ireland), with its status, roles, address,
+      geography, primary care network, commissioner, authority and region (ETL01
+      `dbo.OrganisationMatrixPractice` and `dbo.PracticeMatrix`, by ODS code). The hierarchy
+      follows the relationships in `lookups__organisation_relationship_mapping`, which so far
+      covers England only (Q44). See docs/organisation.md (Practices).
+    columns:
+      - name: organisation_code
+        description: ODS code of the practice.
+        data_tests: [unique, not_null]
+      - name: organisation_name
+        description: The practice's name.
+      - name: status
+        description: ODS API status (`Active` or `Inactive`).
+      - name: is_active
+        description: Whether the ODS API gives the practice as active.
+      - name: practice_status_code
+        description: |
+          Status code in ODS's practice files (UKHFD `ODS.All_GP_and_GDP_Practices_SCD`):
+          A, C, D or P (`lookups__organisation_status`). Empty for a practice not in those files.
+      - name: practice_status
+        description: What `practice_status_code` means (Active, Closed, Dormant or Proposed).
+      - name: is_dormant
+        description: Whether ODS's practice files give the practice as dormant (status D).
+      - name: primary_role_id
+        description: The practice's ODS primary role (RO177, RO227 or RO315).
+      - name: primary_role_name
+        description: The primary role's name.
+      - name: secondary_roles
+        description: "The practice's other ODS roles, as `code: name` in code order, separated by commas."
+      - name: is_gp_practice
+        description: |
+          Whether it is a GP practice: ODS role RO76 (GP practice), or a Scottish (RO227) or
+          Northern Irish (RO315) GP practice. False for other prescribing cost centres.
+      - name: prescribing_setting
+        description: Prescribing setting code in ODS's practice files (`Prescribing_Setting`).
+      - name: start_date
+        description: '{{ doc("ods_start_date") }}'
+      - name: end_date
+        description: '{{ doc("ods_end_date") }}'
+      - name: address_line_1
+        description: First address line.
+      - name: address_line_2
+        description: Second address line.
+      - name: address_line_3
+        description: Third address line.
+      - name: town
+        description: Town.
+      - name: county
+        description: County.
+      - name: postcode
+        description: The practice's postcode, as ODS gives it.
+      - name: country
+        description: Country, as ODS gives it.
+      - name: latitude
+        description: Latitude of the postcode (`postcode__postcode`, matched ignoring spaces).
+      - name: longitude
+        description: Longitude of the postcode.
+      - name: yr2021_oa
+        description: The postcode's 2021 census output area.
+      - name: yr2021_lsoa
+        description: The postcode's 2021 lower layer super output area (LSOA).
+      - name: yr2021_lsoa_name
+        description: The LSOA's name (`geography__output_area`).
+      - name: yr2021_msoa
+        description: The postcode's 2021 middle layer super output area (MSOA).
+      - name: yr2021_msoa_name
+        description: The MSOA's name, the House of Commons Library's where it has one.
+      - name: organisation_code_primary_care_network
+        description: The practice's primary care network (mapping type N, the latest).
+      - name: organisation_name_primary_care_network
+        description: The network's name.
+      - name: organisation_code_commissioner
+        description: The practice's commissioner (mapping type P, the latest), such as a sub-ICB location.
+      - name: organisation_name_commissioner
+        description: The commissioner's name.
+      - name: organisation_code_commissioner_current
+        description: |
+          The commissioner, followed to its final successor (`organisation__successor`) where it
+          was succeeded; else the commissioner itself.
+      - name: organisation_name_commissioner_current
+        description: The current commissioner's name.
+      - name: organisation_code_authority
+        description: The current commissioner's authority (such as an ICB), else the practice's own.
+      - name: organisation_name_authority
+        description: The authority's name.
+      - name: organisation_code_region
+        description: The current commissioner's region, else the practice's own.
+      - name: organisation_name_region
+        description: The region's name.

@@ -149,16 +149,16 @@ tables:
   - { table: "dbo.Organisation", used_by: [platform], models: [organisation__organisation] }
   - { table: "dbo.OrganisationDescendent", used_by: [platform], models: [organisation__descendent] }
   - { table: "dbo.OrganisationFormerName", used_by: [platform], note: "Former names are in the history of ods_api__organisation" }
-  - { table: "dbo.OrganisationHierarchyPractice", used_by: [platform], note: "Practice hierarchy by surrogate keys; organisation__descendent may cover it" }
+  - { table: "dbo.OrganisationHierarchyPractice", used_by: [platform], models: [organisation__practice, organisation__descendent], note: "Practice hierarchy by surrogate keys: each practice's network, commissioner, authority and region are in organisation__practice, every path in organisation__descendent" }
   - { table: "dbo.OrganisationLookup", not_required: "Only surrogate keys: a cross-reference between ETL01's key families, which the new build does not have" }
   - { table: "dbo.OrganisationMatrixCommissioner", used_by: [platform], models: [other__ccg_to_stp_map], note: "Commissioner to STP/ICB; check that the map covers it" }
-  - { table: "dbo.OrganisationMatrixPractice", used_by: [platform], note: "Practice to PCN, commissioner and STP/ICB: the base of reference.practice_icb (lds.datapoints)" }
+  - { table: "dbo.OrganisationMatrixPractice", used_by: [platform], models: [organisation__practice], note: "Practice to PCN, commissioner and ICB: the base of reference.practice_icb (lds.datapoints). Outside England the hierarchy waits for the ODS relationships of each country (Q44)" }
   - { table: "dbo.OrganisationONSCode", used_by: [geography] }
   - { table: "dbo.OrganisationRelationship", used_by: [platform], models: [organisation__relationship] }
   - { table: "dbo.OrganisationRelationshipType", used_by: [platform], models: [ods_api__concept] }
   - { table: "dbo.OrganisationRole", used_by: [platform], models: [organisation__role] }
   - { table: "dbo.OrganisationRoleType", used_by: [platform], models: [ods_api__concept] }
-  - { table: "dbo.OrganisationStatus", used_by: [platform] }
+  - { table: "dbo.OrganisationStatus", used_by: [platform], note: "Likely ODS's practice file status codes (A, C, D, P), now in the seed lookups__organisation_status; check ETL01's rows before mapping it" }
   - { table: "dbo.OrganisationSuccessor", used_by: [platform], models: [organisation__successor] }
   - { table: "dbo.OrganisationType", used_by: [platform] }
   - { table: "dbo.OutputArea", used_by: [geography], models: [geography__output_area] }
@@ -169,7 +169,7 @@ tables:
   - { table: "dbo.PODGroups", used_by: [finance_activity] }
   - { table: "dbo.PODTeams", used_by: [finance_activity] }
   - { table: "dbo.Postcode", used_by: [geography], models: [postcode__postcode] }
-  - { table: "dbo.PracticeMatrix", used_by: [platform], note: "Practice to PCN, commissioner and STP/ICB by surrogate keys" }
+  - { table: "dbo.PracticeMatrix", used_by: [platform], models: [organisation__practice], note: "Practice to PCN, commissioner and ICB, by ODS code in place of surrogate keys" }
   - { table: "dbo.PrescribingSetting", used_by: [prescribing] }
   - { table: "dbo.Procedure", used_by: [sus], models: [opcs4__procedure], data_elements: ["PRIMARY PROCEDURE (OPCS)", "PROCEDURE (OPCS)"] }
   - { table: "dbo.ProfessionalRegistrationBody", used_by: [mhsds, sus, msds, csds], models: [data_dictionary__professional_registration_body_code], data_elements: ["PROFESSIONAL REGISTRATION ISSUER CODE", "PROFESSIONAL REGISTRATION BODY CODE"] }

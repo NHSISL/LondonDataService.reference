@@ -27,3 +27,6 @@ Values assumed until someone confirms them. Remove a row once it is confirmed.
 | The last published file of each year | `models/hrg/hrg__trim_point.sql` | The maternity trim points of a year are those of its last file (Q32) | LDS (owner) |
 | Latest `Effective_From`, then version | `models/icd10/icd10__diagnosis.sql`, `models/opcs4/opcs4__procedure.sql` | The row ETL01 kept for each code (Q31) | LDS (owner) |
 | `Code` has the dot, `Alt_Code` has not | `models/icd10/icd10__diagnosis.sql` | How UKHFD's ICD-10 table spells its two codes (from its column names; no sample seen) | LDS (owner), after the first Snowflake build |
+| A Active, C Closed, D Dormant, P Proposed | `seeds/lookups/lookups__organisation_status.csv` | The status codes of ODS's practice files (epraccur's published codes), and that UKHFD's combined table uses the same for every file it combines | LDS (owner), after the first Snowflake build |
+| RE8 to RO272 | `seeds/lookups/lookups__organisation_relationship_mapping.csv` (type N) | A practice's primary care network is the PCN it "is partner to" (from the owner's practice query, Dec 2026) | LDS (owner) |
+| RO76, RO227, RO315 | `models/organisation/organisation__practice.sql` (`is_gp_practice`) | The ODS roles that make an organisation a GP practice | LDS (owner) |

@@ -61,8 +61,8 @@ Dataset families (`datasets` in the file):
 
 | Status | Tables |
 |---|---|
-| Built: a model replaces it | 157 |
-| Required, no model yet: a family in `used_by` is active | 32 |
+| Built: a model replaces it | 160 |
+| Required, no model yet: a family in `used_by` is active | 29 |
 | Undecided, no model: its families are not yet confirmed | 32 |
 | Not required: every family in `used_by` is inactive | 39 |
 | Not required: replication and system tables, backups, ETL01's own catalogue and surrogate-key registers, NEL CSU business configuration, geometry | 28 |
@@ -78,9 +78,8 @@ To build, keyed by codes, from UKHFD where it has the code list. The SUS, MHSDS,
 tables whose elements UKHFD's `Data_Dictionary` tables decode now have models (`models` in the
 map); these remain:
 
-- `platform`: `dbo.OrganisationFormerName`, `dbo.OrganisationHierarchyPractice`,
-  `dbo.OrganisationMatrixPractice`, `dbo.OrganisationStatus`, `dbo.OrganisationType`,
-  `dbo.PracticeMatrix`, `dbo.STP` (practice and LSOA to ICB: Q34)
+- `platform`: `dbo.OrganisationFormerName`, `dbo.OrganisationStatus`, `dbo.OrganisationType`,
+  `dbo.STP` (LSOA to ICB: Q34)
 - `sus`: `dbo.Consultant`, `dbo.ConsultantProvider` (both from a discontinued ODS table, Q14),
   `dbo.SUSTariffTypes`, `IP.AdmissionType` (SUS's or ETL01's derivations, Q38)
 - `sus` and `mhsds` (and `primary_care`): `DQS.EthnicityReplaced`
@@ -236,7 +235,7 @@ with `is_kept_on_discontinue: true`.
 
 - Generate and build the models for the 92 current tables presented (`docs/adding-a-table.md`, steps 4 to 7).
 - Decide, for each discontinued table, whether to keep it, replace it, or drop it (Q14).
-- Build the 32 required tables with no model yet, starting with the `platform` ones, and confirm
+- Build the 29 required tables with no model yet, starting with the `platform` ones, and confirm
   the remaining dataset families (Q33) ([ETL01's Dictionary tables](#etl01s-dictionary-tables)).
 - Rebuild ETL01's cleaning, union and fan-out steps as models on top of the generated ones, starting
   with the organisation tree the engine needs.

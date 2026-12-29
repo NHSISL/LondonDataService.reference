@@ -13,6 +13,7 @@ deliberately not carried over: every model joins on the codes ODS gives.
 | `organisation__successor` | `dbo.OrganisationSuccessor` | Successions, with the final successor |
 | `organisation__grouping` | part of `dbo_Organisation` | Each organisation's authority, parent and region |
 | `organisation__organisation` | `dbo.Organisation` | One row per organisation: name, address, primary role, dates, grouping |
+| `organisation__practice` | `dbo.OrganisationMatrixPractice`, `dbo.PracticeMatrix` | One row per practice: status (dormant too), roles, geography, network, commissioner, authority, region |
 | `organisation__edge` | `#StageOrganisationEdge` in `dbo_OrganisationDescendent` | The tree's links |
 | `organisation__descendent` | `dbo.OrganisationDescendent` | Every path down the tree, with its period |
 | `organisation__dissemination_descendent` | `NELCSU.OrganisationDisseminationDescendent` | The descendents of London's anchor organisations |
@@ -33,6 +34,37 @@ Seeds in `seeds/lookups/` ([design.md](design.md#lookups-seeds)):
 - `lookups__organisation_role_group`: the `provider` roles (`is_provider`).
 - `lookups__dissemination_anchor`: the organisations `organisation__dissemination_descendent`
   lists descendents of.
+- `lookups__practice_role`: the primary roles that make an organisation a practice
+  (`organisation__practice`).
+- `lookups__organisation_status`: what the status codes of ODS's practice files mean.
+
+## Practices (`organisation__practice`)
+
+One row per organisation whose primary role is in `lookups__practice_role`: RO177 (prescribing
+cost centre: GP practices and other prescribing units in England and Wales), RO227 (Scottish GP
+practice) and RO315 (Northern Irish GP practice). `is_gp_practice` tells GP practices from the
+other prescribing cost centres.
+
+- **Status.** `status` is the ODS API's `Active` or `Inactive`, which has no dormant state.
+  ODS's practice files (epraccur and the others, which UKHFD combines in
+  `ODS.All_GP_and_GDP_Practices_SCD`) give A, C, D or P: `practice_status` spells it out
+  (`lookups__organisation_status`) and `is_dormant` is true for D.
+- **Hierarchy.** `organisation__grouping` gives each practice's primary care network (N),
+  commissioner (P), authority (A) and region (R): of the relationships
+  `lookups__organisation_relationship_mapping` lists for the practice's role, the latest. Type N
+  is new (RE8 "is partner to" a primary care network, RO272), not ETL01's.
+- **Closed commissioners.** The commissioner is followed to its final successor
+  (`organisation_code_commissioner_current`), and the authority and region are the current
+  commissioner's (else the practice's own), so a practice last commissioned by a CCG that closed
+  still has a current ICB and region.
+- **Outside England.** The mapping has rows for English roles only, so Scottish, Welsh and
+  Northern Irish practices have no network, commissioner, authority or region yet (Q44). Adding
+  their rows to the mapping fills them, without changing the model.
+- **Geography.** The practice's postcode matched to `postcode__postcode` ignoring spaces, with
+  2021 output areas and their names from `geography__output_area`.
+
+Test: `assert_organisation__practice` (an active practice, a dormant one whose commissioner
+closed, and a Scottish one).
 
 ## The links (`organisation__edge`)
 

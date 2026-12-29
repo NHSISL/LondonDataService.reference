@@ -1,0 +1,44 @@
+# Column types, so empty or numeric-looking columns load as the share holds them.
+version: 2
+seeds:
+  - name: dim_All_GP_and_GDP_Practices_SCD
+    config:
+      column_types:
+        Register_ID: integer
+        Data_Source: varchar
+        Organisation_Code: varchar
+        Organisation_Name: varchar
+        National_Grouping_Code: varchar
+        High_Level_Health_Authority_Code: varchar
+        Address_Line_1: varchar
+        Address_Line_2: varchar
+        Address_Line_3: varchar
+        Address_Line_4: varchar
+        Address_Line_5: varchar
+        Postcode: varchar
+        Open_Date: date
+        Close_Date: date
+        Status_Code: varchar
+        Organisation_Sub_Type_Code: varchar
+        Parent_Organisation_Code: varchar
+        Join_Parent_Date: timestamp
+        Left_Parent_Date: timestamp
+        Contact_Telephone_Number: varchar
+        Contact_Name: varchar
+        Unused_Field_20: integer
+        Unused_Field_21: integer
+        Amended_Record_Indicator: varchar
+        Unused_Field_23: integer
+        Provider_Purchaser: varchar
+        Unused_Field_25: integer
+        Prescribing_Setting: varchar
+        Unused_Field_27: integer
+        Source_Table: varchar
+        In_Source_Data: integer
+        Import_Date: timestamp
+        Created_Date: date
+        Is_Latest: integer
+        Effective_From: timestamp
+        Effective_To: timestamp
+        Char_8_ASCII_Index: integer
+        PK_NonStaticID: integer

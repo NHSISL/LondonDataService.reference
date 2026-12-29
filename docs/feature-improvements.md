@@ -6,7 +6,7 @@ When an improvement is built, move it to "Done" with where it is documented.
 
 | ID | Improvement | Status |
 |---|---|---|
-| F1 | [Cover every ETL01 Dictionary product](#f1-cover-every-etl01-dictionary-product) | 157 ETL01 tables have models (every Data Dictionary code list configured); 32 required tables to build; some datasets to confirm (Q33) |
+| F1 | [Cover every ETL01 Dictionary product](#f1-cover-every-etl01-dictionary-product) | 160 ETL01 tables have models (every Data Dictionary code list configured, and the practice hierarchy); 29 required tables to build; some datasets to confirm (Q33) |
 | F2 | [Reference products next to the datasets that use them](#f2-reference-products-next-to-the-datasets-that-use-them) | Approach agreed; not started |
 
 ## F1: Cover every ETL01 Dictionary product
@@ -23,7 +23,7 @@ Done: ETL01's inventory of its 288 base tables is mapped in `config/etl01_dictio
 against the CDS v6-3 data elements, and every coded CDS v6-3 element is to be presented, 44
 of them new (`config/data_dictionary_elements.yml`). Their UKHFD tables are found for 75 of 77
 (Q40). With MHSDS, MSDS, CSDS and the outputs, all 241 tables holding coded elements' codes are
-configured and have models (Dec 2026). Next: build the 32 required tables left, starting with the
+configured and have models (Dec 2026). Next: build the 29 required tables left, starting with the
 `platform` ones (Q34); confirm the other families (Q33); list ETL01's views too.
 
 Plan:

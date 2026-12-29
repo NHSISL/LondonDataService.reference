@@ -65,6 +65,8 @@ seeds:
         +schema: OPCS4
       Commissioner_Assignment_Method:
         +schema: Commissioner_Assignment_Method
+      ODS_Replica:
+        +schema: ODS_Replica
   # The package's real hosted provider list and anchors name real organisations; the synthetic
   # stand-ins in seeds/organisation/ name the synthetic ones.
   lds_reference:
@@ -144,6 +146,9 @@ models:
           +enabled: true
       ods:
         ods__postcode_grid_refs_eng_wal_sco_and_ni:
+          +enabled: true
+          +materialized: table
+        ods__all_gp_and_gdp_practices:
           +enabled: true
           +materialized: table
         ods__postcode_country_pseudo_codes:

@@ -524,9 +524,9 @@ def test_refresh_reports_each_step_as_it_goes(project, capsys):
     ):
         assert f"reading Release_Details.{view} ..." in err
         assert any(line.startswith(f"reading Release_Details.{view}: done (") for line in err)
-    assert "reading INFORMATION_SCHEMA.COLUMNS for 19 schema(s): done (" in "\n".join(err)
-    assert "reading Release_Details.All_Available_Tables: done (85 rows, " in "\n".join(err)
-    assert "checking 84 configured table(s)" in err
+    assert "reading INFORMATION_SCHEMA.COLUMNS for 20 schema(s): done (" in "\n".join(err)
+    assert "reading Release_Details.All_Available_Tables: done (86 rows, " in "\n".join(err)
+    assert "checking 85 configured table(s)" in err
 
 
 def test_the_generated_header_names_files_with_forward_slashes_on_windows():
@@ -596,6 +596,7 @@ def test_a_source_read_from_several_folders_is_declared_in_sources(project):
         "icd10/_ukhd__icd10__sources.yml",
         "msoa_names/_ukhd__msoa_names__sources.yml",
         "ods/_ukhd__ods__sources.yml",
+        "ods/_ukhd__ods_replica__sources.yml",
         "ods_api/_ukhd__ods_api__sources.yml",
         "opcs4/_ukhd__opcs4__sources.yml",
         "ordnance_survey/_ukhd__ordnance_survey__sources.yml",

@@ -71,6 +71,47 @@ seeds:
         organisation_code_parent: varchar
         organisation_code_national_grouping: varchar
         is_in_source: boolean
+  - name: expected_organisation__practice
+    config:
+      column_types:
+        organisation_code: varchar
+        organisation_name: varchar
+        status: varchar
+        is_active: boolean
+        practice_status_code: varchar
+        practice_status: varchar
+        is_dormant: boolean
+        primary_role_id: varchar
+        primary_role_name: varchar
+        secondary_roles: varchar
+        is_gp_practice: boolean
+        prescribing_setting: varchar
+        start_date: date
+        end_date: date
+        address_line_1: varchar
+        address_line_2: varchar
+        address_line_3: varchar
+        town: varchar
+        county: varchar
+        postcode: varchar
+        country: varchar
+        latitude: double
+        longitude: double
+        yr2021_oa: varchar
+        yr2021_lsoa: varchar
+        yr2021_lsoa_name: varchar
+        yr2021_msoa: varchar
+        yr2021_msoa_name: varchar
+        organisation_code_primary_care_network: varchar
+        organisation_name_primary_care_network: varchar
+        organisation_code_commissioner: varchar
+        organisation_name_commissioner: varchar
+        organisation_code_commissioner_current: varchar
+        organisation_name_commissioner_current: varchar
+        organisation_code_authority: varchar
+        organisation_name_authority: varchar
+        organisation_code_region: varchar
+        organisation_name_region: varchar
   - name: expected_organisation__successor
     config:
       column_types:

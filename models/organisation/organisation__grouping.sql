@@ -1,6 +1,7 @@
 {#-
   Each organisation's authority (A), parent (P) and region (R), as ETL01's dbo_Organisation
-  worked them out, through lookups__organisation_relationship_mapping:
+  worked them out, and its primary care network (N, added for organisation__practice), through
+  lookups__organisation_relationship_mapping:
 
   1. For the organisation's primary role, the mapping lists which relationships (ODS `Rel_Id`, to
      an organisation with a given primary role) lead to each type. Of the relationships the
@@ -89,7 +90,9 @@ select
     max(case when relationship_type = 'P' then organisation_code_target end)
         as organisation_code_parent,
     max(case when relationship_type = 'R' then organisation_code_target end)
-        as organisation_code_national_grouping
+        as organisation_code_national_grouping,
+    max(case when relationship_type = 'N' then organisation_code_target end)
+        as organisation_code_primary_care_network
 from walk
 where relationship_generation = 0
 group by organisation_code

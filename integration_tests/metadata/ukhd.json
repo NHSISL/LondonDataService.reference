@@ -2791,6 +2791,177 @@
         }
       ]
     },
+    "ODS.All_GP_and_GDP_Practices_SCD": {
+      "source_db": "UKHD",
+      "schema": "ODS_Replica",
+      "object": "dim_All_GP_and_GDP_Practices_SCD",
+      "description": "Synthetic table shaped like UKHFD ODS.All_GP_and_GDP_Practices_SCD (ODS practice files).",
+      "source_notes": "https://example.org/synthetic",
+      "licence": "Example Public Licence",
+      "licence_notes": "Synthetic",
+      "is_licence_even_more_care_required": false,
+      "is_discontinued": false,
+      "discontinued_on": "",
+      "discontinued_notes": "",
+      "business_key": [
+        "Organisation_Code"
+      ],
+      "computed_columns": {},
+      "columns": [
+        {
+          "name": "Register_ID",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Data_Source",
+          "type": "TEXT"
+        },
+        {
+          "name": "Organisation_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Organisation_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "National_Grouping_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "High_Level_Health_Authority_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Address_Line_1",
+          "type": "TEXT"
+        },
+        {
+          "name": "Address_Line_2",
+          "type": "TEXT"
+        },
+        {
+          "name": "Address_Line_3",
+          "type": "TEXT"
+        },
+        {
+          "name": "Address_Line_4",
+          "type": "TEXT"
+        },
+        {
+          "name": "Address_Line_5",
+          "type": "TEXT"
+        },
+        {
+          "name": "Postcode",
+          "type": "TEXT"
+        },
+        {
+          "name": "Open_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Close_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Status_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Organisation_Sub_Type_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Parent_Organisation_Code",
+          "type": "TEXT"
+        },
+        {
+          "name": "Join_Parent_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Left_Parent_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Contact_Telephone_Number",
+          "type": "TEXT"
+        },
+        {
+          "name": "Contact_Name",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_20",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Unused_Field_21",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Amended_Record_Indicator",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_23",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Provider_Purchaser",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_25",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Prescribing_Setting",
+          "type": "TEXT"
+        },
+        {
+          "name": "Unused_Field_27",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Source_Table",
+          "type": "TEXT"
+        },
+        {
+          "name": "In_Source_Data",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Import_Date",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Created_Date",
+          "type": "DATE"
+        },
+        {
+          "name": "Is_Latest",
+          "type": "NUMBER"
+        },
+        {
+          "name": "Effective_From",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Effective_To",
+          "type": "TIMESTAMP_NTZ"
+        },
+        {
+          "name": "Char_8_ASCII_Index",
+          "type": "NUMBER"
+        },
+        {
+          "name": "PK_NonStaticID",
+          "type": "NUMBER"
+        }
+      ]
+    },
     "ODS.Postcode_Country_Pseudo_Codes_SCD": {
       "source_db": "UKHD",
       "schema": "ODS",

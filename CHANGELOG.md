@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added
+- `organisation__practice`: one row per practice (prescribing cost centres in England and Wales,
+  GP practices in Scotland and Northern Ireland) with its status, including dormant from ODS's
+  practice files, roles, address, 2021 output areas, primary care network, commissioner (and its
+  current successor), authority and region. Replaces ETL01's `dbo.OrganisationMatrixPractice`,
+  `dbo.PracticeMatrix` and `dbo.OrganisationHierarchyPractice` (160 built, 29 required left).
+  New seeds `lookups__practice_role` and `lookups__organisation_status`; the relationship mapping
+  gains type N (primary care network), which `organisation__grouping` returns. Outside England
+  the hierarchy is empty until their ODS relationships are mapped (Q44).
+
 ### Changed
 - Data Dictionary code lists are presented in one shape: `code`, `description`,
   `short_description`, `category`, `notes`, `valid_from`, `valid_to`, in that order (with

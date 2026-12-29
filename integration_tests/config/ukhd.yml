@@ -141,6 +141,7 @@ tables:
   - { schema: Read_Codes, table: CV3_Terms_SCD, model: false }
   - { schema: ODS, table: Postcode_Grid_Refs_Eng_Wal_Sco_And_NI_SCD, model: false }
   - { schema: ODS, table: Postcode_Country_Pseudo_Codes_SCD, model: false }
+  - { schema: ODS, table: All_GP_and_GDP_Practices_SCD, model: false }
   - { schema: Commissioner_Assignment_Method, table: EU_Pseudo_Postcode_Lookup_SCD, source_db: UKHF, model: false }
   - { schema: Commissioner_Assignment_Method, table: Pseudo_Postcode_Non_EEA_Lookup_SCD, source_db: UKHF, model: false }
   # HRG, ICD-10 and OPCS-4 tables the hand-written hrg/, icd10/ and opcs4/ models read.

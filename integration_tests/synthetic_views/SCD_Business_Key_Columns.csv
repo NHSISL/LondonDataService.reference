@@ -4,3 +4,4 @@ Example_Lookups,Lookup_Shade_SCD,[Unique_Column],
 Example_Lookups,Service_Pair_SCD,[Department_Code],[Service_Code]
 ODS_API,Concept_SCD,[id],
 ODS_API,Organisation_SCD,[OrgId_extension],
+ODS,All_GP_and_GDP_Practices_SCD,[Organisation_Code],

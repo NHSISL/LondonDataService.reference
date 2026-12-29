@@ -72,17 +72,19 @@ seeds:
         description: ODS role of the organisation it is placed under.
         data_tests: [not_null]
       - name: relationship_type
-        description: "Which tree the link builds: A (authority), P (parent) or R (region)."
+        description: |
+          Which tree the link builds: A (authority), P (parent) or R (region), as in ETL01; or N
+          (primary care network), added for `organisation__practice`.
         data_tests:
           - accepted_values:
               arguments:
-                values: [A, P, R]
+                values: [A, P, R, N]
       - name: relationship_type_desc
-        description: "`relationship_type` spelled out: Authority, Parent or Region."
+        description: "`relationship_type` spelled out: Authority, Parent, Region or Primary care network."
         data_tests:
           - accepted_values:
               arguments:
-                values: [Authority, Parent, Region]
+                values: [Authority, Parent, Region, Primary care network]
       - name: relationship_generation
         description: |
           Whether the target is the end of the chain: 0 means the target is the organisation of
@@ -174,3 +176,37 @@ seeds:
         data_tests: [unique, not_null]
       - name: note
         description: Which organisation it is.
+
+  - name: lookups__practice_role
+    description: |
+      The ODS primary roles that make an organisation a practice in `organisation__practice`:
+      prescribing cost centres in England and Wales (GP practices among them) and GP practices in
+      Scotland and Northern Ireland. Maintained by LDS: edit the CSV to change it.
+    config:
+      column_types:
+        role_id: varchar
+        note: varchar
+    columns:
+      - name: role_id
+        description: ODS role code (`Role_Id`).
+        data_tests: [unique, not_null]
+      - name: note
+        description: What the role is, for reading the list.
+
+  - name: lookups__organisation_status
+    description: |
+      The status codes of ODS's practice files (epraccur and the others UKHFD combines in
+      `ODS.All_GP_and_GDP_Practices_SCD`), which say whether a practice is dormant, unlike the ODS
+      API's Active or Inactive (ETL01 `dbo.OrganisationStatus`). Maintained by LDS: edit the CSV to
+      change it.
+    config:
+      column_types:
+        status_code: varchar
+        status: varchar
+    columns:
+      - name: status_code
+        description: The code as ODS's files give it (`Status_Code`).
+        data_tests: [unique, not_null]
+      - name: status
+        description: What the code means.
+        data_tests: [not_null]
