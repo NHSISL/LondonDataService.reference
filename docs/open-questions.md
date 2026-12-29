@@ -6,7 +6,7 @@ with the outcome. New or better functionality is in [feature-improvements.md](fe
 
 | ID | Question | Current behaviour |
 |---|---|---|
-| Q1 | Should models keep `unique_column` (UKHD's built key), or only the columns it is built from? | Kept, and tested unique; `config.meta.business_key_built_from` lists its parts |
+| Q1 | Should models keep `unique_column` (UKHD's built key), or only the columns it is built from? | Kept, and tested unique; `config.meta.business_key_built_from` lists its parts. Except Data Dictionary code lists: `code` is the key and `unique_column` is left out (owner, Dec 2026; design.md, Data Dictionary code lists) |
 | Q2 | Materialisation in each environment: tables, views or secure views (for consumers in other accounts)? | Tables |
 | Q4 | How to present the 31 UKHD tables without SCD columns (pass-through with snake_case names?), including geometry columns | Not presented ([migration.md](migration.md)) |
 | Q15 | Hand-crafted links in the organisation tree (links ODS doesn't have), say a seed `organisation__edge` would add like hosting | Not built: a second step |

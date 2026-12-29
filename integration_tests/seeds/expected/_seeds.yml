@@ -6,26 +6,22 @@ seeds:
       column_types:
         valid_from: timestamp
         valid_to: timestamp
-        main_code_text: varchar
-        sub_code1_text: varchar
-        sub_code2_text: varchar
-        sub_code3_text: varchar
-        main_description: varchar
+        code: varchar
+        category: varchar
+        description: varchar
+        short_description: varchar
         notes: varchar
-        unique_column: varchar
         effective_from: timestamp
   - name: expected_data_dictionary__example_ward_type__history
     config:
       column_types:
         valid_from: timestamp
         valid_to: timestamp
-        main_code_text: varchar
-        sub_code1_text: varchar
-        sub_code2_text: varchar
-        sub_code3_text: varchar
-        main_description: varchar
+        code: varchar
+        category: varchar
+        description: varchar
+        short_description: varchar
         notes: varchar
-        unique_column: varchar
         effective_from: timestamp
         effective_to: timestamp
   - name: expected_example_lookups__lookup_shade

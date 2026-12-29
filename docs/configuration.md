@@ -10,6 +10,13 @@
 | `scd_columns.dropped` | Other UKHD bookkeeping columns, not presented |
 | `drop_column_prefixes` | Source columns starting with these (any case) are not presented |
 | `column_renames` | Source column name (any case) to output name, where snake_case would be a reserved word or unclear |
+| `schema_layouts.<schema>` | How every table of one UKHFD schema is presented, where they share one shape ([design.md](design.md#data-dictionary-code-lists)). A table with `model: false` ignores it. The settings below |
+| `schema_layouts.<schema>.column_renames` | Source column name (any case) to output name, for this schema's tables; wins over `column_renames` |
+| `schema_layouts.<schema>.drop_columns` | Source columns (any case) not presented. Can't be renamed too, or be the business key |
+| `schema_layouts.<schema>.drop_empty_columns` | Source columns (any case) not presented because UKHFD leaves them empty. Each table's source gets the `columns_are_empty` test on those it has, as a warning, in case UKHFD starts filling them |
+| `schema_layouts.<schema>.business_key` | One or two source columns that replace UKHFD's key, each either UKHFD's key or a column UKHFD builds it from (`ComputedColumnDefinitions`); the generator refuses any other |
+| `schema_layouts.<schema>.column_order` | Output names of business columns, presented first in this order; columns it doesn't name follow in UKHFD's order, and the added columns (`is_in_source`, the period columns) stay last. The generator refuses a name a table doesn't present; a name listed twice is a config error |
+| `schema_layouts.<schema>.is_blank_text_null` | `true`: text that is empty or only spaces is presented as null, in every text column kept but the key. Default false |
 | `schema_aliases` | UKHFD schema to the folder and model-name prefix (and, for a physical schema, the source name), where snake_case of the schema isn't wanted |
 | `output_schema` | The schema each model's table is built in; `{schema}` is its folder. Default `ukhd__{schema}`; it must contain `{schema}` once, and no other `{...}` field (`{{` and `}}` are literal braces). The table is named without the folder ([design.md](design.md#names-in-snowflake)) |
 | `tables[].schema`, `.table` | The table as UKHFD's `Release_Details` views name it (no `dim_` prefix) |

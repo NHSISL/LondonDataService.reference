@@ -45,7 +45,7 @@ switched to many rows per key by a setting.
 | | `ukhd__<schema>.<table>` | `ukhd__<schema>.<table>__history` |
 |---|---|---|
 | Rows | the latest version of each business key | every version |
-| Business columns | snake_case, in the source's order | the same |
+| Business columns | snake_case, in the source's order (a schema layout renames or leaves out some) | the same |
 | `is_in_source` | from `In_Source_*`, when the table has one | the same, per version |
 | `effective_from` | when UKHD started holding the current version | when UKHD started holding this version |
 | `effective_to` | — | when UKHD stopped holding it |
@@ -80,6 +80,42 @@ The current model keeps records that have gone from the supplier's file, with `i
 false` and their last values, so that older activity data can still be decoded. Filter on
 `is_in_source` to list codes in use.
 
+## Data Dictionary code lists
+
+Every UKHFD `Data_Dictionary` table has the same 22 columns. A check over the 244 configured
+tables on the share (Dec 2026) found the code-part columns empty in all of them, `Attr_Name` the
+same in every row of a table, and `Main_Code_Text` unique among each table's current rows. So
+`schema_layouts.Data_Dictionary` in `config/ukhd.yml` presents them all in one shape:
+
+| Column | From | Note |
+|---|---|---|
+| `code` | `Main_Code_Text` | The business key, in place of UKHD's `Unique_Column` |
+| `description` | `Main_Description` | |
+| `short_description` | `Main_Description_60_Chars` | Often not just the description cut short, so kept |
+| `category` | `Category` | Filled in a few code lists only (25 of 244) |
+| `notes` | `Notes` | |
+| `valid_from`, `valid_to` | `Valid_From`, `Valid_To` | The NHS Data Dictionary's validity dates |
+| `is_in_source`, `effective_from` (and the history columns) | UKHD's SCD columns | As for every table |
+
+In this order (`column_order`); UKHFD's own order starts with the validity dates.
+
+- **Left out:** `Attr_Name` (the table's name, in every row) and `Unique_Column` (UKHD's key, built
+  from `Attr_Name`, the code and the empty code parts). Also the columns empty in every code list:
+  `Sub_Code1_Text` to `Sub_Code3_Text`, `Major_Category` and `Sub1_Description` to
+  `Sub3_Description`. Each model's `config.meta.dropped_columns` lists them.
+- **Watched:** each code list's source has the `columns_are_empty` test on those empty columns, as
+  a warning. If UKHFD starts filling one, `dbt build` says so, and the layout needs revisiting
+  before a code list with more to it loses data (the key on `code` alone would also start
+  failing). The test is in `macros/tests/generic_tests.sql`; its check is the integration test
+  `assert_columns_are_empty_finds_filled_columns`.
+- **Blanks are null:** text that is empty or only spaces is presented as null (`category` in most
+  code lists, `notes` in many), so `is null` finds every missing value.
+
+The integration tests' `Example_Ward_Type_SCD` has this shape, with a blank note
+(`expected_data_dictionary__example_ward_type`). Generator tests:
+`test_a_schema_layout_renames_drops_and_rekeys_a_schema_s_tables` and the others under
+`schema_layouts` in `tools/tests/test_generate.py`.
+
 ## Names
 
 - Model: `<schema>__<table>` in snake_case, `_SCD` dropped (`config/ukhd.yml` `schema_aliases` can
@@ -104,7 +140,9 @@ source name (through `schema_aliases`), or when a configured table:
   `Release_Details.Discontinued_Tables`), and its `config.meta` has `is_discontinued` and `discontinued_on`;
 - appears as an `Original_Table_Name` in `Data_Dictionary_Table_Name_Changes` (it has been renamed:
   configure the new table);
-- lacks UKHD's SCD columns, a business key, or has a key column it can't find.
+- lacks UKHD's SCD columns, a business key, or has a key column it can't find;
+- has a schema layout whose `business_key` is neither UKHFD's key nor one of the columns UKHFD
+  builds it from.
 
 A configured table missing from `metadata/ukhd.json` is a warning: it has not been refreshed yet.
 

@@ -51,6 +51,22 @@ class ScdColumns:
 
 
 @dataclass(frozen=True)
+class SchemaLayout:
+    """How the tables of one UKHFD schema are presented, where they share one shape."""
+
+    column_renames: dict[str, str] = field(default_factory=dict)  # lower-case source -> output
+    drop_columns: tuple[str, ...] = ()  # source names, never presented
+    drop_empty_columns: tuple[str, ...] = ()  # never presented; the source is tested empty
+    business_key: tuple[str, ...] = ()  # replaces UKHFD's key; one of its parts
+    is_blank_text_null: bool = False  # blank text in the columns kept (but the key) -> null
+    column_order: tuple[str, ...] = ()  # output names first, in this order; the rest after
+
+    def drops(self, column: str) -> bool:
+        lowered = column.lower()
+        return any(c.lower() == lowered for c in (*self.drop_columns, *self.drop_empty_columns))
+
+
+@dataclass(frozen=True)
 class Config:
     table_prefix: str
     scd: ScdColumns
@@ -61,6 +77,10 @@ class Config:
     descriptions: dict[str, str] = field(default_factory=dict)
     # The schema a model's table is built in; `{schema}` is the model's folder.
     output_schema: str = "ukhd__{schema}"
+    schema_layouts: dict[str, SchemaLayout] = field(default_factory=dict)  # lower-case schema
+
+    def layout(self, schema: str) -> SchemaLayout:
+        return self.schema_layouts.get(schema.lower()) or SchemaLayout()
 
 
 def _require(mapping: dict, key: str, where: str):
@@ -76,6 +96,58 @@ def _business_key(entry: dict, where: str) -> tuple[str, ...]:
     if not isinstance(key, list) or not 1 <= len(key) <= 2:
         raise ConfigError(f"{where}: `business_key` must list one or two columns")
     return tuple(str(k) for k in key)
+
+
+def _names(value, key: str, where: str) -> tuple[str, ...]:
+    if value is None:
+        return ()
+    if not isinstance(value, list):
+        raise ConfigError(f"{where}: `{key}` must be a list of column names")
+    return tuple(str(v) for v in value)
+
+
+def _schema_layout(raw: dict, where: str) -> SchemaLayout:
+    if not isinstance(raw, dict):
+        raise ConfigError(f"{where}: must be a mapping of settings")
+    unknown = set(raw) - {
+        "column_renames",
+        "drop_columns",
+        "drop_empty_columns",
+        "business_key",
+        "is_blank_text_null",
+        "column_order",
+    }
+    if unknown:
+        raise ConfigError(f"{where}: unknown setting(s) {sorted(unknown)}")
+    renames = {str(k).lower(): str(v) for k, v in (raw.get("column_renames") or {}).items()}
+    drop = _names(raw.get("drop_columns"), "drop_columns", where)
+    drop_empty = _names(raw.get("drop_empty_columns"), "drop_empty_columns", where)
+    key = _business_key(raw, where)
+    order = _names(raw.get("column_order"), "column_order", where)
+    for name in order:
+        if order.count(name) > 1:
+            raise ConfigError(f"{where}: `column_order` names `{name}` twice")
+    if not isinstance(raw.get("is_blank_text_null", False), bool):
+        raise ConfigError(f"{where}: `is_blank_text_null` must be true or false")
+    both = {c.lower() for c in drop} & {c.lower() for c in drop_empty}
+    for column in (*drop, *drop_empty):
+        lowered = column.lower()
+        if lowered in both:
+            raise ConfigError(
+                f"{where}: `{column}` is in both `drop_columns` and `drop_empty_columns`"
+            )
+        if lowered in {k.lower() for k in key}:
+            raise ConfigError(f"{where}: `{column}` is the business key, so it can't be dropped")
+        if lowered in renames:
+            raise ConfigError(f"{where}: `{column}` is both renamed and dropped")
+    return SchemaLayout(
+        column_renames=renames,
+        drop_columns=drop,
+        drop_empty_columns=drop_empty,
+        business_key=key,
+        is_blank_text_null=raw.get("is_blank_text_null", False),
+        column_order=order,
+    )
 
 
 def load_config(project_dir: Path) -> Config:
@@ -126,6 +198,10 @@ def load_config(project_dir: Path) -> Config:
         tables.append(table)
 
     renames = {str(k).lower(): str(v) for k, v in (raw.get("column_renames") or {}).items()}
+    layouts = {
+        str(schema).lower(): _schema_layout(layout or {}, f"{where} schema_layouts.{schema}")
+        for schema, layout in (raw.get("schema_layouts") or {}).items()
+    }
     output_schema = _output_schema(path.name, str(raw.get("output_schema", "ukhd__{schema}")))
     descriptions_path = project_dir / DESCRIPTIONS_PATH
     descriptions = {}
@@ -142,6 +218,7 @@ def load_config(project_dir: Path) -> Config:
         tables=tuple(tables),
         descriptions=descriptions,
         output_schema=output_schema,
+        schema_layouts=layouts,
     )
 
 

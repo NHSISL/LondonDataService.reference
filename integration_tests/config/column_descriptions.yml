@@ -8,4 +8,5 @@ unique_column: '{{ doc("unique_column") }}'
 attr_name: The NHS Data Dictionary attribute (code list) the row belongs to; the same in every row of a table.
 main_code_text: The code, as the NHS Data Dictionary gives it.
 main_description: The code's description, as the NHS Data Dictionary gives it.
-main_description_60_chars: The code's description, cut to at most 60 characters.
+main_description_60_chars: A short form of the code's description (at most 60 characters), as the NHS Data Dictionary gives it. Often not just the description cut short.
+category: The group the code belongs to, in the few code lists that group their codes; empty in the others.

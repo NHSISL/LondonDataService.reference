@@ -10,7 +10,13 @@ seeds:
         Sub_Code1_Text: varchar
         Sub_Code2_Text: varchar
         Sub_Code3_Text: varchar
+        Major_Category: varchar
+        Category: varchar
         Main_Description: varchar
+        Main_Description_60_Chars: varchar
+        Sub1_Description: varchar
+        Sub2_Description: varchar
+        Sub3_Description: varchar
         Notes: varchar
         Unique_Column: varchar
         Import_Date: timestamp

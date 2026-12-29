@@ -27,6 +27,31 @@ column_renames:
 # Folder and model-name prefix for a schema, where snake_case of its name isn't wanted.
 schema_aliases: {}
 
+# How the tables of a schema are presented, where they all share one shape (docs/configuration.md).
+# Data_Dictionary: every code list has the same 22 columns, and the parts UKHFD leaves empty in all
+# of them are left out (checked on the share in Dec 2026; docs/design.md, Data Dictionary code lists).
+schema_layouts:
+  Data_Dictionary:
+    column_renames:
+      main_code_text: code
+      main_description: description
+      main_description_60_chars: short_description
+    # The same in every row (the table's name), and UKHFD's key built from it and the code parts.
+    drop_columns: [Attr_Name, Unique_Column]
+    # Empty in every code list: left out, and the share is tested (warn) in case that changes.
+    drop_empty_columns:
+      - Sub_Code1_Text
+      - Sub_Code2_Text
+      - Sub_Code3_Text
+      - Major_Category
+      - Sub1_Description
+      - Sub2_Description
+      - Sub3_Description
+    business_key: [Main_Code_Text]
+    # Output names: the business columns in this order, then any others in UKHFD's order.
+    column_order: [code, description, short_description, category, notes, valid_from, valid_to]
+    is_blank_text_null: true
+
 # The schema each model's table is built in; `{schema}` is its folder (snake_case of the UKHD
 # schema, or its alias). The table is named without the folder: model
 # `data_dictionary__ward_type` is the table `ukhd__data_dictionary.ward_type`.

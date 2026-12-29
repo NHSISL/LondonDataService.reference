@@ -1,5 +1,5 @@
 {
-  "refreshed_on": "2026-12-11",
+  "refreshed_on": "2026-12-29",
   "tables": {
     "BNF.BNF_Code_Information_SCD": {
       "source_db": "UKHD",
@@ -1712,7 +1712,31 @@
           "type": "TEXT"
         },
         {
+          "name": "Major_Category",
+          "type": "TEXT"
+        },
+        {
+          "name": "Category",
+          "type": "TEXT"
+        },
+        {
           "name": "Main_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Main_Description_60_Chars",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sub1_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sub2_Description",
+          "type": "TEXT"
+        },
+        {
+          "name": "Sub3_Description",
           "type": "TEXT"
         },
         {
