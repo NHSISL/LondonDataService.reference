@@ -3,6 +3,15 @@
 ## Unreleased
 
 ### Changed
+- Data Dictionary code lists are presented in one shape: `code`, `description`,
+  `short_description`, `category`, `notes`, `valid_from`, `valid_to` (with `is_in_source` and the
+  period columns). `code` (UKHFD's `Main_Code_Text`) is the business key in place of
+  `unique_column`; `attr_name`, `unique_column` and the code-part and sub-description columns,
+  empty in all 244 code lists, are left out, and blank text is null. New `schema_layouts`
+  setting in `config/ukhd.yml` (docs/configuration.md). The source of each code list gets the new
+  `columns_are_empty` test, as a warning, on the columns left out for being empty. **Breaking**
+  for anything reading the old column names of `data_dictionary__*` models; nothing in the LDS
+  repositories does.
 - GitHub Actions moved off the deprecated Node.js 20 runtime, each pinned to a commit with its
   version in a comment: checkout v7.0.1, setup-python v7.1.0, upload-pages-artifact v5.0.1,
   deploy-pages v5.0.1 (#20). Dependabot offers updates to them weekly (`.github/dependabot.yml`),

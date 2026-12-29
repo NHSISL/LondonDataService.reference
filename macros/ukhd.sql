@@ -9,12 +9,13 @@
     in_source       the "still in the supplier's file" column (1/0), or none
     is_latest       the source's latest-version flag column
     effective_from  the source's version start column
+    blank_as_null   source columns whose blank text (empty, or only spaces) is presented as null
 -#}
 
-{% macro ukhd_current(relation, columns, key, in_source, is_latest, effective_from) -%}
+{% macro ukhd_current(relation, columns, key, in_source, is_latest, effective_from, blank_as_null=[]) -%}
 select
 {%- for column in columns %}
-    {{ adapter.quote(column[0]) }} as {{ column[1] }},
+    {{ lds_reference._ukhd_column(column[0], blank_as_null) }} as {{ column[1] }},
 {%- endfor %}
 {%- if in_source %}
     cast({{ adapter.quote(in_source) }} as boolean) as is_in_source,
@@ -25,14 +26,14 @@ where cast({{ adapter.quote(is_latest) }} as boolean)
 {%- endmacro %}
 
 
-{% macro ukhd_history(relation, columns, key, in_source, is_latest, effective_from) -%}
+{% macro ukhd_history(relation, columns, key, in_source, is_latest, effective_from, blank_as_null=[]) -%}
 {%- set partition -%}
     partition by {% for k in key %}{{ adapter.quote(k) }}{{ ", " if not loop.last }}{% endfor %}
     order by {{ adapter.quote(effective_from) }} nulls first
 {%- endset -%}
 select
 {%- for column in columns %}
-    {{ adapter.quote(column[0]) }} as {{ column[1] }},
+    {{ lds_reference._ukhd_column(column[0], blank_as_null) }} as {{ column[1] }},
 {%- endfor %}
 {%- if in_source %}
     cast({{ adapter.quote(in_source) }} as boolean) as is_in_source,
@@ -41,6 +42,16 @@ select
     {{ lds_reference.open_end("lead(" ~ adapter.quote(effective_from) ~ ") over (" ~ partition ~ ")") }} as effective_to,
     cast({{ adapter.quote(is_latest) }} as boolean) as is_latest
 from {{ relation }}
+{%- endmacro %}
+
+
+{#- A source column as presented: as it is, or null where blank_as_null lists it and it is blank. -#}
+{% macro _ukhd_column(column, blank_as_null) -%}
+    {%- if column in blank_as_null -%}
+        case when trim({{ adapter.quote(column) }}) = '' then null else {{ adapter.quote(column) }} end
+    {%- else -%}
+        {{ adapter.quote(column) }}
+    {%- endif -%}
 {%- endmacro %}
 
 

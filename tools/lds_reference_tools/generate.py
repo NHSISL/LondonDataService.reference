@@ -33,6 +33,8 @@ def header(config_path: PurePath = CONFIG_PATH, metadata_path: PurePath = METADA
 
 HEADER = header()
 ENGINE_COLUMNS = ("is_in_source", "effective_from", "effective_to", "is_latest")
+# Snowflake's text types, as UKHFD's COLUMNS export names them.
+TEXT_TYPES = ("TEXT", "VARCHAR", "STRING", "CHAR", "CHARACTER")
 
 
 @dataclass
@@ -57,6 +59,9 @@ class TablePlan:
     columns: tuple[Column, ...]
     key: tuple[Column, ...]
     in_source: str | None
+    blank_as_null: tuple[str, ...] = ()  # source columns whose blank text becomes null
+    dropped: tuple[str, ...] = ()  # source columns the schema layout leaves out
+    empty: tuple[str, ...] = ()  # of those, the ones the source is tested to be empty in
 
 
 def model_name(config: Config, table: TableConfig) -> tuple[str, str]:
@@ -119,14 +124,23 @@ def plan_table(config: Config, table: TableConfig, meta: dict, snapshot: dict, e
             problems.append(f"{where}: has no `{required}` column, so it isn't an SCD table")
     in_source = next((names[c.lower()] for c in scd.in_source if c.lower() in names), None)
 
+    layout = config.layout(table.schema)
     columns: list[Column] = []
+    dropped: list[str] = []
     used: dict[str, str] = {}
     for col in meta["columns"]:
         source = col["name"]
         lowered = source.lower()
         if lowered in scd.all() or lowered.startswith(config.drop_column_prefixes):
             continue
-        output = config.column_renames.get(lowered) or snake_case(source)
+        if layout.drops(source):
+            dropped.append(source)
+            continue
+        output = (
+            layout.column_renames.get(lowered)
+            or config.column_renames.get(lowered)
+            or snake_case(source)
+        )
         if output in RESERVED:
             problems.append(
                 f"{where}: column `{source}` would be named `{output}`, a reserved word; "
@@ -143,20 +157,50 @@ def plan_table(config: Config, table: TableConfig, meta: dict, snapshot: dict, e
         columns.append(Column(source, output))
 
     by_source = {c.source.lower(): c for c in columns}
+    if not meta["business_key"]:
+        problems.append(f"{where}: has no business key")
+    key_names = meta["business_key"]
+    if layout.business_key:
+        key_names = list(layout.business_key)
+        ukhfd_key = {k.lower() for k in meta["business_key"]}
+        for k in meta["business_key"]:
+            ukhfd_key |= {part.lower() for part in meta.get("computed_columns", {}).get(k, [])}
+        for name in key_names:
+            if name.lower() not in ukhfd_key:
+                problems.append(
+                    f"{where}: the layout's business key column `{name}` is neither UKHFD's key "
+                    "nor a column UKHFD builds it from"
+                )
     key = []
-    for name in meta["business_key"]:
+    for name in key_names:
         if name.lower() not in by_source:
             problems.append(f"{where}: business key column `{name}` is not among its columns")
         else:
             key.append(by_source[name.lower()])
-    if not meta["business_key"]:
-        problems.append(f"{where}: has no business key")
+    blank_as_null = ()
+    if layout.is_blank_text_null:
+        types = {c["name"].lower(): c["type"].upper() for c in meta["columns"]}
+        blank_as_null = tuple(
+            c.source for c in columns if c not in key and types[c.source.lower()] in TEXT_TYPES
+        )
+    empty = tuple(c for c in dropped if c.lower() in {e.lower() for e in layout.drop_empty_columns})
 
     if problems:
         errors.extend(problems)
         return None
     schema_dir, model = model_name(config, table)
-    return TablePlan(table, meta, schema_dir, model, tuple(columns), tuple(key), in_source)
+    return TablePlan(
+        table,
+        meta,
+        schema_dir,
+        model,
+        tuple(columns),
+        tuple(key),
+        in_source,
+        blank_as_null,
+        tuple(dropped),
+        empty,
+    )
 
 
 def _sql_list(items: list[str], indent: str) -> str:
@@ -179,6 +223,8 @@ def render_sql(config: Config, plan: TablePlan, history: bool) -> str:
         f"is_latest={_quote(config.scd.is_latest)}",
         f"effective_from={_quote(config.scd.effective_from)}",
     ]
+    if plan.blank_as_null:
+        args.append(f"blank_as_null=[{', '.join(_quote(c) for c in plan.blank_as_null)}]")
     body = ",\n    ".join(args)
     return f"-- {HEADER}\n{{{{ lds_reference.{macro}(\n    {body}\n) }}}}\n"
 
@@ -272,6 +318,8 @@ def render_model_yml(config: Config, plan: TablePlan, history: bool) -> str:
         "licence": meta.get("licence", ""),
         "is_licence_even_more_care_required": meta.get("is_licence_even_more_care_required", False),
     }
+    if plan.dropped:
+        model_meta["dropped_columns"] = list(plan.dropped)
     if meta.get("is_discontinued"):
         model_meta["is_discontinued"] = True
         if meta.get("discontinued_on"):
@@ -316,6 +364,17 @@ def _source_table(plan: TablePlan) -> dict:
             }
         }
         table["columns"] = [{"name": c["name"], "data_type": c["type"]} for c in meta["columns"]]
+    if plan.empty:
+        # The models leave these out because UKHFD leaves them empty: warn if it starts filling
+        # them, so a code list with more to it doesn't arrive and silently lose data.
+        table["data_tests"] = [
+            {
+                "lds_reference.columns_are_empty": {
+                    "arguments": {"columns": list(plan.empty)},
+                    "config": {"severity": "warn"},
+                }
+            }
+        ]
     return table
 
 

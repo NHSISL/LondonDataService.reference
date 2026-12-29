@@ -26,6 +26,9 @@ seeds:
       +quote_columns: true
       Data_Dictionary:
         +schema: Data_Dictionary
+        dim_Example_Ward_Type_SCD:
+          # Blank text, which a CSV seed loads as null: the models present it as null.
+          +post-hook: "update {{ this }} set \"Notes\" = '   ' where \"Main_Code_Text\" = '1'"
       Example_Lookups:
         +schema: Example_Lookups
       Example_Api:

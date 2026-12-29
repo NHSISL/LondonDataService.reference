@@ -12,28 +12,25 @@ models:
       meta:
         source_table: Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD
         business_key:
-          - unique_column
+          - code
         licence: See Licence_Notes column
         is_licence_even_more_care_required: false
-        business_key_built_from:
-          unique_column:
-            - attr_name
-            - Main_Code_Text
-            - Sub_Code1_Text
-            - Sub_Code2_Text
-            - Sub_Code3_Text
+        dropped_columns:
+          - Attr_Name
+          - Sub_Code1_Text
+          - Sub_Code2_Text
+          - Sub_Code3_Text
+          - Major_Category
+          - Sub1_Description
+          - Sub2_Description
+          - Sub3_Description
+          - Unique_Column
     data_tests:
       - lds_reference.unique_key:
           arguments:
             columns:
-              - unique_column
+              - code
     columns:
-      - name: attr_name
-        description: The NHS Data Dictionary attribute (code list) the row belongs to; the same in every
-          row of a table.
-        config:
-          meta:
-            source_column: Attr_Name
       - name: valid_from
         description: '{{ doc("valid_from") }}'
         config:
@@ -44,80 +41,34 @@ models:
         config:
           meta:
             source_column: Valid_To
-      - name: main_code_text
+      - name: code
         description: The code, as the NHS Data Dictionary gives it.
         config:
           meta:
             source_column: Main_Code_Text
-      - name: sub_code1_text
-        description: '`Sub_Code1_Text` from UKHFD `Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD`.
-          Not yet described.'
-        config:
-          meta:
-            source_column: Sub_Code1_Text
-      - name: sub_code2_text
-        description: '`Sub_Code2_Text` from UKHFD `Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD`.
-          Not yet described.'
-        config:
-          meta:
-            source_column: Sub_Code2_Text
-      - name: sub_code3_text
-        description: '`Sub_Code3_Text` from UKHFD `Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD`.
-          Not yet described.'
-        config:
-          meta:
-            source_column: Sub_Code3_Text
-      - name: major_category
-        description: '`Major_Category` from UKHFD `Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD`.
-          Not yet described.'
-        config:
-          meta:
-            source_column: Major_Category
       - name: category
-        description: '`Category` from UKHFD `Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD`.
-          Not yet described.'
+        description: The group the code belongs to, in the few code lists that group their codes; empty
+          in the others.
         config:
           meta:
             source_column: Category
-      - name: main_description
+      - name: description
         description: The code's description, as the NHS Data Dictionary gives it.
         config:
           meta:
             source_column: Main_Description
-      - name: main_description_60_chars
-        description: The code's description, cut to at most 60 characters.
+      - name: short_description
+        description: A short form of the code's description (at most 60 characters), as the NHS Data Dictionary
+          gives it. Often not just the description cut short.
         config:
           meta:
             source_column: Main_Description_60_Chars
-      - name: sub1_description
-        description: '`Sub1_Description` from UKHFD `Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD`.
-          Not yet described.'
-        config:
-          meta:
-            source_column: Sub1_Description
-      - name: sub2_description
-        description: '`Sub2_Description` from UKHFD `Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD`.
-          Not yet described.'
-        config:
-          meta:
-            source_column: Sub2_Description
-      - name: sub3_description
-        description: '`Sub3_Description` from UKHFD `Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD`.
-          Not yet described.'
-        config:
-          meta:
-            source_column: Sub3_Description
       - name: notes
         description: '`Notes` from UKHFD `Data_Dictionary.dim_Medical_Staff_Type_Seeing_Patient_SCD`.
           Not yet described.'
         config:
           meta:
             source_column: Notes
-      - name: unique_column
-        description: '{{ doc("unique_column") }}'
-        config:
-          meta:
-            source_column: Unique_Column
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

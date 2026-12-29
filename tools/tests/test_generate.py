@@ -175,28 +175,25 @@ def test_generate_keeps_files_it_did_not_write(project):
 def test_model_yml_documents_columns_tests_and_licence(project):
     refresh(project)
     generate(project)
+    shade = yaml.safe_load(
+        (project / "models/ukhd/example_lookups/example_lookups__lookup_shade.yml").read_text(
+            encoding="utf-8"
+        )
+    )["models"][0]
+    columns = {c["name"]: c for c in shade["columns"]}
+    assert list(columns)[-2:] == ["is_in_source", "effective_from"]
+    assert "Not yet described" in columns["cd"]["description"]
+    assert columns["cd"]["config"] == {"meta": {"source_column": "CD"}}
+    assert shade["config"]["meta"]["business_key_built_from"] == {"unique_column": ["CD"]}
+    assert shade["data_tests"] == [
+        {"lds_reference.unique_key": {"arguments": {"columns": ["unique_column"]}}}
+    ]
     folder = project / "models/ukhd/data_dictionary"
     current = yaml.safe_load(
         (folder / "data_dictionary__example_ward_type.yml").read_text(encoding="utf-8")
     )
-    model = current["models"][0]
-    columns = {c["name"]: c for c in model["columns"]}
-    assert list(columns)[-2:] == ["is_in_source", "effective_from"]
+    columns = {c["name"]: c for c in current["models"][0]["columns"]}
     assert columns["valid_from"]["description"] == '{{ doc("valid_from") }}'
-    assert "Not yet described" in columns["sub_code1_text"]["description"]
-    assert columns["sub_code1_text"]["config"] == {"meta": {"source_column": "Sub_Code1_Text"}}
-    assert model["config"]["meta"]["business_key_built_from"] == {
-        "unique_column": [
-            "attr_name",
-            "Main_Code_Text",
-            "Sub_Code1_Text",
-            "Sub_Code2_Text",
-            "Sub_Code3_Text",
-        ]
-    }
-    assert model["data_tests"] == [
-        {"lds_reference.unique_key": {"arguments": {"columns": ["unique_column"]}}}
-    ]
     history = yaml.safe_load(
         (folder / "data_dictionary__example_ward_type__history.yml").read_text(encoding="utf-8")
     )
@@ -311,6 +308,7 @@ def test_generate_refuses_what_it_cannot_present(project, capsys, change, messag
 def test_two_tables_making_one_model_is_an_error(project, capsys):
     refresh(project)
     set_config(project, lambda d: d.update(schema_aliases={"Data_Dictionary": "example_lookups"}))
+    set_config(project, lambda d: d.pop("schema_layouts"))  # Lookup_Shade isn't a code list
     set_config(
         project,
         lambda d: d["tables"].append({"schema": "Data_Dictionary", "table": "Lookup_Shade_SCD"}),
@@ -718,3 +716,163 @@ def test_business_key_must_be_a_list_of_one_or_two_columns(project, capsys, key)
     set_config(project, lambda d: d["tables"][1].update(business_key=key))
     assert generate(project) == 1
     assert "`business_key` must list one or two columns" in capsys.readouterr().err
+
+
+# --- schema_layouts ---------------------------------------------------------------------------
+
+WARD = "models/ukhd/data_dictionary/data_dictionary__example_ward_type"
+EMPTY_PARTS = [
+    "Sub_Code1_Text",
+    "Sub_Code2_Text",
+    "Sub_Code3_Text",
+    "Major_Category",
+    "Sub1_Description",
+    "Sub2_Description",
+    "Sub3_Description",
+]
+
+
+def _model(project: Path, path: str) -> dict:
+    return yaml.safe_load((project / f"{path}.yml").read_text(encoding="utf-8"))["models"][0]
+
+
+def test_a_schema_layout_renames_drops_and_rekeys_a_schema_s_tables(project):
+    refresh(project)
+    assert generate(project) == 0
+    model = _model(project, WARD)
+    assert [c["name"] for c in model["columns"]] == [
+        "valid_from",
+        "valid_to",
+        "code",
+        "category",
+        "description",
+        "short_description",
+        "notes",
+        "is_in_source",
+        "effective_from",
+    ]
+    assert model["data_tests"] == [
+        {"lds_reference.unique_key": {"arguments": {"columns": ["code"]}}}
+    ]
+    meta = model["config"]["meta"]
+    assert meta["business_key"] == ["code"]
+    assert meta["dropped_columns"] == [
+        "Attr_Name",
+        *EMPTY_PARTS[:3],
+        "Major_Category",
+        *EMPTY_PARTS[4:],
+        "Unique_Column",
+    ]
+    assert "business_key_built_from" not in meta
+    columns = {c["name"]: c for c in model["columns"]}
+    assert columns["code"]["config"] == {"meta": {"source_column": "Main_Code_Text"}}
+    assert columns["code"]["description"] == "The code, as the NHS Data Dictionary gives it."
+    sql = (project / f"{WARD}.sql").read_text(encoding="utf-8")
+    assert "key=['Main_Code_Text']" in sql
+    assert (
+        "blank_as_null=['Category', 'Main_Description', 'Main_Description_60_Chars', 'Notes']"
+        in sql
+    )
+    history = _model(project, f"{WARD}__history")
+    assert history["data_tests"][0] == {
+        "lds_reference.unique_key": {"arguments": {"columns": ["code", "effective_from"]}}
+    }
+
+
+def test_tables_of_other_schemas_keep_their_columns(project):
+    refresh(project)
+    generate(project)
+    sql = (project / "models/ukhd/example_lookups/example_lookups__lookup_shade.sql").read_text(
+        encoding="utf-8"
+    )
+    assert "['Unique_Column', 'unique_column']" in sql
+    assert "blank_as_null" not in sql
+    assert (
+        "dropped_columns"
+        not in _model(project, "models/ukhd/example_lookups/example_lookups__lookup_shade")[
+            "config"
+        ]["meta"]
+    )
+
+
+def test_columns_dropped_while_empty_are_checked_on_the_source(project):
+    refresh(project)
+    generate(project)
+    path = project / "models/ukhd/data_dictionary/_ukhd__data_dictionary__sources.yml"
+    [table] = yaml.safe_load(path.read_text("utf-8"))["sources"][0]["tables"]
+    assert table["data_tests"] == [
+        {
+            "lds_reference.columns_are_empty": {
+                "arguments": {"columns": EMPTY_PARTS},
+                "config": {"severity": "warn"},
+            }
+        }
+    ]
+    shades = project / "models/ukhd/example_lookups/_ukhd__example_lookups__sources.yml"
+    for table in yaml.safe_load(shades.read_text("utf-8"))["sources"][0]["tables"]:
+        assert "data_tests" not in table
+
+
+def test_a_layout_key_outside_ukhfd_s_key_is_refused(project, capsys):
+    refresh(project)
+    set_config(
+        project, lambda d: d["schema_layouts"]["Data_Dictionary"].update(business_key=["Notes"])
+    )
+    assert generate(project) == 1
+    assert (
+        "Data_Dictionary.Example_Ward_Type_SCD: the layout's business key column `Notes` is "
+        "neither UKHFD's key nor a column UKHFD builds it from"
+    ) in capsys.readouterr().err
+
+
+def test_a_layout_key_column_the_table_lacks_is_refused(project, capsys):
+    refresh(project)
+    _break(
+        project,
+        "Data_Dictionary.Example_Ward_Type_SCD",
+        lambda t, d: t.update(columns=[c for c in t["columns"] if c["name"] != "Main_Code_Text"]),
+    )
+    assert generate(project) == 1
+    assert "business key column `Main_Code_Text` is not among its columns" in (
+        capsys.readouterr().err
+    )
+
+
+def _layout(change):
+    return lambda d: change(d["schema_layouts"]["Data_Dictionary"])
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (_layout(lambda layout: layout.update(drop=["X"])), "unknown setting(s) ['drop']"),
+        (
+            _layout(lambda layout: layout["drop_columns"].append("Main_Code_Text")),
+            "`Main_Code_Text` is the business key, so it can't be dropped",
+        ),
+        (
+            _layout(lambda layout: layout["drop_columns"].append("Main_Description")),
+            "`Main_Description` is both renamed and dropped",
+        ),
+        (
+            _layout(lambda layout: layout["drop_columns"].append("Sub_Code1_Text")),
+            "`Sub_Code1_Text` is in both `drop_columns` and `drop_empty_columns`",
+        ),
+        (
+            _layout(lambda layout: layout.update(business_key="Main_Code_Text")),
+            "`business_key` must list one or two columns",
+        ),
+        (
+            _layout(lambda layout: layout.update(drop_columns="Attr_Name")),
+            "`drop_columns` must be a list",
+        ),
+        (
+            _layout(lambda layout: layout.update(is_blank_text_null="yes")),
+            "`is_blank_text_null` must be true or false",
+        ),
+    ],
+)
+def test_schema_layout_errors(project, capsys, change, message):
+    set_config(project, change)
+    assert generate(project) == 1
+    assert message in capsys.readouterr().err

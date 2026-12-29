@@ -2,25 +2,17 @@
 {{ lds_reference.ukhd_current(
     source('ukhd__data_dictionary', 'dim_Source_Of_Referral_For_Mental_Health_Services_Data_Set_SCD'),
     columns=[
-        ['Attr_Name', 'attr_name'],
         ['Valid_From', 'valid_from'],
         ['Valid_To', 'valid_to'],
-        ['Main_Code_Text', 'main_code_text'],
-        ['Sub_Code1_Text', 'sub_code1_text'],
-        ['Sub_Code2_Text', 'sub_code2_text'],
-        ['Sub_Code3_Text', 'sub_code3_text'],
-        ['Major_Category', 'major_category'],
+        ['Main_Code_Text', 'code'],
         ['Category', 'category'],
-        ['Main_Description', 'main_description'],
-        ['Main_Description_60_Chars', 'main_description_60_chars'],
-        ['Sub1_Description', 'sub1_description'],
-        ['Sub2_Description', 'sub2_description'],
-        ['Sub3_Description', 'sub3_description'],
-        ['Notes', 'notes'],
-        ['Unique_Column', 'unique_column']
+        ['Main_Description', 'description'],
+        ['Main_Description_60_Chars', 'short_description'],
+        ['Notes', 'notes']
     ],
-    key=['Unique_Column'],
+    key=['Main_Code_Text'],
     in_source='In_Source_Table',
     is_latest='Is_Latest',
-    effective_from='Effective_From'
+    effective_from='Effective_From',
+    blank_as_null=['Category', 'Main_Description', 'Main_Description_60_Chars', 'Notes']
 ) }}

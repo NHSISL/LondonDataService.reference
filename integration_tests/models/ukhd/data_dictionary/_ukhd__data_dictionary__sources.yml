@@ -13,3 +13,16 @@ sources:
     tables:
       - name: dim_Example_Ward_Type_SCD
         description: Synthetic code list shaped like a Data Dictionary table.
+        data_tests:
+          - lds_reference.columns_are_empty:
+              arguments:
+                columns:
+                  - Sub_Code1_Text
+                  - Sub_Code2_Text
+                  - Sub_Code3_Text
+                  - Major_Category
+                  - Sub1_Description
+                  - Sub2_Description
+                  - Sub3_Description
+              config:
+                severity: warn
