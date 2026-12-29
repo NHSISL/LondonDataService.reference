@@ -156,6 +156,17 @@ def plan_table(config: Config, table: TableConfig, meta: dict, snapshot: dict, e
         used[output] = source
         columns.append(Column(source, output))
 
+    if layout.column_order:
+        by_output = {c.output: c for c in columns}
+        for name in layout.column_order:
+            if name not in by_output:
+                problems.append(
+                    f"{where}: `column_order` names `{name}`, which is not among the columns it "
+                    "presents"
+                )
+        first = [by_output[n] for n in layout.column_order if n in by_output]
+        columns = first + [c for c in columns if c not in first]
+
     by_source = {c.source.lower(): c for c in columns}
     if not meta["business_key"]:
         problems.append(f"{where}: has no business key")

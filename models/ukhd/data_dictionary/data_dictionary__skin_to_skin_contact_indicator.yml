@@ -31,27 +31,11 @@ models:
             columns:
               - code
     columns:
-      - name: valid_from
-        description: '{{ doc("valid_from") }}'
-        config:
-          meta:
-            source_column: Valid_From
-      - name: valid_to
-        description: '{{ doc("valid_to") }}'
-        config:
-          meta:
-            source_column: Valid_To
       - name: code
         description: The code, as the NHS Data Dictionary gives it.
         config:
           meta:
             source_column: Main_Code_Text
-      - name: category
-        description: The group the code belongs to, in the few code lists that group their codes; empty
-          in the others.
-        config:
-          meta:
-            source_column: Category
       - name: description
         description: The code's description, as the NHS Data Dictionary gives it.
         config:
@@ -63,12 +47,28 @@ models:
         config:
           meta:
             source_column: Main_Description_60_Chars
+      - name: category
+        description: The group the code belongs to, in the few code lists that group their codes; empty
+          in the others.
+        config:
+          meta:
+            source_column: Category
       - name: notes
         description: '`Notes` from UKHFD `Data_Dictionary.dim_Skin_To_Skin_Contact_Indicator_SCD`. Not
           yet described.'
         config:
           meta:
             source_column: Notes
+      - name: valid_from
+        description: '{{ doc("valid_from") }}'
+        config:
+          meta:
+            source_column: Valid_From
+      - name: valid_to
+        description: '{{ doc("valid_to") }}'
+        config:
+          meta:
+            source_column: Valid_To
       - name: is_in_source
         description: '{{ doc("is_in_source") }}'
       - name: effective_from

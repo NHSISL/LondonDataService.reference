@@ -89,13 +89,15 @@ same in every row of a table, and `Main_Code_Text` unique among each table's cur
 
 | Column | From | Note |
 |---|---|---|
-| `valid_from`, `valid_to` | `Valid_From`, `Valid_To` | The NHS Data Dictionary's validity dates |
 | `code` | `Main_Code_Text` | The business key, in place of UKHD's `Unique_Column` |
-| `category` | `Category` | Filled in a few code lists only (25 of 244) |
 | `description` | `Main_Description` | |
 | `short_description` | `Main_Description_60_Chars` | Often not just the description cut short, so kept |
+| `category` | `Category` | Filled in a few code lists only (25 of 244) |
 | `notes` | `Notes` | |
+| `valid_from`, `valid_to` | `Valid_From`, `Valid_To` | The NHS Data Dictionary's validity dates |
 | `is_in_source`, `effective_from` (and the history columns) | UKHD's SCD columns | As for every table |
+
+In this order (`column_order`); UKHFD's own order starts with the validity dates.
 
 - **Left out:** `Attr_Name` (the table's name, in every row) and `Unique_Column` (UKHD's key, built
   from `Attr_Name`, the code and the empty code parts). Also the columns empty in every code list:

@@ -2,17 +2,17 @@
 {{ lds_reference.ukhd_current(
     source('ukhd__data_dictionary', 'dim_Child_Protection_Plan_Indication_Code_SCD'),
     columns=[
-        ['Valid_From', 'valid_from'],
-        ['Valid_To', 'valid_to'],
         ['Main_Code_Text', 'code'],
-        ['Category', 'category'],
         ['Main_Description', 'description'],
         ['Main_Description_60_Chars', 'short_description'],
-        ['Notes', 'notes']
+        ['Category', 'category'],
+        ['Notes', 'notes'],
+        ['Valid_From', 'valid_from'],
+        ['Valid_To', 'valid_to']
     ],
     key=['Main_Code_Text'],
     in_source='In_Source_Table',
     is_latest='Is_Latest',
     effective_from='Effective_From',
-    blank_as_null=['Category', 'Main_Description', 'Main_Description_60_Chars', 'Notes']
+    blank_as_null=['Main_Description', 'Main_Description_60_Chars', 'Category', 'Notes']
 ) }}

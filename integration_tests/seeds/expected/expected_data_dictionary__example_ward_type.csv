@@ -1,4 +1,4 @@
-valid_from,valid_to,code,category,description,short_description,notes,is_in_source,effective_from
-,,1,Critical care,Cardiac care unit,Cardiac care,,true,2012-08-30 00:00:00
-,2012-07-19 23:59:59.997,2,,Acute admissions unit,Acute admissions unit,Retired,false,1900-01-01 00:00:00
-2019-02-01 00:00:00,,3,,Died in the department,Died in department,,true,2019-02-01 00:00:00
+code,description,short_description,category,notes,valid_from,valid_to,is_in_source,effective_from
+1,Cardiac care unit,Cardiac care,Critical care,,,,true,2012-08-30 00:00:00
+2,Acute admissions unit,Acute admissions unit,,Retired,,2012-07-19 23:59:59.997,false,1900-01-01 00:00:00
+3,Died in the department,Died in department,,,2019-02-01 00:00:00,,true,2019-02-01 00:00:00

@@ -741,13 +741,13 @@ def test_a_schema_layout_renames_drops_and_rekeys_a_schema_s_tables(project):
     assert generate(project) == 0
     model = _model(project, WARD)
     assert [c["name"] for c in model["columns"]] == [
-        "valid_from",
-        "valid_to",
         "code",
-        "category",
         "description",
         "short_description",
+        "category",
         "notes",
+        "valid_from",
+        "valid_to",
         "is_in_source",
         "effective_from",
     ]
@@ -770,7 +770,7 @@ def test_a_schema_layout_renames_drops_and_rekeys_a_schema_s_tables(project):
     sql = (project / f"{WARD}.sql").read_text(encoding="utf-8")
     assert "key=['Main_Code_Text']" in sql
     assert (
-        "blank_as_null=['Category', 'Main_Description', 'Main_Description_60_Chars', 'Notes']"
+        "blank_as_null=['Main_Description', 'Main_Description_60_Chars', 'Category', 'Notes']"
         in sql
     )
     history = _model(project, f"{WARD}__history")
@@ -838,6 +838,39 @@ def test_a_layout_key_column_the_table_lacks_is_refused(project, capsys):
     )
 
 
+def test_columns_column_order_leaves_out_follow_in_ukhfd_s_order(project):
+    refresh(project)
+    set_config(
+        project,
+        lambda d: d["schema_layouts"]["Data_Dictionary"].update(column_order=["notes", "code"]),
+    )
+    assert generate(project) == 0
+    assert [c["name"] for c in _model(project, WARD)["columns"]] == [
+        "notes",
+        "code",
+        "valid_from",
+        "valid_to",
+        "category",
+        "description",
+        "short_description",
+        "is_in_source",
+        "effective_from",
+    ]
+
+
+def test_a_column_order_naming_a_column_the_table_lacks_is_refused(project, capsys):
+    refresh(project)
+    set_config(
+        project,
+        lambda d: d["schema_layouts"]["Data_Dictionary"]["column_order"].append("attr_name"),
+    )
+    assert generate(project) == 1
+    assert (
+        "Data_Dictionary.Example_Ward_Type_SCD: `column_order` names `attr_name`, which is not "
+        "among the columns it presents"
+    ) in capsys.readouterr().err
+
+
 def _layout(change):
     return lambda d: change(d["schema_layouts"]["Data_Dictionary"])
 
@@ -865,6 +898,14 @@ def _layout(change):
         (
             _layout(lambda layout: layout.update(drop_columns="Attr_Name")),
             "`drop_columns` must be a list",
+        ),
+        (
+            _layout(lambda layout: layout.update(column_order="code")),
+            "`column_order` must be a list",
+        ),
+        (
+            _layout(lambda layout: layout["column_order"].append("code")),
+            "`column_order` names `code` twice",
         ),
         (
             _layout(lambda layout: layout.update(is_blank_text_null="yes")),

@@ -59,6 +59,7 @@ class SchemaLayout:
     drop_empty_columns: tuple[str, ...] = ()  # never presented; the source is tested empty
     business_key: tuple[str, ...] = ()  # replaces UKHFD's key; one of its parts
     is_blank_text_null: bool = False  # blank text in the columns kept (but the key) -> null
+    column_order: tuple[str, ...] = ()  # output names first, in this order; the rest after
 
     def drops(self, column: str) -> bool:
         lowered = column.lower()
@@ -114,6 +115,7 @@ def _schema_layout(raw: dict, where: str) -> SchemaLayout:
         "drop_empty_columns",
         "business_key",
         "is_blank_text_null",
+        "column_order",
     }
     if unknown:
         raise ConfigError(f"{where}: unknown setting(s) {sorted(unknown)}")
@@ -121,6 +123,10 @@ def _schema_layout(raw: dict, where: str) -> SchemaLayout:
     drop = _names(raw.get("drop_columns"), "drop_columns", where)
     drop_empty = _names(raw.get("drop_empty_columns"), "drop_empty_columns", where)
     key = _business_key(raw, where)
+    order = _names(raw.get("column_order"), "column_order", where)
+    for name in order:
+        if order.count(name) > 1:
+            raise ConfigError(f"{where}: `column_order` names `{name}` twice")
     if not isinstance(raw.get("is_blank_text_null", False), bool):
         raise ConfigError(f"{where}: `is_blank_text_null` must be true or false")
     both = {c.lower() for c in drop} & {c.lower() for c in drop_empty}
@@ -140,6 +146,7 @@ def _schema_layout(raw: dict, where: str) -> SchemaLayout:
         drop_empty_columns=drop_empty,
         business_key=key,
         is_blank_text_null=raw.get("is_blank_text_null", False),
+        column_order=order,
     )
 
 

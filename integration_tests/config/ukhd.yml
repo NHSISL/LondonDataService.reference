@@ -48,6 +48,8 @@ schema_layouts:
       - Sub2_Description
       - Sub3_Description
     business_key: [Main_Code_Text]
+    # Output names: the business columns in this order, then any others in UKHFD's order.
+    column_order: [code, description, short_description, category, notes, valid_from, valid_to]
     is_blank_text_null: true
 
 # The schema each model's table is built in; `{schema}` is its folder (snake_case of the UKHD
