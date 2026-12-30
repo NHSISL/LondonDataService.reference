@@ -94,7 +94,7 @@ select
     practice.is_active,
     practice_file.status_code as practice_status_code,
     practice_file.status as practice_status,
-    coalesce(practice_file.status_code = 'D', false) as is_dormant,
+    coalesce(practice_file.status = 'Dormant', false) as is_dormant,
     practice.primary_role_id,
     practice.primary_role_name,
     secondary_role.secondary_roles,

@@ -47,8 +47,11 @@ other prescribing cost centres.
 
 - **Status.** `status` is the ODS API's `Active` or `Inactive`, which has no dormant state.
   ODS's practice files (epraccur and the others, which UKHFD combines in
-  `ODS.All_GP_and_GDP_Practices_SCD`) give A, C, D or P: `practice_status` spells it out
-  (`lookups__organisation_status`) and `is_dormant` is true for D.
+  `ODS.All_GP_and_GDP_Practices_SCD`) give ACTIVE, INACTIVE or DORMANT in rows from the current
+  files, and A, C, D or P in legacy rows (the closed practices, and Scotland's discontinued file).
+  `practice_status` spells either out (`lookups__organisation_status`) and `is_dormant` is true
+  for both forms of dormant. Legacy rows aren't updated: some Scottish practices the ODS API gives
+  as inactive are still A there (Dec 2026).
 - **Hierarchy.** `organisation__grouping` gives each practice's primary care network (N),
   commissioner (P), authority (A) and region (R): of the relationships
   `lookups__organisation_relationship_mapping` lists for the practice's role, the latest. Type N
@@ -57,14 +60,22 @@ other prescribing cost centres.
   (`organisation_code_commissioner_current`), and the authority and region are the current
   commissioner's (else the practice's own), so a practice last commissioned by a CCG that closed
   still has a current ICB and region.
-- **Outside England.** The mapping has rows for English roles only, so Scottish, Welsh and
-  Northern Irish practices have no network, commissioner, authority or region yet (Q44). Adding
-  their rows to the mapping fills them, without changing the model.
+- **Outside England.** From the active relationships of practices in each country (Dec 2026), the
+  mapping adds:
+
+  | Country | Practice role | Commissioner | Authority | Region |
+  |---|---|---|---|---|
+  | Wales | RO177 | RE4 to the local health board (RO142) | the local health board | the local health board's RE5 to RO185 |
+  | Scotland | RO227 | RE5 to the health board (RO190) | none | none |
+  | Northern Ireland | RO315 | RE4 to the local commissioning group (RO155) | none | none |
+
+  ETL01 had none of these rows. Practices in the Channel Islands and the Isle of Man (RE5 to a
+  government department, RO126) have no hierarchy. Open points are in Q44.
 - **Geography.** The practice's postcode matched to `postcode__postcode` ignoring spaces, with
   2021 output areas and their names from `geography__output_area`.
 
 Test: `assert_organisation__practice` (an active practice, a dormant one whose commissioner
-closed, and a Scottish one).
+closed, a Scottish one with its health board, and a Welsh one with its local health board and region).
 
 ## The links (`organisation__edge`)
 

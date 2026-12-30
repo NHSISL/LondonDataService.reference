@@ -9,8 +9,10 @@
   current successor), authority and region. Replaces ETL01's `dbo.OrganisationMatrixPractice`,
   `dbo.PracticeMatrix` and `dbo.OrganisationHierarchyPractice` (160 built, 29 required left).
   New seeds `lookups__practice_role` and `lookups__organisation_status`; the relationship mapping
-  gains type N (primary care network), which `organisation__grouping` returns. Outside England
-  the hierarchy is empty until their ODS relationships are mapped (Q44).
+  gains type N (primary care network), which `organisation__grouping` returns, and rows for
+  practices in Wales (local health board, and region), Scotland (health board) and Northern
+  Ireland (local commissioning group); open points in Q44. Status reads both forms of ODS's
+  practice files: ACTIVE, INACTIVE and DORMANT in current rows, A, C, D and P in legacy rows.
 
 ### Changed
 - Data Dictionary code lists are presented in one shape: `code`, `description`,

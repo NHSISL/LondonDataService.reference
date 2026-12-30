@@ -304,8 +304,9 @@ models:
       them, and GP practices in Scotland and Northern Ireland), with its status, roles, address,
       geography, primary care network, commissioner, authority and region (ETL01
       `dbo.OrganisationMatrixPractice` and `dbo.PracticeMatrix`, by ODS code). The hierarchy
-      follows the relationships in `lookups__organisation_relationship_mapping`, which so far
-      covers England only (Q44). See docs/organisation.md (Practices).
+      follows the relationships in `lookups__organisation_relationship_mapping`, for England,
+      Wales, Scotland and Northern Ireland (open points in Q44). See docs/organisation.md
+      (Practices).
     columns:
       - name: organisation_code
         description: ODS code of the practice.
@@ -318,12 +319,13 @@ models:
         description: Whether the ODS API gives the practice as active.
       - name: practice_status_code
         description: |
-          Status code in ODS's practice files (UKHFD `ODS.All_GP_and_GDP_Practices_SCD`):
-          A, C, D or P (`lookups__organisation_status`). Empty for a practice not in those files.
+          Status code in ODS's practice files (UKHFD `ODS.All_GP_and_GDP_Practices_SCD`): ACTIVE,
+          INACTIVE or DORMANT in rows from the current files, A, C, D or P in legacy rows
+          (`lookups__organisation_status`). Empty for a practice not in those files.
       - name: practice_status
-        description: What `practice_status_code` means (Active, Closed, Dormant or Proposed).
+        description: What `practice_status_code` means (Active, Inactive, Closed, Dormant or Proposed).
       - name: is_dormant
-        description: Whether ODS's practice files give the practice as dormant (status D).
+        description: Whether ODS's practice files give the practice as dormant (DORMANT, or D in legacy rows).
       - name: primary_role_id
         description: The practice's ODS primary role (RO177, RO227 or RO315).
       - name: primary_role_name
@@ -335,7 +337,9 @@ models:
           Whether it is a GP practice: ODS role RO76 (GP practice), or a Scottish (RO227) or
           Northern Irish (RO315) GP practice. False for other prescribing cost centres.
       - name: prescribing_setting
-        description: Prescribing setting code in ODS's practice files (`Prescribing_Setting`).
+        description: |
+          Prescribing setting in ODS's practice files (`Prescribing_Setting`): an ODS role code
+          (such as RO76, GP practice) in rows from the current files, a number in legacy rows.
       - name: start_date
         description: '{{ doc("ods_start_date") }}'
       - name: end_date
@@ -373,7 +377,10 @@ models:
       - name: organisation_name_primary_care_network
         description: The network's name.
       - name: organisation_code_commissioner
-        description: The practice's commissioner (mapping type P, the latest), such as a sub-ICB location.
+        description: |
+          The practice's commissioner (mapping type P, the latest): a sub-ICB location in England, a
+          local health board in Wales, a health board in Scotland, a local commissioning group in
+          Northern Ireland.
       - name: organisation_name_commissioner
         description: The commissioner's name.
       - name: organisation_code_commissioner_current
